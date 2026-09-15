@@ -1,0 +1,446 @@
+---
+// index.astro - Flagship Homepage for EZ College Finder (ezcollegefinder.com)
+import Layout from '../layouts/Layout.astro';
+import Questionnaire from '../components/Questionnaire.astro';
+import { COLLEGES } from '../data/colleges';
+
+const totalColleges = COLLEGES.length;
+
+const faqs = [
+  {
+    question: "What is a college fit finder?",
+    answer: "A college fit finder is an interactive discovery platform that matches prospective students with higher education institutions based on their complete academic profile, budget, intended major, and personal preferences. Rather than relying on arbitrary prestige rankings, a fit finder evaluates holistic compatibility—including unweighted GPA, SAT or ACT scores, net tuition cost, financial aid generosity, campus setting, and departmental academic strengths—to help students discover a balanced list of safety, target, and reach universities tailored to their goals."
+  },
+  {
+    question: "How do I find colleges that match my GPA and SAT score?",
+    answer: "To find colleges matching your GPA and SAT score, compare your academic stats against the middle 50% admissions ranges (25th to 75th percentiles) published in official university Common Data Sets. Use these benchmarks to group colleges into three balanced tiers: Target schools (where your GPA and SAT fall comfortably within the middle 50%), Safety schools (where your scores exceed the 75th percentile and acceptance rates are typically above 35%), and Reach schools (where your scores fall below the 25th percentile or the university is highly selective). You can also use our free interactive college matcher to enter your GPA and SAT score to instantly calculate matching universities across all three tiers."
+  },
+  {
+    question: "Can international students use the SAT to apply to US universities?",
+    answer: "Yes, international students can use the Digital SAT to apply to undergraduate programs at colleges and universities across the United States. While many US institutions maintain test-optional policies, submitting a strong SAT score provides international applicants with a standardized academic credential that validates secondary school transcripts, bridges differences across foreign educational systems, and strengthens eligibility for institutional merit scholarships. Furthermore, earning a score of 650 or higher on the SAT Evidence-Based Reading and Writing section frequently allows international students to waive English language proficiency exams such as TOEFL, IELTS, or Duolingo."
+  },
+  {
+    question: "What SAT score do I need to get into a US university?",
+    answer: "There is no single universal SAT score needed to get into a US university because admissions requirements vary significantly based on institutional selectivity. Generally, a composite score between 1050 and 1200 meets admission standards for many regional public and private universities. Mid-tier to selective state flagships typically look for scores between 1200 and 1380, while top 30 national universities and Ivy League institutions generally enroll students with scores between 1450 and 1570. Additionally, hundreds of accredited US universities are test-optional, enabling students to gain admission without standardized test scores by presenting strong high school GPAs, course rigor, and extracurricular achievements."
+  },
+  {
+    question: "Which US universities accept a 1200 SAT score?",
+    answer: "An SAT score of 1200 ranks around the 75th national percentile, making applicants competitive at numerous respected public and private universities. Institutions where a 1200 SAT falls within or near the enrolled middle 50% range include Arizona State University, University of Colorado Boulder, Indiana University Bloomington, Michigan State University, University of Utah, Texas A&M University, University of Iowa, and Oregon State University. At these institutions, an SAT score of 1200 combined with a solid high school GPA (3.3–3.7) provides strong admission prospects and eligibility for merit-based financial aid."
+  },
+  {
+    question: "Which US universities accept a 1300 SAT score?",
+    answer: "An SAT score of 1300 places an applicant in approximately the 86th to 88th national percentile, positioning them strongly for admission at premier public flagships and reputable private universities. US universities where a 1300 SAT aligns with the middle 50% class profile include Purdue University, University of Florida, University of Washington, University of Texas at Austin, Ohio State University, Penn State University, University of Minnesota Twin Cities, and Clemson University. At these universities, a 1300 SAT represents a competitive target score for popular programs across engineering, business, computer science, and liberal arts."
+  },
+  {
+    question: "Which US universities accept a 1400 SAT score?",
+    answer: "A 1400 SAT score places an applicant in the top 5% of all test-takers nationwide (around the 94th to 95th percentile). Premier national universities where a 1400 is competitive include Georgia Institute of Technology, University of Michigan, University of Illinois Urbana-Champaign (UIUC), University of California Los Angeles (UCLA), University of North Carolina at Chapel Hill, Boston University, New York University (NYU), and University of Wisconsin-Madison. While elite Ivy League institutions view 1400 as a reach, it serves as a strong target or safety score across top-ranked public flagships and honors colleges."
+  },
+  {
+    question: "What is a good SAT score for international students applying to US universities?",
+    answer: "A good SAT score for international students generally ranges between 1350 and 1500+, depending on target university selectivity and financial aid requirements. Because international applicant pools face lower overall acceptance rates and intense competition for limited institutional aid, international students benefit substantially by scoring at or above the 75th percentile of an institution's admitted student class. A score of 1450+ is competitive for top 30 national universities, while 1520+ is typical for Ivy League institutions. Scoring 650+ on the Reading and Writing section also frequently satisfies English language proficiency testing requirements."
+  },
+  {
+    question: "What is the average cost of a US university per year?",
+    answer: "According to College Board and IPEDS data, the published annual cost of attendance (tuition, mandatory fees, room, and board) in the United States varies significantly by institution type. For in-state students at public four-year universities, total annual costs average approximately $28,840 per year ($11,260 for tuition/fees alone), while out-of-state students pay an average of $46,730 per year. For private non-profit four-year universities, total published costs average roughly $60,420 per year, with elite private institutions exceeding $85,000. However, the majority of students do not pay full sticker price: need-based financial aid, federal grants, and institutional scholarships substantially reduce the net price paid by families."
+  },
+  {
+    question: "Do these colleges offer scholarships based on SAT scores?",
+    answer: "Yes, many US public and private colleges award merit-based scholarships tied directly to SAT scores and high school GPAs. Numerous state flagships and regional universities—such as Arizona State University, University of Alabama, and Florida State University—publish transparent merit grids offering automatic tuition reductions ranging from $5,000 per year to full out-of-state tuition waivers for students achieving specific SAT benchmarks (typically 1250 to 1450+). While Ivy League institutions and select top liberal arts colleges only offer need-based financial aid, hundreds of other institutions actively use SAT scores to award competitive academic and departmental scholarships."
+  },
+  {
+    question: "Is the SAT only for US university admissions?",
+    answer: "No, the SAT is not only for US university admissions. Universities in more than 85 countries recognize and accept the SAT as part of their undergraduate admissions evaluation for international applicants. Leading international institutions accepting SAT scores include universities in Canada (such as University of Toronto and McGill University), the United Kingdom (including Oxford and Cambridge, when paired with AP exams), Australia (University of Sydney and University of Melbourne), Singapore (NUS and NTU), Germany, and India. Additionally, global scholarship organizations and international dual-degree programs frequently accept SAT scores as standardized evidence of academic aptitude."
+  }
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map((faq) => ({
+    "@type": "Question",
+    "name": faq.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": `<p>${faq.answer}</p>`
+    }
+  }))
+};
+
+const webAppSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "EZ College Finder",
+  "url": "https://ezcollegefinder.com",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Interactive college finder quiz and search tool matching students to universities based on GPA, SAT, intended major, net cost, and campus setting."
+};
+---
+
+<Layout 
+  title="College Finder: Free College Match Quiz Based on GPA & SAT"
+  description="Use our free college finder tool and 7-question college match quiz to discover colleges that fit your GPA, SAT scores, budget, and major. 100% free with instant results."
+  keywords="college finder, college finder quiz, college finder website, college finder based on gpa and sat, college finder for me, college match quiz, questbridge national college match, college match quiz free, college match test, college match, sat college, college finder test, college finder tool, college finder quiz free, college finder websites, college finder app, ai college finder, online college finder, international college finder, college finder ai, college finder search, college finder based on gpa, college finder by gpa, college finder sat, sat college finder, community college finder"
+  schema={[faqSchema, webAppSchema]}
+>
+  <!-- Hero Band with Mesh Gradient per DESIGN.md -->
+  <section class="relative mesh-gradient-bg pt-20 pb-24 border-b border-hairline overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      <!-- Eyebrow label per Geist design -->
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-hairline bg-canvas-elevated text-xs font-mono text-mute mb-6 whisper-shadow">
+        <span class="w-2 h-2 rounded-full bg-link"></span>
+        <span>INTELLIGENT COLLEGE FINDER &middot; 2026 EDITION</span>
+      </div>
+
+      <!-- Hero Headline with tight display tracking -->
+      <h1 class="text-4xl sm:text-6xl md:text-7xl font-semibold text-ink tracking-[-0.04em] leading-[1.08] max-w-4xl mx-auto">
+        Find the college that <br class="hidden sm:inline" />
+        <span class="bg-gradient-to-r from-[#007cf0] via-[#7928ca] to-[#eb367f] bg-clip-text text-transparent">
+          actually fits you.
+        </span>
+      </h1>
+
+      <!-- Lead paragraph with primary and supporting keywords integrated naturally -->
+      <p class="text-base sm:text-lg text-body max-w-2xl mx-auto mt-6 leading-relaxed font-normal">
+        Skip the overwhelm of manual college search. Take our free college finder quiz to match universities based on your GPA, SAT scores, intended major, and budget with transparent compatibility scores.
+      </p>
+
+      <!-- CTA Buttons (Bimodal: Black Pill for Primary, White Pill for Secondary) -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mt-8">
+        <a 
+          href="#matcher" 
+          class="w-full sm:w-auto inline-flex items-center justify-center bg-ink hover:bg-[#2d2d2d] text-canvas-elevated px-7 py-3 rounded-full text-sm font-medium tracking-tight whisper-shadow transition-all group cursor-pointer"
+        >
+          <span>Start Free Matcher</span>
+          <svg class="w-4 h-4 ml-2 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+          </svg>
+        </a>
+
+        <a 
+          href="/colleges" 
+          class="w-full sm:w-auto inline-flex items-center justify-center bg-canvas-elevated hover:bg-hairline-soft text-ink border border-hairline px-6 py-3 rounded-full text-sm font-medium tracking-tight whisper-shadow transition-all"
+        >
+          Explore All {totalColleges} Colleges
+        </a>
+      </div>
+
+      <!-- Trust & Transparency Badges -->
+      <div class="mt-12 pt-8 border-t border-hairline/60 flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-xs font-mono text-mute">
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-link" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <span>Fit Score &ne; Admissions Odds</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-link" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <span>Net Price &amp; Financial Aid Focused</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-link" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+          <span>Instant Real-Time Results</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Category Strips -->
+  <section class="py-10 bg-canvas-elevated border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-mute">QUICK DISCOVERY</span>
+          <h3 class="text-lg font-semibold text-ink tracking-tight">Popular Ways Students Start Searching</h3>
+        </div>
+        <a href="/colleges" class="text-xs font-mono text-link hover:underline flex items-center gap-1">
+          <span>View complete directory ({totalColleges} schools)</span>
+          <span>&rarr;</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <a href="/explore/majors?m=cs" class="p-3.5 rounded-md bg-canvas hover:bg-canvas-elevated border border-hairline hover:border-ink transition-all whisper-shadow flex flex-col justify-between group">
+          <span class="text-xs font-semibold text-ink group-hover:text-link">Top CS &amp; AI</span>
+          <span class="text-[11px] text-mute mt-1 font-mono">MIT, CMU, Berkeley...</span>
+        </a>
+
+        <a href="/explore/affordable" class="p-3.5 rounded-md bg-canvas hover:bg-canvas-elevated border border-hairline hover:border-ink transition-all whisper-shadow flex flex-col justify-between group">
+          <span class="text-xs font-semibold text-ink group-hover:text-link">Best Value / Aid</span>
+          <span class="text-[11px] text-mute mt-1 font-mono">&lt; $20k avg net price</span>
+        </a>
+
+        <a href="/explore/sat?range=1400-1500" class="p-3.5 rounded-md bg-canvas hover:bg-canvas-elevated border border-hairline hover:border-ink transition-all whisper-shadow flex flex-col justify-between group">
+          <span class="text-xs font-semibold text-ink group-hover:text-link">SAT 1400–1500</span>
+          <span class="text-[11px] text-mute mt-1 font-mono">Top flagships &amp; privates</span>
+        </a>
+
+        <a href="/explore/majors?m=pre-med" class="p-3.5 rounded-md bg-canvas hover:bg-canvas-elevated border border-hairline hover:border-ink transition-all whisper-shadow flex flex-col justify-between group">
+          <span class="text-xs font-semibold text-ink group-hover:text-link">Pre-Med Titans</span>
+          <span class="text-[11px] text-mute mt-1 font-mono">Hopkins, UNC, Emory...</span>
+        </a>
+
+        <a href="/explore/career" class="p-3.5 rounded-md bg-canvas hover:bg-canvas-elevated border border-hairline hover:border-ink transition-all whisper-shadow flex flex-col justify-between group">
+          <span class="text-xs font-semibold text-ink group-hover:text-link">Career &amp; Co-Ops</span>
+          <span class="text-[11px] text-mute mt-1 font-mono">Northeastern, GT, Texas</span>
+        </a>
+
+        <a href="/explore/research" class="p-3.5 rounded-md bg-canvas hover:bg-canvas-elevated border border-hairline hover:border-ink transition-all whisper-shadow flex flex-col justify-between group">
+          <span class="text-xs font-semibold text-ink group-hover:text-link">Tier-1 Research</span>
+          <span class="text-[11px] text-mute mt-1 font-mono">Billion-dollar grants</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Questionnaire & Matcher Component -->
+  <Questionnaire />
+
+  <!-- COMPREHENSIVE ON-PAGE SEO EDITORIAL & METHODOLOGY GUIDE (800-1200 Words) -->
+  <article class="py-24 bg-canvas border-t border-hairline" id="college-finder-guide">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      
+      <!-- Section 1: Intro to Modern College Finder & Fit -->
+      <section class="space-y-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-hairline bg-canvas-elevated text-xs font-mono text-mute whisper-shadow">
+          <span class="w-1.5 h-1.5 rounded-full bg-link"></span>
+          <span>COMPREHENSIVE ADMISSIONS GUIDE &amp; METHODOLOGY</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-semibold text-ink tracking-[-0.03em] leading-tight">
+          Why You Need an Intelligent College Finder in 2026
+        </h2>
+        <p class="text-base text-body leading-relaxed">
+          Navigating higher education admissions has become one of the most overwhelming milestones for modern students and parents. With over four thousand degree-granting institutions in North America and shifting admissions standards, finding a university that aligns with your academic profile, financial reality, and career ambitions can feel insurmountable. Many legacy <strong class="font-semibold text-ink">college finder websites</strong> rely on outdated brochures, uncalibrated vanity lists, or advertising-driven rankings that prioritize institutional wealth over student satisfaction.
+        </p>
+        <p class="text-base text-body leading-relaxed">
+          When high school seniors and transfer applicants ask, <em>"Where is the best <strong class="font-semibold text-ink">college finder for me</strong>?"</em>, they are rarely seeking another static directory. Instead, they require an interactive, student-centric <strong class="font-semibold text-ink">college finder tool</strong> that evaluates holistic institutional compatibility. A true <strong class="font-semibold text-ink">college match</strong> goes far deeper than national prestige. It assesses whether an institution's curriculum supports your goals, whether its social environment nurtures your growth, and whether its alumni network reliably launches graduates into rewarding careers without crippling debt. Using a modern <strong class="font-semibold text-ink">college finder website</strong> transforms a fragmented, stressful application process into a structured, empowering discovery roadmap.
+        </p>
+
+        <!-- Highlights Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+          <div class="p-4 rounded-lg bg-canvas-elevated border border-hairline whisper-shadow">
+            <span class="text-xs font-mono text-link font-bold">01 / ACADEMIC DEPTH</span>
+            <div class="text-sm font-semibold text-ink mt-1">Holistic Profile Fit</div>
+            <p class="text-xs text-mute mt-1 leading-relaxed">Calibrates GPA, rigorous AP/IB coursework, and standardized score distributions.</p>
+          </div>
+          <div class="p-4 rounded-lg bg-canvas-elevated border border-hairline whisper-shadow">
+            <span class="text-xs font-mono text-link font-bold">02 / FINANCIAL TRUTH</span>
+            <div class="text-sm font-semibold text-ink mt-1">Net Price &amp; Aid Realism</div>
+            <p class="text-xs text-mute mt-1 leading-relaxed">Uncovers true out-of-pocket costs after 100% need-met grants and merit aid.</p>
+          </div>
+          <div class="p-4 rounded-lg bg-canvas-elevated border border-hairline whisper-shadow">
+            <span class="text-xs font-mono text-link font-bold">03 / MAJOR CALIBER</span>
+            <div class="text-sm font-semibold text-ink mt-1">Departmental Excellence</div>
+            <p class="text-xs text-mute mt-1 leading-relaxed">Ranks institutions based on the strength of your exact major, not generalized fame.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Academic Matching based on GPA and SAT -->
+      <section class="space-y-5 pt-8 border-t border-hairline">
+        <h2 class="text-2xl sm:text-3xl font-semibold text-ink tracking-[-0.03em]">
+          Precision Academic Fit: College Finder Based on GPA and SAT
+        </h2>
+        <p class="text-base text-body leading-relaxed">
+          Academic preparedness is the foundation of any balanced college list. Historically, students struggled to understand how their scores compared against admitted freshman cohorts. By utilizing a specialized <strong class="font-semibold text-ink">college finder based on GPA and SAT</strong>, applicants can instantly gauge where their credentials land across middle-fifty percentiles at top flagships, private research institutions, and selective liberal arts colleges.
+        </p>
+        <p class="text-base text-body leading-relaxed">
+          Our platform functions as an advanced <strong class="font-semibold text-ink">college finder by GPA</strong> and <strong class="font-semibold text-ink">college finder SAT</strong> evaluation engine. For students with test scores, an intuitive <strong class="font-semibold text-ink">SAT college finder</strong> analyzes your composite score along the 1600 scale alongside admitted score distributions. Simultaneously, our <strong class="font-semibold text-ink">college finder based on GPA</strong> standardizes both unweighted and weighted grade point averages, accounting for Advanced Placement (AP), International Baccalaureate (IB), and honors coursework.
+        </p>
+        <p class="text-base text-body leading-relaxed">
+          Taking our <strong class="font-semibold text-ink">college finder test</strong> or <strong class="font-semibold text-ink">college match test</strong> does not calculate artificial admissions odds, since admissions committees evaluate portfolios, essays, and extracurriculars holistically. Rather, our <strong class="font-semibold text-ink">college finder search</strong> engine maps your credentials into balanced academic bands: Reach institutions near the 25th percentile, Target institutions aligned with median 50th percentile scores, and Safety institutions where your profile exceeds the 75th percentile. Furthermore, as test-optional policies expand, our <strong class="font-semibold text-ink">sat college</strong> evaluation module allows students applying without scores to focus on GPA strength and curricular momentum.
+        </p>
+      </section>
+
+      <!-- Section 3: Financial Aid & QuestBridge -->
+      <section class="space-y-5 pt-8 border-t border-hairline">
+        <h2 class="text-2xl sm:text-3xl font-semibold text-ink tracking-[-0.03em]">
+          Demystifying Costs: Need-Blind Aid and the QuestBridge National College Match
+        </h2>
+        <p class="text-base text-body leading-relaxed">
+          For millions of families, college affordability is the decisive factor when finalizing applications. Published tuition sticker prices frequently mislead families. A private university may advertise an annual sticker price exceeding eighty thousand dollars, yet its generous endowment may provide need-based grants that make attendance more affordable than an in-state public university.
+        </p>
+        <p class="text-base text-body leading-relaxed">
+          Our <strong class="font-semibold text-ink">college match quiz free</strong> engine shifts the focus from sticker prices to realistic net price estimations. By factoring in institutional financial aid generosity—including universities pledging to meet 100% of demonstrated need with zero-loan financial aid packages—our <strong class="font-semibold text-ink">online college finder</strong> empowers students to identify institutions where grant aid minimizes out-of-pocket tuition.
+        </p>
+        
+        <!-- QuestBridge Callout Card -->
+        <div class="p-6 rounded-xl bg-canvas-elevated border border-hairline whisper-shadow space-y-3">
+          <div class="flex items-center gap-2 text-xs font-mono text-link font-bold uppercase tracking-wider">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+            </svg>
+            <span>SCHOLARSHIP SPOTLIGHT &bull; FULL TUITION OPPORTUNITIES</span>
+          </div>
+          <h3 class="text-lg font-semibold text-ink tracking-tight">
+            The QuestBridge National College Match and Need-Blind Admissions
+          </h3>
+          <p class="text-sm text-body leading-relaxed">
+            For high-achieving, low-income seniors, the <strong class="font-semibold text-ink">QuestBridge National College Match</strong> represents an extraordinary gateway to higher education. The <strong class="font-semibold text-ink">QuestBridge National College Match</strong> connects exceptional students with full four-year scholarships covering tuition, room, and board at over fifty leading partner colleges. In parallel, our <strong class="font-semibold text-ink">college match quiz</strong> highlights universities with need-blind admissions policies and comprehensive fee waivers, ensuring that economic background never restricts intellectual ambition.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 4: AI Matching vs Apps -->
+      <section class="space-y-5 pt-8 border-t border-hairline">
+        <h2 class="text-2xl sm:text-3xl font-semibold text-ink tracking-[-0.03em]">
+          Next-Generation AI College Finder: Why Web-First Beats Clunky Mobile Apps
+        </h2>
+        <p class="text-base text-body leading-relaxed">
+          The modern admissions landscape demands intelligent digital tools. Mobile app stores are crowded with standalone <strong class="font-semibold text-ink">college finder app</strong> downloads that suffer from stale databases, intrusive notifications, and lead-generation forms that sell student contact info. In contrast, our next-generation <strong class="font-semibold text-ink">ai college finder</strong> operates entirely within modern web browsers with instant responsiveness and complete privacy.
+        </p>
+        <p class="text-base text-body leading-relaxed">
+          Driven by a sophisticated <strong class="font-semibold text-ink">college finder AI</strong> scoring algorithm, our matching engine evaluates multi-dimensional student preferences simultaneously. Rather than rating colleges by aggregate institutional fame, the algorithm analyzes departmental faculty caliber, research grant funding, and career placement in your exact major. Whether you are pursuing Computer Science, Pre-Med, Finance, Mechanical Engineering, or the Arts, this AI-powered engine tailors each match to program-level excellence. Because our <strong class="font-semibold text-ink">college finder quiz free</strong> platform requires no account creation, credit card, or personal data, students can freely explore diverse academic paths.
+        </p>
+      </section>
+
+      <!-- Section 5: Community Colleges & International Pathways -->
+      <section class="space-y-5 pt-8 border-t border-hairline">
+        <h2 class="text-2xl sm:text-3xl font-semibold text-ink tracking-[-0.03em]">
+          Broadening Horizons: Community College Finder and International Pathways
+        </h2>
+        <p class="text-base text-body leading-relaxed">
+          Higher education planning should never be limited to conventional four-year domestic institutions. A robust college strategy frequently benefits from exploring cost-effective or international alternatives.
+        </p>
+        <p class="text-base text-body leading-relaxed">
+          For students seeking to minimize introductory expenses or improve academic credentials, using a <strong class="font-semibold text-ink">community college finder</strong> methodology offers immense value. Two-year community colleges with 2+2 articulation agreements provide seamless transfer pipelines into flagship state universities, allowing scholars to complete foundational coursework at low cost before graduating with an identical four-year diploma.
+        </p>
+        <p class="text-base text-body leading-relaxed">
+          Similarly, our <strong class="font-semibold text-ink">international college finder</strong> functionality opens horizons to prestigious global institutions across the United Kingdom, Canada, Europe, Singapore, and Australia. Universities like Oxford, Cambridge, University of Toronto, University of British Columbia, Imperial College London, and NUS offer world-class research infrastructure, immersive cultural environments, and accelerated three-year degree tracks with competitive international tuition.
+        </p>
+
+        <!-- Two Pathways Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+          <div class="p-5 rounded-xl bg-canvas-elevated border border-hairline whisper-shadow space-y-2">
+            <span class="text-xs font-mono text-link font-bold">PATHWAY 01</span>
+            <div class="text-base font-semibold text-ink">2+2 Community College Transfer</div>
+            <p class="text-xs text-body leading-relaxed">
+              Complete general education requirements with low tuition, then transfer directly into prestigious 4-year institutions like UC Berkeley, UCLA, UVA, or Michigan.
+            </p>
+          </div>
+          <div class="p-5 rounded-xl bg-canvas-elevated border border-hairline whisper-shadow space-y-2">
+            <span class="text-xs font-mono text-link font-bold">PATHWAY 02</span>
+            <div class="text-base font-semibold text-ink">Global &amp; International Degree Programs</div>
+            <p class="text-xs text-body leading-relaxed">
+              Explore 3-year bachelor degrees across Europe, the UK, and Canada with globally recognized credentials, direct major admission, and diverse student bodies.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6: How to Take the Free Quiz -->
+      <section class="space-y-6 pt-8 border-t border-hairline">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-mute">QUICK START GUIDE</span>
+          <h3 class="text-2xl sm:text-3xl font-semibold text-ink tracking-tight mt-1">
+            How to Take the College Finder Quiz
+          </h3>
+          <p class="text-sm text-body mt-2 leading-relaxed">
+            Finding your optimal university fit on our platform takes under two minutes through our structured 7-step <strong class="font-semibold text-ink">college finder quiz</strong>:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-5 rounded-xl bg-canvas-elevated border border-hairline whisper-shadow flex flex-col justify-between">
+            <div>
+              <div class="w-8 h-8 rounded-full bg-hairline flex items-center justify-center font-mono text-xs font-bold text-ink mb-3">1</div>
+              <div class="text-sm font-semibold text-ink mb-1">Academic Credentials</div>
+              <p class="text-xs text-mute leading-relaxed">Input your GPA and optional SAT/ACT scores into the <strong class="font-semibold text-ink">college finder test</strong> module.</p>
+            </div>
+            <div class="mt-4 text-[11px] font-mono text-mute">Middle-50% Benchmarking</div>
+          </div>
+
+          <div class="p-5 rounded-xl bg-canvas-elevated border border-hairline whisper-shadow flex flex-col justify-between">
+            <div>
+              <div class="w-8 h-8 rounded-full bg-hairline flex items-center justify-center font-mono text-xs font-bold text-ink mb-3">2</div>
+              <div class="text-sm font-semibold text-ink mb-1">Intended Discipline</div>
+              <p class="text-xs text-mute leading-relaxed">Choose your major to prioritize department-specific rankings and lab opportunities.</p>
+            </div>
+            <div class="mt-4 text-[11px] font-mono text-mute">Curricular Alignment</div>
+          </div>
+
+          <div class="p-5 rounded-xl bg-canvas-elevated border border-hairline whisper-shadow flex flex-col justify-between">
+            <div>
+              <div class="w-8 h-8 rounded-full bg-hairline flex items-center justify-center font-mono text-xs font-bold text-ink mb-3">3</div>
+              <div class="text-sm font-semibold text-ink mb-1">Campus &amp; Budget</div>
+              <p class="text-xs text-mute leading-relaxed">Specify regions, setting, size, and your net-price budget threshold.</p>
+            </div>
+            <div class="mt-4 text-[11px] font-mono text-mute">Cost &amp; Lifestyle Fit</div>
+          </div>
+
+          <div class="p-5 rounded-xl bg-canvas-elevated border border-hairline whisper-shadow flex flex-col justify-between">
+            <div>
+              <div class="w-8 h-8 rounded-full bg-hairline flex items-center justify-center font-mono text-xs font-bold text-ink mb-3">4</div>
+              <div class="text-sm font-semibold text-ink mb-1">Ranked Best-Fit Results</div>
+              <p class="text-xs text-mute leading-relaxed">Review transparent compatibility scores, admissions tiers, and official links.</p>
+            </div>
+            <div class="mt-4 text-[11px] font-mono text-mute">Instant Fit Scoring</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 7: Interactive FAQ Accordion with Schema.org alignment -->
+      <section id="faq" class="space-y-6 pt-8 border-t border-hairline scroll-mt-20">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-mute">FREQUENTLY ASKED QUESTIONS</span>
+          <h2 class="text-2xl sm:text-3xl font-semibold text-ink tracking-tight mt-1">
+            Frequently Asked Questions: College Fit, SAT Scores &amp; Admissions
+          </h2>
+          <p class="text-sm text-body mt-2 leading-relaxed">
+            Essential answers about college fit matching, GPA and SAT score requirements, international admissions, tuition costs, and scholarships.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          {faqs.map((faq, index) => (
+            <details 
+              class="group bg-canvas-elevated border border-hairline rounded-xl p-5 whisper-shadow transition-all"
+              open={index === 0}
+            >
+              <summary class="flex items-center justify-between font-semibold text-ink text-sm sm:text-base cursor-pointer select-none list-none">
+                <span>{faq.question}</span>
+                <span class="transition group-open:rotate-180 text-mute ml-3 shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                  </svg>
+                </span>
+              </summary>
+              <p class="text-xs sm:text-sm text-body mt-3 leading-relaxed pt-2 border-t border-hairline/60">
+                {faq.answer}
+              </p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+    </div>
+  </article>
+
+  <!-- CTA Band per DESIGN.md -->
+  <section class="py-20 bg-canvas-elevated border-t border-hairline">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+      <span class="text-xs font-mono uppercase tracking-wider text-mute">READY TO FIND YOUR MATCH?</span>
+      <h2 class="text-3xl sm:text-5xl font-semibold text-ink tracking-[-0.03em] mt-2 mb-4">
+        Start discovering colleges built for you.
+      </h2>
+      <p class="text-sm text-body max-w-xl mx-auto mb-8 leading-relaxed">
+        Takes less than 2 minutes. 100% free, transparent, and completely student-centric.
+      </p>
+      <a 
+        href="#matcher" 
+        class="inline-flex items-center justify-center bg-ink hover:bg-[#2d2d2d] text-canvas-elevated px-8 py-3.5 rounded-full text-sm font-medium tracking-tight whisper-shadow transition-all cursor-pointer"
+      >
+        Launch Free College Matcher &rarr;
+      </a>
+    </div>
+  </section>
+</Layout>

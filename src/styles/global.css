@@ -1,0 +1,165 @@
+@import "tailwindcss";
+@import "@fontsource/geist-sans/400.css";
+@import "@fontsource/geist-sans/500.css";
+@import "@fontsource/geist-sans/600.css";
+@import "@fontsource/geist-mono/400.css";
+@import "@fontsource/geist-mono/500.css";
+
+/* Override dark: variant to use class strategy instead of prefers-color-scheme */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ─── Light / Dark mode color foundations ─── */
+:root {
+  --surface-canvas: #fafafa;
+  --surface-elevated: #ffffff;
+  --border-hairline: #ebebeb;
+  --border-hairline-soft: #f2f2f2;
+
+  --text-ink: #171717;
+  --text-body: #4d4d4d;
+  --text-mute: #8f8f8f;
+  --text-faint: #a1a1a1;
+
+  --accent-link: #0070f3;
+  --accent-link-deep: #0761d1;
+  --accent-link-soft: #d3e5ff;
+
+  --accent-violet: #7928ca;
+  --accent-violet-soft: #d8ccf1;
+  --accent-cyan: #50e3c2;
+  --accent-cyan-soft: #aaffec;
+  --accent-pink: #ff0080;
+  --accent-magenta: #eb367f;
+
+  --semantic-warning: #f5a623;
+  --semantic-warning-soft: #ffefcf;
+  --semantic-error: #ee0000;
+  --semantic-error-soft: #ffebee;
+
+  color-scheme: light;
+}
+
+.dark {
+  --surface-canvas: #0a0a0a;
+  --surface-elevated: #141414;
+  --border-hairline: #2a2a2a;
+  --border-hairline-soft: #1e1e1e;
+
+  --text-ink: #ededed;
+  --text-body: #a1a1a1;
+  --text-mute: #737373;
+  --text-faint: #525252;
+
+  --accent-link: #3b9eff;
+  --accent-link-deep: #5cb3ff;
+  --accent-link-soft: #172a45;
+
+  --accent-violet: #a855f7;
+  --accent-violet-soft: #2d1a4e;
+  --accent-cyan: #5eead4;
+  --accent-cyan-soft: #134e4a;
+  --accent-pink: #f472b6;
+  --accent-magenta: #f472b6;
+
+  --semantic-warning: #facc15;
+  --semantic-warning-soft: #422006;
+  --semantic-error: #ef4444;
+  --semantic-error-soft: #450a0a;
+
+  color-scheme: dark;
+}
+
+@theme {
+  --font-sans: "Geist Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: var(--surface-canvas);
+  --color-canvas-elevated: var(--surface-elevated);
+  --color-hairline: var(--border-hairline);
+  --color-hairline-soft: var(--border-hairline-soft);
+
+  --color-ink: var(--text-ink);
+  --color-body: var(--text-body);
+  --color-mute: var(--text-mute);
+  --color-faint: var(--text-faint);
+
+  --color-link: var(--accent-link);
+  --color-link-deep: var(--accent-link-deep);
+  --color-link-soft: var(--accent-link-soft);
+
+  --color-violet: var(--accent-violet);
+  --color-violet-soft: var(--accent-violet-soft);
+  --color-cyan: var(--accent-cyan);
+  --color-cyan-soft: var(--accent-cyan-soft);
+  --color-pink: var(--accent-pink);
+  --color-magenta: var(--accent-magenta);
+
+  --color-warning: var(--semantic-warning);
+  --color-warning-soft: var(--semantic-warning-soft);
+  --color-error: var(--semantic-error);
+  --color-error-soft: var(--semantic-error-soft);
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill-category: 64px;
+  --radius-pill: 100px;
+}
+
+/* Base resets & typography per DESIGN.md */
+html {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hero Mesh Gradient bloom — light mode */
+.mesh-gradient-bg {
+  background-color: var(--surface-canvas);
+  background-image: 
+    radial-gradient(at 15% 15%, rgba(80, 227, 194, 0.22) 0px, transparent 48%),
+    radial-gradient(at 85% 12%, rgba(0, 124, 240, 0.22) 0px, transparent 48%),
+    radial-gradient(at 50% 55%, rgba(121, 40, 202, 0.16) 0px, transparent 55%),
+    radial-gradient(at 82% 85%, rgba(235, 54, 127, 0.14) 0px, transparent 48%),
+    radial-gradient(at 18% 85%, rgba(249, 203, 40, 0.14) 0px, transparent 48%);
+}
+
+/* Hero Mesh Gradient bloom — dark mode (richer, more saturated) */
+.dark .mesh-gradient-bg {
+  background-color: var(--surface-canvas);
+  background-image:
+    radial-gradient(at 15% 15%, rgba(80, 227, 194, 0.15) 0px, transparent 48%),
+    radial-gradient(at 85% 12%, rgba(59, 158, 255, 0.18) 0px, transparent 48%),
+    radial-gradient(at 50% 55%, rgba(168, 85, 247, 0.14) 0px, transparent 55%),
+    radial-gradient(at 82% 85%, rgba(244, 114, 182, 0.12) 0px, transparent 48%),
+    radial-gradient(at 18% 85%, rgba(250, 204, 21, 0.10) 0px, transparent 48%);
+}
+
+.whisper-shadow {
+  box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.dark .whisper-shadow {
+  box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.floating-shadow {
+  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.04), 0px 12px 24px -6px rgba(0, 0, 0, 0.08);
+}
+
+.dark .floating-shadow {
+  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.4), 0px 12px 24px -6px rgba(0, 0, 0, 0.5);
+}
+
+/* Range input styling */
+input[type="range"] {
+  accent-color: var(--text-ink);
+}
+
+/* Ensure smooth color transitions for dark mode toggle */
+html {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}

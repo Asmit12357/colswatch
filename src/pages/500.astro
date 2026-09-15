@@ -1,0 +1,74 @@
+---
+// 500.astro - Custom 500 Internal Server Error page
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout 
+  title="500: Server Error | EZ College Finder"
+  description="An unexpected server error occurred. Please refresh or return to the EZ College Finder homepage."
+  robots="noindex, nofollow"
+>
+  <div class="min-h-[70vh] flex items-center justify-center py-16 bg-canvas px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl w-full text-center">
+      
+      <!-- Eyebrow Badge -->
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-hairline bg-canvas-elevated text-xs font-mono text-mute mb-6 whisper-shadow">
+        <span class="w-2 h-2 rounded-full bg-warning"></span>
+        <span>ERROR 500 &middot; INTERNAL SERVER ERROR</span>
+      </div>
+
+      <!-- Large Display Code -->
+      <div class="text-7xl sm:text-9xl font-semibold font-mono tracking-tighter text-ink mb-4 select-none">
+        500
+      </div>
+
+      <!-- Heading -->
+      <h1 class="text-2xl sm:text-4xl font-semibold text-ink tracking-tight mb-3">
+        Something went wrong on our end.
+      </h1>
+
+      <!-- Description -->
+      <p class="text-sm sm:text-base text-body max-w-lg mx-auto mb-8 leading-relaxed">
+        Our servers experienced an unexpected hiccup while processing your request. Our engineering team has been automatically notified.
+      </p>
+
+      <!-- Primary Action Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-12">
+        <button 
+          onclick="window.location.reload()" 
+          class="w-full sm:w-auto inline-flex items-center justify-center bg-ink hover:bg-[#2d2d2d] text-canvas-elevated px-7 py-3 rounded-full text-sm font-medium tracking-tight whisper-shadow transition-all cursor-pointer"
+        >
+          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+          <span>Refresh Page</span>
+        </button>
+        <a 
+          href="/" 
+          class="w-full sm:w-auto inline-flex items-center justify-center bg-canvas-elevated hover:bg-hairline-soft text-ink border border-hairline px-6 py-3 rounded-full text-sm font-medium tracking-tight whisper-shadow transition-all"
+        >
+          Return to Homepage &rarr;
+        </a>
+      </div>
+
+      <!-- Status & Support Information -->
+      <div class="p-6 rounded-xl bg-canvas-elevated border border-hairline text-left whisper-shadow max-w-md mx-auto space-y-2">
+        <div class="flex items-center justify-between text-xs font-mono">
+          <span class="text-mute">Status:</span>
+          <span class="text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Core Systems Active
+          </span>
+        </div>
+        <div class="flex items-center justify-between text-xs font-mono">
+          <span class="text-mute">Telemetry:</span>
+          <span class="text-ink">Error Logged</span>
+        </div>
+        <p class="text-xs text-mute pt-2 border-t border-hairline">
+          If this issue persists, please reach out to <a href="/contact" class="text-link hover:underline">Support</a> or email <code class="font-mono text-xs">support@ezcollegefinder.com</code>.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</Layout>

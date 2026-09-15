@@ -1,0 +1,108 @@
+---
+// Footer.astro - Adheres to DESIGN.md specs: Geist typography, hairline top border, #fafafa canvas
+---
+
+<footer class="bg-canvas border-t border-hairline pt-16 pb-12 mt-20 text-sm text-body">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Notice & Disclaimer Banner -->
+    <div class="mb-12 p-5 rounded-md bg-canvas-elevated border border-hairline whisper-shadow">
+      <div class="flex items-start gap-3">
+        <div class="p-1 rounded bg-hairline-soft text-ink mt-0.5 shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <div>
+          <h4 class="font-semibold text-ink text-sm tracking-tight mb-1">
+            Important Note: Fit Score vs. Admissions Probability
+          </h4>
+          <p class="text-xs text-mute leading-relaxed">
+            EZ College Match calculates an objective <strong>Fit Score</strong> reflecting how well a university matches your declared academic profile, budget, intended major, and lifestyle preferences. <strong>A high fit score does not imply guaranteed admission or estimate acceptance probability.</strong> Always consult official university admissions portals for formal application criteria and deadlines.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Multi-Column Links -->
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-8 mb-12">
+      <!-- Brand & Mission -->
+      <div class="col-span-2">
+        <a href="/" class="flex items-center gap-2.5 mb-3 group w-fit">
+          <div class="w-8 h-8 rounded-sm bg-[#171717] text-white dark:bg-[#ededed] dark:text-[#0a0a0a] flex items-center justify-center font-bold text-sm tracking-tight group-hover:bg-link transition-colors shadow-xs">
+            EZ
+          </div>
+          <div class="flex flex-col">
+            <span class="font-semibold text-base text-ink tracking-tight flex items-center gap-1.5">
+              EZ College Match
+              <span class="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded bg-hairline-soft text-mute tracking-wider">Beta</span>
+            </span>
+            <span class="text-[11px] text-mute font-mono leading-none">ezcollegefinder.com</span>
+          </div>
+        </a>
+        <p class="text-xs text-mute leading-relaxed max-w-sm mb-4">
+          Helping students and families discover colleges that match their genuine academic, financial, and personal goals—eliminating the overwhelm of manual research.
+        </p>
+        <div class="flex items-center gap-3 text-xs text-mute font-mono">
+          <span>&copy; {new Date().getFullYear()} EZ College Match</span>
+          <span>&middot;</span>
+          <span>ezcollegefinder.com</span>
+        </div>
+      </div>
+
+      <!-- Discovery Hubs -->
+      <div>
+        <h5 class="text-xs font-mono uppercase tracking-wider text-ink font-semibold mb-3">
+          Discovery Hubs
+        </h5>
+        <ul class="space-y-2 text-xs">
+          <li><a href="/colleges" class="hover:text-ink transition-colors">College Directory</a></li>
+          <li><a href="/explore/sat" class="hover:text-ink transition-colors">Colleges by SAT</a></li>
+          <li><a href="/explore/gpa" class="hover:text-ink transition-colors">Colleges by GPA</a></li>
+          <li><a href="/explore/affordable" class="hover:text-ink transition-colors">Affordable Colleges</a></li>
+          <li><a href="/explore/research" class="hover:text-ink transition-colors">Top Research Hubs</a></li>
+          <li><a href="/explore/career" class="hover:text-ink transition-colors">Career & Co-Op Leaders</a></li>
+        </ul>
+      </div>
+
+      <!-- By Major -->
+      <div>
+        <h5 class="text-xs font-mono uppercase tracking-wider text-ink font-semibold mb-3">
+          Top Majors
+        </h5>
+        <ul class="space-y-2 text-xs">
+          <li><a href="/explore/majors?m=cs" class="hover:text-ink transition-colors">Computer Science & AI</a></li>
+          <li><a href="/explore/majors?m=engineering" class="hover:text-ink transition-colors">Engineering Programs</a></li>
+          <li><a href="/explore/majors?m=business" class="hover:text-ink transition-colors">Business & Finance</a></li>
+          <li><a href="/explore/majors?m=pre-med" class="hover:text-ink transition-colors">Pre-Med & Health</a></li>
+          <li><a href="/explore/majors?m=humanities" class="hover:text-ink transition-colors">Liberal Arts & Law</a></li>
+        </ul>
+      </div>
+
+      <!-- About & Methodology -->
+      <div>
+        <h5 class="text-xs font-mono uppercase tracking-wider text-ink font-semibold mb-3">
+          About &amp; Guide
+        </h5>
+        <ul class="space-y-2 text-xs">
+          <li><a href="/about" class="hover:text-ink transition-colors">About Us</a></li>
+          <li><a href="/how-it-works" class="hover:text-ink transition-colors">How Matching Works</a></li>
+          <li><a href="/how-it-works#scoring" class="hover:text-ink transition-colors">Fit Score Algorithm</a></li>
+          <li><a href="/how-it-works#aid" class="hover:text-ink transition-colors">Financial Aid Guide</a></li>
+          <li><a href="/#faq" class="hover:text-ink transition-colors">Frequently Asked Questions</a></li>
+          <li><a href="/contact" class="hover:text-ink transition-colors">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="pt-8 border-t border-hairline flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-mute">
+      <p>Data compiled from IPEDS, Common Data Sets, and official university financial aid disclosures.</p>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="/about" class="hover:text-ink">About Us</a>
+        <a href="/privacy" class="hover:text-ink">Privacy Policy</a>
+        <a href="/terms" class="hover:text-ink">Terms of Service</a>
+        <a href="/contact" class="hover:text-ink">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,164 @@
+---
+// privacy.astro - Privacy Policy for EZ College Finder
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout 
+  title="Privacy Policy | EZ College Finder"
+  description="Read the EZ College Finder Privacy Policy. We maintain strict student data privacy: zero selling of personal data, no mandatory registration, and complete transparency."
+>
+  <div class="py-12 bg-canvas">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Header -->
+      <div class="mb-12 text-center">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-hairline bg-canvas-elevated text-xs font-mono text-mute mb-3 whisper-shadow">
+          <span>LEGAL &amp; COMPLIANCE</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-semibold text-ink tracking-[-0.03em]">
+          Privacy Policy
+        </h1>
+        <p class="text-xs sm:text-sm text-mute font-mono mt-3">
+          Last updated: September 15, 2026 &middot; Effective immediately
+        </p>
+      </div>
+
+      <!-- Quick Summary Callout -->
+      <div class="mb-10 p-6 rounded-xl bg-canvas-elevated border border-hairline whisper-shadow space-y-3">
+        <div class="flex items-center gap-2 text-link text-xs font-mono font-semibold uppercase">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+          </svg>
+          <span>Our Privacy Pledge to Students</span>
+        </div>
+        <p class="text-xs sm:text-sm text-body leading-relaxed">
+          <strong>We do not sell, rent, or trade student personal information to commercial recruiters, student loan providers, or advertising agencies.</strong> You can use our college discovery and fit scoring tools completely anonymously without creating an account.
+        </p>
+      </div>
+
+      <!-- Content Sections -->
+      <div class="space-y-10 text-sm text-body leading-relaxed">
+        
+        <!-- Section 1 -->
+        <section class="p-8 rounded-2xl bg-canvas-elevated border border-hairline whisper-shadow space-y-3">
+          <h2 class="text-lg font-semibold text-ink tracking-tight">
+            1. Introduction
+          </h2>
+          <p>
+            EZ College Finder ("we," "our," or "us"), accessible via <a href="https://ezcollegefinder.com" class="text-link hover:underline font-mono text-xs">ezcollegefinder.com</a>, values your privacy and is dedicated to safeguarding student data. This Privacy Policy outlines what information we collect, how it is handled, and how your privacy is protected when you browse our website and use our college matching features.
+          </p>
+        </section>
+
+        <!-- Section 2 -->
+        <section class="p-8 rounded-2xl bg-canvas-elevated border border-hairline whisper-shadow space-y-4">
+          <h2 class="text-lg font-semibold text-ink tracking-tight">
+            2. Information We Collect
+          </h2>
+          <p>
+            We adhere to strict data minimization principles. We only collect information essential for providing our college matching services:
+          </p>
+          <ul class="list-disc pl-5 space-y-2 text-xs sm:text-sm text-body">
+            <li>
+              <strong class="text-ink">Self-Reported Academic &amp; Search Preferences:</strong> When you complete the 7-question college match questionnaire or apply search filters, you may input non-identifying criteria such as your approximate GPA, SAT/ACT score band, intended major, budget preference, and location interest. This data is processed client-side in your browser to generate matching fit scores.
+            </li>
+            <li>
+              <strong class="text-ink">Saved Colleges &amp; Comparison Lists:</strong> Colleges that you pin to your "Saved Colleges" drawer are stored locally within your browser’s <code class="font-mono text-xs bg-hairline-soft px-1 py-0.5 rounded">localStorage</code>. We do not transmit or store your saved college shortlist on our backend servers.
+            </li>
+            <li>
+              <strong class="text-ink">Contact Communications:</strong> If you voluntarily contact us via our contact form or email (<code class="font-mono text-xs">support@ezcollegefinder.com</code>), we collect your name, email address, and message contents solely to respond to your inquiry.
+            </li>
+            <li>
+              <strong class="text-ink">Automated Technical Logs:</strong> Like standard web platforms, our servers log aggregated, non-personally identifiable technical telemetry (e.g., browser user-agent, operating system, pages visited, timestamps) to monitor server health, diagnose bugs, and deter cyber abuse.
+            </li>
+          </ul>
+        </section>
+
+        <!-- Section 3 -->
+        <section class="p-8 rounded-2xl bg-canvas-elevated border border-hairline whisper-shadow space-y-3">
+          <h2 class="text-lg font-semibold text-ink tracking-tight">
+            3. How We Use Your Information
+          </h2>
+          <p>We use collected data solely for the following legitimate purposes:</p>
+          <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-body">
+            <li>Calculating personalized college compatibility fit tiers (Safety, Target, Reach).</li>
+            <li>Maintaining browser-side user preferences such as Dark Mode and saved bookmark states.</li>
+            <li>Responding to user support questions, bug reports, and data correction requests.</li>
+            <li>Maintaining website performance, caching speeds, and security infrastructure.</li>
+          </ul>
+        </section>
+
+        <!-- Section 4 -->
+        <section class="p-8 rounded-2xl bg-canvas-elevated border border-hairline whisper-shadow space-y-3">
+          <h2 class="text-lg font-semibold text-ink tracking-tight">
+            4. Absolute Non-Disclosure &amp; Zero Data Selling
+          </h2>
+          <p>
+            Unlike many commercial education portals, <strong>we never sell, license, rent, or trade your personal information</strong> to third-party colleges, private student loan corporations, test-prep vendors, or data brokers. We do not participate in cross-site behavioral ad-tracking networks.
+          </p>
+        </section>
+
+        <!-- Section 5 -->
+        <section class="p-8 rounded-2xl bg-canvas-elevated border border-hairline whisper-shadow space-y-3">
+          <h2 class="text-lg font-semibold text-ink tracking-tight">
+            5. Cookies and Local Browser Storage
+          </h2>
+          <p>
+            EZ College Finder does not use intrusive tracking cookies. We utilize browser <code class="font-mono text-xs bg-hairline-soft px-1 py-0.5 rounded">localStorage</code> strictly for functional client-side features:
+          </p>
+          <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-body">
+            <li><code class="font-mono text-xs">ez_theme</code>: Remembers your preferred display mode (Light or Dark).</li>
+            <li><code class="font-mono text-xs">ez_saved_colleges</code>: Keeps track of colleges you manually pin to your comparison drawer.</li>
+          </ul>
+          <p class="text-xs text-mute mt-2">
+            You can clear your local storage at any time via your browser settings without impacting your ability to use the site.
+          </p>
+        </section>
+
+        <!-- Section 6 -->
+        <section class="p-8 rounded-2xl bg-canvas-elevated border border-hairline whisper-shadow space-y-3">
+          <h2 class="text-lg font-semibold text-ink tracking-tight">
+            6. Children's Privacy (COPPA &amp; FERPA)
+          </h2>
+          <p>
+            EZ College Finder is intended for high school students, college applicants, and parents. We do not knowingly collect or solicit personal information from children under the age of 13. If you believe that a child under 13 has provided us with personal information, please contact us immediately, and we will promptly remove such records.
+          </p>
+        </section>
+
+        <!-- Section 7 -->
+        <section class="p-8 rounded-2xl bg-canvas-elevated border border-hairline whisper-shadow space-y-3">
+          <h2 class="text-lg font-semibold text-ink tracking-tight">
+            7. Your Legal Rights (GDPR, CCPA, CPRA)
+          </h2>
+          <p>
+            Depending on your jurisdiction, you may have rights under the General Data Protection Regulation (GDPR), California Consumer Privacy Act (CCPA), or California Privacy Rights Act (CPRA). These rights include:
+          </p>
+          <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-body">
+            <li>The right to know what personal data is retained about you.</li>
+            <li>The right to request the deletion or correction of any personal data.</li>
+            <li>The right to equal service and freedom from discrimination for exercising privacy rights.</li>
+          </ul>
+          <p class="text-xs text-mute mt-2">
+            To submit a privacy inquiry or data deletion request, email us at <a href="mailto:privacy@ezcollegefinder.com" class="text-link hover:underline font-mono">privacy@ezcollegefinder.com</a>.
+          </p>
+        </section>
+
+        <!-- Section 8 -->
+        <section class="p-8 rounded-2xl bg-canvas-elevated border border-hairline whisper-shadow space-y-3">
+          <h2 class="text-lg font-semibold text-ink tracking-tight">
+            8. Contact Us
+          </h2>
+          <p>
+            For any questions or concerns regarding this Privacy Policy, please reach out to our privacy compliance team:
+          </p>
+          <div class="p-4 rounded-lg bg-hairline-soft/50 border border-hairline text-xs font-mono space-y-1 text-ink">
+            <p><strong>Email:</strong> privacy@ezcollegefinder.com</p>
+            <p><strong>Platform:</strong> EZ College Finder (ezcollegefinder.com)</p>
+            <p><strong>Response Time:</strong> Within 48 business hours</p>
+          </div>
+        </section>
+
+      </div>
+
+    </div>
+  </div>
+</Layout>

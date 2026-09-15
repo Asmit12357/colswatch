@@ -1,0 +1,85 @@
+---
+// explore/affordable.astro - Colleges with generous financial aid and low net prices
+import Layout from '../../layouts/Layout.astro';
+import CollegeCard from '../../components/CollegeCard.astro';
+import { COLLEGES } from '../../data/colleges';
+
+const lowNetPrice = COLLEGES.filter(c => c.tuition.avgNetPrice < 20000);
+const fullNeedMet = COLLEGES.filter(c => c.financialAid.meetsFullNeed);
+---
+
+<Layout 
+  title="Most Affordable Colleges & Best Value - EZ College Match"
+  description="Discover colleges with the lowest net prices, 100% demonstrated financial need coverage, and highest return on investment."
+>
+  <div class="py-12 bg-canvas">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header -->
+      <div class="mb-12 text-center max-w-3xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-hairline bg-canvas-elevated text-xs font-mono text-mute mb-3 whisper-shadow">
+          <span>VALUE & AFFORDABILITY HUB</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-semibold text-ink tracking-[-0.03em]">
+          Affordable Colleges & Best Value
+        </h1>
+        <p class="text-sm text-body mt-3 leading-relaxed">
+          Sticker prices rarely represent what students actually pay. Discover universities with average net prices under $20k and institutions that guarantee to meet 100% of your demonstrated financial need without loans.
+        </p>
+      </div>
+
+      <!-- Financial Aid Primer Card -->
+      <div class="p-6 rounded-lg bg-canvas-elevated border border-hairline whisper-shadow mb-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div>
+          <h3 class="text-sm font-semibold text-ink">Net Price vs Sticker Price</h3>
+          <p class="text-xs text-mute mt-1 leading-relaxed">
+            Net price is what you pay after scholarships and grants that do not need to be repaid. Many elite privates are cheaper than public colleges for families under $120k.
+          </p>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold text-ink">100% Demonstrated Need Met</h3>
+          <p class="text-xs text-mute mt-1 leading-relaxed">
+            These colleges pledge that if your family can only afford $5,000/yr, they will cover the remaining $60,000+ through institutional endowment grants.
+          </p>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold text-ink">No-Loan Financial Aid</h3>
+          <p class="text-xs text-mute mt-1 leading-relaxed">
+            Institutions like Princeton, Harvard, Williams, and Rice replace student loans with non-repayable grants, enabling students to graduate debt-free.
+          </p>
+        </div>
+      </div>
+
+      <!-- Section: Under $20k Net Price -->
+      <section class="mb-16">
+        <div class="border-b border-hairline pb-4 mb-6 flex items-end justify-between">
+          <div>
+            <span class="text-xs font-mono uppercase text-link font-semibold">AVERAGE NET PRICE &lt; $20,000</span>
+            <h2 class="text-2xl font-semibold text-ink tracking-tight">Lowest Net Out-of-Pocket Cost</h2>
+          </div>
+          <span class="text-xs font-mono text-mute">{lowNetPrice.length} Colleges</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {lowNetPrice.map(college => (
+            <CollegeCard college={college} />
+          ))}
+        </div>
+      </section>
+
+      <!-- Section: Meets 100% Need -->
+      <section>
+        <div class="border-b border-hairline pb-4 mb-6 flex items-end justify-between">
+          <div>
+            <span class="text-xs font-mono uppercase text-link font-semibold">NEED-BASED COMMITMENT</span>
+            <h2 class="text-2xl font-semibold text-ink tracking-tight">100% Demonstrated Need Met</h2>
+          </div>
+          <span class="text-xs font-mono text-mute">{fullNeedMet.length} Colleges</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {fullNeedMet.map(college => (
+            <CollegeCard college={college} />
+          ))}
+        </div>
+      </section>
+    </div>
+  </div>
+</Layout>

@@ -1,0 +1,93 @@
+---
+// explore/sat.astro - Explore colleges by SAT score ranges and test-optional policies
+import Layout from '../../layouts/Layout.astro';
+import CollegeCard from '../../components/CollegeCard.astro';
+import { COLLEGES } from '../../data/colleges';
+
+const tiers = [
+  {
+    id: '1500-plus',
+    title: 'SAT 1500+ (Ivy & Elite STEM)',
+    range: '1500–1600',
+    description: 'Top-tier institutions where the middle 50% SAT scores range from 1500 to 1580+.',
+    colleges: COLLEGES.filter(c => c.academics.sat75 >= 1550)
+  },
+  {
+    id: '1400-1490',
+    title: 'SAT 1400–1490 (Public Ivies & High Privates)',
+    range: '1400–1490',
+    description: 'Premier national universities offering top 15 academic departments and rich campus life.',
+    colleges: COLLEGES.filter(c => c.academics.sat75 >= 1480 && c.academics.sat75 < 1550)
+  },
+  {
+    id: '1250-1390',
+    title: 'SAT 1250–1390 (Top Flagships & Tech Leaders)',
+    range: '1250–1390',
+    description: 'Large state flagships and specialized institutions with high-impact programs and high ROI.',
+    colleges: COLLEGES.filter(c => c.academics.sat75 >= 1380 && c.academics.sat75 < 1480)
+  },
+  {
+    id: 'test-optional',
+    title: 'Test-Optional Friendly Champions',
+    range: 'Test-Optional',
+    description: 'Colleges that evaluate applicants holistically without requiring or penalizing non-submission of SAT/ACT.',
+    colleges: COLLEGES.filter(c => c.academics.acceptanceRate > 15 || c.id === 'bowdoin')
+  }
+];
+---
+
+<Layout 
+  title="SAT College Finder: Match Colleges by SAT Scores & GPA | EZ College Finder"
+  description="Explore colleges by SAT score range and middle-50% percentiles. Use our SAT college finder to browse 1500+, 1400-1490, 1250-1390, and test-optional universities."
+>
+  <div class="py-12 bg-canvas">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header -->
+      <div class="mb-10 text-center max-w-3xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-hairline bg-canvas-elevated text-xs font-mono text-mute mb-3 whisper-shadow">
+          <span>ACADEMIC DISCOVERY HUB</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-semibold text-ink tracking-[-0.03em]">
+          Colleges by SAT Score Range
+        </h1>
+        <p class="text-sm text-body mt-3 leading-relaxed">
+          See which universities match your test score range. Remember that test scores are just one part of your profile—use our Matcher for a complete fit evaluation.
+        </p>
+
+        <!-- Quick Anchor Jump Bar -->
+        <div class="flex flex-wrap items-center justify-center gap-2 mt-6">
+          {tiers.map(t => (
+            <a 
+              href={`#${t.id}`}
+              class="text-xs font-mono px-3 py-1.5 rounded-sm border border-hairline bg-canvas-elevated text-ink hover:border-ink transition-all whisper-shadow"
+            >
+              {t.range}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- Tiers -->
+      <div class="space-y-16">
+        {tiers.map(tier => (
+          <section id={tier.id} class="scroll-mt-20">
+            <div class="border-b border-hairline pb-4 mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div>
+                <span class="text-xs font-mono uppercase text-link font-semibold">{tier.range}</span>
+                <h2 class="text-2xl font-semibold text-ink tracking-tight">{tier.title}</h2>
+                <p class="text-xs text-mute mt-0.5">{tier.description}</p>
+              </div>
+              <span class="text-xs font-mono text-mute">{tier.colleges.length} Universities</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {tier.colleges.map(college => (
+                <CollegeCard college={college} />
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+    </div>
+  </div>
+</Layout>

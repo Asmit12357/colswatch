@@ -1,0 +1,174 @@
+---
+// Header.astro - Designed per DESIGN.md: Geist typography, 1px hairline, 6px square app controls, black CTA pill
+---
+
+<header class="sticky top-0 z-50 bg-canvas/90 backdrop-blur-md border-b border-hairline">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <!-- Brand Logo -->
+    <a href="/" class="flex items-center gap-2.5 group">
+      <div class="w-8 h-8 rounded-sm bg-ink text-canvas-elevated flex items-center justify-center font-bold text-sm tracking-tight group-hover:bg-link transition-colors">
+        EZ
+      </div>
+      <div class="flex flex-col">
+        <span class="font-semibold text-base text-ink tracking-tight flex items-center gap-1.5">
+          EZ College Match
+          <span class="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded bg-hairline-soft text-mute tracking-wider">Beta</span>
+        </span>
+        <span class="text-[11px] text-mute font-mono leading-none">ezcollegefinder.com</span>
+      </div>
+    </a>
+
+    <!-- Desktop Navigation Links -->
+    <nav class="hidden md:flex items-center gap-1">
+      <a href="/#matcher" class="text-sm text-body hover:text-ink hover:bg-hairline/50 px-3 py-1.5 rounded-full transition-colors font-medium">
+        Fit Matcher
+      </a>
+      <a href="/colleges" class="text-sm text-body hover:text-ink hover:bg-hairline/50 px-3 py-1.5 rounded-full transition-colors font-medium">
+        All Colleges
+      </a>
+      <a href="/explore/majors" class="text-sm text-body hover:text-ink hover:bg-hairline/50 px-3 py-1.5 rounded-full transition-colors font-medium">
+        By Major
+      </a>
+      <a href="/explore/sat" class="text-sm text-body hover:text-ink hover:bg-hairline/50 px-3 py-1.5 rounded-full transition-colors font-medium">
+        By SAT / GPA
+      </a>
+      <a href="/how-it-works" class="text-sm text-body hover:text-ink hover:bg-hairline/50 px-3 py-1.5 rounded-full transition-colors font-medium">
+        How It Works
+      </a>
+    </nav>
+
+    <!-- Right Actions -->
+    <div class="flex items-center gap-3">
+      <!-- Dark Mode Toggle -->
+      <button 
+        id="theme-toggle" 
+        class="p-1.5 text-body hover:text-ink border border-hairline rounded-sm bg-canvas-elevated hover:bg-hairline-soft transition-all cursor-pointer"
+        aria-label="Toggle dark mode"
+        title="Toggle dark mode"
+      >
+        <!-- Sun icon (shown in dark mode) -->
+        <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+        </svg>
+        <!-- Moon icon (shown in light mode) -->
+        <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+        </svg>
+      </button>
+
+      <!-- Compare / Saved Colleges trigger -->
+      <button 
+        id="saved-colleges-btn" 
+        class="relative inline-flex items-center gap-1.5 text-xs font-mono text-ink bg-canvas-elevated border border-hairline px-2.5 py-1.5 rounded-sm hover:border-ink transition-all whisper-shadow cursor-pointer"
+        title="Saved colleges"
+      >
+        <svg class="w-3.5 h-3.5 text-error" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <span>Saved (<span id="saved-count">0</span>)</span>
+      </button>
+
+      <!-- Primary CTA Pill -->
+      <a 
+        href="/#matcher" 
+        class="hidden sm:inline-flex items-center justify-center bg-ink text-canvas-elevated hover:bg-body px-4 py-2 rounded-full text-xs font-medium tracking-tight transition-all whisper-shadow"
+      >
+        Start Matching &rarr;
+      </a>
+
+      <!-- Mobile Menu Button -->
+      <button 
+        id="mobile-menu-toggle" 
+        class="md:hidden p-1.5 text-body hover:text-ink border border-hairline rounded-sm bg-canvas-elevated"
+        aria-label="Toggle Navigation"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Dropdown Navigation -->
+  <div id="mobile-menu" class="hidden md:hidden border-b border-hairline bg-canvas-elevated px-4 pt-2 pb-4 space-y-1">
+    <a href="/#matcher" class="block px-3 py-2 text-sm text-ink font-medium rounded-sm hover:bg-hairline-soft">
+      Fit Matcher
+    </a>
+    <a href="/colleges" class="block px-3 py-2 text-sm text-body font-medium rounded-sm hover:bg-hairline-soft">
+      All Colleges
+    </a>
+    <a href="/explore/majors" class="block px-3 py-2 text-sm text-body font-medium rounded-sm hover:bg-hairline-soft">
+      By Major
+    </a>
+    <a href="/explore/sat" class="block px-3 py-2 text-sm text-body font-medium rounded-sm hover:bg-hairline-soft">
+      By SAT / GPA
+    </a>
+    <a href="/explore/affordable" class="block px-3 py-2 text-sm text-body font-medium rounded-sm hover:bg-hairline-soft">
+      Affordable Colleges
+    </a>
+    <a href="/how-it-works" class="block px-3 py-2 text-sm text-body font-medium rounded-sm hover:bg-hairline-soft">
+      How It Works &amp; Methodology
+    </a>
+    <a href="/about" class="block px-3 py-2 text-sm text-body font-medium rounded-sm hover:bg-hairline-soft">
+      About Us
+    </a>
+    <a href="/contact" class="block px-3 py-2 text-sm text-body font-medium rounded-sm hover:bg-hairline-soft">
+      Contact Us
+    </a>
+  </div>
+</header>
+
+<script>
+  // Sync saved count from localStorage
+  function updateSavedBadge() {
+    try {
+      const saved = JSON.parse(localStorage.getItem('ez_saved_colleges') || '[]');
+      const badge = document.getElementById('saved-count');
+      if (badge) badge.textContent = saved.length.toString();
+    } catch {
+      // ignore
+    }
+  }
+
+  updateSavedBadge();
+  window.addEventListener('storage', updateSavedBadge);
+  window.addEventListener('ez_saved_changed', updateSavedBadge);
+
+  // Mobile menu toggle
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  if (toggleBtn && menu) {
+    toggleBtn.addEventListener('click', () => {
+      const isOpen = !menu.classList.contains('hidden');
+      menu.classList.toggle('hidden');
+      toggleBtn.setAttribute('aria-expanded', String(!isOpen));
+    });
+  }
+
+  // Saved colleges drawer trigger
+  const savedBtn = document.getElementById('saved-colleges-btn');
+  if (savedBtn) {
+    savedBtn.addEventListener('click', () => {
+      const drawer = document.getElementById('compare-drawer');
+      if (drawer) {
+        drawer.classList.remove('translate-y-full');
+      } else {
+        window.location.href = '/colleges';
+      }
+    });
+  }
+
+  // ──── Dark Mode Toggle ────
+  const themeToggle = document.getElementById('theme-toggle');
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('ez_theme', isDark ? 'dark' : 'light');
+      // Update theme-color meta tag
+      const meta = document.getElementById('meta-theme-color');
+      if (meta) meta.setAttribute('content', isDark ? '#0a0a0a' : '#fafafa');
+    });
+  }
+</script>

@@ -1,0 +1,105 @@
+---
+// CollegeCard.astro - Standard card used in the directory, category hubs, and search listings
+import type { College } from '../data/colleges';
+
+interface Props {
+  college: College;
+}
+
+const { college } = Astro.props;
+---
+
+<div 
+  class="bg-canvas-elevated border border-hairline hover:border-ink rounded-lg p-6 transition-all duration-200 whisper-shadow hover:floating-shadow flex flex-col justify-between"
+  data-college-card
+  data-id={college.id}
+  data-name={college.name}
+  data-state={college.state}
+  data-region={college.region}
+  data-setting={college.setting}
+  data-type={college.type}
+  data-size={college.sizeTier}
+  data-sat75={college.academics.sat75}
+  data-gpa={college.academics.avgGpa}
+  data-netprice={college.tuition.avgNetPrice}
+  data-acceptance={college.academics.acceptanceRate}
+>
+  <div>
+    <!-- Badges Row -->
+    <div class="flex items-center justify-between gap-2 mb-3">
+      <span class="text-xs font-mono uppercase tracking-wider text-mute">
+        {college.city}, {college.country && college.country !== 'United States' ? college.country : college.state}
+      </span>
+      <div class="flex items-center gap-1.5">
+        <span class="text-[10px] font-mono font-medium px-2 py-0.5 rounded-full capitalize bg-hairline-soft text-body">
+          {college.type}
+        </span>
+        <span class="text-[10px] font-mono font-medium px-2 py-0.5 rounded-full capitalize bg-hairline-soft text-body">
+          {college.setting}
+        </span>
+      </div>
+    </div>
+
+    <!-- Title -->
+    <h3 class="text-lg font-semibold text-ink tracking-tight hover:text-link transition-colors mb-2">
+      <a href={college.website} target="_blank" rel="noopener noreferrer">{college.name}</a>
+    </h3>
+
+    <!-- Description -->
+    <p class="text-xs text-mute line-clamp-2 leading-relaxed mb-4">
+      {college.description}
+    </p>
+
+    <!-- Highlights -->
+    <div class="space-y-1.5 mb-4">
+      {college.highlights.slice(0, 2).map(highlight => (
+        <div class="flex items-center gap-2 text-xs text-body">
+          <span class="text-link">&bull;</span>
+          <span class="truncate">{highlight}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- Key Metrics Grid -->
+  <div>
+    <div class="grid grid-cols-3 gap-2 py-3 border-y border-hairline text-center my-3">
+      <div class="p-1.5 rounded-sm bg-canvas">
+        <div class="text-[10px] font-mono text-mute uppercase">Acceptance</div>
+        <div class="text-xs font-mono font-bold text-ink mt-0.5">{college.academics.acceptanceRate}%</div>
+      </div>
+      <div class="p-1.5 rounded-sm bg-canvas">
+        <div class="text-[10px] font-mono text-mute uppercase">SAT Range</div>
+        <div class="text-xs font-mono font-bold text-ink mt-0.5">{college.academics.sat25}–{college.academics.sat75}</div>
+      </div>
+      <div class="p-1.5 rounded-sm bg-canvas">
+        <div class="text-[10px] font-mono text-mute uppercase">Net Price</div>
+        <div class="text-xs font-mono font-bold text-link mt-0.5">${(college.tuition.avgNetPrice / 1000).toFixed(0)}k/yr</div>
+      </div>
+    </div>
+
+    <!-- Card Action Footer -->
+    <div class="flex items-center justify-between pt-1">
+      <label class="inline-flex items-center gap-1.5 text-xs text-mute hover:text-ink cursor-pointer select-none">
+        <input 
+          type="checkbox" 
+          class="compare-checkbox w-3.5 h-3.5 accent-[#171717] rounded" 
+          data-id={college.id}
+        />
+        <span>Compare</span>
+      </label>
+
+      <a 
+        href={college.website}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1 text-xs font-medium text-ink hover:text-link py-1 transition-colors"
+      >
+        <span>Official Site</span>
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,67 @@
+---
+// explore/majors.astro - Explore colleges by major department strengths
+import Layout from '../../layouts/Layout.astro';
+import CollegeCard from '../../components/CollegeCard.astro';
+import { COLLEGES, MAJOR_CATEGORIES } from '../../data/colleges';
+
+const majorGroups = MAJOR_CATEGORIES.map(category => ({
+  ...category,
+  colleges: COLLEGES.filter(c => c.popularMajors.some(m => m.category === category.id))
+}));
+---
+
+<Layout 
+  title="Best Colleges by Major & Field of Study - EZ College Match"
+  description="Discover premier universities ranked for Computer Science, Business, Engineering, Pre-Med, Natural Sciences, and Humanities."
+>
+  <div class="py-12 bg-canvas">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header -->
+      <div class="mb-10 text-center max-w-3xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-hairline bg-canvas-elevated text-xs font-mono text-mute mb-3 whisper-shadow">
+          <span>PROGRAM RANKINGS HUB</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-semibold text-ink tracking-[-0.03em]">
+          Best Colleges by Major
+        </h1>
+        <p class="text-sm text-body mt-3 leading-relaxed">
+          Prestige varies drastically by academic discipline. Explore universities known for top-tier faculty, cutting-edge labs, and high graduate salaries in your field of study.
+        </p>
+
+        <!-- Quick Major Filter Pills -->
+        <div class="flex flex-wrap items-center justify-center gap-2 mt-6">
+          {majorGroups.map(group => (
+            <a 
+              href={`#${group.id}`}
+              class="text-xs px-3.5 py-1.5 rounded-full border border-hairline bg-canvas-elevated hover:border-ink text-ink transition-all whisper-shadow"
+            >
+              {group.label}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- Major Sections -->
+      <div class="space-y-16">
+        {majorGroups.map(group => (
+          <section id={group.id} class="scroll-mt-20">
+            <div class="border-b border-hairline pb-4 mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div>
+                <span class="text-xs font-mono uppercase text-link font-semibold">DEPARTMENT SPOTLIGHT</span>
+                <h2 class="text-2xl font-semibold text-ink tracking-tight">{group.label}</h2>
+                <p class="text-xs text-mute mt-0.5">Renowned curriculum, distinguished professors, and industry pipelines</p>
+              </div>
+              <span class="text-xs font-mono text-mute">{group.colleges.length} Top Programs</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {group.colleges.map(college => (
+                <CollegeCard college={college} />
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+    </div>
+  </div>
+</Layout>

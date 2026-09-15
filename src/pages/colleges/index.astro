@@ -1,0 +1,274 @@
+---
+// colleges/index.astro - Searchable and filterable college directory
+import Layout from '../../layouts/Layout.astro';
+import CollegeCard from '../../components/CollegeCard.astro';
+import { COLLEGES, REGIONS, SETTINGS, SIZE_TIERS } from '../../data/colleges';
+---
+
+<Layout 
+  title="College Finder Directory: Search 150+ Top Colleges | EZ College Finder"
+  description="Comprehensive college finder search directory. Filter and browse 150+ top US and international universities by SAT score range, GPA, tuition net price, major, and campus setting."
+>
+  <div class="py-12 bg-canvas">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Page Header -->
+      <div class="mb-10">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-hairline bg-canvas-elevated text-xs font-mono text-mute mb-3 whisper-shadow">
+          <span>DIRECTORY & BROWSER</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-semibold text-ink tracking-[-0.03em]">
+          All Curated Colleges
+        </h1>
+        <p class="text-sm text-body max-w-2xl mt-2 leading-relaxed">
+          Explore comprehensive profiles for leading American universities, research institutions, and liberal arts colleges. Filter by location, size, cost, and admissions standards.
+        </p>
+      </div>
+
+      <!-- Search & Filters Toolbar -->
+      <div class="bg-canvas-elevated border border-hairline rounded-lg p-5 mb-8 whisper-shadow space-y-4">
+        <!-- Search bar & Quick Toggles -->
+        <div class="flex flex-col md:flex-row items-stretch md:items-center gap-3">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-mute absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <input 
+              type="text" 
+              id="dir-search" 
+              placeholder="Search by university name, city, or state (e.g. Stanford, Cambridge, California)..."
+              class="w-full pl-10 pr-4 py-2 text-sm bg-canvas border border-hairline rounded-sm text-ink focus:outline-none focus:border-[#171717] transition-all font-sans"
+            />
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <select 
+              id="dir-sort" 
+              class="bg-canvas border border-hairline text-ink text-xs rounded-sm px-3 py-2 font-mono cursor-pointer"
+            >
+              <option value="name-asc">Alphabetical (A–Z)</option>
+              <option value="acceptance-asc">Acceptance Rate (Low &rarr; High)</option>
+              <option value="netprice-asc">Net Price (Low &rarr; High)</option>
+              <option value="sat-desc">SAT 75th (High &rarr; Low)</option>
+              <option value="size-desc">Enrollment (Largest)</option>
+            </select>
+
+            <button 
+              id="reset-filters-btn"
+              class="text-xs text-mute hover:text-ink border border-hairline hover:bg-hairline-soft px-3 py-2 rounded-sm font-mono transition-colors cursor-pointer"
+            >
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter Facets -->
+        <div class="pt-4 border-t border-hairline grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+          <!-- Region Filter -->
+          <div>
+            <label for="filter-region" class="block font-mono text-[11px] text-mute uppercase mb-1">Region</label>
+            <select id="filter-region" class="w-full bg-canvas border border-hairline rounded-sm p-2 text-ink">
+              <option value="all">All Regions</option>
+              {REGIONS.map(r => (
+                <option value={r.id}>{r.label}</option>
+              ))}
+            </select>
+          </div>
+
+          <!-- Type Filter -->
+          <div>
+            <label for="filter-type" class="block font-mono text-[11px] text-mute uppercase mb-1">Type</label>
+            <select id="filter-type" class="w-full bg-canvas border border-hairline rounded-sm p-2 text-ink">
+              <option value="all">Public & Private</option>
+              <option value="public">Public Universities</option>
+              <option value="private">Private Universities</option>
+            </select>
+          </div>
+
+          <!-- Setting Filter -->
+          <div>
+            <label for="filter-setting" class="block font-mono text-[11px] text-mute uppercase mb-1">Campus Setting</label>
+            <select id="filter-setting" class="w-full bg-canvas border border-hairline rounded-sm p-2 text-ink">
+              <option value="all">All Settings</option>
+              {SETTINGS.map(s => (
+                <option value={s.id}>{s.label}</option>
+              ))}
+            </select>
+          </div>
+
+          <!-- Campus Size Filter -->
+          <div>
+            <label for="filter-size" class="block font-mono text-[11px] text-mute uppercase mb-1">Campus Size</label>
+            <select id="filter-size" class="w-full bg-canvas border border-hairline rounded-sm p-2 text-ink">
+              <option value="all">All Sizes</option>
+              {SIZE_TIERS.map(s => (
+                <option value={s.id}>{s.label}</option>
+              ))}
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result Count Info -->
+      <div class="flex items-center justify-between text-xs font-mono text-mute mb-6">
+        <div>
+          SHOWING <span id="count-visible" class="text-ink font-bold">{COLLEGES.length}</span> OF {COLLEGES.length} COLLEGES
+        </div>
+        <div class="hidden sm:block">
+          Select colleges to compare in the sticky dock below
+        </div>
+      </div>
+
+      <!-- College Cards Grid -->
+      <div id="directory-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {COLLEGES.map(college => (
+          <CollegeCard college={college} />
+        ))}
+      </div>
+
+      <!-- Empty state -->
+      <div id="no-results-view" class="hidden text-center py-16 bg-canvas-elevated border border-hairline rounded-lg">
+        <svg class="w-10 h-10 text-mute mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <h3 class="text-base font-semibold text-ink">No matching colleges found</h3>
+        <p class="text-xs text-mute mt-1">Try relaxing your search terms or filters.</p>
+        <button 
+          id="empty-reset-btn" 
+          class="mt-4 text-xs bg-ink text-white px-4 py-2 rounded-full cursor-pointer hover:bg-[#2d2d2d]"
+        >
+          Clear Filters
+        </button>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  function filterAndSortColleges() {
+    const query = (document.getElementById('dir-search') as HTMLInputElement)?.value.toLowerCase().trim() || '';
+    const region = (document.getElementById('filter-region') as HTMLSelectElement)?.value || 'all';
+    const type = (document.getElementById('filter-type') as HTMLSelectElement)?.value || 'all';
+    const setting = (document.getElementById('filter-setting') as HTMLSelectElement)?.value || 'all';
+    const size = (document.getElementById('filter-size') as HTMLSelectElement)?.value || 'all';
+    const sort = (document.getElementById('dir-sort') as HTMLSelectElement)?.value || 'name-asc';
+
+    const cards = Array.from(document.querySelectorAll('[data-college-card]')) as HTMLElement[];
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+      const name = card.dataset.name?.toLowerCase() || '';
+      const state = card.dataset.state?.toLowerCase() || '';
+      const cardRegion = card.dataset.region || '';
+      const cardType = card.dataset.type || '';
+      const cardSetting = card.dataset.setting || '';
+      const cardSize = card.dataset.size || '';
+
+      const matchesSearch = !query || name.includes(query) || state.includes(query);
+      const matchesRegion = region === 'all' || cardRegion === region;
+      const matchesType = type === 'all' || cardType === type;
+      const matchesSetting = setting === 'all' || cardSetting === setting;
+      const matchesSize = size === 'all' || cardSize === size;
+
+      if (matchesSearch && matchesRegion && matchesType && matchesSetting && matchesSize) {
+        card.style.display = '';
+        visibleCount++;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+
+    // Update count display
+    const countEl = document.getElementById('count-visible');
+    if (countEl) countEl.textContent = visibleCount.toString();
+
+    // Show / hide empty state
+    const emptyState = document.getElementById('no-results-view');
+    const grid = document.getElementById('directory-grid');
+    if (emptyState && grid) {
+      if (visibleCount === 0) {
+        emptyState.classList.remove('hidden');
+        grid.classList.add('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+        grid.classList.remove('hidden');
+      }
+    }
+
+    // Sort visible cards
+    if (grid && visibleCount > 0) {
+      cards.sort((a, b) => {
+        if (sort === 'name-asc') {
+          return (a.dataset.name || '').localeCompare(b.dataset.name || '');
+        } else if (sort === 'acceptance-asc') {
+          return parseFloat(a.dataset.acceptance || '0') - parseFloat(b.dataset.acceptance || '0');
+        } else if (sort === 'netprice-asc') {
+          return parseFloat(a.dataset.netprice || '0') - parseFloat(b.dataset.netprice || '0');
+        } else if (sort === 'sat-desc') {
+          return parseFloat(b.dataset.sat75 || '0') - parseFloat(a.dataset.sat75 || '0');
+        } else if (sort === 'size-desc') {
+          return (b.dataset.size === 'large' ? 3 : b.dataset.size === 'medium' ? 2 : 1) -
+                 (a.dataset.size === 'large' ? 3 : a.dataset.size === 'medium' ? 2 : 1);
+        }
+        return 0;
+      });
+
+      cards.forEach(card => grid.appendChild(card));
+    }
+  }
+
+  // Setup Event Listeners
+  const searchInput = document.getElementById('dir-search');
+  searchInput?.addEventListener('input', filterAndSortColleges);
+
+  document.getElementById('dir-sort')?.addEventListener('change', filterAndSortColleges);
+  document.getElementById('filter-region')?.addEventListener('change', filterAndSortColleges);
+  document.getElementById('filter-type')?.addEventListener('change', filterAndSortColleges);
+  document.getElementById('filter-setting')?.addEventListener('change', filterAndSortColleges);
+  document.getElementById('filter-size')?.addEventListener('change', filterAndSortColleges);
+
+  function resetFilters() {
+    if (searchInput) (searchInput as HTMLInputElement).value = '';
+    (document.getElementById('filter-region') as HTMLSelectElement).value = 'all';
+    (document.getElementById('filter-type') as HTMLSelectElement).value = 'all';
+    (document.getElementById('filter-setting') as HTMLSelectElement).value = 'all';
+    (document.getElementById('filter-size') as HTMLSelectElement).value = 'all';
+    (document.getElementById('dir-sort') as HTMLSelectElement).value = 'name-asc';
+    filterAndSortColleges();
+  }
+
+  document.getElementById('reset-filters-btn')?.addEventListener('click', resetFilters);
+  document.getElementById('empty-reset-btn')?.addEventListener('click', resetFilters);
+
+  // Sync checkboxes with localStorage
+  function syncCheckboxes() {
+    const saved: string[] = JSON.parse(localStorage.getItem('ez_saved_colleges') || '[]');
+    document.querySelectorAll('.compare-checkbox').forEach(cb => {
+      const input = cb as HTMLInputElement;
+      const id = input.dataset.id;
+      if (id) {
+        input.checked = saved.includes(id);
+      }
+
+      input.onchange = () => {
+        let current: string[] = JSON.parse(localStorage.getItem('ez_saved_colleges') || '[]');
+        if (input.checked && id) {
+          if (!current.includes(id)) {
+            if (current.length >= 4) {
+              alert('You can compare up to 4 colleges at a time.');
+              input.checked = false;
+              return;
+            }
+            current.push(id);
+          }
+        } else if (id) {
+          current = current.filter(i => i !== id);
+        }
+        localStorage.setItem('ez_saved_colleges', JSON.stringify(current));
+        window.dispatchEvent(new CustomEvent('ez_saved_changed', { detail: current }));
+      };
+    });
+  }
+
+  syncCheckboxes();
+  window.addEventListener('ez_saved_changed', syncCheckboxes);
+</script>

@@ -1,0 +1,264 @@
+---
+// CompareDrawer.astro - Slide-up drawer for side-by-side comparison and shortlisted colleges
+---
+
+<div 
+  id="compare-drawer" 
+  class="fixed bottom-0 inset-x-0 z-40 bg-canvas-elevated border-t border-hairline floating-shadow transform translate-y-full transition-transform duration-300 ease-in-out"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+    <div class="flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-7 h-7 rounded-sm bg-ink text-white flex items-center justify-center font-mono text-xs font-semibold">
+          <span id="drawer-count">0</span>
+        </div>
+        <div>
+          <h4 class="text-sm font-semibold text-ink tracking-tight">Colleges Selected for Comparison</h4>
+          <p class="text-xs text-mute hidden sm:block">Select up to 4 colleges to view their side-by-side stats and match breakdown</p>
+        </div>
+      </div>
+
+      <!-- Selected items chips -->
+      <div id="drawer-chips" class="hidden md:flex items-center gap-2 overflow-x-auto max-w-xl py-1">
+        <!-- Injected via JavaScript -->
+      </div>
+
+      <!-- Action buttons -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button 
+          id="clear-compare-btn"
+          class="text-xs text-mute hover:text-ink px-2.5 py-1.5 rounded-sm border border-hairline hover:bg-hairline-soft transition-colors cursor-pointer"
+        >
+          Clear All
+        </button>
+        <button 
+          id="open-modal-btn"
+          class="text-xs font-medium text-white bg-ink hover:bg-[#2d2d2d] px-4 py-2 rounded-full transition-colors cursor-pointer flex items-center gap-1.5 whisper-shadow"
+        >
+          <span>Compare Side-by-Side</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+        </button>
+        <button 
+          id="close-drawer-btn" 
+          class="text-mute hover:text-ink p-1.5 rounded-sm border border-hairline hover:bg-hairline-soft cursor-pointer"
+          aria-label="Close drawer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Comparison Modal -->
+<div 
+  id="compare-modal" 
+  class="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm hidden flex items-center justify-center p-4 sm:p-6"
+>
+  <div class="bg-canvas-elevated rounded-lg border border-hairline max-w-6xl w-full max-h-[90vh] flex flex-col floating-shadow overflow-hidden">
+    <!-- Modal Header -->
+    <div class="px-6 py-4 border-b border-hairline flex items-center justify-between bg-canvas">
+      <div>
+        <span class="text-xs font-mono uppercase tracking-wider text-mute">SIDE-BY-SIDE MATRIX</span>
+        <h3 class="text-lg font-semibold text-ink tracking-tight">College Comparison Analysis</h3>
+      </div>
+      <button 
+        id="close-modal-btn" 
+        class="p-1.5 rounded-sm text-mute hover:text-ink hover:bg-hairline-soft cursor-pointer"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Comparison Table Scrollable Area -->
+    <div id="modal-table-container" class="overflow-auto p-6">
+      <!-- Injected via JavaScript -->
+    </div>
+  </div>
+</div>
+
+<script>
+  import { COLLEGES } from '../data/colleges';
+
+  function getSavedColleges(): string[] {
+    try {
+      return JSON.parse(localStorage.getItem('ez_saved_colleges') || '[]');
+    } catch {
+      return [];
+    }
+  }
+
+  function setSavedColleges(ids: string[]) {
+    localStorage.setItem('ez_saved_colleges', JSON.stringify(ids));
+    window.dispatchEvent(new CustomEvent('ez_saved_changed', { detail: ids }));
+    renderDrawer();
+  }
+
+  function renderDrawer() {
+    const ids = getSavedColleges();
+    const drawer = document.getElementById('compare-drawer');
+    const countEl = document.getElementById('drawer-count');
+    const chipsEl = document.getElementById('drawer-chips');
+
+    if (countEl) countEl.textContent = ids.length.toString();
+
+    if (ids.length > 0) {
+      drawer?.classList.remove('translate-y-full');
+    } else {
+      drawer?.classList.add('translate-y-full');
+    }
+
+    if (chipsEl) {
+      chipsEl.innerHTML = '';
+      ids.forEach(id => {
+        const col = COLLEGES.find(c => c.id === id);
+        if (!col) return;
+        const chip = document.createElement('div');
+        chip.className = 'inline-flex items-center gap-1.5 text-xs bg-hairline-soft border border-hairline px-2.5 py-1 rounded-sm text-ink shrink-0 font-medium';
+        chip.innerHTML = `
+          <span>${col.shortName}</span>
+          <button class="remove-chip-btn text-mute hover:text-ink cursor-pointer" data-id="${col.id}">&times;</button>
+        `;
+        chipsEl.appendChild(chip);
+      });
+
+      chipsEl.querySelectorAll('.remove-chip-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const target = e.currentTarget as HTMLElement;
+          const id = target.dataset.id;
+          if (id) {
+            setSavedColleges(getSavedColleges().filter(i => i !== id));
+          }
+        });
+      });
+    }
+  }
+
+  function renderModalComparison() {
+    const ids = getSavedColleges();
+    const container = document.getElementById('modal-table-container');
+    if (!container) return;
+
+    if (ids.length === 0) {
+      container.innerHTML = `
+        <div class="text-center py-12">
+          <p class="text-sm text-mute">No colleges selected yet. Check the "Compare" box or heart on any college card to add them here.</p>
+        </div>
+      `;
+      return;
+    }
+
+    const colleges = ids.map(id => COLLEGES.find(c => c.id === id)).filter(Boolean);
+
+    let html = `
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-hairline">
+              <th class="p-3 text-xs font-mono uppercase text-mute w-48 bg-canvas">Metric</th>
+              ${colleges.map(c => `
+                <th class="p-3 font-semibold text-ink min-w-[200px]">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <div class="text-base font-semibold tracking-tight">${c!.shortName}</div>
+                      <div class="text-xs text-mute font-normal">${c!.city}, ${c!.state}</div>
+                    </div>
+                    <a href="${c!.website}" target="_blank" rel="noopener noreferrer" class="text-xs text-link hover:underline font-mono">Website &rarr;</a>
+                  </div>
+                </th>
+              `).join('')}
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-hairline">
+            <tr>
+              <td class="p-3 text-xs font-mono text-mute bg-canvas">Institution Type</td>
+              ${colleges.map(c => `<td class="p-3 font-medium capitalize text-ink">${c!.type} (${c!.setting})</td>`).join('')}
+            </tr>
+            <tr>
+              <td class="p-3 text-xs font-mono text-mute bg-canvas">Acceptance Rate</td>
+              ${colleges.map(c => `<td class="p-3 font-medium text-ink">${c!.academics.acceptanceRate}%</td>`).join('')}
+            </tr>
+            <tr>
+              <td class="p-3 text-xs font-mono text-mute bg-canvas">SAT 25th–75th</td>
+              ${colleges.map(c => `<td class="p-3 font-mono text-xs text-ink">${c!.academics.sat25} – ${c!.academics.sat75}</td>`).join('')}
+            </tr>
+            <tr>
+              <td class="p-3 text-xs font-mono text-mute bg-canvas">Average GPA</td>
+              ${colleges.map(c => `<td class="p-3 font-mono text-xs text-ink">${c!.academics.avgGpa.toFixed(2)}</td>`).join('')}
+            </tr>
+            <tr>
+              <td class="p-3 text-xs font-mono text-mute bg-canvas">Undergrad Enrollment</td>
+              ${colleges.map(c => `<td class="p-3 text-ink">${c!.undergradEnrollment.toLocaleString()} (${c!.sizeTier})</td>`).join('')}
+            </tr>
+            <tr>
+              <td class="p-3 text-xs font-mono text-mute bg-canvas">Tuition (In-State)</td>
+              ${colleges.map(c => `<td class="p-3 font-mono text-xs text-ink">$${c!.tuition.inState.toLocaleString()} / yr</td>`).join('')}
+            </tr>
+            <tr>
+              <td class="p-3 text-xs font-mono text-mute bg-canvas">Tuition (Out-of-State)</td>
+              ${colleges.map(c => `<td class="p-3 font-mono text-xs text-ink">$${c!.tuition.outOfState.toLocaleString()} / yr</td>`).join('')}
+            </tr>
+            <tr>
+              <td class="p-3 text-xs font-mono text-mute bg-canvas">Average Net Price (Aid)</td>
+              ${colleges.map(c => `<td class="p-3 font-mono text-xs font-semibold text-link">$${c!.tuition.avgNetPrice.toLocaleString()} / yr</td>`).join('')}
+            </tr>
+            <tr>
+              <td class="p-3 text-xs font-mono text-mute bg-canvas">Financial Aid Policy</td>
+              ${colleges.map(c => `
+                <td class="p-3 text-xs text-body">
+                  ${c!.financialAid.meetsFullNeed ? '<span class="inline-block px-1.5 py-0.5 rounded bg-green-50 text-green-700 font-mono text-[10px] mr-1">100% Need Met</span>' : ''}
+                  ${c!.financialAid.needBlind ? '<span class="inline-block px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 font-mono text-[10px]">Need-Blind</span>' : ''}
+                </td>
+              `).join('')}
+            </tr>
+            <tr>
+              <td class="p-3 text-xs font-mono text-mute bg-canvas">Key Strengths</td>
+              ${colleges.map(c => `
+                <td class="p-3 text-xs text-body">
+                  <ul class="list-disc list-inside space-y-1">
+                    ${c!.highlights.slice(0, 2).map(h => `<li>${h}</li>`).join('')}
+                  </ul>
+                </td>
+              `).join('')}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    `;
+
+    container.innerHTML = html;
+  }
+
+  // Setup Event Listeners
+  renderDrawer();
+  window.addEventListener('ez_saved_changed', renderDrawer);
+
+  document.getElementById('clear-compare-btn')?.addEventListener('click', () => {
+    setSavedColleges([]);
+  });
+
+  document.getElementById('close-drawer-btn')?.addEventListener('click', () => {
+    document.getElementById('compare-drawer')?.classList.add('translate-y-full');
+  });
+
+  document.getElementById('open-modal-btn')?.addEventListener('click', () => {
+    renderModalComparison();
+    document.getElementById('compare-modal')?.classList.remove('hidden');
+  });
+
+  document.getElementById('close-modal-btn')?.addEventListener('click', () => {
+    document.getElementById('compare-modal')?.classList.add('hidden');
+  });
+
+  document.getElementById('compare-modal')?.addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) {
+      document.getElementById('compare-modal')?.classList.add('hidden');
+    }
+  });
+</script>

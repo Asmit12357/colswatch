@@ -1,0 +1,37 @@
+---
+// explore/career.astro - Universities with top co-ops, career services, and high mid-career ROI
+import Layout from '../../layouts/Layout.astro';
+import CollegeCard from '../../components/CollegeCard.astro';
+import { COLLEGES } from '../../data/colleges';
+
+const careerColleges = COLLEGES.filter(c => c.strengths.includes('career'));
+---
+
+<Layout 
+  title="Top Colleges for Career Outcomes & Co-Ops - EZ College Match"
+  description="Discover universities renowned for high graduate starting salaries, full-time paid co-op programs, and unmatched alumni hiring networks."
+>
+  <div class="py-12 bg-canvas">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header -->
+      <div class="mb-12 text-center max-w-3xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-hairline bg-canvas-elevated text-xs font-mono text-mute mb-3 whisper-shadow">
+          <span>CAREER OUTCOMES & RECRUITING</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-semibold text-ink tracking-[-0.03em]">
+          Top Colleges for Careers & Co-Ops
+        </h1>
+        <p class="text-sm text-body mt-3 leading-relaxed">
+          High starting salaries, paid cooperative education, and deep corporate recruiting pipelines. These universities prepare graduates to launch directly into Fortune 500 companies, startups, and top professional firms.
+        </p>
+      </div>
+
+      <!-- Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {careerColleges.map(college => (
+          <CollegeCard college={college} />
+        ))}
+      </div>
+    </div>
+  </div>
+</Layout>

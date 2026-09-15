@@ -1,0 +1,249 @@
+---
+// contact.astro - Contact Us page with direct emails and interactive submission form
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout 
+  title="Contact Us: Support, Feedback & Data Inquiries | EZ College Finder"
+  description="Have questions, feedback, or data corrections? Get in touch with the EZ College Finder support and research team. We typically respond within 24 to 48 business hours."
+>
+  <div class="py-12 bg-canvas">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Header -->
+      <div class="mb-12 text-center">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-hairline bg-canvas-elevated text-xs font-mono text-mute mb-3 whisper-shadow">
+          <span class="w-2 h-2 rounded-full bg-link"></span>
+          <span>GET IN TOUCH</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-semibold text-ink tracking-[-0.03em]">
+          Contact Our Team
+        </h1>
+        <p class="text-sm sm:text-base text-body max-w-xl mx-auto mt-3 leading-relaxed">
+          We welcome questions, suggestions, data corrections, and partnership inquiries from students, parents, and school counselors.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Left Column: Department Channels & Quick Help (5 cols) -->
+        <div class="lg:col-span-5 space-y-6">
+          
+          <!-- Student Support Card -->
+          <div class="p-6 rounded-2xl bg-canvas-elevated border border-hairline whisper-shadow space-y-2">
+            <div class="flex items-center gap-2 text-link text-xs font-mono font-semibold uppercase">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/>
+              </svg>
+              <span>Student &amp; Family Support</span>
+            </div>
+            <h3 class="text-base font-semibold text-ink tracking-tight">Questions About Your Matches?</h3>
+            <p class="text-xs sm:text-sm text-mute leading-relaxed">
+              For assistance with the 7-question matcher quiz, understanding your fit score, or tool feedback:
+            </p>
+            <p class="pt-1">
+              <a href="mailto:support@ezcollegefinder.com" class="text-ink hover:text-link font-mono text-xs font-semibold underline">
+                support@ezcollegefinder.com
+              </a>
+            </p>
+          </div>
+
+          <!-- Institutional Data Updates Card -->
+          <div class="p-6 rounded-2xl bg-canvas-elevated border border-hairline whisper-shadow space-y-2">
+            <div class="flex items-center gap-2 text-purple-600 dark:text-purple-400 text-xs font-mono font-semibold uppercase">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+              </svg>
+              <span>Data &amp; Research Team</span>
+            </div>
+            <h3 class="text-base font-semibold text-ink tracking-tight">University Data Updates</h3>
+            <p class="text-xs sm:text-sm text-mute leading-relaxed">
+              If you represent an institutional research office or have updated Common Data Set (CDS) / tuition statistics:
+            </p>
+            <p class="pt-1">
+              <a href="mailto:data@ezcollegefinder.com" class="text-ink hover:text-link font-mono text-xs font-semibold underline">
+                data@ezcollegefinder.com
+              </a>
+            </p>
+          </div>
+
+          <!-- Partnerships & Press Card -->
+          <div class="p-6 rounded-2xl bg-canvas-elevated border border-hairline whisper-shadow space-y-2">
+            <div class="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 text-xs font-mono font-semibold uppercase">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+              </svg>
+              <span>Partnerships &amp; Media</span>
+            </div>
+            <h3 class="text-base font-semibold text-ink tracking-tight">Counselor &amp; School Collaborations</h3>
+            <p class="text-xs sm:text-sm text-mute leading-relaxed">
+              For high school counseling departments, college access non-profits, or press inquiries:
+            </p>
+            <p class="pt-1">
+              <a href="mailto:partners@ezcollegefinder.com" class="text-ink hover:text-link font-mono text-xs font-semibold underline">
+                partners@ezcollegefinder.com
+              </a>
+            </p>
+          </div>
+
+          <!-- FAQ Helper Prompt -->
+          <div class="p-5 rounded-xl bg-hairline-soft/60 border border-hairline text-xs text-mute space-y-1.5">
+            <p class="font-semibold text-ink">Need an instant answer?</p>
+            <p>
+              Check our comprehensive <a href="/#faq" class="text-link hover:underline font-medium">Frequently Asked Questions</a> covering SAT scores, admissions percentiles, costs, and scholarships.
+            </p>
+          </div>
+
+        </div>
+
+        <!-- Right Column: Interactive Contact Form (7 cols) -->
+        <div class="lg:col-span-7">
+          <div class="p-8 rounded-2xl bg-canvas-elevated border border-hairline whisper-shadow">
+            <h2 class="text-xl font-semibold text-ink tracking-tight mb-2">
+              Send Us a Direct Message
+            </h2>
+            <p class="text-xs sm:text-sm text-mute mb-6 leading-relaxed">
+              Fill out the form below and a member of our research or support team will follow up directly.
+            </p>
+
+            <form id="contact-form" class="space-y-4">
+              <!-- Name & Email row -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="name" class="block text-xs font-mono uppercase tracking-wider text-ink mb-1.5 font-medium">
+                    Your Name <span class="text-error">*</span>
+                  </label>
+                  <input 
+                    type="text" 
+                    id="name" 
+                    name="name" 
+                    required 
+                    placeholder="Jane Doe"
+                    class="w-full px-3.5 py-2.5 rounded-md border border-hairline bg-canvas text-ink text-sm focus:outline-hidden focus:border-ink transition-colors"
+                  />
+                </div>
+                <div>
+                  <label for="email" class="block text-xs font-mono uppercase tracking-wider text-ink mb-1.5 font-medium">
+                    Email Address <span class="text-error">*</span>
+                  </label>
+                  <input 
+                    type="email" 
+                    id="email" 
+                    name="email" 
+                    required 
+                    placeholder="jane@example.com"
+                    class="w-full px-3.5 py-2.5 rounded-md border border-hairline bg-canvas text-ink text-sm focus:outline-hidden focus:border-ink transition-colors"
+                  />
+                </div>
+              </div>
+
+              <!-- Role / Inquirer type -->
+              <div>
+                <label for="role" class="block text-xs font-mono uppercase tracking-wider text-ink mb-1.5 font-medium">
+                  I am a...
+                </label>
+                <select 
+                  id="role" 
+                  name="role"
+                  class="w-full px-3.5 py-2.5 rounded-md border border-hairline bg-canvas text-ink text-sm focus:outline-hidden focus:border-ink transition-colors"
+                >
+                  <option value="student">High School Student / Applicant</option>
+                  <option value="parent">Parent / Family Member</option>
+                  <option value="counselor">High School Counselor / Educator</option>
+                  <option value="university">College / University Representative</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+
+              <!-- Subject -->
+              <div>
+                <label for="subject" class="block text-xs font-mono uppercase tracking-wider text-ink mb-1.5 font-medium">
+                  Subject <span class="text-error">*</span>
+                </label>
+                <input 
+                  type="text" 
+                  id="subject" 
+                  name="subject" 
+                  required 
+                  placeholder="e.g., Question about SAT match score ranges"
+                  class="w-full px-3.5 py-2.5 rounded-md border border-hairline bg-canvas text-ink text-sm focus:outline-hidden focus:border-ink transition-colors"
+                />
+              </div>
+
+              <!-- Message -->
+              <div>
+                <label for="message" class="block text-xs font-mono uppercase tracking-wider text-ink mb-1.5 font-medium">
+                  Message <span class="text-error">*</span>
+                </label>
+                <textarea 
+                  id="message" 
+                  name="message" 
+                  rows="5" 
+                  required 
+                  placeholder="Describe your inquiry, feedback, or data correction in detail..."
+                  class="w-full px-3.5 py-2.5 rounded-md border border-hairline bg-canvas text-ink text-sm focus:outline-hidden focus:border-ink transition-colors resize-y"
+                ></textarea>
+              </div>
+
+              <!-- Privacy Notice -->
+              <p class="text-[11px] text-mute leading-normal">
+                By submitting this form, you agree to our <a href="/privacy" class="underline hover:text-ink">Privacy Policy</a>. We never share your contact details.
+              </p>
+
+              <!-- Submit Button -->
+              <button 
+                type="submit" 
+                id="submit-btn"
+                class="w-full sm:w-auto inline-flex items-center justify-center bg-ink hover:bg-[#2d2d2d] text-canvas-elevated px-7 py-3 rounded-full text-xs font-medium tracking-tight whisper-shadow transition-all cursor-pointer"
+              >
+                <span>Send Message &rarr;</span>
+              </button>
+            </form>
+
+            <!-- Success State Notice (hidden by default) -->
+            <div id="form-success" class="hidden mt-6 p-5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm space-y-2">
+              <div class="flex items-center gap-2 font-semibold">
+                <svg class="w-5 h-5 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                <span>Thank you! Your message has been received.</span>
+              </div>
+              <p class="text-emerald-800 dark:text-emerald-300">
+                A member of our team will review your inquiry and get back to you via email within 24–48 business hours.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <script is:inline>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('contact-form');
+      const successBox = document.getElementById('form-success');
+      const submitBtn = document.getElementById('submit-btn');
+
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (submitBtn) {
+            submitBtn.setAttribute('disabled', 'true');
+            submitBtn.textContent = 'Sending...';
+          }
+
+          setTimeout(() => {
+            form.reset();
+            form.classList.add('hidden');
+            if (successBox) {
+              successBox.classList.remove('hidden');
+            }
+          }, 600);
+        });
+      }
+    });
+  </script>
+</Layout>

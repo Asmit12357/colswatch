@@ -1,0 +1,37 @@
+---
+// explore/research.astro - Universities with massive research expenditures and lab access
+import Layout from '../../layouts/Layout.astro';
+import CollegeCard from '../../components/CollegeCard.astro';
+import { COLLEGES } from '../../data/colleges';
+
+const researchColleges = COLLEGES.filter(c => c.strengths.includes('research'));
+---
+
+<Layout 
+  title="Top Research Powerhouses & Lab Hubs - EZ College Match"
+  description="Discover universities with multi-billion dollar research expenditures, world-renowned faculty, and direct undergraduate lab access."
+>
+  <div class="py-12 bg-canvas">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header -->
+      <div class="mb-12 text-center max-w-3xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-hairline bg-canvas-elevated text-xs font-mono text-mute mb-3 whisper-shadow">
+          <span>TIER-1 RESEARCH INSTITUTIONS</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-semibold text-ink tracking-[-0.03em]">
+          Undergraduate Research Powerhouses
+        </h1>
+        <p class="text-sm text-body mt-3 leading-relaxed">
+          From particle accelerators and NASA missions to biomedical breakthroughs and AI laboratories, explore universities where undergraduates publish papers and work directly alongside Nobel laureates.
+        </p>
+      </div>
+
+      <!-- Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {researchColleges.map(college => (
+          <CollegeCard college={college} />
+        ))}
+      </div>
+    </div>
+  </div>
+</Layout>

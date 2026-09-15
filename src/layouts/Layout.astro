@@ -1,0 +1,144 @@
+---
+// Layout.astro - Main wrapper implementing the Geist design framework from DESIGN.md
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CompareDrawer from '../components/CompareDrawer.astro';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+  keywords?: string;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  robots?: string;
+  schema?: Record<string, any> | Array<Record<string, any>>;
+}
+
+const { 
+  title = "College Finder - Free College Match Quiz & Search Tool | EZ College Finder", 
+  description = "Free college finder tool and interactive college match quiz. Match with top US and international universities based on your GPA, SAT scores, budget, and intended major.",
+  canonical,
+  keywords = "college finder, college finder quiz, college finder website, college finder based on gpa and sat, college finder for me, college match quiz, questbridge national college match, college match quiz free, college match test, college match, sat college, college finder test, college finder tool, college finder quiz free, college finder websites, college finder app, ai college finder, online college finder, international college finder, college finder ai, college finder search, college finder based on gpa, college finder by gpa, college finder sat, sat college finder, community college finder",
+  ogType = "website",
+  ogImage = "/og-image.png",
+  robots = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+  schema
+} = Astro.props;
+
+const siteUrl = "https://ezcollegefinder.com";
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
+const canonicalUrl = canonical || `${siteUrl}${pathname === '/' ? '' : pathname}`;
+const fullOgImage = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage.startsWith('/') ? '' : '/'}${ogImage}`;
+
+// Base Structured Data
+const baseSchemas: Array<Record<string, any>> = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "EZ College Finder",
+    "alternateName": ["EZ College Match", "EZCollegeFinder"],
+    "url": siteUrl,
+    "description": description,
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": `${siteUrl}/colleges?search={search_term_string}`
+      },
+      "query-input": "required name=search_term_string"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "EZ College Finder",
+    "url": siteUrl,
+    "logo": `${siteUrl}/favicon.svg`,
+    "sameAs": [
+      "https://ezcollegefinder.com"
+    ]
+  }
+];
+
+if (schema) {
+  if (Array.isArray(schema)) {
+    baseSchemas.push(...schema);
+  } else {
+    baseSchemas.push(schema);
+  }
+}
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    
+    <!-- Primary Meta Tags -->
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="robots" content={robots} />
+    <meta name="author" content="EZ College Finder" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- Open Graph / Facebook / WhatsApp -->
+    <meta property="og:site_name" content="EZ College Finder" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={fullOgImage} />
+    <meta property="og:image:secure_url" content={fullOgImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="EZ College Finder - Intelligent College Match & Search Tool" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ezcollegefinder" />
+    <meta name="twitter:creator" content="@ezcollegefinder" />
+    <meta name="twitter:url" content={canonicalUrl} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={fullOgImage} />
+    <meta name="twitter:image:alt" content="EZ College Finder - Intelligent College Match & Search Tool" />
+
+    <!-- Preload fonts / theme color -->
+    <meta name="theme-color" content="#fafafa" id="meta-theme-color" />
+
+    <!-- JSON-LD Structured Data -->
+    {baseSchemas.map((s) => (
+      <script type="application/ld+json" set:html={JSON.stringify(s)} />
+    ))}
+
+    <!-- Inline dark mode init to prevent FOUC -->
+    <script is:inline>
+      (function() {
+        const stored = localStorage.getItem('ez_theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const isDark = stored === 'dark' || (!stored && prefersDark);
+        if (isDark) {
+          document.documentElement.classList.add('dark');
+          document.getElementById('meta-theme-color')?.setAttribute('content', '#0a0a0a');
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-canvas text-ink min-h-screen flex flex-col font-sans selection:bg-ink selection:text-canvas-elevated">
+    <Header />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <CompareDrawer />
+    <Footer />
+  </body>
+</html>

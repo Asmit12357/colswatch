@@ -1,0 +1,27 @@
+# robots.txt for EZ College Finder (https://ezcollegefinder.com)
+
+User-agent: *
+Allow: /
+
+# Prevent search indexing of error and fallback templates
+Disallow: /404
+Disallow: /500
+Disallow: /404.html
+Disallow: /500.html
+
+# Search engine crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+# XML Sitemap
+Sitemap: https://ezcollegefinder.com/sitemap-index.xml
+Sitemap: https://ezcollegefinder.com/sitemap.xml
