@@ -1,5 +1,5 @@
 ---
-// explore/majors.astro - Explore colleges by major department strengths
+// explore/majors.astro - Directory of colleges sorted by major department strengths
 import Layout from '../../layouts/Layout.astro';
 import CollegeCard from '../../components/CollegeCard.astro';
 import { COLLEGES, MAJOR_CATEGORIES } from '../../data/colleges';
@@ -16,26 +16,24 @@ const majorGroups = MAJOR_CATEGORIES.map(category => ({
 >
   <div class="py-12 bg-canvas">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Header -->
+      <!-- Header (Clean, no top eyebrow badge) -->
       <div class="mb-10 text-center max-w-3xl mx-auto">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-hairline bg-canvas-elevated text-xs font-mono text-mute mb-3 whisper-shadow">
-          <span>PROGRAM RANKINGS HUB</span>
-        </div>
         <h1 class="text-3xl sm:text-5xl font-semibold text-ink tracking-[-0.03em]">
-          Best Colleges by Major
+          Best Colleges by Major &amp; Field
         </h1>
         <p class="text-sm text-body mt-3 leading-relaxed">
-          Prestige varies drastically by academic discipline. Explore universities known for top-tier faculty, cutting-edge labs, and high graduate salaries in your field of study.
+          Prestige varies drastically by academic discipline. Explore universities known for top-tier faculty, cutting-edge labs, and high graduate salaries in your field of study. Jump to any field or visit its dedicated standalone page.
         </p>
 
-        <!-- Quick Major Filter Pills -->
+        <!-- Quick Major Filter Pills (links to dedicated pages) -->
         <div class="flex flex-wrap items-center justify-center gap-2 mt-6">
           {majorGroups.map(group => (
             <a 
-              href={`#${group.id}`}
-              class="text-xs px-3.5 py-1.5 rounded-full border border-hairline bg-canvas-elevated hover:border-ink text-ink transition-all whisper-shadow"
+              href={`/explore/majors/${group.id}`}
+              class="text-xs px-3.5 py-1.5 rounded-full border border-hairline bg-canvas-elevated hover:border-ink text-ink transition-all whisper-shadow flex items-center gap-1.5 group"
             >
-              {group.label}
+              <span>{group.label}</span>
+              <span class="text-mute font-mono text-[10px] group-hover:text-link">({group.colleges.length})</span>
             </a>
           ))}
         </div>
@@ -45,13 +43,21 @@ const majorGroups = MAJOR_CATEGORIES.map(category => ({
       <div class="space-y-16">
         {majorGroups.map(group => (
           <section id={group.id} class="scroll-mt-20">
-            <div class="border-b border-hairline pb-4 mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div class="border-b border-hairline pb-4 mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
               <div>
-                <span class="text-xs font-mono uppercase text-link font-semibold">DEPARTMENT SPOTLIGHT</span>
                 <h2 class="text-2xl font-semibold text-ink tracking-tight">{group.label}</h2>
                 <p class="text-xs text-mute mt-0.5">Renowned curriculum, distinguished professors, and industry pipelines</p>
               </div>
-              <span class="text-xs font-mono text-mute">{group.colleges.length} Top Programs</span>
+              <div class="flex items-center gap-3">
+                <span class="text-xs font-mono text-mute">{group.colleges.length} Top Programs</span>
+                <a 
+                  href={`/explore/majors/${group.id}`} 
+                  class="text-xs font-mono text-link hover:underline font-medium inline-flex items-center gap-1"
+                >
+                  <span>View {group.label} Only</span>
+                  <span>&rarr;</span>
+                </a>
+              </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -64,4 +70,13 @@ const majorGroups = MAJOR_CATEGORIES.map(category => ({
       </div>
     </div>
   </div>
+
+  <script>
+    // Handle old query params e.g. /explore/majors?m=cs -> redirect to dedicated page
+    const params = new URLSearchParams(window.location.search);
+    const m = params.get('m') || params.get('category');
+    if (m) {
+      window.location.replace(`/explore/majors/${m}`);
+    }
+  </script>
 </Layout>

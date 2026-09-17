@@ -1,0 +1,777 @@
+[
+  {
+    "id": "mit",
+    "country": "United States",
+    "name": "Massachusetts Institute of Technology"
+  },
+  {
+    "id": "stanford",
+    "country": "United States",
+    "name": "Stanford University"
+  },
+  {
+    "id": "harvard",
+    "country": "United States",
+    "name": "Harvard University"
+  },
+  {
+    "id": "uc-berkeley",
+    "country": "United States",
+    "name": "University of California, Berkeley"
+  },
+  {
+    "id": "ucla",
+    "country": "United States",
+    "name": "University of California, Los Angeles"
+  },
+  {
+    "id": "michigan",
+    "country": "United States",
+    "name": "University of Michigan"
+  },
+  {
+    "id": "georgia-tech",
+    "country": "United States",
+    "name": "Georgia Institute of Technology"
+  },
+  {
+    "id": "carnegie-mellon",
+    "country": "United States",
+    "name": "Carnegie Mellon University"
+  },
+  {
+    "id": "princeton",
+    "country": "United States",
+    "name": "Princeton University"
+  },
+  {
+    "id": "ut-austin",
+    "country": "United States",
+    "name": "University of Texas at Austin"
+  },
+  {
+    "id": "uiuc",
+    "country": "United States",
+    "name": "University of Illinois Urbana-Champaign"
+  },
+  {
+    "id": "nyu",
+    "country": "United States",
+    "name": "New York University"
+  },
+  {
+    "id": "purdue",
+    "country": "United States",
+    "name": "Purdue University"
+  },
+  {
+    "id": "unc-chapel-hill",
+    "country": "United States",
+    "name": "University of North Carolina at Chapel Hill"
+  },
+  {
+    "id": "uva",
+    "country": "United States",
+    "name": "University of Virginia"
+  },
+  {
+    "id": "columbia",
+    "country": "United States",
+    "name": "Columbia University"
+  },
+  {
+    "id": "florida",
+    "country": "United States",
+    "name": "University of Florida"
+  },
+  {
+    "id": "williams",
+    "country": "United States",
+    "name": "Williams College"
+  },
+  {
+    "id": "amherst",
+    "country": "United States",
+    "name": "Amherst College"
+  },
+  {
+    "id": "northeastern",
+    "country": "United States",
+    "name": "Northeastern University"
+  },
+  {
+    "id": "georgetown",
+    "country": "United States",
+    "name": "Georgetown University"
+  },
+  {
+    "id": "johns-hopkins",
+    "country": "United States",
+    "name": "Johns Hopkins University"
+  },
+  {
+    "id": "uw-seattle",
+    "country": "United States",
+    "name": "University of Washington"
+  },
+  {
+    "id": "texas-am",
+    "country": "United States",
+    "name": "Texas A&M University"
+  },
+  {
+    "id": "vanderbilt",
+    "country": "United States",
+    "name": "Vanderbilt University"
+  },
+  {
+    "id": "rice",
+    "country": "United States",
+    "name": "Rice University"
+  },
+  {
+    "id": "northwestern",
+    "country": "United States",
+    "name": "Northwestern University"
+  },
+  {
+    "id": "caltech",
+    "country": "United States",
+    "name": "California Institute of Technology"
+  },
+  {
+    "id": "duke",
+    "country": "United States",
+    "name": "Duke University"
+  },
+  {
+    "id": "ohio-state",
+    "country": "United States",
+    "name": "Ohio State University"
+  },
+  {
+    "id": "swarthmore",
+    "country": "United States",
+    "name": "Swarthmore College"
+  },
+  {
+    "id": "pomona",
+    "country": "United States",
+    "name": "Pomona College"
+  },
+  {
+    "id": "maryland",
+    "country": "United States",
+    "name": "University of Maryland, College Park"
+  },
+  {
+    "id": "nc-state",
+    "country": "United States",
+    "name": "North Carolina State University"
+  },
+  {
+    "id": "usc",
+    "country": "United States",
+    "name": "University of Southern California"
+  },
+  {
+    "id": "wisconsin",
+    "country": "United States",
+    "name": "University of Wisconsin–Madison"
+  },
+  {
+    "id": "boston-university",
+    "country": "United States",
+    "name": "Boston University"
+  },
+  {
+    "id": "emory",
+    "country": "United States",
+    "name": "Emory University"
+  },
+  {
+    "id": "arizona-state",
+    "country": "United States",
+    "name": "Arizona State University"
+  },
+  {
+    "id": "minnesota",
+    "country": "United States",
+    "name": "University of Minnesota Twin Cities"
+  },
+  {
+    "id": "case-western",
+    "country": "United States",
+    "name": "Case Western Reserve University"
+  },
+  {
+    "id": "colorado-boulder",
+    "country": "United States",
+    "name": "University of Colorado Boulder"
+  },
+  {
+    "id": "notre-dame",
+    "country": "United States",
+    "name": "University of Notre Dame"
+  },
+  {
+    "id": "bowdoin",
+    "country": "United States",
+    "name": "Bowdoin College"
+  },
+  {
+    "id": "carleton",
+    "country": "United States",
+    "name": "Carleton College"
+  },
+  {
+    "id": "yale",
+    "country": "United States",
+    "name": "Yale University"
+  },
+  {
+    "id": "upenn",
+    "country": "United States",
+    "name": "University of Pennsylvania"
+  },
+  {
+    "id": "brown",
+    "country": "United States",
+    "name": "Brown University"
+  },
+  {
+    "id": "dartmouth",
+    "country": "United States",
+    "name": "Dartmouth College"
+  },
+  {
+    "id": "cornell",
+    "country": "United States",
+    "name": "Cornell University"
+  },
+  {
+    "id": "uchicago",
+    "country": "United States",
+    "name": "University of Chicago"
+  },
+  {
+    "id": "washu",
+    "country": "United States",
+    "name": "Washington University in St. Louis"
+  },
+  {
+    "id": "tufts",
+    "country": "United States",
+    "name": "Tufts University"
+  },
+  {
+    "id": "boston-college",
+    "country": "United States",
+    "name": "Boston College"
+  },
+  {
+    "id": "wake-forest",
+    "country": "United States",
+    "name": "Wake Forest University"
+  },
+  {
+    "id": "tulane",
+    "country": "United States",
+    "name": "Tulane University"
+  },
+  {
+    "id": "rochester",
+    "country": "United States",
+    "name": "University of Rochester"
+  },
+  {
+    "id": "lehigh",
+    "country": "United States",
+    "name": "Lehigh University"
+  },
+  {
+    "id": "villanova",
+    "country": "United States",
+    "name": "Villanova University"
+  },
+  {
+    "id": "smu",
+    "country": "United States",
+    "name": "Southern Methodist University"
+  },
+  {
+    "id": "univ-miami",
+    "country": "United States",
+    "name": "University of Miami"
+  },
+  {
+    "id": "gwu",
+    "country": "United States",
+    "name": "George Washington University"
+  },
+  {
+    "id": "harvey-mudd",
+    "country": "United States",
+    "name": "Harvey Mudd College"
+  },
+  {
+    "id": "mines",
+    "country": "United States",
+    "name": "Colorado School of Mines"
+  },
+  {
+    "id": "rpi",
+    "country": "United States",
+    "name": "Rensselaer Polytechnic Institute"
+  },
+  {
+    "id": "wpi",
+    "country": "United States",
+    "name": "Worcester Polytechnic Institute"
+  },
+  {
+    "id": "stevens",
+    "country": "United States",
+    "name": "Stevens Institute of Technology"
+  },
+  {
+    "id": "wellesley",
+    "country": "United States",
+    "name": "Wellesley College"
+  },
+  {
+    "id": "middlebury",
+    "country": "United States",
+    "name": "Middlebury College"
+  },
+  {
+    "id": "cmc",
+    "country": "United States",
+    "name": "Claremont McKenna College"
+  },
+  {
+    "id": "davidson",
+    "country": "United States",
+    "name": "Davidson College"
+  },
+  {
+    "id": "haverford",
+    "country": "United States",
+    "name": "Haverford College"
+  },
+  {
+    "id": "penn-state",
+    "country": "United States",
+    "name": "Pennsylvania State University"
+  },
+  {
+    "id": "rutgers",
+    "country": "United States",
+    "name": "Rutgers University–New Brunswick"
+  },
+  {
+    "id": "univ-georgia",
+    "country": "United States",
+    "name": "University of Georgia"
+  },
+  {
+    "id": "fsu",
+    "country": "United States",
+    "name": "Florida State University"
+  },
+  {
+    "id": "virginia-tech",
+    "country": "United States",
+    "name": "Virginia Tech"
+  },
+  {
+    "id": "clemson",
+    "country": "United States",
+    "name": "Clemson University"
+  },
+  {
+    "id": "indiana-univ",
+    "country": "United States",
+    "name": "Indiana University Bloomington"
+  },
+  {
+    "id": "michigan-state",
+    "country": "United States",
+    "name": "Michigan State University"
+  },
+  {
+    "id": "pitt",
+    "country": "United States",
+    "name": "University of Pittsburgh"
+  },
+  {
+    "id": "uconn",
+    "country": "United States",
+    "name": "University of Connecticut"
+  },
+  {
+    "id": "umass-amherst",
+    "country": "United States",
+    "name": "University of Massachusetts Amherst"
+  },
+  {
+    "id": "ucsd",
+    "country": "United States",
+    "name": "University of California, San Diego"
+  },
+  {
+    "id": "uc-davis",
+    "country": "United States",
+    "name": "University of California, Davis"
+  },
+  {
+    "id": "ucsb",
+    "country": "United States",
+    "name": "University of California, Santa Barbara"
+  },
+  {
+    "id": "cal-poly-slo",
+    "country": "United States",
+    "name": "California Polytechnic State University, San Luis Obispo"
+  },
+  {
+    "id": "univ-utah",
+    "country": "United States",
+    "name": "University of Utah"
+  },
+  {
+    "id": "univ-oregon",
+    "country": "United States",
+    "name": "University of Oregon"
+  },
+  {
+    "id": "howard-university",
+    "country": "United States",
+    "name": "Howard University"
+  },
+  {
+    "id": "spelman-college",
+    "country": "United States",
+    "name": "Spelman College"
+  },
+  {
+    "id": "univ-alabama",
+    "country": "United States",
+    "name": "University of Alabama"
+  },
+  {
+    "id": "auburn",
+    "country": "United States",
+    "name": "Auburn University"
+  },
+  {
+    "id": "lsu",
+    "country": "United States",
+    "name": "Louisiana State University"
+  },
+  {
+    "id": "univ-oklahoma",
+    "country": "United States",
+    "name": "University of Oklahoma"
+  },
+  {
+    "id": "univ-tennessee",
+    "country": "United States",
+    "name": "University of Tennessee, Knoxville"
+  },
+  {
+    "id": "univ-kentucky",
+    "country": "United States",
+    "name": "University of Kentucky"
+  },
+  {
+    "id": "univ-south-carolina",
+    "country": "United States",
+    "name": "University of South Carolina"
+  },
+  {
+    "id": "univ-arkansas",
+    "country": "United States",
+    "name": "University of Arkansas"
+  },
+  {
+    "id": "univ-iowa",
+    "country": "United States",
+    "name": "University of Iowa"
+  },
+  {
+    "id": "iowa-state",
+    "country": "United States",
+    "name": "Iowa State University"
+  },
+  {
+    "id": "univ-kansas",
+    "country": "United States",
+    "name": "University of Kansas"
+  },
+  {
+    "id": "mizzou",
+    "country": "United States",
+    "name": "University of Missouri"
+  },
+  {
+    "id": "univ-arizona",
+    "country": "United States",
+    "name": "University of Arizona"
+  },
+  {
+    "id": "oregon-state",
+    "country": "United States",
+    "name": "Oregon State University"
+  },
+  {
+    "id": "wsu",
+    "country": "United States",
+    "name": "Washington State University"
+  },
+  {
+    "id": "stony-brook",
+    "country": "United States",
+    "name": "Stony Brook University (SUNY)"
+  },
+  {
+    "id": "binghamton",
+    "country": "United States",
+    "name": "Binghamton University (SUNY)"
+  },
+  {
+    "id": "hamilton",
+    "country": "United States",
+    "name": "Hamilton College"
+  },
+  {
+    "id": "colgate",
+    "country": "United States",
+    "name": "Colgate University"
+  },
+  {
+    "id": "bates",
+    "country": "United States",
+    "name": "Bates College"
+  },
+  {
+    "id": "colby",
+    "country": "United States",
+    "name": "Colby College"
+  },
+  {
+    "id": "wesleyan",
+    "country": "United States",
+    "name": "Wesleyan University"
+  },
+  {
+    "id": "kenyon",
+    "country": "United States",
+    "name": "Kenyon College"
+  },
+  {
+    "id": "barnard",
+    "country": "United States",
+    "name": "Barnard College"
+  },
+  {
+    "id": "richmond",
+    "country": "United States",
+    "name": "University of Richmond"
+  },
+  {
+    "id": "morehouse-college",
+    "country": "United States",
+    "name": "Morehouse College"
+  },
+  {
+    "id": "hampton-university",
+    "country": "United States",
+    "name": "Hampton University"
+  },
+  {
+    "id": "famu",
+    "country": "United States",
+    "name": "Florida A&M University"
+  },
+  {
+    "id": "william-and-mary",
+    "country": "United States",
+    "name": "College of William & Mary"
+  },
+  {
+    "id": "miami-ohio",
+    "country": "United States",
+    "name": "Miami University"
+  },
+  {
+    "id": "drexel",
+    "country": "United States",
+    "name": "Drexel University"
+  },
+  {
+    "id": "cincinnati",
+    "country": "United States",
+    "name": "University of Cincinnati"
+  },
+  {
+    "id": "sjsu",
+    "country": "United States",
+    "name": "San Jose State University"
+  },
+  {
+    "id": "cal-poly-pomona",
+    "country": "United States",
+    "name": "California State Polytechnic University, Pomona"
+  },
+  {
+    "id": "ucsc",
+    "country": "United States",
+    "name": "University of California, Santa Cruz"
+  },
+  {
+    "id": "ucr",
+    "country": "United States",
+    "name": "University of California, Riverside"
+  },
+  {
+    "id": "ut-dallas",
+    "country": "United States",
+    "name": "University of Texas at Dallas"
+  },
+  {
+    "id": "univ-houston",
+    "country": "United States",
+    "name": "University of Houston"
+  },
+  {
+    "id": "texas-tech",
+    "country": "United States",
+    "name": "Texas Tech University"
+  },
+  {
+    "id": "ucf",
+    "country": "United States",
+    "name": "University of Central Florida"
+  },
+  {
+    "id": "usf",
+    "country": "United States",
+    "name": "University of South Florida"
+  },
+  {
+    "id": "fiu",
+    "country": "United States",
+    "name": "Florida International University"
+  },
+  {
+    "id": "baruch",
+    "country": "United States",
+    "name": "Baruch College (CUNY)"
+  },
+  {
+    "id": "suny-buffalo",
+    "country": "United States",
+    "name": "University at Buffalo (SUNY)"
+  },
+  {
+    "id": "temple",
+    "country": "United States",
+    "name": "Temple University"
+  },
+  {
+    "id": "gonzaga",
+    "country": "United States",
+    "name": "Gonzaga University"
+  },
+  {
+    "id": "univ-denver",
+    "country": "United States",
+    "name": "University of Denver"
+  },
+  {
+    "id": "nebraska-lincoln",
+    "country": "United States",
+    "name": "University of Nebraska–Lincoln"
+  },
+  {
+    "id": "uoft",
+    "country": "Canada",
+    "name": "University of Toronto"
+  },
+  {
+    "id": "mcgill",
+    "country": "Canada",
+    "name": "McGill University"
+  },
+  {
+    "id": "ubc",
+    "country": "Canada",
+    "name": "University of British Columbia"
+  },
+  {
+    "id": "waterloo",
+    "country": "Canada",
+    "name": "University of Waterloo"
+  },
+  {
+    "id": "mcmaster",
+    "country": "Canada",
+    "name": "McMaster University"
+  },
+  {
+    "id": "oxford",
+    "country": "United Kingdom",
+    "name": "University of Oxford"
+  },
+  {
+    "id": "cambridge",
+    "country": "United Kingdom",
+    "name": "University of Cambridge"
+  },
+  {
+    "id": "imperial",
+    "country": "United Kingdom",
+    "name": "Imperial College London"
+  },
+  {
+    "id": "ucl",
+    "country": "United Kingdom",
+    "name": "University College London"
+  },
+  {
+    "id": "lse",
+    "country": "United Kingdom",
+    "name": "London School of Economics and Political Science"
+  },
+  {
+    "id": "edinburgh",
+    "country": "United Kingdom",
+    "name": "University of Edinburgh"
+  },
+  {
+    "id": "trinity-dublin",
+    "country": "Ireland",
+    "name": "Trinity College Dublin"
+  },
+  {
+    "id": "bocconi",
+    "country": "Italy",
+    "name": "Bocconi University"
+  },
+  {
+    "id": "nus",
+    "country": "Singapore",
+    "name": "National University of Singapore"
+  },
+  {
+    "id": "unimelb",
+    "country": "Australia",
+    "name": "University of Melbourne"
+  },
+  {
+    "id": "usyd",
+    "country": "Australia",
+    "name": "University of Sydney"
+  }
+]

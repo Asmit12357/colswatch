@@ -1,0 +1,628 @@
+---
+// CompareModal.astro - Fast, interactive side-by-side college comparison with instant search
+---
+
+<div 
+  id="compare-modal-overlay" 
+  class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex items-center justify-center p-2 sm:p-4 md:p-6 transition-opacity duration-200"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="compare-modal-title"
+>
+  <div class="bg-canvas-elevated border border-hairline rounded-2xl max-w-6xl w-full max-h-[94vh] flex flex-col floating-shadow overflow-hidden">
+    <!-- Modal Header -->
+    <div class="px-4 py-3 sm:px-6 sm:py-4 border-b border-hairline flex items-center justify-between bg-canvas/90 backdrop-blur-sm shrink-0">
+      <div class="min-w-0 pr-2">
+        <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+          <span class="text-[10px] font-mono font-semibold uppercase tracking-wider text-link bg-link/10 px-2 py-0.5 rounded">
+            COLLEGE COMPARISON MATRIX
+          </span>
+          <span id="compare-count-badge" class="text-xs font-mono text-mute">
+            (0 of 4 colleges selected)
+          </span>
+        </div>
+        <h2 id="compare-modal-title" class="text-lg sm:text-2xl font-semibold text-ink tracking-tight mt-0.5 sm:mt-1 truncate">
+          College Comparison Analysis
+        </h2>
+      </div>
+
+      <button 
+        id="close-compare-modal-btn" 
+        class="p-2 rounded-lg text-mute hover:text-ink hover:bg-hairline-soft transition-colors cursor-pointer shrink-0"
+        aria-label="Close comparison modal"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Search Box Bar -->
+    <div class="px-4 py-3 sm:px-6 sm:py-4 bg-canvas border-b border-hairline shrink-0">
+      <div class="relative">
+        <div class="relative flex items-center">
+          <svg class="w-4 h-4 text-mute absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <input 
+            type="text" 
+            id="compare-search-input" 
+            placeholder="Search university to compare (e.g. Stanford, MIT, Harvard, UCLA)..."
+            class="w-full pl-10 pr-10 py-2 sm:py-2.5 text-xs sm:text-sm bg-canvas-elevated border border-hairline rounded-xl text-ink placeholder:text-mute focus:outline-none focus:border-ink transition-all font-sans"
+            autocomplete="off"
+          />
+          <button 
+            id="compare-search-clear" 
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-mute hover:text-ink text-xs p-1 rounded-full hover:bg-hairline-soft cursor-pointer"
+            title="Clear search"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- Live Search Dropdown -->
+        <div 
+          id="compare-search-dropdown" 
+          class="hidden absolute left-0 right-0 top-full mt-2 bg-canvas-elevated border border-hairline rounded-xl shadow-2xl max-h-72 overflow-y-auto z-40 divide-y divide-hairline"
+        >
+          <!-- Injected via JavaScript -->
+        </div>
+      </div>
+
+      <!-- Active Selected College Chips -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mt-2 sm:mt-3 pt-1 sm:pt-2">
+        <div id="compare-chips-container" class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <!-- Injected via JavaScript -->
+        </div>
+
+        <button 
+          id="compare-clear-all-btn" 
+          class="hidden text-xs font-mono text-mute hover:text-error transition-colors cursor-pointer py-1 px-2 rounded hover:bg-hairline-soft"
+        >
+          Clear All
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Content Area: Scrollable Comparison Matrix or Empty State -->
+    <div id="compare-content-container" class="flex-1 overflow-auto p-3 sm:p-6">
+      <!-- Injected via JavaScript -->
+    </div>
+  </div>
+</div>
+
+<script>
+  import { COLLEGES, type College } from '../data/colleges';
+  import { getCollegeImageUrl } from '../data/collegeImages';
+
+  const STORAGE_KEY = 'ez_compare_colleges';
+  const MAX_COMPARE = 4;
+
+  // Popular preset matchups to help students get started
+  const POPULAR_PRESETS: Array<{ label: string; ids: [string, string] }> = [
+    { label: 'MIT vs. Stanford', ids: ['mit', 'stanford'] },
+    { label: 'Harvard vs. Yale', ids: ['harvard', 'yale'] },
+    { label: 'UC Berkeley vs. UCLA', ids: ['uc-berkeley', 'ucla'] },
+    { label: 'Georgia Tech vs. Purdue', ids: ['georgia-tech', 'purdue'] },
+    { label: 'NYU vs. Boston University', ids: ['nyu', 'bu'] },
+    { label: 'Oxford vs. Cambridge', ids: ['oxford', 'cambridge'] }
+  ];
+
+  function getCompareIds(): string[] {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    } catch {
+      return [];
+    }
+  }
+
+  function setCompareIds(ids: string[]) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
+    render();
+  }
+
+  function addCollegeToCompare(id: string) {
+    const ids = getCompareIds();
+    if (ids.includes(id)) return;
+    if (ids.length >= MAX_COMPARE) {
+      alert(`You can compare up to ${MAX_COMPARE} colleges at a time. Please remove one college before adding another.`);
+      return;
+    }
+    setCompareIds([...ids, id]);
+
+    // Clear search input and hide dropdown
+    const input = document.getElementById('compare-search-input') as HTMLInputElement | null;
+    if (input) {
+      input.value = '';
+    }
+    hideSearchDropdown();
+  }
+
+  function removeCollegeFromCompare(id: string) {
+    const ids = getCompareIds().filter(i => i !== id);
+    setCompareIds(ids);
+  }
+
+  function hideSearchDropdown() {
+    const dropdown = document.getElementById('compare-search-dropdown');
+    const clearBtn = document.getElementById('compare-search-clear');
+    if (dropdown) dropdown.classList.add('hidden');
+    if (clearBtn) clearBtn.classList.add('hidden');
+  }
+
+  function openCompareModal() {
+    const modal = document.getElementById('compare-modal-overlay');
+    if (!modal) return;
+    modal.classList.remove('hidden');
+    document.body.classList.add('overflow-hidden');
+    render();
+
+    // Auto-focus search box
+    setTimeout(() => {
+      const input = document.getElementById('compare-search-input') as HTMLInputElement | null;
+      input?.focus();
+    }, 100);
+  }
+
+  function closeCompareModal() {
+    const modal = document.getElementById('compare-modal-overlay');
+    if (!modal) return;
+    modal.classList.add('hidden');
+    document.body.classList.remove('overflow-hidden');
+    hideSearchDropdown();
+  }
+
+  function render() {
+    const ids = getCompareIds();
+    const colleges = ids.map(id => COLLEGES.find(c => c.id === id)).filter(Boolean) as College[];
+
+    // 1. Update count badge
+    const badge = document.getElementById('compare-count-badge');
+    if (badge) {
+      badge.textContent = `(${colleges.length} of ${MAX_COMPARE} colleges selected)`;
+    }
+
+    // 2. Render chips
+    const chipsContainer = document.getElementById('compare-chips-container');
+    const clearAllBtn = document.getElementById('compare-clear-all-btn');
+    if (chipsContainer) {
+      chipsContainer.innerHTML = '';
+      colleges.forEach(col => {
+        const chip = document.createElement('div');
+        chip.className = 'inline-flex items-center gap-1.5 text-xs bg-canvas border border-hairline px-2.5 py-1 rounded-lg text-ink font-medium whisper-shadow';
+        chip.innerHTML = `
+          <img src="${getCollegeImageUrl(col.id)}" alt="${col.shortName}" class="w-4 h-4 rounded-full object-cover shrink-0" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=960&q=80'" />
+          <span>${col.shortName}</span>
+          <button class="remove-chip-btn text-mute hover:text-error cursor-pointer ml-1 text-sm leading-none" data-id="${col.id}" title="Remove ${col.shortName}">&times;</button>
+        `;
+        chipsContainer.appendChild(chip);
+      });
+
+      chipsContainer.querySelectorAll('.remove-chip-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const target = e.currentTarget as HTMLElement;
+          const id = target.dataset.id;
+          if (id) removeCollegeFromCompare(id);
+        });
+      });
+    }
+
+    if (clearAllBtn) {
+      if (colleges.length > 0) {
+        clearAllBtn.classList.remove('hidden');
+      } else {
+        clearAllBtn.classList.add('hidden');
+      }
+    }
+
+    // 3. Render content area (Table or Empty state)
+    const content = document.getElementById('compare-content-container');
+    if (!content) return;
+
+    if (colleges.length === 0) {
+      content.innerHTML = `
+        <div class="text-center py-12 max-w-xl mx-auto space-y-6">
+          <div class="w-16 h-16 rounded-2xl bg-link/10 text-link flex items-center justify-center mx-auto">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-xl font-semibold text-ink tracking-tight">Search colleges above to compare</h3>
+            <p class="text-sm text-mute mt-2 leading-relaxed">
+              Type the name of any university in the search box above to compare acceptance rates, middle 50% SAT scores, net price, and financial aid.
+            </p>
+          </div>
+
+          <!-- Popular Comparisons Presets -->
+          <div class="pt-4 border-t border-hairline text-left">
+            <div class="text-xs font-mono uppercase tracking-wider text-mute mb-3 text-center">
+              OR START WITH A POPULAR MATCHUP:
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${POPULAR_PRESETS.map((preset, index) => `
+                <button 
+                  class="preset-btn p-3 rounded-xl bg-canvas border border-hairline hover:border-ink hover:bg-canvas-elevated transition-all flex items-center justify-between text-xs font-medium text-ink cursor-pointer group"
+                  data-index="${index}"
+                >
+                  <span>${preset.label}</span>
+                  <span class="text-link group-hover:translate-x-0.5 transition-transform font-mono text-[11px]">&rarr;</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+
+      content.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const index = parseInt((e.currentTarget as HTMLElement).dataset.index || '0', 10);
+          const preset = POPULAR_PRESETS[index];
+          if (preset) {
+            setCompareIds([...preset.ids]);
+          }
+        });
+      });
+      return;
+    }
+
+    // Render Side-by-Side Comparison Matrix Table
+    let tableHtml = `
+      <div class="space-y-2">
+        <div class="sm:hidden text-[11px] font-mono text-mute flex items-center justify-between px-1">
+          <span>&larr; Swipe sideways to view colleges &rarr;</span>
+          <span class="text-ink font-semibold">${colleges.length} selected</span>
+        </div>
+
+        <div class="overflow-x-auto pb-4 rounded-xl border border-hairline bg-canvas">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-hairline">
+                <th class="p-2.5 sm:p-3.5 text-xs font-mono uppercase text-mute w-32 sm:w-44 min-w-[120px] sm:min-w-[160px] bg-canvas-elevated sticky left-0 z-20 border-r border-hairline shadow-[2px_0_6px_rgba(0,0,0,0.06)]">
+                  Metric
+                </th>
+                ${colleges.map(c => `
+                  <th class="p-2.5 sm:p-3.5 font-semibold text-ink min-w-[200px] sm:min-w-[250px] max-w-[280px] align-top bg-canvas-elevated">
+                    <div class="h-28 sm:h-32 w-full rounded-xl overflow-hidden mb-3 bg-hairline-soft relative group">
+                      <img 
+                        src="${getCollegeImageUrl(c.id)}" 
+                        alt="${c.name} campus" 
+                        class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" 
+                        loading="lazy" 
+                        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=960&q=80'" 
+                      />
+                      <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                      <button 
+                        class="remove-col-btn absolute top-2 right-2 p-1.5 rounded-full bg-black/60 hover:bg-black text-white/90 hover:text-white transition-colors cursor-pointer"
+                        data-id="${c.id}"
+                        title="Remove from comparison"
+                      >
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                      </button>
+                      <div class="absolute bottom-2 left-2 right-2 text-white">
+                        <span class="text-[9px] sm:text-[10px] font-mono px-2 py-0.5 rounded-full bg-black/50 backdrop-blur-sm border border-white/20 uppercase truncate block">
+                          ${c.type} &middot; ${c.setting}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div class="space-y-1">
+                      <div class="text-sm sm:text-base font-bold text-ink tracking-tight leading-snug line-clamp-2">${c.name}</div>
+                      <div class="text-xs text-mute font-mono truncate">${c.city}, ${c.country && c.country !== 'United States' ? c.country : c.state}</div>
+                      <div class="pt-1">
+                        <a 
+                          href="${c.website}" 
+                          target="_blank" 
+                          rel="noopener noreferrer" 
+                          class="inline-flex items-center gap-1 text-xs font-semibold text-link hover:underline font-mono"
+                        >
+                          <span>Official Website</span>
+                          <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                          </svg>
+                        </a>
+                      </div>
+                    </div>
+                  </th>
+                `).join('')}
+
+                ${colleges.length < MAX_COMPARE ? `
+                  <th class="p-3 min-w-[170px] sm:min-w-[200px] align-top bg-canvas/30 border border-dashed border-hairline rounded-xl">
+                    <div class="h-full min-h-[160px] sm:min-h-[180px] flex flex-col items-center justify-center text-center p-3 sm:p-4">
+                      <div class="w-9 h-9 rounded-full bg-hairline-soft flex items-center justify-center text-mute mb-2">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                        </svg>
+                      </div>
+                      <div class="text-xs font-semibold text-ink">Add College</div>
+                      <p class="text-[11px] text-mute mt-1">Compare up to ${MAX_COMPARE} schools</p>
+                      <button 
+                        id="focus-search-btn" 
+                        class="mt-2.5 text-xs bg-ink text-canvas-elevated hover:bg-[#2d2d2d] px-3 py-1.5 rounded-full font-medium transition-colors cursor-pointer"
+                      >
+                        + Search to Add
+                      </button>
+                    </div>
+                  </th>
+                ` : ''}
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-hairline">
+              <tr>
+                <td class="p-2.5 sm:p-3.5 text-xs font-mono text-mute bg-canvas-elevated sticky left-0 z-10 font-semibold border-r border-hairline shadow-[2px_0_6px_rgba(0,0,0,0.06)]">Admit Rate</td>
+                ${colleges.map(c => `
+                  <td class="p-2.5 sm:p-3.5 font-mono text-xs sm:text-sm font-bold text-ink">
+                    <span class="inline-block px-2 py-0.5 rounded bg-hairline-soft border border-hairline">
+                      ${c.academics.acceptanceRate}%
+                    </span>
+                  </td>
+                `).join('')}
+                ${colleges.length < MAX_COMPARE ? '<td class="p-2.5 sm:p-3.5 bg-canvas/10"></td>' : ''}
+              </tr>
+
+              <tr>
+                <td class="p-2.5 sm:p-3.5 text-xs font-mono text-mute bg-canvas-elevated sticky left-0 z-10 font-semibold border-r border-hairline shadow-[2px_0_6px_rgba(0,0,0,0.06)]">SAT Middle 50%</td>
+                ${colleges.map(c => `
+                  <td class="p-2.5 sm:p-3.5 font-mono text-xs font-semibold text-ink">
+                    ${c.academics.sat25} – ${c.academics.sat75}
+                  </td>
+                `).join('')}
+                ${colleges.length < MAX_COMPARE ? '<td class="p-2.5 sm:p-3.5 bg-canvas/10"></td>' : ''}
+              </tr>
+
+              <tr>
+                <td class="p-2.5 sm:p-3.5 text-xs font-mono text-mute bg-canvas-elevated sticky left-0 z-10 font-semibold border-r border-hairline shadow-[2px_0_6px_rgba(0,0,0,0.06)]">Average GPA</td>
+                ${colleges.map(c => `
+                  <td class="p-2.5 sm:p-3.5 font-mono text-xs font-semibold text-ink">
+                    ${c.academics.avgGpa.toFixed(2)}
+                  </td>
+                `).join('')}
+                ${colleges.length < MAX_COMPARE ? '<td class="p-2.5 sm:p-3.5 bg-canvas/10"></td>' : ''}
+              </tr>
+
+              <tr>
+                <td class="p-2.5 sm:p-3.5 text-xs font-mono text-mute bg-canvas-elevated sticky left-0 z-10 font-semibold border-r border-hairline shadow-[2px_0_6px_rgba(0,0,0,0.06)]">Avg Net Price</td>
+                ${colleges.map(c => `
+                  <td class="p-2.5 sm:p-3.5 font-mono text-xs sm:text-sm font-bold text-link">
+                    $${c.tuition.avgNetPrice.toLocaleString()} / yr
+                  </td>
+                `).join('')}
+                ${colleges.length < MAX_COMPARE ? '<td class="p-2.5 sm:p-3.5 bg-canvas/10"></td>' : ''}
+              </tr>
+
+              <tr>
+                <td class="p-2.5 sm:p-3.5 text-xs font-mono text-mute bg-canvas-elevated sticky left-0 z-10 font-semibold border-r border-hairline shadow-[2px_0_6px_rgba(0,0,0,0.06)]">Undergrad Count</td>
+                ${colleges.map(c => `
+                  <td class="p-2.5 sm:p-3.5 text-xs text-ink">
+                    ${c.undergradEnrollment.toLocaleString()} <span class="capitalize text-mute font-mono text-[11px]">(${c.sizeTier})</span>
+                  </td>
+                `).join('')}
+                ${colleges.length < MAX_COMPARE ? '<td class="p-2.5 sm:p-3.5 bg-canvas/10"></td>' : ''}
+              </tr>
+
+              <tr>
+                <td class="p-2.5 sm:p-3.5 text-xs font-mono text-mute bg-canvas-elevated sticky left-0 z-10 font-semibold border-r border-hairline shadow-[2px_0_6px_rgba(0,0,0,0.06)]">Tuition (In-State)</td>
+                ${colleges.map(c => `
+                  <td class="p-2.5 sm:p-3.5 font-mono text-xs text-body">
+                    $${c.tuition.inState.toLocaleString()} / yr
+                  </td>
+                `).join('')}
+                ${colleges.length < MAX_COMPARE ? '<td class="p-2.5 sm:p-3.5 bg-canvas/10"></td>' : ''}
+              </tr>
+
+              <tr>
+                <td class="p-2.5 sm:p-3.5 text-xs font-mono text-mute bg-canvas-elevated sticky left-0 z-10 font-semibold border-r border-hairline shadow-[2px_0_6px_rgba(0,0,0,0.06)]">Tuition (Out-of-State)</td>
+                ${colleges.map(c => `
+                  <td class="p-2.5 sm:p-3.5 font-mono text-xs text-body">
+                    $${c.tuition.outOfState.toLocaleString()} / yr
+                  </td>
+                `).join('')}
+                ${colleges.length < MAX_COMPARE ? '<td class="p-2.5 sm:p-3.5 bg-canvas/10"></td>' : ''}
+              </tr>
+
+              <tr>
+                <td class="p-2.5 sm:p-3.5 text-xs font-mono text-mute bg-canvas-elevated sticky left-0 z-10 font-semibold border-r border-hairline shadow-[2px_0_6px_rgba(0,0,0,0.06)]">Financial Aid</td>
+                ${colleges.map(c => `
+                  <td class="p-2.5 sm:p-3.5 text-xs space-y-1">
+                    ${c.financialAid.meetsFullNeed ? '<span class="inline-block px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 font-mono text-[10px] font-semibold mr-1">100% Need Met</span>' : ''}
+                    ${c.financialAid.needBlind ? '<span class="inline-block px-2 py-0.5 rounded bg-blue-500/10 text-blue-600 font-mono text-[10px] font-semibold">Need-Blind</span>' : ''}
+                    ${!c.financialAid.meetsFullNeed && !c.financialAid.needBlind ? '<span class="text-mute text-xs">Standard Aid</span>' : ''}
+                  </td>
+                `).join('')}
+                ${colleges.length < MAX_COMPARE ? '<td class="p-2.5 sm:p-3.5 bg-canvas/10"></td>' : ''}
+              </tr>
+
+              <tr>
+                <td class="p-2.5 sm:p-3.5 text-xs font-mono text-mute bg-canvas-elevated sticky left-0 z-10 font-semibold border-r border-hairline shadow-[2px_0_6px_rgba(0,0,0,0.06)]">Setting</td>
+                ${colleges.map(c => `
+                  <td class="p-2.5 sm:p-3.5 text-xs capitalize text-ink">
+                    ${c.type} &middot; ${c.setting}
+                  </td>
+                `).join('')}
+                ${colleges.length < MAX_COMPARE ? '<td class="p-2.5 sm:p-3.5 bg-canvas/10"></td>' : ''}
+              </tr>
+
+              <tr>
+                <td class="p-2.5 sm:p-3.5 text-xs font-mono text-mute bg-canvas-elevated sticky left-0 z-10 font-semibold border-r border-hairline shadow-[2px_0_6px_rgba(0,0,0,0.06)]">Key Highlights</td>
+                ${colleges.map(c => `
+                  <td class="p-2.5 sm:p-3.5 text-xs text-body">
+                    <ul class="space-y-1.5 list-disc list-inside">
+                      ${c.highlights.slice(0, 3).map(h => `<li class="leading-relaxed">${h}</li>`).join('')}
+                    </ul>
+                  </td>
+                `).join('')}
+                ${colleges.length < MAX_COMPARE ? '<td class="p-2.5 sm:p-3.5 bg-canvas/10"></td>' : ''}
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+
+    content.innerHTML = tableHtml;
+
+    // Attach listeners to remove column buttons and focus search button
+    content.querySelectorAll('.remove-col-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const id = (e.currentTarget as HTMLElement).dataset.id;
+        if (id) removeCollegeFromCompare(id);
+      });
+    });
+
+    content.querySelector('#focus-search-btn')?.addEventListener('click', () => {
+      const input = document.getElementById('compare-search-input') as HTMLInputElement | null;
+      input?.focus();
+    });
+  }
+
+  // Handle live search
+  function setupSearch() {
+    const searchInput = document.getElementById('compare-search-input') as HTMLInputElement | null;
+    const dropdown = document.getElementById('compare-search-dropdown');
+    const clearBtn = document.getElementById('compare-search-clear');
+
+    if (!searchInput || !dropdown) return;
+
+    searchInput.addEventListener('input', () => {
+      const query = searchInput.value.toLowerCase().trim();
+      if (!query) {
+        hideSearchDropdown();
+        return;
+      }
+
+      clearBtn?.classList.remove('hidden');
+
+      const currentIds = getCompareIds();
+      const matches = COLLEGES.filter(col => {
+        const name = col.name.toLowerCase();
+        const short = col.shortName.toLowerCase();
+        const city = col.city.toLowerCase();
+        const state = col.state.toLowerCase();
+        const country = (col.country || '').toLowerCase();
+        return name.includes(query) || short.includes(query) || city.includes(query) || state.includes(query) || country.includes(query);
+      }).slice(0, 10);
+
+      if (matches.length === 0) {
+        dropdown.innerHTML = `
+          <div class="p-4 text-center text-xs text-mute">
+            No universities found matching "${query}". Try searching by state or country.
+          </div>
+        `;
+        dropdown.classList.remove('hidden');
+        return;
+      }
+
+      dropdown.innerHTML = matches.map(col => {
+        const isAdded = currentIds.includes(col.id);
+        const isMaxed = currentIds.length >= MAX_COMPARE && !isAdded;
+
+        return `
+          <div 
+            class="p-3 hover:bg-hairline-soft/60 transition-colors flex items-center justify-between gap-3 cursor-pointer select-none search-result-item"
+            data-id="${col.id}"
+          >
+            <div class="flex items-center gap-3 min-w-0">
+              <img 
+                src="${getCollegeImageUrl(col.id)}" 
+                alt="${col.shortName}" 
+                class="w-9 h-9 rounded-lg object-cover shrink-0 bg-hairline-soft"
+                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=960&q=80'"
+              />
+              <div class="truncate">
+                <div class="text-sm font-semibold text-ink truncate">${col.name}</div>
+                <div class="text-xs text-mute font-mono truncate">
+                  ${col.city}, ${col.country && col.country !== 'United States' ? col.country : col.state} &middot; SAT ${col.academics.sat25}–${col.academics.sat75} &middot; Admit ${col.academics.acceptanceRate}%
+                </div>
+              </div>
+            </div>
+
+            <div class="shrink-0">
+              ${isAdded ? `
+                <span class="text-xs font-mono font-semibold text-emerald-600 bg-emerald-500/10 px-2.5 py-1 rounded-full">
+                  Added &check;
+                </span>
+              ` : isMaxed ? `
+                <span class="text-xs font-mono text-mute bg-hairline-soft px-2 py-1 rounded">
+                  Max 4
+                </span>
+              ` : `
+                <button 
+                  class="add-match-btn text-xs font-medium text-white bg-ink hover:bg-[#2d2d2d] px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full transition-all cursor-pointer whisper-shadow whitespace-nowrap"
+                  data-id="${col.id}"
+                >
+                  + Compare
+                </button>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      dropdown.classList.remove('hidden');
+
+      dropdown.querySelectorAll('.search-result-item').forEach(item => {
+        item.addEventListener('click', (e) => {
+          const id = (e.currentTarget as HTMLElement).dataset.id;
+          if (id) addCollegeToCompare(id);
+        });
+      });
+    });
+
+    clearBtn?.addEventListener('click', () => {
+      searchInput.value = '';
+      hideSearchDropdown();
+      searchInput.focus();
+    });
+
+    // Close dropdown on outside click
+    document.addEventListener('click', (e) => {
+      if (!dropdown.contains(e.target as Node) && e.target !== searchInput) {
+        dropdown.classList.add('hidden');
+      }
+    });
+  }
+
+  // Setup Event Listeners
+  function init() {
+    setupSearch();
+
+    document.getElementById('close-compare-modal-btn')?.addEventListener('click', closeCompareModal);
+    
+    document.getElementById('compare-clear-all-btn')?.addEventListener('click', () => {
+      setCompareIds([]);
+    });
+
+    // Close on backdrop click
+    document.getElementById('compare-modal-overlay')?.addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) {
+        closeCompareModal();
+      }
+    });
+
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeCompareModal();
+      }
+    });
+
+    // Listen to open events from header, hero, or custom events
+    window.addEventListener('ez_open_compare', openCompareModal);
+
+    document.querySelectorAll('[data-open-compare]').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        openCompareModal();
+      });
+    });
+
+    // Auto-open if URL hash is #compare
+    if (window.location.hash === '#compare') {
+      openCompareModal();
+    }
+  }
+
+  init();
+</script>

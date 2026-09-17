@@ -7,10 +7,6 @@ import { MAJOR_CATEGORIES, REGIONS, SETTINGS, SIZE_TIERS, PRIORITIES } from '../
   <div class="max-w-4xl mx-auto px-4 sm:px-6">
     <!-- Section Header -->
     <div class="text-center mb-8">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-hairline bg-canvas-elevated text-xs font-mono text-mute mb-3 whisper-shadow">
-        <span class="w-2 h-2 rounded-full bg-link animate-pulse"></span>
-        <span>INTERACTIVE FIT ENGINE</span>
-      </div>
       <h2 class="text-3xl sm:text-4xl font-semibold text-ink tracking-[-0.03em]">
         Discover Colleges That Fit Your Profile
       </h2>
@@ -22,12 +18,12 @@ import { MAJOR_CATEGORIES, REGIONS, SETTINGS, SIZE_TIERS, PRIORITIES } from '../
 
 
     <!-- Main Questionnaire Box -->
-    <div class="bg-canvas-elevated border border-hairline rounded-[20px] p-6 sm:p-8 whisper-shadow floating-shadow">
+    <div class="bg-canvas-elevated border border-hairline rounded-[20px] p-4 sm:p-8 whisper-shadow floating-shadow">
       <!-- Progress Bar & Step Counter -->
-      <div class="mb-8">
+      <div class="mb-6 sm:mb-8">
         <div class="flex items-center justify-between text-xs font-mono text-mute mb-2">
           <span>STEP <span id="current-step-num">1</span> OF 7</span>
-          <span id="step-title-preview" class="font-medium text-ink">Academic Profile</span>
+          <span id="step-title-preview" class="font-medium text-ink truncate mx-2">Academic Profile</span>
           <span id="step-pct">0%</span>
         </div>
         <div class="w-full bg-hairline-soft h-1.5 rounded-full overflow-hidden">
@@ -39,18 +35,18 @@ import { MAJOR_CATEGORIES, REGIONS, SETTINGS, SIZE_TIERS, PRIORITIES } from '../
       <form id="match-form" autocomplete="off">
         <!-- Question 1: Academic Profile (SAT & GPA) -->
         <div class="quiz-step" data-step="1">
-          <div class="mb-6">
+          <div class="mb-5 sm:mb-6">
             <span class="text-xs font-mono uppercase text-link font-semibold">Step 1 of 7</span>
-            <h3 class="text-2xl font-semibold text-ink tracking-tight mt-1">What is your academic profile?</h3>
+            <h3 class="text-xl sm:text-2xl font-semibold text-ink tracking-tight mt-1">What is your academic profile?</h3>
             <p class="text-xs text-mute mt-1">Colleges will be matched based on their 25th–75th percentile admit ranges.</p>
           </div>
 
-          <div class="space-y-6">
+          <div class="space-y-4 sm:space-y-6">
             <!-- GPA Slider -->
-            <div class="p-4 rounded-md bg-canvas border border-hairline">
+            <div class="p-3.5 sm:p-4 rounded-xl bg-canvas border border-hairline">
               <div class="flex items-center justify-between mb-2">
-                <label for="gpa-input" class="text-sm font-semibold text-ink">Unweighted GPA (4.0 scale)</label>
-                <span id="gpa-display" class="font-mono text-base font-bold text-ink px-2.5 py-0.5 rounded-sm bg-canvas-elevated border border-hairline">3.85</span>
+                <label for="gpa-input" class="text-xs sm:text-sm font-semibold text-ink">Unweighted GPA (4.0 scale)</label>
+                <span id="gpa-display" class="font-mono text-sm sm:text-base font-bold text-ink px-2.5 py-0.5 rounded-sm bg-canvas-elevated border border-hairline">2.00</span>
               </div>
               <input 
                 type="range" 
@@ -58,25 +54,25 @@ import { MAJOR_CATEGORIES, REGIONS, SETTINGS, SIZE_TIERS, PRIORITIES } from '../
                 min="2.00" 
                 max="4.00" 
                 step="0.05" 
-                value="3.85" 
+                value="2.00" 
                 class="w-full h-2 bg-hairline rounded-lg appearance-none cursor-pointer"
               />
               <div class="relative w-full h-5 mt-1.5">
-                <span class="absolute text-[11px] font-mono text-mute" style="left: 0%; transform: translateX(0%);">2.00</span>
-                <span class="absolute text-[11px] font-mono text-mute" style="left: 50%; transform: translateX(-50%);">3.00</span>
-                <span class="absolute text-[11px] font-mono text-mute" style="left: 75%; transform: translateX(-50%);">3.50</span>
-                <span class="absolute text-[11px] font-mono text-mute" style="left: 100%; transform: translateX(-100%);">4.00</span>
+                <span class="absolute text-[10px] sm:text-[11px] font-mono text-mute" style="left: 0%; transform: translateX(0%);">2.00</span>
+                <span class="absolute text-[10px] sm:text-[11px] font-mono text-mute" style="left: 50%; transform: translateX(-50%);">3.00</span>
+                <span class="absolute text-[10px] sm:text-[11px] font-mono text-mute" style="left: 75%; transform: translateX(-50%);">3.50</span>
+                <span class="absolute text-[10px] sm:text-[11px] font-mono text-mute" style="left: 100%; transform: translateX(-100%);">4.00</span>
               </div>
             </div>
 
             <!-- SAT Score Slider -->
-            <div class="p-4 rounded-md bg-canvas border border-hairline">
+            <div class="p-3.5 sm:p-4 rounded-xl bg-canvas border border-hairline">
               <div class="flex items-center justify-between mb-2">
                 <div>
-                  <label for="sat-input" class="text-sm font-semibold text-ink">SAT Score (or ACT equivalent)</label>
-                  <p class="text-xs text-mute">Or choose test-optional below</p>
+                  <label for="sat-input" class="text-xs sm:text-sm font-semibold text-ink">SAT Score (or ACT equivalent)</label>
+                  <p class="text-[11px] text-mute">Or choose test-optional below</p>
                 </div>
-                <span id="sat-display" class="font-mono text-base font-bold text-ink px-2.5 py-0.5 rounded-sm bg-canvas-elevated border border-hairline">1450</span>
+                <span id="sat-display" class="font-mono text-sm sm:text-base font-bold text-ink px-2.5 py-0.5 rounded-sm bg-canvas-elevated border border-hairline">900</span>
               </div>
               <div id="sat-slider-wrap">
                 <input 
@@ -85,15 +81,15 @@ import { MAJOR_CATEGORIES, REGIONS, SETTINGS, SIZE_TIERS, PRIORITIES } from '../
                   min="900" 
                   max="1600" 
                   step="10" 
-                  value="1450" 
+                  value="900" 
                   class="w-full h-2 bg-hairline rounded-lg appearance-none cursor-pointer"
                 />
                 <div class="relative w-full h-5 mt-1.5">
-                  <span class="absolute text-[11px] font-mono text-mute" style="left: 0%; transform: translateX(0%);">900</span>
-                  <span class="absolute text-[11px] font-mono text-mute" style="left: 28.57%; transform: translateX(-50%);">1100</span>
-                  <span class="absolute text-[11px] font-mono text-mute" style="left: 57.14%; transform: translateX(-50%);">1300</span>
-                  <span class="absolute text-[11px] font-mono text-mute" style="left: 85.71%; transform: translateX(-50%);">1500</span>
-                  <span class="absolute text-[11px] font-mono text-mute" style="left: 100%; transform: translateX(-100%);">1600</span>
+                  <span class="absolute text-[10px] sm:text-[11px] font-mono text-mute" style="left: 0%; transform: translateX(0%);">900</span>
+                  <span class="absolute text-[10px] sm:text-[11px] font-mono text-mute" style="left: 28.57%; transform: translateX(-50%);">1100</span>
+                  <span class="absolute text-[10px] sm:text-[11px] font-mono text-mute" style="left: 57.14%; transform: translateX(-50%);">1300</span>
+                  <span class="absolute text-[10px] sm:text-[11px] font-mono text-mute" style="left: 85.71%; transform: translateX(-50%);">1500</span>
+                  <span class="absolute text-[10px] sm:text-[11px] font-mono text-mute" style="left: 100%; transform: translateX(-100%);">1600</span>
                 </div>
               </div>
 
@@ -111,38 +107,38 @@ import { MAJOR_CATEGORIES, REGIONS, SETTINGS, SIZE_TIERS, PRIORITIES } from '../
 
         <!-- Question 2: Intended Major -->
         <div class="quiz-step hidden" data-step="2">
-          <div class="mb-6">
+          <div class="mb-5 sm:mb-6">
             <span class="text-xs font-mono uppercase text-link font-semibold">Step 2 of 7</span>
-            <h3 class="text-2xl font-semibold text-ink tracking-tight mt-1">What is your intended field of study?</h3>
+            <h3 class="text-xl sm:text-2xl font-semibold text-ink tracking-tight mt-1">What is your intended field of study?</h3>
             <p class="text-xs text-mute mt-1">We evaluate department rankings, research facilities, and program prestige.</p>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="major-options">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3" id="major-options">
             {MAJOR_CATEGORIES.map(major => (
-              <label class="major-option-card flex items-center gap-3 p-3.5 rounded-md border border-hairline hover:border-ink bg-canvas hover:bg-canvas-elevated cursor-pointer transition-all">
+              <label class="major-option-card flex items-center gap-3 p-3 sm:p-3.5 rounded-xl border border-hairline hover:border-ink bg-canvas hover:bg-canvas-elevated cursor-pointer transition-all">
                 <input type="radio" name="major" value={major.id} class="sr-only" />
-                <div class="w-8 h-8 rounded-sm bg-canvas-elevated border border-hairline flex items-center justify-center text-ink font-mono text-xs">
+                <div class="w-8 h-8 rounded-sm bg-canvas-elevated border border-hairline flex items-center justify-center text-ink font-mono text-xs shrink-0">
                   &bull;
                 </div>
-                <div class="flex-1">
-                  <div class="text-sm font-semibold text-ink">{major.label}</div>
+                <div class="flex-1 min-w-0">
+                  <div class="text-sm font-semibold text-ink truncate">{major.label}</div>
                 </div>
-                <div class="check-indicator w-4 h-4 rounded-full border border-hairline flex items-center justify-center">
+                <div class="check-indicator w-4 h-4 rounded-full border border-hairline flex items-center justify-center shrink-0">
                   <div class="major-dot w-2 h-2 rounded-full bg-ink hidden"></div>
                 </div>
               </label>
             ))}
             <!-- Undecided option -->
-            <label class="major-option-card flex items-center gap-3 p-3.5 rounded-md border border-hairline hover:border-ink bg-canvas hover:bg-canvas-elevated cursor-pointer transition-all sm:col-span-2">
+            <label class="major-option-card flex items-center gap-3 p-3 sm:p-3.5 rounded-xl border border-hairline hover:border-ink bg-canvas hover:bg-canvas-elevated cursor-pointer transition-all sm:col-span-2">
               <input type="radio" name="major" value="undecided" class="sr-only" />
-              <div class="w-8 h-8 rounded-sm bg-canvas-elevated border border-hairline flex items-center justify-center text-ink font-mono text-xs">
+              <div class="w-8 h-8 rounded-sm bg-canvas-elevated border border-hairline flex items-center justify-center text-ink font-mono text-xs shrink-0">
                 ?
               </div>
-              <div class="flex-1">
+              <div class="flex-1 min-w-0">
                 <div class="text-sm font-semibold text-ink">Undecided / Exploring Broad Options</div>
-                <div class="text-xs text-mute">Matched across comprehensive universities with strong liberal arts or multidisciplinary advising</div>
+                <div class="text-xs text-mute">Matched across comprehensive universities with strong multidisciplinary advising</div>
               </div>
-              <div class="check-indicator w-4 h-4 rounded-full border border-hairline flex items-center justify-center">
+              <div class="check-indicator w-4 h-4 rounded-full border border-hairline flex items-center justify-center shrink-0">
                 <div class="major-dot w-2 h-2 rounded-full bg-ink hidden"></div>
               </div>
             </label>
@@ -151,24 +147,17 @@ import { MAJOR_CATEGORIES, REGIONS, SETTINGS, SIZE_TIERS, PRIORITIES } from '../
 
         <!-- Question 3: Preferred Location / Regions -->
         <div class="quiz-step hidden" data-step="3">
-          <div class="mb-6">
+          <div class="mb-5 sm:mb-6">
             <span class="text-xs font-mono uppercase text-link font-semibold">Step 3 of 7</span>
-            <h3 class="text-2xl font-semibold text-ink tracking-tight mt-1">Which locations or regions do you prefer?</h3>
-            <p class="text-xs text-mute mt-1">Select one or more preferred regions, or select All Regions.</p>
+            <h3 class="text-xl sm:text-2xl font-semibold text-ink tracking-tight mt-1">Which locations or regions do you prefer?</h3>
+            <p class="text-xs text-mute mt-1">Select one or more preferred regions you are interested in attending.</p>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="region-options">
-            <label class="region-option-card flex items-start gap-3 p-4 rounded-md border border-hairline hover:border-ink bg-canvas hover:bg-canvas-elevated cursor-pointer transition-all sm:col-span-2">
-              <input type="checkbox" name="region" value="all" class="w-4 h-4 mt-0.5 accent-[#171717] rounded" />
-              <div>
-                <div class="text-sm font-semibold text-ink">All Regions / Anywhere</div>
-                <div class="text-xs text-mute mt-0.5">Open to all US regions (Northeast, South, Midwest, West) and International</div>
-              </div>
-            </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3" id="region-options">
             {REGIONS.map(region => (
-              <label class="region-option-card flex items-start gap-3 p-4 rounded-md border border-hairline hover:border-ink bg-canvas hover:bg-canvas-elevated cursor-pointer transition-all">
-                <input type="checkbox" name="region" value={region.id} class="w-4 h-4 mt-0.5 accent-[#171717] rounded" />
-                <div>
+              <label class="region-option-card flex items-start gap-3 p-3.5 sm:p-4 rounded-xl border border-hairline hover:border-ink bg-canvas hover:bg-canvas-elevated cursor-pointer transition-all">
+                <input type="checkbox" name="region" value={region.id} class="w-4 h-4 mt-0.5 accent-[#171717] rounded shrink-0" />
+                <div class="min-w-0">
                   <div class="text-sm font-semibold text-ink">{region.label}</div>
                   <div class="text-xs text-mute mt-0.5">{region.description}</div>
                 </div>
@@ -179,24 +168,17 @@ import { MAJOR_CATEGORIES, REGIONS, SETTINGS, SIZE_TIERS, PRIORITIES } from '../
 
         <!-- Question 4: Campus Setting -->
         <div class="quiz-step hidden" data-step="4">
-          <div class="mb-6">
+          <div class="mb-5 sm:mb-6">
             <span class="text-xs font-mono uppercase text-link font-semibold">Step 4 of 7</span>
-            <h3 class="text-2xl font-semibold text-ink tracking-tight mt-1">What campus environment feels like home?</h3>
-            <p class="text-xs text-mute mt-1">Select one or more campus settings, or choose Any Environment.</p>
+            <h3 class="text-xl sm:text-2xl font-semibold text-ink tracking-tight mt-1">What campus environment feels like home?</h3>
+            <p class="text-xs text-mute mt-1">Select one or more campus settings that match your preferences.</p>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="setting-options">
-            <label class="setting-option-card flex items-start gap-3 p-4 rounded-md border border-hairline hover:border-ink bg-canvas hover:bg-canvas-elevated cursor-pointer transition-all sm:col-span-2">
-              <input type="checkbox" name="setting" value="all" class="w-4 h-4 mt-0.5 accent-[#171717] rounded" />
-              <div>
-                <div class="text-sm font-semibold text-ink">Any Campus Environment / No Preference</div>
-                <div class="text-xs text-mute mt-0.5">Open to vibrant cities, suburban greens, historic college towns, or scenic rural settings</div>
-              </div>
-            </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3" id="setting-options">
             {SETTINGS.map(setting => (
-              <label class="setting-option-card flex items-start gap-3 p-4 rounded-md border border-hairline hover:border-ink bg-canvas hover:bg-canvas-elevated cursor-pointer transition-all">
-                <input type="checkbox" name="setting" value={setting.id} class="w-4 h-4 mt-0.5 accent-[#171717] rounded" />
-                <div>
+              <label class="setting-option-card flex items-start gap-3 p-3.5 sm:p-4 rounded-xl border border-hairline hover:border-ink bg-canvas hover:bg-canvas-elevated cursor-pointer transition-all">
+                <input type="checkbox" name="setting" value={setting.id} class="w-4 h-4 mt-0.5 accent-[#171717] rounded shrink-0" />
+                <div class="min-w-0">
                   <div class="text-sm font-semibold text-ink">{setting.label}</div>
                   <div class="text-xs text-mute mt-0.5">{setting.description}</div>
                 </div>
@@ -207,25 +189,18 @@ import { MAJOR_CATEGORIES, REGIONS, SETTINGS, SIZE_TIERS, PRIORITIES } from '../
 
         <!-- Question 5: Campus Size -->
         <div class="quiz-step hidden" data-step="5">
-          <div class="mb-6">
+          <div class="mb-5 sm:mb-6">
             <span class="text-xs font-mono uppercase text-link font-semibold">Step 5 of 7</span>
-            <h3 class="text-2xl font-semibold text-ink tracking-tight mt-1">What size campus do you prefer?</h3>
-            <p class="text-xs text-mute mt-1">Select one or more campus sizes, or choose Any Size.</p>
+            <h3 class="text-xl sm:text-2xl font-semibold text-ink tracking-tight mt-1">What size campus do you prefer?</h3>
+            <p class="text-xs text-mute mt-1">Select one or more campus sizes you would consider.</p>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="size-options">
-            <label class="size-option-card flex flex-col justify-between p-4 rounded-md border border-hairline hover:border-ink bg-canvas hover:bg-canvas-elevated cursor-pointer transition-all sm:col-span-3">
-              <div class="flex items-start justify-between gap-2 mb-1">
-                <div class="text-sm font-semibold text-ink">Any Campus Size / No Preference</div>
-                <input type="checkbox" name="size" value="all" class="w-4 h-4 accent-[#171717] rounded" />
-              </div>
-              <div class="text-xs text-mute leading-relaxed">Open to small seminar cohorts, mid-sized universities, and major research campuses</div>
-            </label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3" id="size-options">
             {SIZE_TIERS.map(size => (
-              <label class="size-option-card flex flex-col justify-between p-4 rounded-md border border-hairline hover:border-ink bg-canvas hover:bg-canvas-elevated cursor-pointer transition-all">
+              <label class="size-option-card flex flex-col justify-between p-3.5 sm:p-4 rounded-xl border border-hairline hover:border-ink bg-canvas hover:bg-canvas-elevated cursor-pointer transition-all">
                 <div class="flex items-start justify-between gap-2 mb-2">
                   <div class="text-sm font-semibold text-ink">{size.label}</div>
-                  <input type="checkbox" name="size" value={size.id} class="w-4 h-4 accent-[#171717] rounded" />
+                  <input type="checkbox" name="size" value={size.id} class="w-4 h-4 accent-[#171717] rounded shrink-0" />
                 </div>
                 <div class="text-xs text-mute leading-relaxed">{size.description}</div>
               </label>
@@ -233,47 +208,35 @@ import { MAJOR_CATEGORIES, REGIONS, SETTINGS, SIZE_TIERS, PRIORITIES } from '../
           </div>
         </div>
 
-        <!-- Question 6: Tuition Budget & Aid -->
+        <!-- Question 6: Tuition Budget -->
         <div class="quiz-step hidden" data-step="6">
-          <div class="mb-6">
+          <div class="mb-5 sm:mb-6">
             <span class="text-xs font-mono uppercase text-link font-semibold">Step 6 of 7</span>
-            <h3 class="text-2xl font-semibold text-ink tracking-tight mt-1">What is your annual tuition budget?</h3>
-            <p class="text-xs text-mute mt-1">Estimated out-of-pocket tuition and fees you expect to pay per year.</p>
+            <h3 class="text-xl sm:text-2xl font-semibold text-ink tracking-tight mt-1">What is your annual tuition budget?</h3>
+            <p class="text-xs text-mute mt-1">Estimated annual tuition and fees you expect to pay.</p>
           </div>
 
           <div class="space-y-4">
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="budget-options">
-              <label class="budget-option-card p-4 rounded-md border border-hairline hover:border-ink bg-canvas hover:bg-canvas-elevated cursor-pointer text-center transition-all">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3" id="budget-options">
+              <label class="budget-option-card p-3 sm:p-4 rounded-xl border border-hairline hover:border-ink bg-canvas hover:bg-canvas-elevated cursor-pointer text-center transition-all">
                 <input type="radio" name="budget" value="25000" class="sr-only" />
-                <div class="text-base font-bold font-mono text-ink">&lt; $25k</div>
-                <div class="text-[11px] text-mute mt-0.5">Affordable / In-State</div>
+                <div class="text-sm sm:text-base font-bold font-mono text-ink">&lt; $25k</div>
+                <div class="text-[10px] sm:text-[11px] text-mute mt-0.5">Affordable / In-State</div>
               </label>
-              <label class="budget-option-card p-4 rounded-md border border-hairline hover:border-ink bg-canvas hover:bg-canvas-elevated cursor-pointer text-center transition-all">
+              <label class="budget-option-card p-3 sm:p-4 rounded-xl border border-hairline hover:border-ink bg-canvas hover:bg-canvas-elevated cursor-pointer text-center transition-all">
                 <input type="radio" name="budget" value="45000" class="sr-only" />
-                <div class="text-base font-bold font-mono text-ink">$25k – $45k</div>
-                <div class="text-[11px] text-mute mt-0.5">Moderate / Flagships</div>
+                <div class="text-sm sm:text-base font-bold font-mono text-ink">$25k – $45k</div>
+                <div class="text-[10px] sm:text-[11px] text-mute mt-0.5">Moderate / Flagship</div>
               </label>
-              <label class="budget-option-card p-4 rounded-md border border-hairline hover:border-ink bg-canvas hover:bg-canvas-elevated cursor-pointer text-center transition-all">
+              <label class="budget-option-card p-3 sm:p-4 rounded-xl border border-hairline hover:border-ink bg-canvas hover:bg-canvas-elevated cursor-pointer text-center transition-all">
                 <input type="radio" name="budget" value="65000" class="sr-only" />
-                <div class="text-base font-bold font-mono text-ink">$45k – $65k</div>
-                <div class="text-[11px] text-mute mt-0.5">Standard Private</div>
+                <div class="text-sm sm:text-base font-bold font-mono text-ink">$45k – $65k</div>
+                <div class="text-[10px] sm:text-[11px] text-mute mt-0.5">Standard Private</div>
               </label>
-              <label class="budget-option-card p-4 rounded-md border border-hairline hover:border-ink bg-canvas hover:bg-canvas-elevated cursor-pointer text-center transition-all">
+              <label class="budget-option-card p-3 sm:p-4 rounded-xl border border-hairline hover:border-ink bg-canvas hover:bg-canvas-elevated cursor-pointer text-center transition-all">
                 <input type="radio" name="budget" value="95000" class="sr-only" />
-                <div class="text-base font-bold font-mono text-ink">$65k+</div>
-                <div class="text-[11px] text-mute mt-0.5">No Budget Limit</div>
-              </label>
-            </div>
-
-            <!-- Financial aid seeker toggle -->
-            <div class="p-4 rounded-md bg-canvas border border-hairline flex items-center justify-between">
-              <div>
-                <div class="text-sm font-semibold text-ink">Applying for Need-Based Financial Aid</div>
-                <div class="text-xs text-mute">We prioritize colleges that meet 100% of demonstrated need with no loans</div>
-              </div>
-              <label class="relative inline-flex items-center cursor-pointer">
-                <input type="checkbox" id="aid-toggle" class="sr-only peer">
-                <div class="w-9 h-5 bg-hairline peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-canvas-elevated after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-ink"></div>
+                <div class="text-sm sm:text-base font-bold font-mono text-ink">$65k+</div>
+                <div class="text-[10px] sm:text-[11px] text-mute mt-0.5">No Budget Limit</div>
               </label>
             </div>
           </div>
@@ -281,20 +244,20 @@ import { MAJOR_CATEGORIES, REGIONS, SETTINGS, SIZE_TIERS, PRIORITIES } from '../
 
         <!-- Question 7: Priority / What Matters Most -->
         <div class="quiz-step hidden" data-step="7">
-          <div class="mb-6">
+          <div class="mb-5 sm:mb-6">
             <span class="text-xs font-mono uppercase text-link font-semibold">Step 7 of 7</span>
-            <h3 class="text-2xl font-semibold text-ink tracking-tight mt-1">What matters most to you?</h3>
+            <h3 class="text-xl sm:text-2xl font-semibold text-ink tracking-tight mt-1">What matters most to you?</h3>
             <p class="text-xs text-mute mt-1">This preference will receive an extra multiplier boost in your fit score rankings.</p>
           </div>
 
-          <div class="space-y-3" id="priority-options">
+          <div class="space-y-2.5 sm:space-y-3" id="priority-options">
             {PRIORITIES.map((priority) => (
-              <label class="priority-option-card flex items-start gap-3 p-4 rounded-md border border-hairline hover:border-ink bg-canvas hover:bg-canvas-elevated cursor-pointer transition-all">
+              <label class="priority-option-card flex items-start gap-3 p-3.5 sm:p-4 rounded-xl border border-hairline hover:border-ink bg-canvas hover:bg-canvas-elevated cursor-pointer transition-all">
                 <input type="radio" name="priority" value={priority.id} class="sr-only" />
                 <div class="w-5 h-5 rounded-full border border-hairline flex items-center justify-center shrink-0 mt-0.5">
                   <div class="priority-dot w-2.5 h-2.5 rounded-full bg-ink hidden"></div>
                 </div>
-                <div>
+                <div class="min-w-0">
                   <div class="text-sm font-semibold text-ink">{priority.label}</div>
                   <div class="text-xs text-mute mt-0.5">{priority.description}</div>
                 </div>
@@ -313,11 +276,11 @@ import { MAJOR_CATEGORIES, REGIONS, SETTINGS, SIZE_TIERS, PRIORITIES } from '../
         </div>
 
         <!-- Navigation Buttons -->
-        <div class="mt-4 pt-6 border-t border-hairline flex items-center justify-between">
+        <div class="mt-4 pt-6 border-t border-hairline flex items-center justify-between gap-2">
           <button 
             type="button" 
             id="prev-step-btn" 
-            class="invisible text-xs font-medium text-body hover:text-ink px-4 py-2 rounded-sm border border-hairline hover:bg-hairline-soft transition-colors cursor-pointer"
+            class="invisible text-xs font-medium text-body hover:text-ink px-3 sm:px-4 py-2 rounded-sm border border-hairline hover:bg-hairline-soft transition-colors cursor-pointer shrink-0"
           >
             &larr; Back
           </button>
@@ -326,7 +289,7 @@ import { MAJOR_CATEGORIES, REGIONS, SETTINGS, SIZE_TIERS, PRIORITIES } from '../
             <button 
               type="button" 
               id="next-step-btn" 
-              class="text-xs font-medium bg-[#171717] text-white hover:bg-[#2d2d2d] dark:bg-[#ededed] dark:text-[#0a0a0a] dark:hover:bg-[#d4d4d4] px-6 py-2.5 rounded-full transition-all cursor-pointer whisper-shadow flex items-center gap-1.5"
+              class="text-xs font-medium bg-[#171717] text-white hover:bg-[#2d2d2d] dark:bg-[#ededed] dark:text-[#0a0a0a] dark:hover:bg-[#d4d4d4] px-4 sm:px-6 py-2.5 rounded-full transition-all cursor-pointer whisper-shadow flex items-center gap-1.5"
             >
               <span>Next Question</span>
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -337,7 +300,7 @@ import { MAJOR_CATEGORIES, REGIONS, SETTINGS, SIZE_TIERS, PRIORITIES } from '../
             <button 
               type="submit" 
               id="calculate-btn" 
-              class="hidden text-xs font-semibold text-white bg-link hover:bg-[#0761d1] px-6 py-2.5 rounded-full transition-all cursor-pointer whisper-shadow flex items-center gap-1.5"
+              class="hidden text-xs font-semibold text-white bg-link hover:bg-[#0761d1] px-4 sm:px-6 py-2.5 rounded-full transition-all cursor-pointer whisper-shadow flex items-center gap-1.5"
             >
               <span>Calculate My Fits</span>
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -424,7 +387,7 @@ import { MAJOR_CATEGORIES, REGIONS, SETTINGS, SIZE_TIERS, PRIORITIES } from '../
     'Preferred Regions',
     'Campus Setting',
     'Campus Size',
-    'Tuition Budget & Aid',
+    'Tuition Budget',
     'Core Priority'
   ];
 
@@ -494,19 +457,19 @@ import { MAJOR_CATEGORIES, REGIONS, SETTINGS, SIZE_TIERS, PRIORITIES } from '../
         const regionsChecked = document.querySelectorAll('input[name="region"]:checked');
         return regionsChecked.length > 0
           ? { valid: true, message: '' }
-          : { valid: false, message: 'Please select at least one region (or choose "All Regions / Anywhere") to continue.' };
+          : { valid: false, message: 'Please select at least one preferred region to continue.' };
       }
       case 4: {
         const settingsChecked = document.querySelectorAll('input[name="setting"]:checked');
         return settingsChecked.length > 0
           ? { valid: true, message: '' }
-          : { valid: false, message: 'Please select at least one campus environment (or choose "Any Campus Environment") to continue.' };
+          : { valid: false, message: 'Please select at least one campus environment to continue.' };
       }
       case 5: {
         const sizesChecked = document.querySelectorAll('input[name="size"]:checked');
         return sizesChecked.length > 0
           ? { valid: true, message: '' }
-          : { valid: false, message: 'Please select at least one campus size (or choose "Any Campus Size") to continue.' };
+          : { valid: false, message: 'Please select at least one campus size to continue.' };
       }
       case 6: {
         const budgetChecked = document.querySelector('input[name="budget"]:checked');
@@ -582,7 +545,7 @@ import { MAJOR_CATEGORIES, REGIONS, SETTINGS, SIZE_TIERS, PRIORITIES } from '../
       if (satDisplay) satDisplay.textContent = 'Test-Optional';
     } else {
       satSliderWrap?.classList.remove('opacity-40', 'pointer-events-none');
-      if (satDisplay) satDisplay.textContent = satInput?.value || '1450';
+      if (satDisplay) satDisplay.textContent = satInput?.value || '900';
     }
   });
 
@@ -629,28 +592,12 @@ import { MAJOR_CATEGORIES, REGIONS, SETTINGS, SIZE_TIERS, PRIORITIES } from '../
     });
   });
 
-  // Checkbox option styling and mutual exclusivity for 'all' / 'any'
+  // Checkbox option styling
   function setupCheckboxGroup(name: string) {
     const checkboxes = document.querySelectorAll<HTMLInputElement>(`input[name="${name}"]`);
     checkboxes.forEach(cb => {
       cb.addEventListener('change', () => {
         hideValidationError();
-        if (cb.value === 'all' && cb.checked) {
-          // If 'all' is chosen, uncheck other specific options
-          checkboxes.forEach(other => {
-            if (other !== cb) {
-              other.checked = false;
-              updateCheckboxCardStyle(other);
-            }
-          });
-        } else if (cb.value !== 'all' && cb.checked) {
-          // If a specific option is chosen, uncheck 'all'
-          const allCb = document.querySelector<HTMLInputElement>(`input[name="${name}"][value="all"]`);
-          if (allCb && allCb.checked) {
-            allCb.checked = false;
-            updateCheckboxCardStyle(allCb);
-          }
-        }
         updateCheckboxCardStyle(cb);
       });
     });
@@ -699,41 +646,26 @@ import { MAJOR_CATEGORIES, REGIONS, SETTINGS, SIZE_TIERS, PRIORITIES } from '../
     });
 
     // Reset GPA / SAT baseline displays
-    if (gpaInput) gpaInput.value = '3.85';
-    if (gpaDisplay) gpaDisplay.textContent = '3.85';
-    if (satInput) satInput.value = '1450';
-    if (satDisplay) satDisplay.textContent = '1450';
+    if (gpaInput) gpaInput.value = '2.00';
+    if (gpaDisplay) gpaDisplay.textContent = '2.00';
+    if (satInput) satInput.value = '900';
+    if (satDisplay) satDisplay.textContent = '900';
     if (testOptionalToggle) testOptionalToggle.checked = false;
     satSliderWrap?.classList.remove('opacity-40', 'pointer-events-none');
   }
 
   function getFormPreferences(): StudentPreferences {
     const isTestOpt = (document.getElementById('test-optional-toggle') as HTMLInputElement)?.checked;
-    const sat = isTestOpt ? null : parseInt((document.getElementById('sat-input') as HTMLInputElement)?.value || '1450', 10);
-    const gpa = parseFloat((document.getElementById('gpa-input') as HTMLInputElement)?.value || '3.85');
+    const sat = isTestOpt ? null : parseInt((document.getElementById('sat-input') as HTMLInputElement)?.value || '900', 10);
+    const gpa = parseFloat((document.getElementById('gpa-input') as HTMLInputElement)?.value || '2.00');
 
     const major = (document.querySelector('input[name="major"]:checked') as HTMLInputElement)?.value || 'undecided';
 
-    const regions: string[] = [];
-    document.querySelectorAll('input[name="region"]:checked').forEach(cb => {
-      const val = (cb as HTMLInputElement).value;
-      if (val !== 'all') regions.push(val);
-    });
-
-    const settings: string[] = [];
-    document.querySelectorAll('input[name="setting"]:checked').forEach(cb => {
-      const val = (cb as HTMLInputElement).value;
-      if (val !== 'all') settings.push(val);
-    });
-
-    const sizeTiers: string[] = [];
-    document.querySelectorAll('input[name="size"]:checked').forEach(cb => {
-      const val = (cb as HTMLInputElement).value;
-      if (val !== 'all') sizeTiers.push(val);
-    });
+    const regions = Array.from(document.querySelectorAll<HTMLInputElement>('input[name="region"]:checked')).map(cb => cb.value);
+    const settings = Array.from(document.querySelectorAll<HTMLInputElement>('input[name="setting"]:checked')).map(cb => cb.value);
+    const sizeTiers = Array.from(document.querySelectorAll<HTMLInputElement>('input[name="size"]:checked')).map(cb => cb.value);
 
     const maxBudget = parseInt((document.querySelector('input[name="budget"]:checked') as HTMLInputElement)?.value || '65000', 10);
-    const needAid = (document.getElementById('aid-toggle') as HTMLInputElement)?.checked ?? false;
     const priority = ((document.querySelector('input[name="priority"]:checked') as HTMLInputElement)?.value || 'career') as StudentPreferences['priority'];
 
     return {
@@ -744,7 +676,6 @@ import { MAJOR_CATEGORIES, REGIONS, SETTINGS, SIZE_TIERS, PRIORITIES } from '../
       settings,
       sizeTiers,
       maxBudget,
-      needAid,
       priority,
     };
   }
@@ -816,55 +747,55 @@ import { MAJOR_CATEGORIES, REGIONS, SETTINGS, SIZE_TIERS, PRIORITIES } from '../
           data-id="${college.id}"
         >
           <!-- Flashcard Visual Banner with Campus Photography -->
-          <div class="relative h-56 sm:h-64 w-full overflow-hidden bg-ink">
+          <div class="relative h-48 sm:h-64 w-full overflow-hidden bg-ink">
             <img 
               src="${imageUrl}" 
               alt="${college.name} campus" 
               class="w-full h-full object-cover opacity-90 transition-transform duration-700 ease-out group-hover:scale-105"
               loading="lazy"
               referrerpolicy="no-referrer"
-              onerror="this.onerror=null;this.src='https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/MIT_Dome_night1_Edit.jpg/960px-MIT_Dome_night1_Edit.jpg'"
+              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=960&q=80'"
             />
             <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-black/20"></div>
 
             <!-- Top Overlay Badges: Rank & Match Percentage -->
-            <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2 z-10">
-              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-mono text-xs font-bold tracking-tight shadow-md backdrop-blur-md ${
+            <div class="absolute top-3 left-3 right-3 sm:top-4 sm:left-4 sm:right-4 flex items-center justify-between gap-1.5 z-10">
+              <span class="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full font-mono text-[11px] sm:text-xs font-bold tracking-tight shadow-md backdrop-blur-md ${
                 isTopMatch ? 'bg-amber-400 text-amber-950 ring-2 ring-amber-300/60' : 'bg-black/60 text-white border border-white/20'
               }">
                 ${rankBadge}
               </span>
 
-              <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-mono text-xs font-bold tracking-tight shadow-md backdrop-blur-md bg-ink/90 text-white border border-white/20">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <div class="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full font-mono text-[11px] sm:text-xs font-bold tracking-tight shadow-md backdrop-blur-md bg-ink/90 text-white border border-white/20 shrink-0">
+                <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                 <span>${overallScore}% MATCH</span>
               </div>
             </div>
 
             <!-- Bottom Overlay: College Name, Location, Tier -->
-            <div class="absolute bottom-4 left-4 right-4 text-white z-10">
-              <div class="flex flex-wrap items-center gap-2 mb-1.5 text-xs font-mono">
+            <div class="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 text-white z-10">
+              <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-1 text-[11px] sm:text-xs font-mono">
                 <span class="flex items-center gap-1 opacity-90 text-white/90">
-                  <svg class="w-3.5 h-3.5 text-white/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-white/80 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
                   </svg>
-                  ${locationText}
+                  <span>${locationText}</span>
                 </span>
                 <span class="opacity-50">&bull;</span>
-                <span class="capitalize opacity-90">${college.setting} &middot; ${college.type}</span>
+                <span class="capitalize opacity-90 truncate max-w-[140px] sm:max-w-none">${college.setting} &middot; ${college.type}</span>
                 <span class="opacity-50">&bull;</span>
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wide ${
                   academicTier === 'Safety' ? 'bg-emerald-500/90 text-white' :
                   academicTier === 'Target' ? 'bg-blue-500/90 text-white' :
                   'bg-amber-500/90 text-white'
-                }">${academicTier} Profile</span>
+                }">${academicTier}</span>
               </div>
 
-              <h3 class="text-2xl sm:text-3xl font-bold tracking-tight text-white drop-shadow-sm">
-                <a href="${college.website}" target="_blank" rel="noopener noreferrer" class="hover:underline inline-flex items-center gap-2">
+              <h3 class="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-white drop-shadow-sm line-clamp-2">
+                <a href="${college.website}" target="_blank" rel="noopener noreferrer" class="hover:underline inline-flex items-center gap-1.5 sm:gap-2">
                   <span>${college.name}</span>
-                  <svg class="w-4 h-4 opacity-75 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 opacity-75 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
                   </svg>
                 </a>
@@ -873,15 +804,15 @@ import { MAJOR_CATEGORIES, REGIONS, SETTINGS, SIZE_TIERS, PRIORITIES } from '../
           </div>
 
           <!-- Flashcard Body Content -->
-          <div class="p-6 sm:p-7 space-y-6 flex-1 flex flex-col justify-between">
-            <div class="space-y-6">
+          <div class="p-4 sm:p-6 md:p-7 space-y-4 sm:space-y-6 flex-1 flex flex-col justify-between">
+            <div class="space-y-4 sm:space-y-6">
               <!-- Brief Description -->
               <p class="text-xs text-mute leading-relaxed">
                 ${college.description}
               </p>
 
               <!-- Key Metrics Strip -->
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 p-3.5 rounded-xl bg-canvas border border-hairline text-center">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5 p-2.5 sm:p-3.5 rounded-xl bg-canvas border border-hairline text-center">
                 <div class="p-1">
                   <div class="text-[10px] font-mono uppercase text-mute">SAT Middle 50%</div>
                   <div class="text-xs font-mono font-bold text-ink mt-0.5">${college.academics.sat25}–${college.academics.sat75}</div>
@@ -902,8 +833,8 @@ import { MAJOR_CATEGORIES, REGIONS, SETTINGS, SIZE_TIERS, PRIORITIES } from '../
 
               <!-- Features That Led to Match -->
               <div>
-                <div class="text-xs font-mono uppercase tracking-wider text-ink font-semibold mb-2.5 flex items-center gap-1.5">
-                  <svg class="w-4 h-4 text-link" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="text-xs font-mono uppercase tracking-wider text-ink font-semibold mb-2 flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5 text-link shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                   </svg>
                   <span>Features That Led To This Match</span>
@@ -921,25 +852,25 @@ import { MAJOR_CATEGORIES, REGIONS, SETTINGS, SIZE_TIERS, PRIORITIES } from '../
               <!-- Subscore Category Fit Meters -->
               <div>
                 <div class="text-[10px] font-mono uppercase tracking-wider text-mute mb-2">Fit Breakdown by Category</div>
-                <div class="grid grid-cols-5 gap-2 text-center">
+                <div class="grid grid-cols-3 sm:grid-cols-5 gap-1.5 sm:gap-2 text-center">
                   <div class="p-2 rounded-lg bg-canvas border border-hairline">
-                    <div class="text-[9px] font-mono uppercase text-mute">Academic</div>
+                    <div class="text-[9px] font-mono uppercase text-mute truncate">Academic</div>
                     <div class="text-xs font-mono font-bold text-ink mt-0.5">${subscores.academic}%</div>
                   </div>
                   <div class="p-2 rounded-lg bg-canvas border border-hairline">
-                    <div class="text-[9px] font-mono uppercase text-mute">Major</div>
+                    <div class="text-[9px] font-mono uppercase text-mute truncate">Major</div>
                     <div class="text-xs font-mono font-bold text-ink mt-0.5">${subscores.major}%</div>
                   </div>
                   <div class="p-2 rounded-lg bg-canvas border border-hairline">
-                    <div class="text-[9px] font-mono uppercase text-mute">Budget</div>
+                    <div class="text-[9px] font-mono uppercase text-mute truncate">Budget</div>
                     <div class="text-xs font-mono font-bold text-ink mt-0.5">${subscores.budget}%</div>
                   </div>
                   <div class="p-2 rounded-lg bg-canvas border border-hairline">
-                    <div class="text-[9px] font-mono uppercase text-mute">Campus</div>
+                    <div class="text-[9px] font-mono uppercase text-mute truncate">Campus</div>
                     <div class="text-xs font-mono font-bold text-ink mt-0.5">${subscores.environment}%</div>
                   </div>
-                  <div class="p-2 rounded-lg bg-canvas border border-hairline">
-                    <div class="text-[9px] font-mono uppercase text-mute">Priority</div>
+                  <div class="p-2 rounded-lg bg-canvas border border-hairline col-span-3 sm:col-span-1">
+                    <div class="text-[9px] font-mono uppercase text-mute truncate">Priority</div>
                     <div class="text-xs font-mono font-bold text-ink mt-0.5">${subscores.priority}%</div>
                   </div>
                 </div>
@@ -947,36 +878,13 @@ import { MAJOR_CATEGORIES, REGIONS, SETTINGS, SIZE_TIERS, PRIORITIES } from '../
             </div>
 
             <!-- Card Actions & Direct Outbound Hyperlink -->
-            <div class="mt-6 pt-5 border-t border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="flex items-center gap-2">
-                <label class="inline-flex items-center gap-1.5 text-xs text-body hover:text-ink cursor-pointer select-none bg-hairline-soft px-3 py-2 rounded-md border border-hairline hover:border-ink transition-all">
-                  <input 
-                    type="checkbox" 
-                    class="compare-checkbox w-3.5 h-3.5 accent-[#171717] rounded" 
-                    data-id="${college.id}"
-                  />
-                  <span class="font-medium">Compare</span>
-                </label>
-
-                <button 
-                  class="save-college-btn p-2 rounded-md border border-hairline text-mute hover:text-error hover:border-[#e00] bg-canvas-elevated transition-colors cursor-pointer flex items-center gap-1.5 text-xs"
-                  data-id="${college.id}"
-                  title="Save to favorites"
-                  aria-label="Save college"
-                >
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
-                  </svg>
-                  <span class="hidden sm:inline font-medium">Save</span>
-                </button>
-              </div>
-
+            <div class="mt-5 pt-4 border-t border-hairline flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3">
               <!-- Direct Hyperlink to College Website -->
               <a 
                 href="${college.website}"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-2 text-xs font-semibold text-white bg-[#171717] hover:bg-black dark:bg-[#ededed] dark:text-[#0a0a0a] dark:hover:bg-[#d4d4d4] px-4 py-2.5 rounded-lg shadow-xs hover:shadow transition-all"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 text-xs font-semibold text-white bg-[#171717] hover:bg-black dark:bg-[#ededed] dark:text-[#0a0a0a] dark:hover:bg-[#d4d4d4] px-5 py-2.5 rounded-lg shadow-xs hover:shadow transition-all"
               >
                 <span>Visit Official Website</span>
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -988,60 +896,6 @@ import { MAJOR_CATEGORIES, REGIONS, SETTINGS, SIZE_TIERS, PRIORITIES } from '../
         </div>
       `;
     }).join('');
-
-    bindResultCardInteractions();
-  }
-
-  function bindResultCardInteractions() {
-    const savedIds: string[] = JSON.parse(localStorage.getItem('ez_saved_colleges') || '[]');
-
-    // Checkboxes
-    document.querySelectorAll('.compare-checkbox').forEach(cb => {
-      const input = cb as HTMLInputElement;
-      const id = input.dataset.id;
-      if (id && savedIds.includes(id)) {
-        input.checked = true;
-      }
-
-      input.addEventListener('change', () => {
-        let currentSaved: string[] = JSON.parse(localStorage.getItem('ez_saved_colleges') || '[]');
-        if (input.checked && id) {
-          if (!currentSaved.includes(id)) {
-            if (currentSaved.length >= 4) {
-              alert('You can compare up to 4 colleges at a time.');
-              input.checked = false;
-              return;
-            }
-            currentSaved.push(id);
-          }
-        } else if (id) {
-          currentSaved = currentSaved.filter(i => i !== id);
-        }
-        localStorage.setItem('ez_saved_colleges', JSON.stringify(currentSaved));
-        window.dispatchEvent(new CustomEvent('ez_saved_changed', { detail: currentSaved }));
-      });
-    });
-
-    // Save buttons
-    document.querySelectorAll('.save-college-btn').forEach(btn => {
-      const id = (btn as HTMLElement).dataset.id;
-      if (id && savedIds.includes(id)) {
-        btn.classList.add('text-error', 'border-[#e00]');
-      }
-
-      btn.addEventListener('click', () => {
-        let currentSaved: string[] = JSON.parse(localStorage.getItem('ez_saved_colleges') || '[]');
-        if (id && currentSaved.includes(id)) {
-          currentSaved = currentSaved.filter(i => i !== id);
-          btn.classList.remove('text-error', 'border-[#e00]');
-        } else if (id) {
-          currentSaved.push(id);
-          btn.classList.add('text-error', 'border-[#e00]');
-        }
-        localStorage.setItem('ez_saved_colleges', JSON.stringify(currentSaved));
-        window.dispatchEvent(new CustomEvent('ez_saved_changed', { detail: currentSaved }));
-      });
-    });
   }
 
   // Sorting

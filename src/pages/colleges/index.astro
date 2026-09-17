@@ -6,26 +6,23 @@ import { COLLEGES, REGIONS, SETTINGS, SIZE_TIERS } from '../../data/colleges';
 ---
 
 <Layout 
-  title="College Finder Directory: Search 150+ Top Colleges | EZ College Finder"
-  description="Comprehensive college finder search directory. Filter and browse 150+ top US and international universities by SAT score range, GPA, tuition net price, major, and campus setting."
+  title="College Finder Directory: Search 1,000+ Top Colleges | EZ College Finder"
+  description="Comprehensive college finder search directory. Filter and browse 1,000+ top US and international universities by SAT score range, GPA, tuition net price, major, country, and campus setting."
 >
   <div class="py-12 bg-canvas">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Page Header -->
       <div class="mb-10">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-hairline bg-canvas-elevated text-xs font-mono text-mute mb-3 whisper-shadow">
-          <span>DIRECTORY & BROWSER</span>
-        </div>
         <h1 class="text-3xl sm:text-4xl font-semibold text-ink tracking-[-0.03em]">
           All Curated Colleges
         </h1>
         <p class="text-sm text-body max-w-2xl mt-2 leading-relaxed">
-          Explore comprehensive profiles for leading American universities, research institutions, and liberal arts colleges. Filter by location, size, cost, and admissions standards.
+          Explore comprehensive profiles for 1,000+ leading US and international universities, research institutions, and colleges that accept SAT scores worldwide. Filter by country, location, size, cost, and admissions standards.
         </p>
       </div>
 
       <!-- Search & Filters Toolbar -->
-      <div class="bg-canvas-elevated border border-hairline rounded-lg p-5 mb-8 whisper-shadow space-y-4">
+      <div class="bg-canvas-elevated border border-hairline rounded-lg p-3.5 sm:p-5 mb-8 whisper-shadow space-y-4">
         <!-- Search bar & Quick Toggles -->
         <div class="flex flex-col md:flex-row items-stretch md:items-center gap-3">
           <div class="relative flex-1">
@@ -35,15 +32,15 @@ import { COLLEGES, REGIONS, SETTINGS, SIZE_TIERS } from '../../data/colleges';
             <input 
               type="text" 
               id="dir-search" 
-              placeholder="Search by university name, city, or state (e.g. Stanford, Cambridge, California)..."
+              placeholder="Search by university name, city, state, or country (e.g. Stanford, Oxford, Toronto, Tokyo, Germany)..."
               class="w-full pl-10 pr-4 py-2 text-sm bg-canvas border border-hairline rounded-sm text-ink focus:outline-none focus:border-[#171717] transition-all font-sans"
             />
           </div>
 
-          <div class="flex items-center gap-2 shrink-0">
+          <div class="flex items-center gap-2">
             <select 
               id="dir-sort" 
-              class="bg-canvas border border-hairline text-ink text-xs rounded-sm px-3 py-2 font-mono cursor-pointer"
+              class="flex-1 sm:flex-initial bg-canvas border border-hairline text-ink text-xs rounded-sm px-3 py-2 font-mono cursor-pointer"
             >
               <option value="name-asc">Alphabetical (A–Z)</option>
               <option value="acceptance-asc">Acceptance Rate (Low &rarr; High)</option>
@@ -54,7 +51,7 @@ import { COLLEGES, REGIONS, SETTINGS, SIZE_TIERS } from '../../data/colleges';
 
             <button 
               id="reset-filters-btn"
-              class="text-xs text-mute hover:text-ink border border-hairline hover:bg-hairline-soft px-3 py-2 rounded-sm font-mono transition-colors cursor-pointer"
+              class="text-xs text-mute hover:text-ink border border-hairline hover:bg-hairline-soft px-3 py-2 rounded-sm font-mono transition-colors cursor-pointer shrink-0"
             >
               Reset
             </button>
@@ -62,7 +59,7 @@ import { COLLEGES, REGIONS, SETTINGS, SIZE_TIERS } from '../../data/colleges';
         </div>
 
         <!-- Filter Facets -->
-        <div class="pt-4 border-t border-hairline grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+        <div class="pt-4 border-t border-hairline grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 text-xs">
           <!-- Region Filter -->
           <div>
             <label for="filter-region" class="block font-mono text-[11px] text-mute uppercase mb-1">Region</label>
@@ -111,10 +108,10 @@ import { COLLEGES, REGIONS, SETTINGS, SIZE_TIERS } from '../../data/colleges';
       <!-- Result Count Info -->
       <div class="flex items-center justify-between text-xs font-mono text-mute mb-6">
         <div>
-          SHOWING <span id="count-visible" class="text-ink font-bold">{COLLEGES.length}</span> OF {COLLEGES.length} COLLEGES
+          SHOWING <span id="count-visible" class="text-ink font-bold">{COLLEGES.length.toLocaleString()}</span> OF {COLLEGES.length.toLocaleString()} COLLEGES
         </div>
         <div class="hidden sm:block">
-          Select colleges to compare in the sticky dock below
+          Click Official Site on any college for direct admissions
         </div>
       </div>
 
@@ -158,12 +155,14 @@ import { COLLEGES, REGIONS, SETTINGS, SIZE_TIERS } from '../../data/colleges';
     cards.forEach(card => {
       const name = card.dataset.name?.toLowerCase() || '';
       const state = card.dataset.state?.toLowerCase() || '';
+      const city = card.dataset.city?.toLowerCase() || '';
+      const country = card.dataset.country?.toLowerCase() || '';
       const cardRegion = card.dataset.region || '';
       const cardType = card.dataset.type || '';
       const cardSetting = card.dataset.setting || '';
       const cardSize = card.dataset.size || '';
 
-      const matchesSearch = !query || name.includes(query) || state.includes(query);
+      const matchesSearch = !query || name.includes(query) || state.includes(query) || city.includes(query) || country.includes(query);
       const matchesRegion = region === 'all' || cardRegion === region;
       const matchesType = type === 'all' || cardType === type;
       const matchesSetting = setting === 'all' || cardSetting === setting;
@@ -179,7 +178,7 @@ import { COLLEGES, REGIONS, SETTINGS, SIZE_TIERS } from '../../data/colleges';
 
     // Update count display
     const countEl = document.getElementById('count-visible');
-    if (countEl) countEl.textContent = visibleCount.toString();
+    if (countEl) countEl.textContent = visibleCount.toLocaleString();
 
     // Show / hide empty state
     const emptyState = document.getElementById('no-results-view');
@@ -239,36 +238,4 @@ import { COLLEGES, REGIONS, SETTINGS, SIZE_TIERS } from '../../data/colleges';
   document.getElementById('reset-filters-btn')?.addEventListener('click', resetFilters);
   document.getElementById('empty-reset-btn')?.addEventListener('click', resetFilters);
 
-  // Sync checkboxes with localStorage
-  function syncCheckboxes() {
-    const saved: string[] = JSON.parse(localStorage.getItem('ez_saved_colleges') || '[]');
-    document.querySelectorAll('.compare-checkbox').forEach(cb => {
-      const input = cb as HTMLInputElement;
-      const id = input.dataset.id;
-      if (id) {
-        input.checked = saved.includes(id);
-      }
-
-      input.onchange = () => {
-        let current: string[] = JSON.parse(localStorage.getItem('ez_saved_colleges') || '[]');
-        if (input.checked && id) {
-          if (!current.includes(id)) {
-            if (current.length >= 4) {
-              alert('You can compare up to 4 colleges at a time.');
-              input.checked = false;
-              return;
-            }
-            current.push(id);
-          }
-        } else if (id) {
-          current = current.filter(i => i !== id);
-        }
-        localStorage.setItem('ez_saved_colleges', JSON.stringify(current));
-        window.dispatchEvent(new CustomEvent('ez_saved_changed', { detail: current }));
-      };
-    });
-  }
-
-  syncCheckboxes();
-  window.addEventListener('ez_saved_changed', syncCheckboxes);
 </script>

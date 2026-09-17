@@ -8,7 +8,7 @@ export interface StudentPreferences {
   settings: string[]; // ['urban', 'college-town'], etc. empty = any
   sizeTiers: string[]; // ['small', 'medium', 'large'], empty = any
   maxBudget: number; // 25000, 45000, 65000, 100000
-  needAid: boolean;
+  needAid?: boolean;
   priority: 'career' | 'research' | 'sports' | 'diversity' | 'value';
 }
 
@@ -78,7 +78,10 @@ export function calculateCollegeMatch(college: College, prefs: StudentPreference
     if (matchedMajor) {
       if (matchedMajor.rankTier === 'top-5') {
         majorScore = 98;
-        reasons.push(`Nationally acclaimed #${matchedMajor.name} program ranked in the top 5 nationwide.`);
+        reasons.push(`Nationally acclaimed ${matchedMajor.name} program ranked in the top 5 nationwide.`);
+      } else if (matchedMajor.rankTier === 'top-10') {
+        majorScore = 95;
+        reasons.push(`Premier, top-10 nationally ranked program in ${matchedMajor.name}.`);
       } else if (matchedMajor.rankTier === 'top-15') {
         majorScore = 92;
         reasons.push(`Highly respected curriculum and faculty in ${matchedMajor.name}.`);
@@ -93,14 +96,14 @@ export function calculateCollegeMatch(college: College, prefs: StudentPreference
 
   // 3. Budget & Financial Aid (Weight: 20%)
   let budgetScore = 70;
-  const targetCost = prefs.needAid ? college.tuition.avgNetPrice : college.tuition.outOfState;
+  const targetCost = college.tuition.avgNetPrice;
 
   if (targetCost <= prefs.maxBudget) {
     budgetScore = 96;
     reasons.push(`Within your estimated annual budget ($${targetCost.toLocaleString()} est. net price vs $${prefs.maxBudget.toLocaleString()} limit).`);
-  } else if (prefs.needAid && college.financialAid.meetsFullNeed) {
+  } else if (college.financialAid.meetsFullNeed) {
     budgetScore = 90;
-    reasons.push('Meets 100% of demonstrated financial need with generous need-based grant funding.');
+    reasons.push('Meets 100% of demonstrated financial need with generous institutional grant funding.');
   } else {
     const overage = targetCost - prefs.maxBudget;
     budgetScore = Math.max(45, Math.round(90 - (overage / 1500)));

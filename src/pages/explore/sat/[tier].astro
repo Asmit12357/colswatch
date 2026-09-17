@@ -1,0 +1,140 @@
+---
+// explore/sat/[tier].astro - Dedicated standalone page for a specific SAT score tier
+import Layout from '../../../layouts/Layout.astro';
+import CollegeCard from '../../../components/CollegeCard.astro';
+import { COLLEGES } from '../../../data/colleges';
+
+export async function getStaticPaths() {
+  const TIERS = [
+    {
+      id: '1500-plus',
+      title: 'SAT 1500+ Colleges (Ivy & Elite STEM)',
+      range: '1500–1600',
+      description: 'Top-tier institutions where the middle 50% SAT scores range from 1500 to 1580+. Highly selective national universities and top STEM institutes.',
+      colleges: COLLEGES.filter(c => c.academics.sat75 >= 1550)
+    },
+    {
+      id: '1400-1490',
+      title: 'SAT 1400–1490 Colleges (Public Ivies & High Privates)',
+      range: '1400–1490',
+      description: 'Premier national universities and liberal arts colleges where a 1400–1490 SAT composite places you comfortably in the competitive admitted middle 50%.',
+      colleges: COLLEGES.filter(c => c.academics.sat75 >= 1480 && c.academics.sat75 < 1550)
+    },
+    {
+      id: '1250-1390',
+      title: 'SAT 1250–1390 Colleges (Top Flagships & Tech Leaders)',
+      range: '1250–1390',
+      description: 'Large state flagships and specialized institutions with high-impact programs, excellent campus life, and high return on investment for 1250–1390 scores.',
+      colleges: COLLEGES.filter(c => c.academics.sat75 >= 1380 && c.academics.sat75 < 1480)
+    },
+    {
+      id: 'test-optional',
+      title: 'Test-Optional Friendly Champion Colleges',
+      range: 'Test-Optional',
+      description: 'Colleges that evaluate applicants holistically without requiring or penalizing non-submission of SAT or ACT scores.',
+      colleges: COLLEGES.filter(c => c.academics.acceptanceRate > 15 || c.id === 'bowdoin')
+    }
+  ];
+
+  const allTiers = TIERS.map(t => ({ id: t.id, range: t.range }));
+
+  return TIERS.map(t => ({
+    params: { tier: t.id },
+    props: { tier: t, allTiers }
+  }));
+}
+
+const { tier, allTiers } = Astro.props;
+---
+
+<Layout 
+  title={`${tier.title} - EZ College Match`}
+  description={tier.description}
+>
+  <div class="py-12 bg-canvas">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Breadcrumb Navigation -->
+      <nav class="mb-6 flex items-center gap-2 text-xs font-mono text-mute">
+        <a href="/" class="hover:text-ink transition-colors">Home</a>
+        <span>/</span>
+        <a href="/explore/sat" class="hover:text-ink transition-colors">SAT Ranges</a>
+        <span>/</span>
+        <span class="text-ink font-medium">{tier.range}</span>
+      </nav>
+
+      <!-- Page Header (Clean, NO top eyebrow badge) -->
+      <div class="mb-10 text-center max-w-4xl mx-auto">
+        <h1 class="text-3xl sm:text-5xl font-semibold text-ink tracking-[-0.03em]">
+          {tier.title}
+        </h1>
+        <p class="text-sm sm:text-base text-body mt-3 leading-relaxed max-w-2xl mx-auto">
+          {tier.description}
+        </p>
+
+        <!-- Stats Bar -->
+        <div class="flex flex-wrap items-center justify-center gap-3 mt-6 text-xs font-mono">
+          <span class="px-3 py-1 rounded-full bg-canvas-elevated border border-hairline text-ink font-medium whisper-shadow">
+            {tier.colleges.length} Matching Universities
+          </span>
+          <span class="px-3 py-1 rounded-full bg-canvas-elevated border border-hairline text-mute whisper-shadow">
+            Score Bracket: {tier.range}
+          </span>
+          <a 
+            href="/explore/sat" 
+            class="px-3 py-1 rounded-full bg-canvas-elevated border border-hairline text-link hover:text-ink hover:border-ink transition-all whisper-shadow"
+          >
+            View All SAT Tiers &rarr;
+          </a>
+        </div>
+
+        <!-- Quick Switcher to other SAT tiers -->
+        <div class="mt-6 pt-5 border-t border-hairline/60">
+          <div class="flex flex-wrap items-center justify-center gap-1.5">
+            <span class="text-xs text-mute font-mono mr-1">Other SAT Brackets:</span>
+            {allTiers.map(t => (
+              <a 
+                href={`/explore/sat/${t.id}`}
+                class={`text-xs px-3 py-1 rounded-full border transition-all ${
+                  t.id === tier.id 
+                    ? 'bg-ink text-canvas-elevated border-ink font-medium' 
+                    : 'bg-canvas-elevated border-hairline text-ink hover:border-ink whisper-shadow'
+                }`}
+              >
+                {t.range}
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Colleges Grid: ONLY colleges matching this SAT tier! -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {tier.colleges.map(college => (
+          <CollegeCard college={college} />
+        ))}
+      </div>
+
+      <!-- Bottom Navigation Footer -->
+      <div class="mt-16 p-8 rounded-lg bg-canvas-elevated border border-hairline text-center whisper-shadow max-w-3xl mx-auto">
+        <h3 class="text-lg font-semibold text-ink tracking-tight">Need a Complete Academic &amp; Budget Fit?</h3>
+        <p class="text-xs text-mute mt-1.5 max-w-md mx-auto leading-relaxed">
+          Test scores are only one piece of the admissions puzzle. Use our free interactive matcher to evaluate GPA, financial aid, and majors.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3 mt-5">
+          <a 
+            href="/explore/sat" 
+            class="inline-flex items-center px-5 py-2.5 rounded-full bg-ink text-canvas-elevated text-xs font-medium hover:bg-body transition-colors"
+          >
+            All SAT Score Ranges
+          </a>
+          <a 
+            href="/#matcher" 
+            class="inline-flex items-center px-5 py-2.5 rounded-full bg-canvas border border-hairline text-ink text-xs font-medium hover:bg-hairline-soft transition-colors"
+          >
+            Start Matcher Quiz &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>

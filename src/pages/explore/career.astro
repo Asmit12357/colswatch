@@ -13,17 +13,28 @@ const careerColleges = COLLEGES.filter(c => c.strengths.includes('career'));
 >
   <div class="py-12 bg-canvas">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Header -->
+      <!-- Breadcrumb Navigation -->
+      <nav class="mb-6 flex items-center gap-2 text-xs font-mono text-mute">
+        <a href="/" class="hover:text-ink transition-colors">Home</a>
+        <span>/</span>
+        <a href="/explore/majors" class="hover:text-ink transition-colors">Explore</a>
+        <span>/</span>
+        <span class="text-ink font-medium">Careers &amp; Co-Ops</span>
+      </nav>
+
+      <!-- Header (Clean, no top eyebrow badge) -->
       <div class="mb-12 text-center max-w-3xl mx-auto">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-hairline bg-canvas-elevated text-xs font-mono text-mute mb-3 whisper-shadow">
-          <span>CAREER OUTCOMES & RECRUITING</span>
-        </div>
         <h1 class="text-3xl sm:text-5xl font-semibold text-ink tracking-[-0.03em]">
-          Top Colleges for Careers & Co-Ops
+          Top Colleges for Careers &amp; Co-Ops
         </h1>
         <p class="text-sm text-body mt-3 leading-relaxed">
           High starting salaries, paid cooperative education, and deep corporate recruiting pipelines. These universities prepare graduates to launch directly into Fortune 500 companies, startups, and top professional firms.
         </p>
+        <div class="mt-6">
+          <span class="text-xs font-mono px-3 py-1 rounded-full bg-canvas-elevated border border-hairline text-ink font-medium whisper-shadow">
+            {careerColleges.length} Career Powerhouses Featured
+          </span>
+        </div>
       </div>
 
       <!-- Grid -->

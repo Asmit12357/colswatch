@@ -1,20 +1,24 @@
 ---
 // CollegeCard.astro - Standard card used in the directory, category hubs, and search listings
 import type { College } from '../data/colleges';
+import { getCollegeImageUrl } from '../data/collegeImages';
 
 interface Props {
   college: College;
 }
 
 const { college } = Astro.props;
+const imageUrl = getCollegeImageUrl(college.id);
 ---
 
 <div 
-  class="bg-canvas-elevated border border-hairline hover:border-ink rounded-lg p-6 transition-all duration-200 whisper-shadow hover:floating-shadow flex flex-col justify-between"
+  class="bg-canvas-elevated border border-hairline hover:border-ink rounded-xl overflow-hidden transition-all duration-200 whisper-shadow hover:floating-shadow flex flex-col justify-between group"
   data-college-card
   data-id={college.id}
   data-name={college.name}
+  data-city={college.city}
   data-state={college.state}
+  data-country={college.country || 'United States'}
   data-region={college.region}
   data-setting={college.setting}
   data-type={college.type}
@@ -25,45 +29,67 @@ const { college } = Astro.props;
   data-acceptance={college.academics.acceptanceRate}
 >
   <div>
-    <!-- Badges Row -->
-    <div class="flex items-center justify-between gap-2 mb-3">
-      <span class="text-xs font-mono uppercase tracking-wider text-mute">
-        {college.city}, {college.country && college.country !== 'United States' ? college.country : college.state}
-      </span>
-      <div class="flex items-center gap-1.5">
-        <span class="text-[10px] font-mono font-medium px-2 py-0.5 rounded-full capitalize bg-hairline-soft text-body">
+    <!-- Campus Photography Banner -->
+    <div class="relative h-44 sm:h-48 w-full overflow-hidden bg-hairline-soft">
+      <img 
+        src={imageUrl} 
+        alt={`${college.name} campus`} 
+        class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+        loading="lazy"
+        referrerpolicy="no-referrer"
+        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=960&q=80'"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
+      
+      <!-- Top badges: Type & Setting -->
+      <div class="absolute top-3 left-3 right-3 flex items-center justify-between z-10">
+        <span class="text-[10px] font-mono font-medium px-2.5 py-0.5 rounded-full capitalize bg-black/60 backdrop-blur-md border border-white/20 text-white shadow-xs">
           {college.type}
         </span>
-        <span class="text-[10px] font-mono font-medium px-2 py-0.5 rounded-full capitalize bg-hairline-soft text-body">
+        <span class="text-[10px] font-mono font-medium px-2.5 py-0.5 rounded-full capitalize bg-black/60 backdrop-blur-md border border-white/20 text-white shadow-xs">
           {college.setting}
+        </span>
+      </div>
+
+      <!-- Bottom overlay on photo: City, State/Country -->
+      <div class="absolute bottom-2.5 left-3 right-3 z-10 text-white flex items-center justify-between text-xs font-mono">
+        <span class="truncate text-white/95 font-medium drop-shadow-sm flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-white/80 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          <span class="truncate">{college.city}, {college.country && college.country !== 'United States' ? college.country : college.state}</span>
         </span>
       </div>
     </div>
 
-    <!-- Title -->
-    <h3 class="text-lg font-semibold text-ink tracking-tight hover:text-link transition-colors mb-2">
-      <a href={college.website} target="_blank" rel="noopener noreferrer">{college.name}</a>
-    </h3>
+    <!-- Card Content -->
+    <div class="p-5">
+      <!-- Title -->
+      <h3 class="text-lg font-semibold text-ink tracking-tight hover:text-link transition-colors mb-2">
+        <a href={college.website} target="_blank" rel="noopener noreferrer">{college.name}</a>
+      </h3>
 
-    <!-- Description -->
-    <p class="text-xs text-mute line-clamp-2 leading-relaxed mb-4">
-      {college.description}
-    </p>
+      <!-- Description -->
+      <p class="text-xs text-mute line-clamp-2 leading-relaxed mb-4">
+        {college.description}
+      </p>
 
-    <!-- Highlights -->
-    <div class="space-y-1.5 mb-4">
-      {college.highlights.slice(0, 2).map(highlight => (
-        <div class="flex items-center gap-2 text-xs text-body">
-          <span class="text-link">&bull;</span>
-          <span class="truncate">{highlight}</span>
-        </div>
-      ))}
+      <!-- Highlights -->
+      <div class="space-y-1.5 mb-2">
+        {college.highlights.slice(0, 2).map(highlight => (
+          <div class="flex items-center gap-2 text-xs text-body">
+            <span class="text-link">&bull;</span>
+            <span class="truncate">{highlight}</span>
+          </div>
+        ))}
+      </div>
     </div>
   </div>
 
-  <!-- Key Metrics Grid -->
-  <div>
-    <div class="grid grid-cols-3 gap-2 py-3 border-y border-hairline text-center my-3">
+  <!-- Key Metrics & Actions Footer -->
+  <div class="px-5 pb-5">
+    <div class="grid grid-cols-3 gap-2 py-3 border-y border-hairline text-center mb-3">
       <div class="p-1.5 rounded-sm bg-canvas">
         <div class="text-[10px] font-mono text-mute uppercase">Acceptance</div>
         <div class="text-xs font-mono font-bold text-ink mt-0.5">{college.academics.acceptanceRate}%</div>
@@ -80,14 +106,9 @@ const { college } = Astro.props;
 
     <!-- Card Action Footer -->
     <div class="flex items-center justify-between pt-1">
-      <label class="inline-flex items-center gap-1.5 text-xs text-mute hover:text-ink cursor-pointer select-none">
-        <input 
-          type="checkbox" 
-          class="compare-checkbox w-3.5 h-3.5 accent-[#171717] rounded" 
-          data-id={college.id}
-        />
-        <span>Compare</span>
-      </label>
+      <span class="text-[11px] font-mono text-mute">
+        {college.city}, {college.state}
+      </span>
 
       <a 
         href={college.website}

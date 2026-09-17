@@ -9,22 +9,37 @@ const fullNeedMet = COLLEGES.filter(c => c.financialAid.meetsFullNeed);
 ---
 
 <Layout 
-  title="Most Affordable Colleges & Best Value - EZ College Match"
+  title="Most Affordable Colleges & Best Financial Aid - EZ College Match"
   description="Discover colleges with the lowest net prices, 100% demonstrated financial need coverage, and highest return on investment."
 >
   <div class="py-12 bg-canvas">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Header -->
+      <!-- Breadcrumb Navigation -->
+      <nav class="mb-6 flex items-center gap-2 text-xs font-mono text-mute">
+        <a href="/" class="hover:text-ink transition-colors">Home</a>
+        <span>/</span>
+        <a href="/explore/majors" class="hover:text-ink transition-colors">Explore</a>
+        <span>/</span>
+        <span class="text-ink font-medium">Financial Aid &amp; Affordability</span>
+      </nav>
+
+      <!-- Header (Clean, no top eyebrow badge) -->
       <div class="mb-12 text-center max-w-3xl mx-auto">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-hairline bg-canvas-elevated text-xs font-mono text-mute mb-3 whisper-shadow">
-          <span>VALUE & AFFORDABILITY HUB</span>
-        </div>
         <h1 class="text-3xl sm:text-5xl font-semibold text-ink tracking-[-0.03em]">
-          Affordable Colleges & Best Value
+          Affordable Colleges &amp; Best Financial Aid
         </h1>
         <p class="text-sm text-body mt-3 leading-relaxed">
           Sticker prices rarely represent what students actually pay. Discover universities with average net prices under $20k and institutions that guarantee to meet 100% of your demonstrated financial need without loans.
         </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 mt-6 text-xs font-mono">
+          <span class="px-3 py-1 rounded-full bg-canvas-elevated border border-hairline text-ink font-medium whisper-shadow">
+            {lowNetPrice.length} Low Net Price Colleges
+          </span>
+          <span class="px-3 py-1 rounded-full bg-canvas-elevated border border-hairline text-ink font-medium whisper-shadow">
+            {fullNeedMet.length} 100% Need-Met Colleges
+          </span>
+        </div>
       </div>
 
       <!-- Financial Aid Primer Card -->
@@ -53,8 +68,8 @@ const fullNeedMet = COLLEGES.filter(c => c.financialAid.meetsFullNeed);
       <section class="mb-16">
         <div class="border-b border-hairline pb-4 mb-6 flex items-end justify-between">
           <div>
-            <span class="text-xs font-mono uppercase text-link font-semibold">AVERAGE NET PRICE &lt; $20,000</span>
-            <h2 class="text-2xl font-semibold text-ink tracking-tight">Lowest Net Out-of-Pocket Cost</h2>
+            <h2 class="text-2xl font-semibold text-ink tracking-tight">Average Net Price Under $20,000</h2>
+            <p class="text-xs text-mute mt-0.5">Institutions with the lowest actual out-of-pocket costs after grants and scholarships</p>
           </div>
           <span class="text-xs font-mono text-mute">{lowNetPrice.length} Colleges</span>
         </div>
@@ -69,8 +84,8 @@ const fullNeedMet = COLLEGES.filter(c => c.financialAid.meetsFullNeed);
       <section>
         <div class="border-b border-hairline pb-4 mb-6 flex items-end justify-between">
           <div>
-            <span class="text-xs font-mono uppercase text-link font-semibold">NEED-BASED COMMITMENT</span>
             <h2 class="text-2xl font-semibold text-ink tracking-tight">100% Demonstrated Need Met</h2>
+            <p class="text-xs text-mute mt-0.5">Colleges committed to covering 100% of calculated institutional financial need</p>
           </div>
           <span class="text-xs font-mono text-mute">{fullNeedMet.length} Colleges</span>
         </div>

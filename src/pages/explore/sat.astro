@@ -37,31 +37,38 @@ const tiers = [
 ---
 
 <Layout 
-  title="SAT College Finder: Match Colleges by SAT Scores & GPA | EZ College Finder"
-  description="Explore colleges by SAT score range and middle-50% percentiles. Use our SAT college finder to browse 1500+, 1400-1490, 1250-1390, and test-optional universities."
+  title="SAT College Finder: Match Colleges by SAT Scores & GPA | EZ College Match"
+  description="Explore colleges by SAT score range and middle-50% percentiles. Browse 1500+, 1400-1490, 1250-1390, and test-optional universities."
 >
   <div class="py-12 bg-canvas">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Header -->
+      <!-- Breadcrumb Navigation -->
+      <nav class="mb-6 flex items-center gap-2 text-xs font-mono text-mute">
+        <a href="/" class="hover:text-ink transition-colors">Home</a>
+        <span>/</span>
+        <a href="/explore/majors" class="hover:text-ink transition-colors">Explore</a>
+        <span>/</span>
+        <span class="text-ink font-medium">SAT Score Ranges</span>
+      </nav>
+
+      <!-- Header (Clean, no top eyebrow badge) -->
       <div class="mb-10 text-center max-w-3xl mx-auto">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-hairline bg-canvas-elevated text-xs font-mono text-mute mb-3 whisper-shadow">
-          <span>ACADEMIC DISCOVERY HUB</span>
-        </div>
         <h1 class="text-3xl sm:text-5xl font-semibold text-ink tracking-[-0.03em]">
           Colleges by SAT Score Range
         </h1>
         <p class="text-sm text-body mt-3 leading-relaxed">
-          See which universities match your test score range. Remember that test scores are just one part of your profile—use our Matcher for a complete fit evaluation.
+          See which universities match your test score range. Explore full ranges below, or jump directly into a dedicated score tier page.
         </p>
 
         <!-- Quick Anchor Jump Bar -->
         <div class="flex flex-wrap items-center justify-center gap-2 mt-6">
           {tiers.map(t => (
             <a 
-              href={`#${t.id}`}
-              class="text-xs font-mono px-3 py-1.5 rounded-sm border border-hairline bg-canvas-elevated text-ink hover:border-ink transition-all whisper-shadow"
+              href={`/explore/sat/${t.id}`}
+              class="text-xs font-mono px-3 py-1.5 rounded-full border border-hairline bg-canvas-elevated text-ink hover:border-ink transition-all whisper-shadow flex items-center gap-1.5"
             >
-              {t.range}
+              <span>{t.range}</span>
+              <span class="text-mute text-[10px]">({t.colleges.length})</span>
             </a>
           ))}
         </div>
@@ -73,11 +80,19 @@ const tiers = [
           <section id={tier.id} class="scroll-mt-20">
             <div class="border-b border-hairline pb-4 mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
               <div>
-                <span class="text-xs font-mono uppercase text-link font-semibold">{tier.range}</span>
                 <h2 class="text-2xl font-semibold text-ink tracking-tight">{tier.title}</h2>
                 <p class="text-xs text-mute mt-0.5">{tier.description}</p>
               </div>
-              <span class="text-xs font-mono text-mute">{tier.colleges.length} Universities</span>
+              <div class="flex items-center gap-3">
+                <span class="text-xs font-mono text-mute">{tier.colleges.length} Universities</span>
+                <a 
+                  href={`/explore/sat/${tier.id}`} 
+                  class="text-xs font-mono text-link hover:underline font-medium inline-flex items-center gap-1"
+                >
+                  <span>View {tier.range} Only</span>
+                  <span>&rarr;</span>
+                </a>
+              </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -90,4 +105,19 @@ const tiers = [
       </div>
     </div>
   </div>
+
+  <script>
+    // Handle old query params e.g. /explore/sat?range=1400-1500
+    const params = new URLSearchParams(window.location.search);
+    const range = params.get('range');
+    if (range) {
+      if (range.includes('1400') || range.includes('1500')) {
+        window.location.replace('/explore/sat/1400-1490');
+      } else if (range.includes('1500') || range.includes('1600')) {
+        window.location.replace('/explore/sat/1500-plus');
+      } else if (range.includes('1250') || range.includes('1300')) {
+        window.location.replace('/explore/sat/1250-1390');
+      }
+    }
+  </script>
 </Layout>

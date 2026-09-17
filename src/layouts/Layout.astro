@@ -2,7 +2,7 @@
 // Layout.astro - Main wrapper implementing the Geist design framework from DESIGN.md
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import CompareDrawer from '../components/CompareDrawer.astro';
+import CompareModal from '../components/CompareModal.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -20,7 +20,7 @@ const {
   title = "College Finder - Free College Match Quiz & Search Tool | EZ College Finder", 
   description = "Free college finder tool and interactive college match quiz. Match with top US and international universities based on your GPA, SAT scores, budget, and intended major.",
   canonical,
-  keywords = "college finder, college finder quiz, college finder website, college finder based on gpa and sat, college finder for me, college match quiz, questbridge national college match, college match quiz free, college match test, college match, sat college, college finder test, college finder tool, college finder quiz free, college finder websites, college finder app, ai college finder, online college finder, international college finder, college finder ai, college finder search, college finder based on gpa, college finder by gpa, college finder sat, sat college finder, community college finder",
+  keywords = "college finder, college finder quiz, college finder website, college finder based on gpa and sat, college finder for me, college match quiz, free college match quiz, college match quiz online, college match quiz free, college match test, college match, sat college, college finder test, college finder tool, college finder quiz free, college finder websites, college finder app, ai college finder, online college finder, international college finder, college finder ai, college finder search, college finder based on gpa, college finder by gpa, college finder sat, sat college finder, community college finder",
   ogType = "website",
   ogImage = "/og-image.png",
   robots = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
@@ -138,7 +138,7 @@ if (schema) {
     <main class="flex-1">
       <slot />
     </main>
-    <CompareDrawer />
+    <CompareModal />
     <Footer />
   </body>
 </html>

@@ -159,12 +159,32 @@ export const COLLEGE_IMAGES: Record<string, string> = {
 };
 
 export const DEFAULT_CAMPUS_IMAGES = [
-  'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/MIT_Dome_night1_Edit.jpg/960px-MIT_Dome_night1_Edit.jpg',
-  'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Stanford_Oval_May_2011_panorama.jpg/960px-Stanford_Oval_May_2011_panorama.jpg',
-  'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/University_of_Virginia_Rotunda_2006.jpg/960px-University_of_Virginia_Rotunda_2006.jpg',
-  'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Columbia_University_-_Low_Memorial_Library_%2848170370506%29.jpg/960px-Columbia_University_-_Low_Memorial_Library_%2848170370506%29.jpg',
-  'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Duke_Chapel_4_16_05.jpg/960px-Duke_Chapel_4_16_05.jpg',
+  'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=960&q=80',
+  'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=960&q=80',
+  'https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?auto=format&fit=crop&w=960&q=80',
+  'https://images.unsplash.com/photo-1525921429624-479b6a26d84d?auto=format&fit=crop&w=960&q=80',
+  'https://images.unsplash.com/photo-1590012314607-cda9d9b699ae?auto=format&fit=crop&w=960&q=80',
+  'https://images.unsplash.com/photo-1607237138185-eedd9c632b0b?auto=format&fit=crop&w=960&q=80',
+  'https://images.unsplash.com/photo-1519452635265-7b1fbfd1e4e0?auto=format&fit=crop&w=960&q=80',
+  'https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=960&q=80',
+  'https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=960&q=80',
+  'https://images.unsplash.com/photo-1492538368677-f6e0afe31dcc?auto=format&fit=crop&w=960&q=80',
+  'https://images.unsplash.com/photo-1576495199011-eb94736d05d6?auto=format&fit=crop&w=960&q=80',
+  'https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=960&q=80',
+  'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=960&q=80',
+  'https://images.unsplash.com/photo-1532649538693-f3a2ec1bf8bd?auto=format&fit=crop&w=960&q=80',
+  'https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=960&q=80',
+  'https://images.unsplash.com/photo-1464938050520-ef2270bb8ce8?auto=format&fit=crop&w=960&q=80',
+  'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=960&q=80',
+  'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=960&q=80',
+  'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=960&q=80',
+  'https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=960&q=80',
+  'https://images.unsplash.com/photo-1535982330050-f1c2fb79ff78?auto=format&fit=crop&w=960&q=80',
+  'https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=960&q=80',
+  'https://images.unsplash.com/photo-1571260899304-425eee4c7efc?auto=format&fit=crop&w=960&q=80'
 ];
+
+export const GENERIC_CAMPUS_FALLBACK = 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=960&q=80';
 
 export function getCollegeImageUrl(collegeId: string): string {
   if (COLLEGE_IMAGES[collegeId]) {
