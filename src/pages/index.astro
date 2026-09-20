@@ -84,76 +84,177 @@ const webAppSchema = {
 
 <Layout 
   title="College Finder: Free College Match Quiz Based on GPA & SAT"
-  description="Use our free college finder tool and 7-question college match quiz to discover colleges that fit your GPA, SAT scores, budget, and major. 100% free with instant results."
-  keywords="college finder, college finder quiz, college finder website, college finder based on gpa and sat, college finder for me, college match quiz, free college match quiz, college match quiz online, college match quiz free, college match test, college match, sat college, college finder test, college finder tool, college finder quiz free, college finder websites, college finder app, ai college finder, online college finder, international college finder, college finder ai, college finder search, college finder based on gpa, college finder by gpa, college finder sat, sat college finder, community college finder"
+  description="Use our free college finder tool and 7-question college match quiz to discover colleges that fit your GPA, SAT scores, budget, and major. No sign-up required with instant results."
+  keywords="college finder, college finder quiz, college finder website, college finder based on gpa and sat, college finder for me, college match quiz, free college match quiz, college match quiz online, college match quiz free, college match test, college match, sat college, college finder test, college finder tool, college finder quiz free, college finder websites, college finder app, college finder free, online college finder, international college finder, free college finder, college finder search, college finder based on gpa, college finder by gpa, college finder sat, sat college finder, community college finder"
   schema={[faqSchema, webAppSchema]}
 >
-  <!-- Hero Band with Mesh Gradient per DESIGN.md -->
-  <section class="relative mesh-gradient-bg pt-20 pb-24 border-b border-hairline overflow-hidden">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-      <!-- Hero Headline with tight display tracking -->
-      <h1 class="text-3xl sm:text-6xl md:text-7xl font-semibold text-ink tracking-[-0.04em] leading-[1.08] max-w-4xl mx-auto">
-        Find the college that <br class="hidden sm:inline" />
-        <span class="bg-gradient-to-r from-[#007cf0] via-[#7928ca] to-[#eb367f] bg-clip-text text-transparent">
-          actually fits you.
-        </span>
-      </h1>
+  <!-- Hero -->
+  <section class="relative mesh-gradient-bg grain pt-16 sm:pt-20 pb-16 sm:pb-24 border-b border-hairline overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+        <!-- Left: Copy -->
+        <div>
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-semibold text-ink tracking-[-0.04em] leading-[1.08]">
+            Find the college that <br class="hidden sm:inline" />
+            actually fits you.
+          </h1>
 
-      <!-- Lead paragraph with primary and supporting keywords integrated naturally -->
-      <p class="text-base sm:text-lg text-body max-w-2xl mx-auto mt-6 leading-relaxed font-normal">
-        Skip the overwhelm of manual college search. Take our free <strong class="font-semibold text-ink">college match quiz</strong> to discover universities that fit your GPA, SAT scores, intended major, and budget with transparent compatibility scores.
-      </p>
+          <p class="text-base sm:text-lg text-body max-w-lg mt-5 leading-relaxed">
+            Answer 7 quick questions about your grades, budget, and goals. We'll match you with colleges where you'd genuinely thrive — not just the ones everyone's heard of.
+          </p>
 
-      <!-- CTA Buttons (Bimodal: Black Pill for Primary, White Pill for Secondary) -->
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mt-8">
-        <a 
-          href="#matcher" 
-          class="w-full sm:w-auto inline-flex items-center justify-center bg-ink hover:bg-[#2d2d2d] text-canvas-elevated px-7 py-3 rounded-full text-sm font-medium tracking-tight whisper-shadow transition-all group cursor-pointer"
-        >
-          <span>Start Free Matcher</span>
-          <svg class="w-4 h-4 ml-2 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-          </svg>
-        </a>
+          <div class="flex flex-col sm:flex-row items-start gap-3 mt-7">
+            <a
+              href="#matcher"
+              class="w-full sm:w-auto inline-flex items-center justify-center bg-ink hover:bg-[#2d2d2d] text-canvas-elevated px-7 py-3 rounded-full text-sm font-medium tracking-tight whisper-shadow transition-all group cursor-pointer"
+            >
+              <span>Take the Free Quiz</span>
+              <svg class="w-4 h-4 ml-2 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+              </svg>
+            </a>
+            <a
+              href="/colleges"
+              class="w-full sm:w-auto inline-flex items-center justify-center bg-canvas-elevated hover:bg-hairline-soft text-ink border border-hairline px-6 py-3 rounded-full text-sm font-medium tracking-tight whisper-shadow transition-all"
+            >
+              Browse 1000+ Colleges
+            </a>
+          </div>
 
-        <button 
-          id="hero-compare-btn" 
-          class="w-full sm:w-auto inline-flex items-center justify-center bg-canvas-elevated hover:bg-hairline-soft text-ink border border-hairline px-6 py-3 rounded-full text-sm font-medium tracking-tight whisper-shadow transition-all cursor-pointer group"
-          data-open-compare
-        >
-          <svg class="w-4 h-4 mr-2 text-link" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
-          </svg>
-          <span>Compare Colleges</span>
-        </button>
+          <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-mute">
+            <span class="flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-link" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              No sign-up required
+            </span>
+            <span class="flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-link" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              Takes under 2 minutes
+            </span>
+            <span class="flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-link" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              No sponsored results
+            </span>
+          </div>
+        </div>
 
-        <a 
-          href="/colleges" 
-          class="w-full sm:w-auto inline-flex items-center justify-center bg-canvas-elevated hover:bg-hairline-soft text-ink border border-hairline px-6 py-3 rounded-full text-sm font-medium tracking-tight whisper-shadow transition-all"
-        >
-          Explore All 1,000+ Colleges
-        </a>
+        <!-- Right: Live Product Engine Preview (Engineered per DESIGN.md) -->
+        <div class="relative">
+          <div class="relative rounded-2xl border border-hairline bg-canvas-elevated/95 backdrop-blur-md p-5 sm:p-6 whisper-shadow floating-shadow space-y-4">
+            <!-- Mock Chrome Header -->
+            <div class="flex items-center justify-between border-b border-hairline pb-3.5">
+              <div class="flex items-center gap-2">
+                <div class="w-2.5 h-2.5 rounded-full bg-[#ff5f56]"></div>
+                <div class="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]"></div>
+                <div class="w-2.5 h-2.5 rounded-full bg-[#27c93f]"></div>
+                <span class="text-[11px] font-mono text-mute ml-2 tracking-tight">live-matching-engine // v2.4</span>
+              </div>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-mono text-link bg-link-soft px-2.5 py-0.5 rounded-full">
+                <span class="w-1.5 h-1.5 rounded-full bg-link animate-pulse"></span>
+                <span>Live Preview</span>
+              </span>
+            </div>
+
+            <!-- Active Student Parameters -->
+            <div>
+              <div class="text-[10px] font-mono uppercase tracking-wider text-mute mb-1.5">Sample Student Profile</div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded-sm bg-canvas border border-hairline text-body">
+                  GPA: <strong class="text-ink">3.85</strong>
+                </span>
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded-sm bg-canvas border border-hairline text-body">
+                  SAT: <strong class="text-ink">1460</strong>
+                </span>
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded-sm bg-canvas border border-hairline text-body">
+                  Major: <strong class="text-ink">Computer Science</strong>
+                </span>
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded-sm bg-canvas border border-hairline text-body">
+                  Budget: <strong class="text-ink">&lt;$25k/yr</strong>
+                </span>
+              </div>
+            </div>
+
+            <!-- Match Result Card 1 -->
+            <div class="rounded-xl border border-hairline bg-canvas p-4 whisper-shadow space-y-3">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-mono font-semibold uppercase text-link">#1 Match &bull; Target Tier</span>
+                    <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-hairline-soft text-mute">Verified CDS</span>
+                  </div>
+                  <div class="text-lg font-semibold text-ink tracking-tight mt-0.5">University of Michigan</div>
+                  <p class="text-xs text-mute font-mono">Ann Arbor, MI &bull; Public Flagship &bull; 32,000 Undergrads</p>
+                </div>
+                <div class="text-center px-3 py-1.5 rounded-md bg-ink text-canvas-elevated font-mono shrink-0 shadow-xs">
+                  <div class="text-lg font-bold leading-none">96%</div>
+                  <div class="text-[9px] uppercase tracking-wider opacity-80 mt-0.5">FIT SCORE</div>
+                </div>
+              </div>
+
+              <!-- Match Subscore Meters -->
+              <div class="grid grid-cols-3 gap-2 pt-2 border-t border-hairline text-center">
+                <div class="p-2 rounded-sm bg-canvas-elevated border border-hairline">
+                  <div class="text-[10px] font-mono text-mute uppercase">Academic</div>
+                  <div class="text-xs font-mono font-semibold text-ink mt-0.5">98% Fit</div>
+                  <div class="text-[10px] text-mute mt-0.5">SAT: 1360–1530</div>
+                </div>
+                <div class="p-2 rounded-sm bg-canvas-elevated border border-hairline">
+                  <div class="text-[10px] font-mono text-mute uppercase">Major Rank</div>
+                  <div class="text-xs font-mono font-semibold text-ink mt-0.5">#4 in CS</div>
+                  <div class="text-[10px] text-mute mt-0.5">Tier 1 AI Labs</div>
+                </div>
+                <div class="p-2 rounded-sm bg-canvas-elevated border border-hairline">
+                  <div class="text-[10px] font-mono text-mute uppercase">Net Price</div>
+                  <div class="text-xs font-mono font-semibold text-ink mt-0.5">$18,400</div>
+                  <div class="text-[10px] text-mute mt-0.5">Sticker: $55k</div>
+                </div>
+              </div>
+
+              <!-- Why It Matched Line -->
+              <div class="pt-2 flex items-center justify-between text-xs text-body border-t border-hairline/60">
+                <span class="flex items-center gap-1.5 text-xs text-body">
+                  <svg class="w-3.5 h-3.5 text-link shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                  <span>1460 SAT sits at the 68th percentile of admits</span>
+                </span>
+                <a href="#matcher" class="font-mono text-link text-xs hover:underline shrink-0">Try Quiz &rarr;</a>
+              </div>
+            </div>
+
+            <!-- Match Result Card 2 (Teaser) -->
+            <div class="rounded-lg border border-hairline bg-canvas/60 p-3 flex items-center justify-between text-xs">
+              <div class="flex items-center gap-2.5">
+                <div class="w-6 h-6 rounded-full bg-hairline flex items-center justify-center font-mono text-[11px] font-bold text-ink">#2</div>
+                <div>
+                  <span class="font-semibold text-ink">Georgia Institute of Technology</span>
+                  <span class="text-mute text-[11px] font-mono ml-1.5">94% Fit &bull; Reach</span>
+                </div>
+              </div>
+              <a href="#matcher" class="font-mono text-[11px] text-link hover:underline">View Match &rarr;</a>
+            </div>
+          </div>
+        </div>
       </div>
+    </div>
+  </section>
 
-      <!-- Trust & Transparency Badges -->
-      <div class="mt-12 pt-8 border-t border-hairline/60 flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-xs font-mono text-mute">
-        <div class="flex items-center gap-2">
-          <svg class="w-4 h-4 text-link" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-          </svg>
-          <span>Fit Score &ne; Admissions Odds</span>
+  <!-- Data Authority & Trust Bar per DESIGN.md logo-strip spec -->
+  <section class="border-b border-hairline bg-canvas py-5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 divide-y md:divide-y-0 md:divide-x divide-hairline text-center">
+        <div class="pt-2 md:pt-0">
+          <div class="text-xs font-mono font-semibold text-ink uppercase tracking-wider">1000+ Colleges</div>
+          <p class="text-[11px] text-mute mt-0.5">Comprehensive US &amp; Global Database</p>
         </div>
-        <div class="flex items-center gap-2">
-          <svg class="w-4 h-4 text-link" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-          </svg>
-          <span>Net Price &amp; Financial Aid Focused</span>
+        <div class="pt-2 md:pt-0 md:px-4">
+          <div class="text-xs font-mono font-semibold text-ink uppercase tracking-wider">Common Data Sets</div>
+          <p class="text-[11px] text-mute mt-0.5">Verified 25th–75th Admissions Tiers</p>
         </div>
-        <div class="flex items-center gap-2">
-          <svg class="w-4 h-4 text-link" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-          </svg>
-          <span>Instant Real-Time Results</span>
+        <div class="pt-2 md:pt-0 md:px-4">
+          <div class="text-xs font-mono font-semibold text-ink uppercase tracking-wider">Real Net Price</div>
+          <p class="text-[11px] text-mute mt-0.5">Estimated Post-Aid Net Cost Breakdown</p>
+        </div>
+        <div class="pt-2 md:pt-0 md:pl-4">
+          <div class="text-xs font-mono font-semibold text-ink uppercase tracking-wider">Zero Sponsored Ranks</div>
+          <p class="text-[11px] text-mute mt-0.5">100% Unbiased &amp; Private Matching</p>
         </div>
       </div>
     </div>
@@ -168,51 +269,107 @@ const webAppSchema = {
           <p class="text-xs text-mute mt-0.5">Explore dedicated category hubs or browse the full academic directory</p>
         </div>
         <a href="/colleges" class="text-xs font-mono text-link hover:underline flex items-center gap-1">
-          <span>View complete directory (1,000+ schools)</span>
+          <span>View complete directory (1000+ schools)</span>
           <span>&rarr;</span>
         </a>
       </div>
 
-      <!-- Primary Category Cards (Dedicated Individual Pages) -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 sm:gap-3">
-        <a href="/explore/majors/cs" class="p-2.5 sm:p-3.5 rounded-md bg-canvas hover:bg-canvas-elevated border border-hairline hover:border-ink transition-all whisper-shadow flex flex-col justify-between group">
-          <span class="text-xs font-semibold text-ink group-hover:text-link">Top CS &amp; AI</span>
-          <span class="text-[11px] text-mute mt-1 font-mono">MIT, CMU, Berkeley...</span>
+      <!-- Primary Category Cards (Geist Feature Grid per DESIGN.md) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        <!-- 1. CS & AI -->
+        <a href="/explore/majors/cs" class="p-4 rounded-xl bg-canvas hover:bg-canvas-elevated border border-hairline hover:border-ink transition-all whisper-shadow flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[11px] font-mono font-semibold uppercase text-link tracking-wider">Major Hub</span>
+              <span class="text-[11px] font-mono text-mute px-2 py-0.5 rounded-full bg-hairline-soft">184 Colleges</span>
+            </div>
+            <div class="text-sm sm:text-base font-semibold text-ink group-hover:text-link transition-colors">Computer Science &amp; AI</div>
+            <p class="text-xs text-mute mt-1 leading-relaxed">Top programs in systems, software engineering, and machine learning labs.</p>
+          </div>
+          <div class="mt-3.5 pt-3 border-t border-hairline/60 flex items-center justify-between text-xs">
+            <span class="font-mono text-[11px] text-mute truncate max-w-[210px]">MIT, CMU, Berkeley, UIUC...</span>
+            <span class="text-link group-hover:translate-x-0.5 transition-transform shrink-0">&rarr;</span>
+          </div>
         </a>
 
-        <a href="/explore/majors/pre-med" class="p-2.5 sm:p-3.5 rounded-md bg-canvas hover:bg-canvas-elevated border border-hairline hover:border-ink transition-all whisper-shadow flex flex-col justify-between group">
-          <span class="text-xs font-semibold text-ink group-hover:text-link">Pre-Med Titans</span>
-          <span class="text-[11px] text-mute mt-1 font-mono">Hopkins, UNC, Emory...</span>
+        <!-- 2. Pre-Med -->
+        <a href="/explore/majors/pre-med" class="p-4 rounded-xl bg-canvas hover:bg-canvas-elevated border border-hairline hover:border-ink transition-all whisper-shadow flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[11px] font-mono font-semibold uppercase text-link tracking-wider">Clinical Pathway</span>
+              <span class="text-[11px] font-mono text-mute px-2 py-0.5 rounded-full bg-hairline-soft">92 Colleges</span>
+            </div>
+            <div class="text-sm sm:text-base font-semibold text-ink group-hover:text-link transition-colors">Pre-Med &amp; Health Sciences</div>
+            <p class="text-xs text-mute mt-1 leading-relaxed">Institutions with hospital affiliations and 85%+ med school admit rates.</p>
+          </div>
+          <div class="mt-3.5 pt-3 border-t border-hairline/60 flex items-center justify-between text-xs">
+            <span class="font-mono text-[11px] text-mute truncate max-w-[210px]">Johns Hopkins, UNC, Emory...</span>
+            <span class="text-link group-hover:translate-x-0.5 transition-transform shrink-0">&rarr;</span>
+          </div>
         </a>
 
-        <a href="/explore/majors/engineering" class="p-2.5 sm:p-3.5 rounded-md bg-canvas hover:bg-canvas-elevated border border-hairline hover:border-ink transition-all whisper-shadow flex flex-col justify-between group">
-          <span class="text-xs font-semibold text-ink group-hover:text-link">Engineering</span>
-          <span class="text-[11px] text-mute mt-1 font-mono">Purdue, UIUC, GT...</span>
+        <!-- 3. Engineering -->
+        <a href="/explore/majors/engineering" class="p-4 rounded-xl bg-canvas hover:bg-canvas-elevated border border-hairline hover:border-ink transition-all whisper-shadow flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[11px] font-mono font-semibold uppercase text-link tracking-wider">STEM Tier-1</span>
+              <span class="text-[11px] font-mono text-mute px-2 py-0.5 rounded-full bg-hairline-soft">145 Colleges</span>
+            </div>
+            <div class="text-sm sm:text-base font-semibold text-ink group-hover:text-link transition-colors">Engineering &amp; Robotics</div>
+            <p class="text-xs text-mute mt-1 leading-relaxed">ABET-accredited curricula offering research labs and co-op pipelines.</p>
+          </div>
+          <div class="mt-3.5 pt-3 border-t border-hairline/60 flex items-center justify-between text-xs">
+            <span class="font-mono text-[11px] text-mute truncate max-w-[210px]">Purdue, Georgia Tech, Michigan...</span>
+            <span class="text-link group-hover:translate-x-0.5 transition-transform shrink-0">&rarr;</span>
+          </div>
         </a>
 
-        <a href="/explore/majors/business" class="p-2.5 sm:p-3.5 rounded-md bg-canvas hover:bg-canvas-elevated border border-hairline hover:border-ink transition-all whisper-shadow flex flex-col justify-between group">
-          <span class="text-xs font-semibold text-ink group-hover:text-link">Business &amp; Finance</span>
-          <span class="text-[11px] text-mute mt-1 font-mono">Wharton, NYU, UT...</span>
+        <!-- 4. Business & Finance -->
+        <a href="/explore/majors/business" class="p-4 rounded-xl bg-canvas hover:bg-canvas-elevated border border-hairline hover:border-ink transition-all whisper-shadow flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[11px] font-mono font-semibold uppercase text-link tracking-wider">Career &amp; ROI</span>
+              <span class="text-[11px] font-mono text-mute px-2 py-0.5 rounded-full bg-hairline-soft">198 Colleges</span>
+            </div>
+            <div class="text-sm sm:text-base font-semibold text-ink group-hover:text-link transition-colors">Business &amp; Finance</div>
+            <p class="text-xs text-mute mt-1 leading-relaxed">Undergraduate business schools with premier Wall Street &amp; tech recruitment.</p>
+          </div>
+          <div class="mt-3.5 pt-3 border-t border-hairline/60 flex items-center justify-between text-xs">
+            <span class="font-mono text-[11px] text-mute truncate max-w-[210px]">Wharton, NYU Stern, UT Austin...</span>
+            <span class="text-link group-hover:translate-x-0.5 transition-transform shrink-0">&rarr;</span>
+          </div>
         </a>
 
-        <a href="/explore/affordable" class="p-2.5 sm:p-3.5 rounded-md bg-canvas hover:bg-canvas-elevated border border-hairline hover:border-ink transition-all whisper-shadow flex flex-col justify-between group">
-          <span class="text-xs font-semibold text-ink group-hover:text-link">Best Value / Aid</span>
-          <span class="text-[11px] text-mute mt-1 font-mono">&lt; $20k avg net price</span>
+        <!-- 5. Affordable & High Aid -->
+        <a href="/explore/affordable" class="p-4 rounded-xl bg-canvas hover:bg-canvas-elevated border border-hairline hover:border-ink transition-all whisper-shadow flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[11px] font-mono font-semibold uppercase text-link tracking-wider">High Aid</span>
+              <span class="text-[11px] font-mono text-mute px-2 py-0.5 rounded-full bg-hairline-soft">Avg &lt;$20k/yr</span>
+            </div>
+            <div class="text-sm sm:text-base font-semibold text-ink group-hover:text-link transition-colors">Best Value &amp; Generous Aid</div>
+            <p class="text-xs text-mute mt-1 leading-relaxed">Colleges meeting 100% of demonstrated need with no-loan aid packages.</p>
+          </div>
+          <div class="mt-3.5 pt-3 border-t border-hairline/60 flex items-center justify-between text-xs">
+            <span class="font-mono text-[11px] text-mute truncate max-w-[210px]">Princeton, Rice, Amherst, Duke...</span>
+            <span class="text-link group-hover:translate-x-0.5 transition-transform shrink-0">&rarr;</span>
+          </div>
         </a>
 
-        <a href="/explore/sat/1400-1490" class="p-2.5 sm:p-3.5 rounded-md bg-canvas hover:bg-canvas-elevated border border-hairline hover:border-ink transition-all whisper-shadow flex flex-col justify-between group">
-          <span class="text-xs font-semibold text-ink group-hover:text-link">SAT 1400–1500</span>
-          <span class="text-[11px] text-mute mt-1 font-mono">Top flagships &amp; privates</span>
-        </a>
-
-        <a href="/explore/career" class="p-2.5 sm:p-3.5 rounded-md bg-canvas hover:bg-canvas-elevated border border-hairline hover:border-ink transition-all whisper-shadow flex flex-col justify-between group">
-          <span class="text-xs font-semibold text-ink group-hover:text-link">Career &amp; Co-Ops</span>
-          <span class="text-[11px] text-mute mt-1 font-mono">Northeastern, GT...</span>
-        </a>
-
-        <a href="/explore/research" class="p-2.5 sm:p-3.5 rounded-md bg-canvas hover:bg-canvas-elevated border border-hairline hover:border-ink transition-all whisper-shadow flex flex-col justify-between group">
-          <span class="text-xs font-semibold text-ink group-hover:text-link">Tier-1 Research</span>
-          <span class="text-[11px] text-mute mt-1 font-mono">Billion-dollar labs</span>
+        <!-- 6. SAT 1400–1500 Tiers -->
+        <a href="/explore/sat/1400-1490" class="p-4 rounded-xl bg-canvas hover:bg-canvas-elevated border border-hairline hover:border-ink transition-all whisper-shadow flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[11px] font-mono font-semibold uppercase text-link tracking-wider">SAT Benchmark</span>
+              <span class="text-[11px] font-mono text-mute px-2 py-0.5 rounded-full bg-hairline-soft">130 Colleges</span>
+            </div>
+            <div class="text-sm sm:text-base font-semibold text-ink group-hover:text-link transition-colors">SAT 1400–1500 Cohorts</div>
+            <p class="text-xs text-mute mt-1 leading-relaxed">Premier state flagships and private institutions where 1400+ is competitive.</p>
+          </div>
+          <div class="mt-3.5 pt-3 border-t border-hairline/60 flex items-center justify-between text-xs">
+            <span class="font-mono text-[11px] text-mute truncate max-w-[210px]">UVA, UCLA, Florida, Wisconsin...</span>
+            <span class="text-link group-hover:translate-x-0.5 transition-transform shrink-0">&rarr;</span>
+          </div>
         </a>
       </div>
 
@@ -243,20 +400,32 @@ const webAppSchema = {
   <!-- Interactive Questionnaire & Matcher Component -->
   <Questionnaire />
 
-  <!-- COMPREHENSIVE ON-PAGE SEO EDITORIAL & METHODOLOGY GUIDE (800-1200 Words) -->
+  <!-- Campus Photo Strip -->
+  <section class="relative border-t border-hairline overflow-hidden group">
+    <img 
+      src="/images/campus-life.jpg" 
+      alt="Tree-lined university campus pathway" 
+      class="w-full h-48 sm:h-64 object-cover photo-soft transition-transform duration-700 group-hover:scale-[1.01]"
+      loading="lazy"
+      width="1200"
+      height="450"
+    />
+  </section>
+
+  <!-- Editorial & Guide -->
   <article class="py-24 bg-canvas border-t border-hairline" id="college-finder-guide">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
       
       <!-- Section 1: Intro to Modern College Finder & Fit -->
       <section class="space-y-5">
         <h2 class="text-3xl sm:text-4xl font-semibold text-ink tracking-[-0.03em] leading-tight">
-          Why Choosing the Right College Fit Matters in 2026
+          The college search is broken. Here's a better way.
         </h2>
         <p class="text-base text-body leading-relaxed">
-          Navigating higher education admissions has become one of the most overwhelming milestones for modern students and parents. With over four thousand degree-granting institutions in North America and shifting admissions standards, finding a university that aligns with your academic profile, financial reality, and career ambitions can feel insurmountable. Many legacy <strong class="font-semibold text-ink">college finder websites</strong> rely on outdated brochures, uncalibrated vanity lists, or advertising-driven rankings that prioritize institutional wealth over student satisfaction.
+          Let's be honest — most college search websites are frustrating. They rank schools based on sponsored pay-to-play placements, and they leave you more confused than when you started. With thousands of institutions out there, it's no wonder students feel paralyzed.
         </p>
         <p class="text-base text-body leading-relaxed">
-          When high school seniors and transfer applicants ask, <em>"Where is the best <strong class="font-semibold text-ink">college finder for me</strong>?"</em>, they are rarely seeking another static directory. Instead, they require an interactive <strong class="font-semibold text-ink">college match quiz</strong> and student-centric <strong class="font-semibold text-ink">college finder tool</strong> that evaluates holistic institutional compatibility. A true <strong class="font-semibold text-ink">college match</strong> goes far deeper than national prestige. It assesses whether an institution's curriculum supports your goals, whether its social environment nurtures your growth, and whether its alumni network reliably launches graduates into rewarding careers without crippling debt. Using our modern <strong class="font-semibold text-ink">college match quiz</strong> and college search engine transforms a fragmented, stressful application process into a structured, empowering discovery roadmap.
+          That's why we built something different. Our college match quiz doesn't care about commercial hype or paid university sponsorships. It looks at what actually matters to <em>you</em> — your grades, your budget, your intended major, and the kind of campus where you'd actually be happy. Then it finds the schools that check those boxes.
         </p>
 
         <!-- Highlights Grid -->
@@ -282,11 +451,58 @@ const webAppSchema = {
       <!-- Section 2: Academic Matching based on GPA and SAT -->
       <section class="space-y-5 pt-8 border-t border-hairline">
         <h2 class="text-2xl sm:text-3xl font-semibold text-ink tracking-[-0.03em]">
-          Precision Academic Fit: College Finder Based on GPA and SAT
+          How we match you: College finder based on GPA &amp; SAT
         </h2>
         <p class="text-base text-body leading-relaxed">
           Academic preparedness is the foundation of any balanced college list. Historically, students struggled to understand how their scores compared against admitted freshman cohorts. By utilizing a specialized <strong class="font-semibold text-ink">college finder based on GPA and SAT</strong>, applicants can instantly gauge where their credentials land across middle-fifty percentiles at top flagships, private research institutions, and selective liberal arts colleges.
         </p>
+
+        <!-- Authentic Common Data Set Admissions Tier Benchmark Table -->
+        <div class="mt-4 rounded-xl border border-hairline overflow-hidden whisper-shadow bg-canvas-elevated">
+          <div class="p-3.5 bg-canvas border-b border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <span class="text-xs font-mono font-semibold uppercase text-ink tracking-wider">Official Admissions Tier Benchmark (Common Data Set Index)</span>
+            <span class="text-[11px] font-mono text-mute">Admitted Class Middle-50% Ranges</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-hairline text-mute font-mono text-[11px] uppercase bg-canvas/40">
+                  <th class="py-2.5 px-3.5 font-medium">SAT Score Band</th>
+                  <th class="py-2.5 px-3.5 font-medium">Unweighted GPA</th>
+                  <th class="py-2.5 px-3.5 font-medium">Selectivity Profile</th>
+                  <th class="py-2.5 px-3.5 font-medium">Representative Benchmark Campuses</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-hairline/60 font-mono text-body">
+                <tr class="hover:bg-hairline-soft/40 transition-colors">
+                  <td class="py-2.5 px-3.5 font-semibold text-ink">1500–1600</td>
+                  <td class="py-2.5 px-3.5">3.90–4.00</td>
+                  <td class="py-2.5 px-3.5"><span class="px-1.5 py-0.5 rounded bg-warning-soft text-warning-deep text-[10px] font-mono">Reach (&lt;10%)</span></td>
+                  <td class="py-2.5 px-3.5 text-ink font-sans">MIT, Stanford, Harvard, Caltech, Yale</td>
+                </tr>
+                <tr class="hover:bg-hairline-soft/40 transition-colors">
+                  <td class="py-2.5 px-3.5 font-semibold text-ink">1380–1490</td>
+                  <td class="py-2.5 px-3.5">3.65–3.90</td>
+                  <td class="py-2.5 px-3.5"><span class="px-1.5 py-0.5 rounded bg-link-soft text-link text-[10px] font-mono">Target / Reach (15–30%)</span></td>
+                  <td class="py-2.5 px-3.5 text-ink font-sans">Georgia Tech, Michigan, UIUC, UNC, UVA</td>
+                </tr>
+                <tr class="hover:bg-hairline-soft/40 transition-colors">
+                  <td class="py-2.5 px-3.5 font-semibold text-ink">1220–1370</td>
+                  <td class="py-2.5 px-3.5">3.30–3.70</td>
+                  <td class="py-2.5 px-3.5"><span class="px-1.5 py-0.5 rounded bg-hairline text-ink text-[10px] font-mono">Target Match (35–60%)</span></td>
+                  <td class="py-2.5 px-3.5 text-ink font-sans">Purdue, UW-Madison, Ohio State, CU Boulder, Florida</td>
+                </tr>
+                <tr class="hover:bg-hairline-soft/40 transition-colors">
+                  <td class="py-2.5 px-3.5 font-semibold text-ink">Test-Optional</td>
+                  <td class="py-2.5 px-3.5">3.20+</td>
+                  <td class="py-2.5 px-3.5"><span class="px-1.5 py-0.5 rounded bg-canvas border border-hairline text-mute text-[10px] font-mono">Holistic Review</span></td>
+                  <td class="py-2.5 px-3.5 text-ink font-sans">Wake Forest, NYU, Bowdoin, UC System</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
         <p class="text-base text-body leading-relaxed">
           Our platform functions as an advanced <strong class="font-semibold text-ink">college finder by GPA</strong> and <strong class="font-semibold text-ink">college finder SAT</strong> evaluation engine. For students with test scores, an intuitive <strong class="font-semibold text-ink">SAT college finder</strong> analyzes your composite score along the 1600 scale alongside admitted score distributions. Simultaneously, our <strong class="font-semibold text-ink">college finder based on GPA</strong> standardizes both unweighted and weighted grade point averages, accounting for Advanced Placement (AP), International Baccalaureate (IB), and honors coursework.
         </p>
@@ -298,33 +514,73 @@ const webAppSchema = {
       <!-- Section 3: Financial Aid & Scholarships -->
       <section class="space-y-5 pt-8 border-t border-hairline">
         <h2 class="text-2xl sm:text-3xl font-semibold text-ink tracking-[-0.03em]">
-          Demystifying Costs: Net Price Truth and Financial Aid Reality
+          The real cost of college: Demystifying tuition, aid, and net price
         </h2>
         <p class="text-base text-body leading-relaxed">
           For millions of families, college affordability is the decisive factor when finalizing applications. Published tuition sticker prices frequently mislead families. A private university may advertise an annual sticker price exceeding eighty thousand dollars, yet its generous endowment may provide need-based grants that make attendance more affordable than an in-state public university.
         </p>
+
+        <!-- Net Price Truth Case Study per DESIGN.md -->
+        <div class="my-4 p-5 rounded-xl border border-hairline bg-canvas-elevated whisper-shadow">
+          <div class="flex items-center justify-between mb-3 border-b border-hairline pb-2.5">
+            <span class="text-xs font-mono font-semibold uppercase text-ink tracking-wider">Case Study: Sticker Price vs. Real Net Price</span>
+            <span class="text-[11px] font-mono text-link">Federal IPEDS Data</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Example A -->
+            <div class="p-3.5 rounded-lg bg-canvas border border-hairline space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-ink">Out-of-State Public Flagship</span>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-hairline text-mute">Low Non-Resident Aid</span>
+              </div>
+              <div class="flex items-baseline justify-between text-xs">
+                <span class="text-mute">Published Sticker Price:</span>
+                <span class="font-mono line-through text-mute">$44,500/yr</span>
+              </div>
+              <div class="flex items-baseline justify-between text-xs">
+                <span class="text-mute">Avg Out-of-State Grant:</span>
+                <span class="font-mono text-mute">-$6,200</span>
+              </div>
+              <div class="pt-2 border-t border-hairline flex items-baseline justify-between">
+                <span class="text-xs font-semibold text-ink">Real Out-of-Pocket Net Cost:</span>
+                <span class="font-mono text-sm font-bold text-ink">$38,300/yr</span>
+              </div>
+            </div>
+
+            <!-- Example B -->
+            <div class="p-3.5 rounded-lg bg-canvas border border-hairline space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-ink">Endowed Private University</span>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-link-soft text-link font-semibold">100% Need Met</span>
+              </div>
+              <div class="flex items-baseline justify-between text-xs">
+                <span class="text-mute">Published Sticker Price:</span>
+                <span class="font-mono line-through text-mute">$81,200/yr</span>
+              </div>
+              <div class="flex items-baseline justify-between text-xs">
+                <span class="text-mute">Need-Based Institutional Grant:</span>
+                <span class="font-mono text-link">-$62,800</span>
+              </div>
+              <div class="pt-2 border-t border-hairline flex items-baseline justify-between">
+                <span class="text-xs font-semibold text-ink">Real Out-of-Pocket Net Cost:</span>
+                <span class="font-mono text-sm font-bold text-link">$18,400/yr</span>
+              </div>
+            </div>
+          </div>
+          <p class="text-xs text-mute mt-3 leading-relaxed">
+            <strong class="text-ink">Key Insight:</strong> Generous private endowments frequently make private institutions <em>$19,000+ less expensive per year</em> for middle-income families than attending an out-of-state public flagship. Our engine calculates verified net costs, not sticker prices.
+          </p>
+        </div>
+
         <p class="text-base text-body leading-relaxed">
-          Our <strong class="font-semibold text-ink">college match quiz free</strong> engine shifts the focus from sticker prices to realistic net price estimations. By factoring in institutional financial aid generosity—including need-based institutional grants, fee waivers, and academic merit scholarships—our <strong class="font-semibold text-ink">online college finder</strong> empowers students to identify institutions where grant aid minimizes out-of-pocket tuition.
+          Our <strong class="font-semibold text-ink">college match quiz free</strong> engine shifts the focus from sticker prices to realistic net price estimations. By factoring in institutional financial aid generosity—including need-based institutional grants, fee waivers, and academic merit scholarships—our <strong class="font-semibold text-ink">online college finder</strong> empowers students to identify institutions where grant aid minimizes out-of-pocket tuition. Designed as an accessible browser alternative to downloading a standalone <strong class="font-semibold text-ink">college finder app</strong>, our <strong class="font-semibold text-ink">college finder free</strong> search runs instantly with no account barriers, letting families evaluate affordable pathways directly.
         </p>
       </section>
 
-      <!-- Section 4: AI Matching vs Apps -->
+      <!-- Section 4: Community Colleges & International Pathways -->
       <section class="space-y-5 pt-8 border-t border-hairline">
         <h2 class="text-2xl sm:text-3xl font-semibold text-ink tracking-[-0.03em]">
-          Next-Generation AI College Finder: Why Web-First Beats Clunky Mobile Apps
-        </h2>
-        <p class="text-base text-body leading-relaxed">
-          The modern admissions landscape demands intelligent digital tools. Mobile app stores are crowded with standalone <strong class="font-semibold text-ink">college finder app</strong> downloads that suffer from stale databases, intrusive notifications, and lead-generation forms that sell student contact info. In contrast, our next-generation <strong class="font-semibold text-ink">ai college finder</strong> operates entirely within modern web browsers with instant responsiveness and complete privacy.
-        </p>
-        <p class="text-base text-body leading-relaxed">
-          Driven by a sophisticated <strong class="font-semibold text-ink">college finder AI</strong> scoring algorithm, our matching engine evaluates multi-dimensional student preferences simultaneously. Rather than rating colleges by aggregate institutional fame, the algorithm analyzes departmental faculty caliber, research grant funding, and career placement in your exact major. Whether you are pursuing Computer Science, Pre-Med, Finance, Mechanical Engineering, or the Arts, this AI-powered engine tailors each match to program-level excellence. Because our <strong class="font-semibold text-ink">college finder quiz free</strong> platform requires no account creation, credit card, or personal data, students can freely explore diverse academic paths.
-        </p>
-      </section>
-
-      <!-- Section 5: Community Colleges & International Pathways -->
-      <section class="space-y-5 pt-8 border-t border-hairline">
-        <h2 class="text-2xl sm:text-3xl font-semibold text-ink tracking-[-0.03em]">
-          Broadening Horizons: Community College Finder and International Pathways
+          Beyond the 4-year path: Community colleges &amp; global options
         </h2>
         <p class="text-base text-body leading-relaxed">
           Higher education planning should never be limited to conventional four-year domestic institutions. A robust college strategy frequently benefits from exploring cost-effective or international alternatives.
@@ -446,18 +702,17 @@ const webAppSchema = {
   <!-- CTA Band per DESIGN.md -->
   <section class="py-20 bg-canvas-elevated border-t border-hairline">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
-      <span class="text-xs font-mono uppercase tracking-wider text-mute">READY TO FIND YOUR MATCH?</span>
       <h2 class="text-3xl sm:text-5xl font-semibold text-ink tracking-[-0.03em] mt-2 mb-4">
-        Start discovering colleges built for you.
+        Your college list starts here.
       </h2>
       <p class="text-sm text-body max-w-xl mx-auto mb-8 leading-relaxed">
-        Takes less than 2 minutes. 100% free, transparent, and completely student-centric.
+        Seven questions. Two minutes. A personalized list of colleges that actually make sense for you.
       </p>
       <a 
         href="#matcher" 
         class="inline-flex items-center justify-center bg-ink hover:bg-[#2d2d2d] text-canvas-elevated px-8 py-3.5 rounded-full text-sm font-medium tracking-tight whisper-shadow transition-all cursor-pointer"
       >
-        Launch Free College Matcher &rarr;
+        Take the Quiz &rarr;
       </a>
     </div>
   </section>

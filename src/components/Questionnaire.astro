@@ -1,6 +1,17 @@
 ---
 // Questionnaire.astro - Engaging, student-friendly 7-question college fit matcher
 import { MAJOR_CATEGORIES, REGIONS, SETTINGS, SIZE_TIERS, PRIORITIES } from '../data/colleges';
+
+const MAJOR_CODES: Record<string, string> = {
+  cs: 'CS',
+  engineering: 'ENG',
+  business: 'BIZ',
+  'pre-med': 'MED',
+  'natural-sciences': 'SCI',
+  'social-sciences': 'SOC',
+  humanities: 'HUM',
+  arts: 'ART'
+};
 ---
 
 <section id="matcher" class="py-16 scroll-mt-20">
@@ -117,8 +128,8 @@ import { MAJOR_CATEGORIES, REGIONS, SETTINGS, SIZE_TIERS, PRIORITIES } from '../
             {MAJOR_CATEGORIES.map(major => (
               <label class="major-option-card flex items-center gap-3 p-3 sm:p-3.5 rounded-xl border border-hairline hover:border-ink bg-canvas hover:bg-canvas-elevated cursor-pointer transition-all">
                 <input type="radio" name="major" value={major.id} class="sr-only" />
-                <div class="w-8 h-8 rounded-sm bg-canvas-elevated border border-hairline flex items-center justify-center text-ink font-mono text-xs shrink-0">
-                  &bull;
+                <div class="w-8 h-8 rounded-sm bg-canvas-elevated border border-hairline flex items-center justify-center text-ink font-mono text-[11px] font-semibold shrink-0">
+                  {MAJOR_CODES[major.id] || 'GEN'}
                 </div>
                 <div class="flex-1 min-w-0">
                   <div class="text-sm font-semibold text-ink truncate">{major.label}</div>
@@ -131,8 +142,8 @@ import { MAJOR_CATEGORIES, REGIONS, SETTINGS, SIZE_TIERS, PRIORITIES } from '../
             <!-- Undecided option -->
             <label class="major-option-card flex items-center gap-3 p-3 sm:p-3.5 rounded-xl border border-hairline hover:border-ink bg-canvas hover:bg-canvas-elevated cursor-pointer transition-all sm:col-span-2">
               <input type="radio" name="major" value="undecided" class="sr-only" />
-              <div class="w-8 h-8 rounded-sm bg-canvas-elevated border border-hairline flex items-center justify-center text-ink font-mono text-xs shrink-0">
-                ?
+              <div class="w-8 h-8 rounded-sm bg-canvas-elevated border border-hairline flex items-center justify-center text-ink font-mono text-[11px] font-semibold shrink-0">
+                ALL
               </div>
               <div class="flex-1 min-w-0">
                 <div class="text-sm font-semibold text-ink">Undecided / Exploring Broad Options</div>

@@ -11,12 +11,30 @@ import Layout from '../layouts/Layout.astro';
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Header -->
       <div class="mb-12 text-center">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-canvas-elevated border border-hairline whisper-shadow mb-4">
+          <span class="text-xs font-mono uppercase tracking-wider text-link font-semibold">TRANSPARENT METHODOLOGY &bull; 5 SCORING DIMENSIONS</span>
+        </div>
         <h1 class="text-3xl sm:text-5xl font-semibold text-ink tracking-[-0.03em]">
           How EZ College Match Works
         </h1>
         <p class="text-sm sm:text-base text-body max-w-2xl mx-auto mt-3 leading-relaxed">
-          We believe college discovery should be objective, stress-free, and grounded in mutual compatibility—not opaque ranking algorithms or advertising sponsorships.
+          No black-box algorithms. No sponsored rankings. Just a transparent system that shows you exactly why each college made your list.
         </p>
+      </div>
+
+      <!-- Visual Break -->
+      <div class="relative mb-12 rounded-2xl overflow-hidden border border-hairline whisper-shadow group">
+        <img 
+          src="/images/campus-quad.jpg" 
+          alt="Historic university campus buildings" 
+          class="w-full h-40 sm:h-56 object-cover photo-soft transition-transform duration-700 group-hover:scale-[1.01]"
+          loading="lazy"
+          width="1200"
+          height="500"
+        />
+        <div class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-canvas-elevated/95 backdrop-blur-md border border-hairline text-[11px] font-mono text-body whisper-shadow">
+          Holistic Admissions Compatibility
+        </div>
       </div>
 
       <!-- Critical Notice Callout -->
@@ -106,6 +124,21 @@ import Layout from '../layouts/Layout.astro';
           </div>
         </div>
       </section>
+
+      <!-- Visual Break -->
+      <div class="relative mb-16 rounded-2xl overflow-hidden border border-hairline whisper-shadow group">
+        <img 
+          src="/images/graduation.jpg" 
+          alt="Graduates celebrating at commencement ceremony" 
+          class="w-full h-40 sm:h-52 object-cover photo-soft transition-transform duration-700 group-hover:scale-[1.01]"
+          loading="lazy"
+          width="800"
+          height="450"
+        />
+        <div class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-canvas-elevated/95 backdrop-blur-md border border-hairline text-[11px] font-mono text-body whisper-shadow">
+          Long-Term Student Success
+        </div>
+      </div>
 
       <!-- FAQ Section -->
       <section id="faq" class="mb-16 scroll-mt-20">
