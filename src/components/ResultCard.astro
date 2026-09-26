@@ -79,6 +79,12 @@ if (overallScore >= 90) {
           <p class="text-xs text-mute mt-1 line-clamp-2 leading-relaxed">
             {college.description}
           </p>
+          {college.tuitionNote && (
+            <div class="mt-2.5 p-2 rounded-md bg-canvas border border-hairline text-xs text-body flex items-start gap-1.5">
+              <span class="font-mono text-[9px] font-semibold uppercase text-link shrink-0 px-1 py-0.5 rounded bg-link/10">Tuition Note</span>
+              <span class="text-mute">{college.tuitionNote}</span>
+            </div>
+          )}
         </div>
       </div>
 
@@ -151,7 +157,9 @@ if (overallScore >= 90) {
       </div>
       <div>
         <span class="text-mute">Avg. Net Price:</span>
-        <strong class="text-link ml-1 font-mono font-semibold">${college.tuition.avgNetPrice.toLocaleString()}</strong>
+        <strong class="text-link ml-1 font-mono font-semibold">
+          {college.tuition.avgNetPrice === 0 ? '$0/yr (Free Tuition)' : `$${college.tuition.avgNetPrice.toLocaleString()}`}
+        </strong>
       </div>
       <div>
         <span class="text-mute">Enrollment:</span>

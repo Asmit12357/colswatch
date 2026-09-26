@@ -105,11 +105,8 @@ import { COLLEGES, REGIONS, SETTINGS, SIZE_TIERS } from '../../data/colleges';
         </div>
       </div>
 
-      <!-- Result Count Info -->
-      <div class="flex items-center justify-between text-xs font-mono text-mute mb-6">
-        <div>
-          SHOWING <span id="count-visible" class="text-ink font-bold">{COLLEGES.length.toLocaleString()}</span> OF {COLLEGES.length.toLocaleString()} COLLEGES
-        </div>
+      <!-- Result Info -->
+      <div class="flex items-center justify-end text-xs font-mono text-mute mb-6">
         <div class="hidden sm:block">
           Click Official Site on any college for direct admissions
         </div>
@@ -176,9 +173,6 @@ import { COLLEGES, REGIONS, SETTINGS, SIZE_TIERS } from '../../data/colleges';
       }
     });
 
-    // Update count display
-    const countEl = document.getElementById('count-visible');
-    if (countEl) countEl.textContent = visibleCount.toLocaleString();
 
     // Show / hide empty state
     const emptyState = document.getElementById('no-results-view');

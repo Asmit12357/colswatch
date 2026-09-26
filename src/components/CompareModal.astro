@@ -386,7 +386,8 @@
                 <td class="p-2.5 sm:p-3.5 text-xs font-mono text-mute bg-canvas-elevated sticky left-0 z-10 font-semibold border-r border-hairline shadow-[2px_0_6px_rgba(0,0,0,0.06)]">Avg Net Price</td>
                 ${colleges.map(c => `
                   <td class="p-2.5 sm:p-3.5 font-mono text-xs sm:text-sm font-bold text-link">
-                    $${c.tuition.avgNetPrice.toLocaleString()} / yr
+                    ${c.tuition.avgNetPrice === 0 ? '$0 / yr <span class="text-[10px] text-body font-normal block font-sans">(Free Tuition)</span>' : `$${c.tuition.avgNetPrice.toLocaleString()} / yr`}
+                    ${c.tuitionNote ? `<div class="text-[10px] font-sans font-normal text-mute mt-1 leading-tight">${c.tuitionNote}</div>` : ''}
                   </td>
                 `).join('')}
                 ${colleges.length < MAX_COMPARE ? '<td class="p-2.5 sm:p-3.5 bg-canvas/10"></td>' : ''}

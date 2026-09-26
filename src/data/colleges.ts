@@ -15,6 +15,7 @@ export interface College {
     inState: number;
     outOfState: number;
     avgNetPrice: number;
+  tuitionNote?: string;
   };
   financialAid: {
     meetsFullNeed: boolean;
@@ -47399,9 +47400,10 @@ export const COLLEGES: College[] = [
     "sizeTier": "large",
     "tuition": {
       "inState": 300,
-      "outOfState": 3000,
-      "avgNetPrice": 225
+      "outOfState": 5500,
+      "avgNetPrice": 5000
     },
+    "tuitionNote": "Free tuition (€0) for EU/EEA citizens only. Non-EU international tuition is €4,000–€6,000/yr starting in 2024.",
     "financialAid": {
       "meetsFullNeed": true,
       "needBlind": true,
@@ -47438,6 +47440,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Tuition is €0 for EU/EEA citizens; non-EU international tuition is €4,000–€6,000/year starting in 2024",
       "Consistently ranked Germany's #1 university and Europe's leading technical university",
       "Educated 18 Nobel laureates and has direct pipelines to BMW, Siemens, and Airbus",
       "Virtually zero tuition fees with globally recognized English-language STEM programs"
@@ -47460,10 +47463,11 @@ export const COLLEGES: College[] = [
     "undergradEnrollment": 36000,
     "sizeTier": "large",
     "tuition": {
-      "inState": 300,
-      "outOfState": 3000,
-      "avgNetPrice": 225
+      "inState": 0,
+      "outOfState": 0,
+      "avgNetPrice": 0
     },
+    "tuitionNote": "Genuinely €0 tuition for all students (domestic & international); minor semester transit fee ~€300/yr.",
     "financialAid": {
       "meetsFullNeed": false,
       "needBlind": true,
@@ -47500,6 +47504,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
       "Founded in 1472, historic university associated with 43 Nobel Prize winners",
       "World-renowned medical campus and Max Planck Institute affiliations",
       "Historic campus in Munich's vibrant Schwabing student quarter"
@@ -47583,10 +47588,11 @@ export const COLLEGES: College[] = [
     "undergradEnrollment": 32000,
     "sizeTier": "large",
     "tuition": {
-      "inState": 600,
-      "outOfState": 3500,
-      "avgNetPrice": 450
+      "inState": 0,
+      "outOfState": 0,
+      "avgNetPrice": 0
     },
+    "tuitionNote": "Genuinely €0 tuition for all students (domestic & international); minor semester transit fee ~€300/yr.",
     "financialAid": {
       "meetsFullNeed": true,
       "needBlind": true,
@@ -47623,6 +47629,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
       "Educated 1 in 5 members of managing boards of German industrial conglomerates",
       "Largest technical university in Germany, operating huge campus research clusters",
       "Close proximity to the borders of Belgium and the Netherlands, creating a tri-border innovation hub"
@@ -47707,10 +47714,11 @@ export const COLLEGES: College[] = [
     "undergradEnrollment": 28000,
     "sizeTier": "large",
     "tuition": {
-      "inState": 300,
-      "outOfState": 3000,
-      "avgNetPrice": 225
+      "inState": 0,
+      "outOfState": 0,
+      "avgNetPrice": 0
     },
+    "tuitionNote": "Genuinely €0 tuition for all students (domestic & international); minor semester transit fee ~€300/yr.",
     "financialAid": {
       "meetsFullNeed": false,
       "needBlind": true,
@@ -47747,6 +47755,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
       "Pioneered the 'Humboldtian model of higher education' integrating research directly into teaching",
       "Educated Albert Einstein, Max Planck, Karl Marx, and 57 Nobel laureates",
       "Iconic Unter den Linden boulevard campus right in the historic centre of Berlin"
@@ -47769,10 +47778,11 @@ export const COLLEGES: College[] = [
     "undergradEnrollment": 26000,
     "sizeTier": "large",
     "tuition": {
-      "inState": 300,
-      "outOfState": 3000,
-      "avgNetPrice": 225
+      "inState": 0,
+      "outOfState": 0,
+      "avgNetPrice": 0
     },
+    "tuitionNote": "Genuinely €0 tuition for all students (domestic & international); minor semester transit fee ~€300/yr.",
     "financialAid": {
       "meetsFullNeed": false,
       "needBlind": true,
@@ -47809,6 +47819,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
       "Founded in 1948 during the Cold War with American backing as a bastion of free thought",
       "Co-operates Charité - Universitätsmedizin Berlin, one of Europe's largest university hospitals",
       "Beautiful leafy Dahlem campus known as the 'German Oxford'"
@@ -48461,8 +48472,9 @@ export const COLLEGES: College[] = [
     "tuition": {
       "inState": 350,
       "outOfState": 3500,
-      "avgNetPrice": 263
+      "avgNetPrice": 3500
     },
+    "tuitionNote": "Subsidized (~€250) for EU citizens only. Non-EU international tuition is €3,000–€4,500/yr.",
     "financialAid": {
       "meetsFullNeed": true,
       "needBlind": true,
@@ -48499,6 +48511,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Subsidized tuition for EU citizens; non-EU international tuition is approx. €3,000–€4,500/yr",
       "Consistently ranked #1 university in France and top 30 in the world (QS & THE)",
       "Includes the legendary École normale supérieure (ENS), producer of 11 Fields Medalists",
       "Collegiate collegiate network spanning the historic Latin Quarter of Paris"
@@ -48523,8 +48536,9 @@ export const COLLEGES: College[] = [
     "tuition": {
       "inState": 350,
       "outOfState": 4500,
-      "avgNetPrice": 263
+      "avgNetPrice": 4500
     },
+    "tuitionNote": "Subsidized for EU citizens only. Non-EU international engineering tuition is approx. €4,500/yr.",
     "financialAid": {
       "meetsFullNeed": true,
       "needBlind": true,
@@ -48561,6 +48575,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Subsidized tuition for EU citizens; non-EU engineering tuition is approx. €4,500/yr",
       "Unites France's top five engineering grandes écoles including the historic École Polytechnique (l'X)",
       "Located on the cutting-edge Paris-Saclay scientific and technological cluster",
       "Educated French heads of state, CEOs of CAC 40 giants, and Nobel Prize physicists"
@@ -49739,8 +49754,9 @@ export const COLLEGES: College[] = [
     "tuition": {
       "inState": 200,
       "outOfState": 16000,
-      "avgNetPrice": 140
+      "avgNetPrice": 15000
     },
+    "tuitionNote": "Tuition is free for Norwegian and EU/EEA citizens only. Non-EU international tuition is approx. $13,000–$16,000/yr.",
     "financialAid": {
       "meetsFullNeed": false,
       "needBlind": false,
@@ -49777,6 +49793,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Tuition is free only for Norwegian & EU/EEA students; non-EU international students pay approx. $13,000–$16,000/yr",
       "Norway's oldest and highest-ranked university (founded 1811) with 5 Nobel laureates",
       "Hosts the annual awarding of the prestigious Abel Prize, the Nobel equivalent in mathematics",
       "Historic university aula features magnificent original murals painted by Edvard Munch"
@@ -49801,8 +49818,9 @@ export const COLLEGES: College[] = [
     "tuition": {
       "inState": 200,
       "outOfState": 17000,
-      "avgNetPrice": 140
+      "avgNetPrice": 15500
     },
+    "tuitionNote": "Tuition is €0 for EU/EEA citizens only. Non-EU international tuition is €13,000–€18,000/yr with merit scholarships available.",
     "financialAid": {
       "meetsFullNeed": false,
       "needBlind": true,
@@ -49839,6 +49857,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Tuition is €0 only for EU/EEA citizens; non-EU international tuition is €13,000–€18,000/yr with merit aid available",
       "Birthplace of the Linux operating system, created by student Linus Torvalds in 1991",
       "Global leader in atmospheric aerosol science with the famous SMEAR field stations",
       "Four vibrant urban campuses integrated across the Finnish capital city"
@@ -49863,8 +49882,9 @@ export const COLLEGES: College[] = [
     "tuition": {
       "inState": 200,
       "outOfState": 18000,
-      "avgNetPrice": 140
+      "avgNetPrice": 15000
     },
+    "tuitionNote": "Tuition is €0 for EU/EEA citizens only. Non-EU international tuition is €12,000–€15,000/yr with partial merit scholarships.",
     "financialAid": {
       "meetsFullNeed": false,
       "needBlind": true,
@@ -49901,6 +49921,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Tuition is €0 only for EU/EEA citizens; non-EU international tuition is €12,000–€15,000/yr with merit scholarships available",
       "Named in honor of modernist architect Alvar Aalto, who designed the main Otaniemi campus",
       "Ranked #6 in the world for Art and Design (QS World University Rankings)",
       "Home to the Aalto Entrepreneurship Society (Aaltoes), creator of Slush, Europe's biggest startup event"
@@ -50419,10 +50440,11 @@ export const COLLEGES: College[] = [
     "undergradEnrollment": 31000,
     "sizeTier": "large",
     "tuition": {
-      "inState": 300,
-      "outOfState": 3000,
-      "avgNetPrice": 240
+      "inState": 0,
+      "outOfState": 0,
+      "avgNetPrice": 0
     },
+    "tuitionNote": "Genuinely €0 tuition for all students (domestic & international); minor semester transit fee ~€300/yr.",
     "financialAid": {
       "meetsFullNeed": false,
       "needBlind": true,
@@ -50464,6 +50486,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
       "Preeminent European or Asia-Pacific research leadership in Mathematics (Hausdorff Center) & Economics",
       "Standardized holistic admissions policies reviewing SAT test scores for international students",
       "Thriving university campus located in Bonn, Germany"
@@ -50620,10 +50643,11 @@ export const COLLEGES: College[] = [
     "undergradEnrollment": 35000,
     "sizeTier": "large",
     "tuition": {
-      "inState": 350,
-      "outOfState": 350,
-      "avgNetPrice": 280
+      "inState": 0,
+      "outOfState": 0,
+      "avgNetPrice": 0
     },
+    "tuitionNote": "Genuinely €0 tuition for all students (domestic & international); minor semester transit fee ~€300/yr.",
     "financialAid": {
       "meetsFullNeed": false,
       "needBlind": false,
@@ -50665,6 +50689,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
       "Preeminent European or Asia-Pacific research leadership in Climate, Earth Systems Science & Physics",
       "Standardized holistic admissions policies reviewing SAT test scores for international students",
       "Thriving university campus located in Hamburg, Germany"
@@ -50754,10 +50779,11 @@ export const COLLEGES: College[] = [
     "undergradEnrollment": 28000,
     "sizeTier": "large",
     "tuition": {
-      "inState": 300,
-      "outOfState": 300,
-      "avgNetPrice": 240
+      "inState": 0,
+      "outOfState": 0,
+      "avgNetPrice": 0
     },
+    "tuitionNote": "Genuinely €0 tuition for all students (domestic & international); minor semester transit fee ~€300/yr.",
     "financialAid": {
       "meetsFullNeed": false,
       "needBlind": true,
@@ -50799,6 +50825,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
       "Preeminent European or Asia-Pacific research leadership in Microelectronics & Silicon Saxony Tech Cluster",
       "Standardized holistic admissions policies reviewing SAT test scores for international students",
       "Thriving university campus located in Dresden, Germany"
@@ -50821,10 +50848,11 @@ export const COLLEGES: College[] = [
     "undergradEnrollment": 23000,
     "sizeTier": "large",
     "tuition": {
-      "inState": 300,
-      "outOfState": 300,
-      "avgNetPrice": 240
+      "inState": 0,
+      "outOfState": 0,
+      "avgNetPrice": 0
     },
+    "tuitionNote": "Genuinely €0 tuition for all students (domestic & international); minor semester transit fee ~€300/yr.",
     "financialAid": {
       "meetsFullNeed": false,
       "needBlind": true,
@@ -50866,6 +50894,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
       "Preeminent European or Asia-Pacific research leadership in Cybersecurity (ATHENE Institute) & Mechanical",
       "Standardized holistic admissions policies reviewing SAT test scores for international students",
       "Thriving university campus located in Darmstadt, Germany"
@@ -50888,10 +50917,11 @@ export const COLLEGES: College[] = [
     "undergradEnrollment": 40000,
     "sizeTier": "large",
     "tuition": {
-      "inState": 350,
-      "outOfState": 350,
-      "avgNetPrice": 280
+      "inState": 0,
+      "outOfState": 0,
+      "avgNetPrice": 0
     },
+    "tuitionNote": "Genuinely €0 tuition for all students (domestic & international); minor semester transit fee ~€300/yr.",
     "financialAid": {
       "meetsFullNeed": false,
       "needBlind": false,
@@ -50932,6 +50962,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
       "Preeminent European or Asia-Pacific research leadership in House of Finance & European Central Bank Ties",
       "Standardized holistic admissions policies reviewing SAT test scores for international students",
       "Thriving university campus located in Frankfurt, Germany"
@@ -50954,10 +50985,11 @@ export const COLLEGES: College[] = [
     "undergradEnrollment": 45000,
     "sizeTier": "large",
     "tuition": {
-      "inState": 300,
-      "outOfState": 300,
-      "avgNetPrice": 240
+      "inState": 0,
+      "outOfState": 0,
+      "avgNetPrice": 0
     },
+    "tuitionNote": "Genuinely €0 tuition for all students (domestic & international); minor semester transit fee ~€300/yr.",
     "financialAid": {
       "meetsFullNeed": false,
       "needBlind": false,
@@ -50998,6 +51030,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
       "Preeminent European or Asia-Pacific research leadership in Faculty of Management, Economics and Social Sciences",
       "Standardized holistic admissions policies reviewing SAT test scores for international students",
       "Thriving university campus located in Cologne, Germany"
@@ -51020,10 +51053,11 @@ export const COLLEGES: College[] = [
     "undergradEnrollment": 42000,
     "sizeTier": "large",
     "tuition": {
-      "inState": 300,
-      "outOfState": 300,
-      "avgNetPrice": 240
+      "inState": 0,
+      "outOfState": 0,
+      "avgNetPrice": 0
     },
+    "tuitionNote": "Genuinely €0 tuition for all students (domestic & international); minor semester transit fee ~€300/yr.",
     "financialAid": {
       "meetsFullNeed": false,
       "needBlind": false,
@@ -51065,6 +51099,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
       "Preeminent European or Asia-Pacific research leadership in Battery Research (MEET) & Protestant Theology",
       "Standardized holistic admissions policies reviewing SAT test scores for international students",
       "Thriving university campus located in Münster, Germany"
@@ -51087,10 +51122,11 @@ export const COLLEGES: College[] = [
     "undergradEnrollment": 27000,
     "sizeTier": "large",
     "tuition": {
-      "inState": 350,
-      "outOfState": 350,
-      "avgNetPrice": 280
+      "inState": 0,
+      "outOfState": 0,
+      "avgNetPrice": 0
     },
+    "tuitionNote": "Genuinely €0 tuition for all students (domestic & international); minor semester transit fee ~€300/yr.",
     "financialAid": {
       "meetsFullNeed": false,
       "needBlind": true,
@@ -51132,6 +51168,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
       "Preeminent European or Asia-Pacific research leadership in Historical Home of Gauss, Hilbert & 44 Nobelists",
       "Standardized holistic admissions policies reviewing SAT test scores for international students",
       "Thriving university campus located in Göttingen, Germany"
@@ -51957,8 +51994,9 @@ export const COLLEGES: College[] = [
     "tuition": {
       "inState": 350,
       "outOfState": 3500,
-      "avgNetPrice": 280
+      "avgNetPrice": 3200
     },
+    "tuitionNote": "Subsidized (~€175–€250) for EU citizens only. Non-EU international tuition is €2,770–€3,770/yr.",
     "financialAid": {
       "meetsFullNeed": false,
       "needBlind": true,
@@ -52000,6 +52038,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Subsidized tuition for EU citizens; non-EU international tuition is €2,770–€3,770/yr",
       "Preeminent European or Asia-Pacific research leadership in Historic Latin Quarter & Pierre and Marie Curie Sciences",
       "Standardized holistic admissions policies reviewing SAT test scores for international students",
       "Thriving university campus located in Paris, France"
@@ -52024,8 +52063,9 @@ export const COLLEGES: College[] = [
     "tuition": {
       "inState": 350,
       "outOfState": 3500,
-      "avgNetPrice": 280
+      "avgNetPrice": 3200
     },
+    "tuitionNote": "Subsidized (~€175–€250) for EU citizens only. Non-EU international tuition is €2,770–€3,770/yr.",
     "financialAid": {
       "meetsFullNeed": true,
       "needBlind": true,
@@ -52067,6 +52107,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Subsidized tuition for EU citizens; non-EU international tuition is €2,770–€3,770/yr",
       "Preeminent European or Asia-Pacific research leadership in #1 in the World for Mathematics (Shanghai ARWU)",
       "Standardized holistic admissions policies reviewing SAT test scores for international students",
       "Thriving university campus located in Orsay, France"
@@ -52291,8 +52332,9 @@ export const COLLEGES: College[] = [
     "tuition": {
       "inState": 350,
       "outOfState": 3500,
-      "avgNetPrice": 280
+      "avgNetPrice": 3200
     },
+    "tuitionNote": "Subsidized (~€175–€250) for EU citizens only. Non-EU international tuition is €2,770–€3,770/yr.",
     "financialAid": {
       "meetsFullNeed": false,
       "needBlind": true,
@@ -52334,6 +52376,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Subsidized tuition for EU citizens; non-EU international tuition is €2,770–€3,770/yr",
       "Preeminent European or Asia-Pacific research leadership in ISIS Supramolecular Chemistry & 4 Nobel Laureates",
       "Standardized holistic admissions policies reviewing SAT test scores for international students",
       "Thriving university campus located in Strasbourg, France"
@@ -52358,8 +52401,9 @@ export const COLLEGES: College[] = [
     "tuition": {
       "inState": 350,
       "outOfState": 3500,
-      "avgNetPrice": 280
+      "avgNetPrice": 3200
     },
+    "tuitionNote": "Subsidized (~€175–€250) for EU citizens only. Non-EU international tuition is €2,770–€3,770/yr.",
     "financialAid": {
       "meetsFullNeed": false,
       "needBlind": false,
@@ -52401,6 +52445,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Subsidized tuition for EU citizens; non-EU international tuition is €2,770–€3,770/yr",
       "Preeminent European or Asia-Pacific research leadership in Institute of Vine & Wine Science & Neuroscience",
       "Standardized holistic admissions policies reviewing SAT test scores for international students",
       "Thriving university campus located in Bordeaux, France"
@@ -53562,8 +53607,9 @@ export const COLLEGES: College[] = [
     "tuition": {
       "inState": 200,
       "outOfState": 18000,
-      "avgNetPrice": 160
+      "avgNetPrice": 16500
     },
+    "tuitionNote": "Tuition is free for Norwegian and EU/EEA citizens only. Non-EU international tuition is approx. $15,000–$19,000/yr.",
     "financialAid": {
       "meetsFullNeed": false,
       "needBlind": true,
@@ -53605,6 +53651,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Tuition is free only for Norwegian & EU/EEA students; non-EU international students pay approx. $15,000–$19,000/yr",
       "Preeminent European or Asia-Pacific research leadership in Kavli Institute (Moser Nobelists) & Oil/Gas Tech",
       "Standardized holistic admissions policies reviewing SAT test scores for international students",
       "Thriving university campus located in Trondheim, Norway"
@@ -55166,10 +55213,11 @@ export const COLLEGES: College[] = [
     "undergradEnrollment": 33000,
     "sizeTier": "large",
     "tuition": {
-      "inState": 350,
-      "outOfState": 350,
-      "avgNetPrice": 280
+      "inState": 0,
+      "outOfState": 0,
+      "avgNetPrice": 0
     },
+    "tuitionNote": "Genuinely €0 tuition for all students (domestic & international); minor semester transit fee ~€300/yr.",
     "financialAid": {
       "meetsFullNeed": false,
       "needBlind": true,
@@ -55211,6 +55259,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
       "Preeminent European or Asia-Pacific research leadership in Center of Excellence in AI & Berlin Tech Ecosystem",
       "Standardized holistic admissions policies reviewing SAT test scores for international students",
       "Thriving university campus located in Berlin, Germany"
@@ -55233,10 +55282,11 @@ export const COLLEGES: College[] = [
     "undergradEnrollment": 37000,
     "sizeTier": "large",
     "tuition": {
-      "inState": 300,
-      "outOfState": 300,
-      "avgNetPrice": 240
+      "inState": 0,
+      "outOfState": 0,
+      "avgNetPrice": 0
     },
+    "tuitionNote": "Genuinely €0 tuition for all students (domestic & international); minor semester transit fee ~€300/yr.",
     "financialAid": {
       "meetsFullNeed": false,
       "needBlind": true,
@@ -55278,6 +55328,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
       "Preeminent European or Asia-Pacific research leadership in Medical Valley & Inventions with Siemens Healthineers",
       "Standardized holistic admissions policies reviewing SAT test scores for international students",
       "Thriving university campus located in Erlangen, Germany"
@@ -55300,10 +55351,11 @@ export const COLLEGES: College[] = [
     "undergradEnrollment": 26000,
     "sizeTier": "large",
     "tuition": {
-      "inState": 300,
-      "outOfState": 300,
-      "avgNetPrice": 240
+      "inState": 0,
+      "outOfState": 0,
+      "avgNetPrice": 0
     },
+    "tuitionNote": "Genuinely €0 tuition for all students (domestic & international); minor semester transit fee ~€300/yr.",
     "financialAid": {
       "meetsFullNeed": false,
       "needBlind": true,
@@ -55345,6 +55397,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
       "Preeminent European or Asia-Pacific research leadership in Discovery of X-Rays by Röntgen & 14 Nobel Laureates",
       "Standardized holistic admissions policies reviewing SAT test scores for international students",
       "Thriving university campus located in Würzburg, Germany"
@@ -55367,10 +55420,11 @@ export const COLLEGES: College[] = [
     "undergradEnrollment": 17000,
     "sizeTier": "large",
     "tuition": {
-      "inState": 300,
-      "outOfState": 300,
-      "avgNetPrice": 240
+      "inState": 0,
+      "outOfState": 0,
+      "avgNetPrice": 0
     },
+    "tuitionNote": "Genuinely €0 tuition for all students (domestic & international); minor semester transit fee ~€300/yr.",
     "financialAid": {
       "meetsFullNeed": false,
       "needBlind": false,
@@ -55412,6 +55466,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
       "Preeminent European or Asia-Pacific research leadership in Optical Valley, Zeiss & Abbe Optics Precision Science",
       "Standardized holistic admissions policies reviewing SAT test scores for international students",
       "Thriving university campus located in Jena, Germany"
@@ -55434,10 +55489,11 @@ export const COLLEGES: College[] = [
     "undergradEnrollment": 30000,
     "sizeTier": "large",
     "tuition": {
-      "inState": 300,
-      "outOfState": 300,
-      "avgNetPrice": 240
+      "inState": 0,
+      "outOfState": 0,
+      "avgNetPrice": 0
     },
+    "tuitionNote": "Genuinely €0 tuition for all students (domestic & international); minor semester transit fee ~€300/yr.",
     "financialAid": {
       "meetsFullNeed": false,
       "needBlind": true,
@@ -55479,6 +55535,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
       "Preeminent European or Asia-Pacific research leadership in Founded 1409 (Alma Mater of Goethe, Leibniz & Angela Merkel)",
       "Standardized holistic admissions policies reviewing SAT test scores for international students",
       "Thriving university campus located in Leipzig, Germany"
@@ -55501,10 +55558,11 @@ export const COLLEGES: College[] = [
     "undergradEnrollment": 25000,
     "sizeTier": "large",
     "tuition": {
-      "inState": 300,
-      "outOfState": 300,
-      "avgNetPrice": 240
+      "inState": 0,
+      "outOfState": 0,
+      "avgNetPrice": 0
     },
+    "tuitionNote": "Genuinely €0 tuition for all students (domestic & international); minor semester transit fee ~€300/yr.",
     "financialAid": {
       "meetsFullNeed": false,
       "needBlind": false,
@@ -55546,6 +55604,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
       "Preeminent European or Asia-Pacific research leadership in GEOMAR Helmholtz Centre for Ocean Research Kiel",
       "Standardized holistic admissions policies reviewing SAT test scores for international students",
       "Thriving university campus located in Kiel, Germany"
@@ -55568,10 +55627,11 @@ export const COLLEGES: College[] = [
     "undergradEnrollment": 30000,
     "sizeTier": "large",
     "tuition": {
-      "inState": 300,
-      "outOfState": 300,
-      "avgNetPrice": 240
+      "inState": 0,
+      "outOfState": 0,
+      "avgNetPrice": 0
     },
+    "tuitionNote": "Genuinely €0 tuition for all students (domestic & international); minor semester transit fee ~€300/yr.",
     "financialAid": {
       "meetsFullNeed": false,
       "needBlind": false,
@@ -55613,6 +55673,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
       "Preeminent European or Asia-Pacific research leadership in PRISMA+ Cluster of Excellence in Particle Physics & BioNTech",
       "Standardized holistic admissions policies reviewing SAT test scores for international students",
       "Thriving university campus located in Mainz, Germany"
@@ -55635,10 +55696,11 @@ export const COLLEGES: College[] = [
     "undergradEnrollment": 13000,
     "sizeTier": "medium",
     "tuition": {
-      "inState": 300,
-      "outOfState": 300,
-      "avgNetPrice": 240
+      "inState": 0,
+      "outOfState": 0,
+      "avgNetPrice": 0
     },
+    "tuitionNote": "Genuinely €0 tuition for all students (domestic & international); minor semester transit fee ~€300/yr.",
     "financialAid": {
       "meetsFullNeed": false,
       "needBlind": true,
@@ -55680,6 +55742,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
       "Preeminent European or Asia-Pacific research leadership in Bavarian Research Institute of Experimental Geochemistry",
       "Standardized holistic admissions policies reviewing SAT test scores for international students",
       "Thriving university campus located in Bayreuth, Germany"
@@ -55702,10 +55765,11 @@ export const COLLEGES: College[] = [
     "undergradEnrollment": 19000,
     "sizeTier": "large",
     "tuition": {
-      "inState": 350,
-      "outOfState": 350,
-      "avgNetPrice": 280
+      "inState": 0,
+      "outOfState": 0,
+      "avgNetPrice": 0
     },
+    "tuitionNote": "Genuinely €0 tuition for all students (domestic & international); minor semester transit fee ~€300/yr.",
     "financialAid": {
       "meetsFullNeed": false,
       "needBlind": false,
@@ -55747,6 +55811,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
       "Preeminent European or Asia-Pacific research leadership in Center of Applied Space Technology and Microgravity (Drop Tower)",
       "Standardized holistic admissions policies reviewing SAT test scores for international students",
       "Thriving university campus located in Bremen, Germany"
@@ -55769,10 +55834,11 @@ export const COLLEGES: College[] = [
     "undergradEnrollment": 21000,
     "sizeTier": "large",
     "tuition": {
-      "inState": 300,
-      "outOfState": 300,
-      "avgNetPrice": 240
+      "inState": 0,
+      "outOfState": 0,
+      "avgNetPrice": 0
     },
+    "tuitionNote": "Genuinely €0 tuition for all students (domestic & international); minor semester transit fee ~€300/yr.",
     "financialAid": {
       "meetsFullNeed": false,
       "needBlind": false,
@@ -55814,6 +55880,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
       "Preeminent European or Asia-Pacific research leadership in University Medical Center Regensburg & Danube River Hub",
       "Standardized holistic admissions policies reviewing SAT test scores for international students",
       "Thriving university campus located in Regensburg, Germany"
@@ -55836,10 +55903,11 @@ export const COLLEGES: College[] = [
     "undergradEnrollment": 11000,
     "sizeTier": "medium",
     "tuition": {
-      "inState": 300,
-      "outOfState": 300,
-      "avgNetPrice": 240
+      "inState": 0,
+      "outOfState": 0,
+      "avgNetPrice": 0
     },
+    "tuitionNote": "Genuinely €0 tuition for all students (domestic & international); minor semester transit fee ~€300/yr.",
     "financialAid": {
       "meetsFullNeed": false,
       "needBlind": false,
@@ -55881,6 +55949,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
       "Preeminent European or Asia-Pacific research leadership in Three-Rivers City Campus & International Law / Digital Humanities",
       "Standardized holistic admissions policies reviewing SAT test scores for international students",
       "Thriving university campus located in Passau, Germany"
@@ -55903,10 +55972,11 @@ export const COLLEGES: College[] = [
     "undergradEnrollment": 20000,
     "sizeTier": "large",
     "tuition": {
-      "inState": 350,
-      "outOfState": 350,
-      "avgNetPrice": 280
+      "inState": 0,
+      "outOfState": 0,
+      "avgNetPrice": 0
     },
+    "tuitionNote": "Genuinely €0 tuition for all students (domestic & international); minor semester transit fee ~€300/yr.",
     "financialAid": {
       "meetsFullNeed": false,
       "needBlind": true,
@@ -55948,6 +56018,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
       "Preeminent European or Asia-Pacific research leadership in Albert Einstein Science Park & Hasso Plattner Institute for IT",
       "Standardized holistic admissions policies reviewing SAT test scores for international students",
       "Thriving university campus located in Potsdam, Germany"
@@ -56306,8 +56377,9 @@ export const COLLEGES: College[] = [
     "tuition": {
       "inState": 350,
       "outOfState": 4000,
-      "avgNetPrice": 280
+      "avgNetPrice": 4000
     },
+    "tuitionNote": "Subsidized for EU citizens only. Non-EU international tuition is approx. €3,000–€4,500/yr.",
     "financialAid": {
       "meetsFullNeed": true,
       "needBlind": true,
@@ -56348,6 +56420,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Subsidized tuition for EU citizens; non-EU international tuition is approx. €3,000–€4,500/yr",
       "Preeminent European or Asia-Pacific research leadership in Former NATO HQ Campus & Preeminent French Finance Faculty",
       "Standardized holistic admissions policies reviewing SAT test scores for international students",
       "Thriving university campus located in Paris, France"
@@ -56372,8 +56445,9 @@ export const COLLEGES: College[] = [
     "tuition": {
       "inState": 600,
       "outOfState": 5500,
-      "avgNetPrice": 480
+      "avgNetPrice": 5000
     },
+    "tuitionNote": "Subsidized for EU citizens only. Non-EU engineering tuition is approx. €5,000/yr.",
     "financialAid": {
       "meetsFullNeed": true,
       "needBlind": true,
@@ -56415,6 +56489,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Subsidized tuition for EU citizens; non-EU international engineering tuition is approx. €5,000/yr",
       "Preeminent European or Asia-Pacific research leadership in #1 Post-Baccalaureate Engineering Grande École in France",
       "Standardized holistic admissions policies reviewing SAT test scores for international students",
       "Thriving university campus located in Villeurbanne, France"
@@ -56439,8 +56514,9 @@ export const COLLEGES: College[] = [
     "tuition": {
       "inState": 350,
       "outOfState": 3500,
-      "avgNetPrice": 280
+      "avgNetPrice": 3200
     },
+    "tuitionNote": "Subsidized (~€175–€250) for EU citizens only. Non-EU international tuition is €2,770–€3,770/yr.",
     "financialAid": {
       "meetsFullNeed": false,
       "needBlind": true,
@@ -56482,6 +56558,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Subsidized tuition for EU citizens; non-EU international tuition is €2,770–€3,770/yr",
       "Preeminent European or Asia-Pacific research leadership in European Synchrotron (ESRF) & GIANT Innovation Campus",
       "Standardized holistic admissions policies reviewing SAT test scores for international students",
       "Thriving university campus located in Grenoble, France"
@@ -56506,8 +56583,9 @@ export const COLLEGES: College[] = [
     "tuition": {
       "inState": 350,
       "outOfState": 3500,
-      "avgNetPrice": 280
+      "avgNetPrice": 3200
     },
+    "tuitionNote": "Subsidized (~€175–€250) for EU citizens only. Non-EU international tuition is €2,770–€3,770/yr.",
     "financialAid": {
       "meetsFullNeed": false,
       "needBlind": true,
@@ -56549,6 +56627,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Subsidized tuition for EU citizens; non-EU international tuition is €2,770–€3,770/yr",
       "Preeminent European or Asia-Pacific research leadership in Largest University in the Francophone World & ITER Nuclear Fusion",
       "Standardized holistic admissions policies reviewing SAT test scores for international students",
       "Thriving university campus located in Marseille, France"
@@ -56573,8 +56652,9 @@ export const COLLEGES: College[] = [
     "tuition": {
       "inState": 350,
       "outOfState": 3500,
-      "avgNetPrice": 280
+      "avgNetPrice": 3200
     },
+    "tuitionNote": "Subsidized (~€175–€250) for EU citizens only. Non-EU international tuition is €2,770–€3,770/yr.",
     "financialAid": {
       "meetsFullNeed": false,
       "needBlind": true,
@@ -56616,6 +56696,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Subsidized tuition for EU citizens; non-EU international tuition is €2,770–€3,770/yr",
       "Preeminent European or Asia-Pacific research leadership in Hospices Civils de Lyon Hospital Network & Bio-Health Cluster",
       "Standardized holistic admissions policies reviewing SAT test scores for international students",
       "Thriving university campus located in Villeurbanne, France"
@@ -56640,8 +56721,9 @@ export const COLLEGES: College[] = [
     "tuition": {
       "inState": 350,
       "outOfState": 3500,
-      "avgNetPrice": 280
+      "avgNetPrice": 3200
     },
+    "tuitionNote": "Subsidized (~€175–€250) for EU citizens only. Non-EU international tuition is €2,770–€3,770/yr.",
     "financialAid": {
       "meetsFullNeed": false,
       "needBlind": true,
@@ -56683,6 +56765,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Subsidized tuition for EU citizens; non-EU international tuition is €2,770–€3,770/yr",
       "Preeminent European or Asia-Pacific research leadership in World #1 in Ecology (Shanghai ARWU) & Oldest Medical Faculty",
       "Standardized holistic admissions policies reviewing SAT test scores for international students",
       "Thriving university campus located in Montpellier, France"
@@ -56707,8 +56790,9 @@ export const COLLEGES: College[] = [
     "tuition": {
       "inState": 350,
       "outOfState": 3500,
-      "avgNetPrice": 280
+      "avgNetPrice": 3200
     },
+    "tuitionNote": "Subsidized (~€175–€250) for EU citizens only. Non-EU international tuition is €2,770–€3,770/yr.",
     "financialAid": {
       "meetsFullNeed": false,
       "needBlind": true,
@@ -56749,6 +56833,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Subsidized tuition for EU citizens; non-EU international tuition is €2,770–€3,770/yr",
       "Preeminent European or Asia-Pacific research leadership in Toulouse School of Economics (TSE - Nobelist Jean Tirole)",
       "Standardized holistic admissions policies reviewing SAT test scores for international students",
       "Thriving university campus located in Toulouse, France"
@@ -56773,8 +56858,9 @@ export const COLLEGES: College[] = [
     "tuition": {
       "inState": 350,
       "outOfState": 3500,
-      "avgNetPrice": 280
+      "avgNetPrice": 3200
     },
+    "tuitionNote": "Subsidized (~€175–€250) for EU citizens only. Non-EU international tuition is €2,770–€3,770/yr.",
     "financialAid": {
       "meetsFullNeed": false,
       "needBlind": false,
@@ -56816,6 +56902,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Subsidized tuition for EU citizens; non-EU international tuition is €2,770–€3,770/yr",
       "Preeminent European or Asia-Pacific research leadership in Cité Scientifique European Innovation Campus & Pasteur Institute",
       "Standardized holistic admissions policies reviewing SAT test scores for international students",
       "Thriving university campus located in Lille, France"
@@ -56840,8 +56927,9 @@ export const COLLEGES: College[] = [
     "tuition": {
       "inState": 350,
       "outOfState": 3500,
-      "avgNetPrice": 280
+      "avgNetPrice": 3200
     },
+    "tuitionNote": "Subsidized (~€175–€250) for EU citizens only. Non-EU international tuition is €2,770–€3,770/yr.",
     "financialAid": {
       "meetsFullNeed": false,
       "needBlind": true,
@@ -56883,6 +56971,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Subsidized tuition for EU citizens; non-EU international tuition is €2,770–€3,770/yr",
       "Preeminent European or Asia-Pacific research leadership in IRISA Computer Science Research & European Cybersecurity Hub",
       "Standardized holistic admissions policies reviewing SAT test scores for international students",
       "Thriving university campus located in Rennes, France"
@@ -58512,8 +58601,9 @@ export const COLLEGES: College[] = [
     "tuition": {
       "inState": 200,
       "outOfState": 18000,
-      "avgNetPrice": 160
+      "avgNetPrice": 15000
     },
+    "tuitionNote": "Tuition is free for Norwegian and EU/EEA citizens only. Non-EU international tuition is approx. $14,000–$18,000/yr.",
     "financialAid": {
       "meetsFullNeed": false,
       "needBlind": true,
@@ -58555,6 +58645,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Tuition is free only for Norwegian & EU/EEA students; non-EU international students pay approx. $14,000–$18,000/yr",
       "Preeminent European or Asia-Pacific research leadership in Bjerknes Centre for Climate Research & Marine Biology",
       "Standardized holistic admissions policies reviewing SAT test scores for international students",
       "Thriving university campus located in Bergen, Norway"
@@ -58579,8 +58670,9 @@ export const COLLEGES: College[] = [
     "tuition": {
       "inState": 200,
       "outOfState": 17500,
-      "avgNetPrice": 160
+      "avgNetPrice": 15000
     },
+    "tuitionNote": "Tuition is free for Norwegian and EU/EEA citizens only. Non-EU international tuition is approx. $14,000–$17,500/yr.",
     "financialAid": {
       "meetsFullNeed": false,
       "needBlind": false,
@@ -58622,6 +58714,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Tuition is free only for Norwegian & EU/EEA students; non-EU international students pay approx. $14,000–$17,500/yr",
       "Preeminent European or Asia-Pacific research leadership in World's Northernmost University & Northern Lights Observatory",
       "Standardized holistic admissions policies reviewing SAT test scores for international students",
       "Thriving university campus located in Tromsø, Norway"
@@ -58646,8 +58739,9 @@ export const COLLEGES: College[] = [
     "tuition": {
       "inState": 2500,
       "outOfState": 18000,
-      "avgNetPrice": 2000
+      "avgNetPrice": 15000
     },
+    "tuitionNote": "Tuition is €0 for EU/EEA citizens only. Non-EU international tuition is €12,000–€15,000/yr.",
     "financialAid": {
       "meetsFullNeed": false,
       "needBlind": true,
@@ -58689,6 +58783,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Tuition is €0 only for EU/EEA citizens; non-EU international tuition is €12,000–€15,000/yr",
       "Preeminent European or Asia-Pacific research leadership in Otaniemi High-Tech Campus & Aalto Design Factory",
       "Standardized holistic admissions policies reviewing SAT test scores for international students",
       "Thriving university campus located in Espoo, Finland"
@@ -58713,8 +58808,9 @@ export const COLLEGES: College[] = [
     "tuition": {
       "inState": 2500,
       "outOfState": 16500,
-      "avgNetPrice": 2000
+      "avgNetPrice": 12000
     },
+    "tuitionNote": "Tuition is €0 for EU/EEA citizens only. Non-EU international tuition is €10,000–€12,000/yr.",
     "financialAid": {
       "meetsFullNeed": false,
       "needBlind": true,
@@ -58756,6 +58852,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Tuition is €0 only for EU/EEA citizens; non-EU international tuition is €10,000–€12,000/yr",
       "Preeminent European or Asia-Pacific research leadership in BioCity Turku Molecular Medicine & Tuorla Observatory",
       "Standardized holistic admissions policies reviewing SAT test scores for international students",
       "Thriving university campus located in Turku, Finland"
@@ -62441,8 +62538,9 @@ export const COLLEGES: College[] = [
     "tuition": {
       "inState": 50,
       "outOfState": 2500,
-      "avgNetPrice": 35
+      "avgNetPrice": 2500
     },
+    "tuitionNote": "Tuition is virtually free for Mexican citizens only; foreign international students pay approx. $2,000–$2,500/yr.",
     "financialAid": {
       "meetsFullNeed": true,
       "needBlind": true,
@@ -62479,6 +62577,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
+      "Virtually free tuition for Mexican citizens; foreign international students pay approx. $2,000–$2,500/yr",
       "Central University City campus is a designated UNESCO World Heritage site with murals by Diego Rivera and Siqueiros",
       "Largest university in Latin America and producer of all three Mexican Nobel laureates (Octavio Paz, Mario Molina)",
       "Offers specialized international admission pathways evaluating SAT and international baccalaureate"
