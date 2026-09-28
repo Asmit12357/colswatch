@@ -53,26 +53,76 @@ const MAJOR_CODES: Record<string, string> = {
           </div>
 
           <div class="space-y-4 sm:space-y-6">
-            <!-- GPA Slider -->
+            <!-- GPA Container -->
             <div class="p-3.5 sm:p-4 rounded-xl bg-canvas border border-hairline">
-              <div class="flex items-center justify-between mb-2">
-                <label for="gpa-input" class="text-xs sm:text-sm font-semibold text-ink">Unweighted GPA (4.0 scale)</label>
-                <span id="gpa-display" class="font-mono text-sm sm:text-base font-bold text-ink px-2.5 py-0.5 rounded-sm bg-canvas-elevated border border-hairline">2.00</span>
+              <div id="us-gpa-container">
+                <div class="flex items-center justify-between mb-2">
+                  <label for="gpa-input" class="text-xs sm:text-sm font-semibold text-ink">Unweighted GPA (4.0 scale)</label>
+                  <span id="gpa-display" class="font-mono text-sm sm:text-base font-bold text-ink px-2.5 py-0.5 rounded-sm bg-canvas-elevated border border-hairline">2.00</span>
+                </div>
+                <input 
+                  type="range" 
+                  id="gpa-input" 
+                  min="2.00" 
+                  max="4.00" 
+                  step="0.05" 
+                  value="2.00" 
+                  class="w-full h-2 bg-hairline rounded-lg appearance-none cursor-pointer"
+                />
+                <div class="relative w-full h-5 mt-1.5">
+                  <span class="absolute text-[10px] sm:text-[11px] font-mono text-mute" style="left: 0%; transform: translateX(0%);">2.00</span>
+                  <span class="absolute text-[10px] sm:text-[11px] font-mono text-mute" style="left: 50%; transform: translateX(-50%);">3.00</span>
+                  <span class="absolute text-[10px] sm:text-[11px] font-mono text-mute" style="left: 75%; transform: translateX(-50%);">3.50</span>
+                  <span class="absolute text-[10px] sm:text-[11px] font-mono text-mute" style="left: 100%; transform: translateX(-100%);">4.00</span>
+                </div>
               </div>
-              <input 
-                type="range" 
-                id="gpa-input" 
-                min="2.00" 
-                max="4.00" 
-                step="0.05" 
-                value="2.00" 
-                class="w-full h-2 bg-hairline rounded-lg appearance-none cursor-pointer"
-              />
-              <div class="relative w-full h-5 mt-1.5">
-                <span class="absolute text-[10px] sm:text-[11px] font-mono text-mute" style="left: 0%; transform: translateX(0%);">2.00</span>
-                <span class="absolute text-[10px] sm:text-[11px] font-mono text-mute" style="left: 50%; transform: translateX(-50%);">3.00</span>
-                <span class="absolute text-[10px] sm:text-[11px] font-mono text-mute" style="left: 75%; transform: translateX(-50%);">3.50</span>
-                <span class="absolute text-[10px] sm:text-[11px] font-mono text-mute" style="left: 100%; transform: translateX(-100%);">4.00</span>
+
+              <!-- International / No GPA Toggle (Part 2F) -->
+              <div class="mt-4 pt-3 border-t border-hairline flex items-center justify-between">
+                <div>
+                  <span class="text-xs text-body font-medium">I don't have a US GPA (international transcript)</span>
+                  <p class="text-[11px] text-mute">Indian CBSE/ICSE %, 10-point CGPA, or non-GPA transcript</p>
+                </div>
+                <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                  <input type="checkbox" id="intl-gpa-toggle" class="sr-only peer">
+                  <div class="w-9 h-5 bg-hairline peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-canvas-elevated after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-ink"></div>
+                </label>
+              </div>
+
+              <!-- International Grade Inputs (swapped when toggled) -->
+              <div id="intl-gpa-details" class="hidden mt-3 pt-3 border-t border-hairline space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <label for="intl-grade-type" class="text-xs font-semibold text-ink">International Format:</label>
+                  <select id="intl-grade-type" class="bg-canvas-elevated border border-hairline text-xs rounded px-2.5 py-1.5 text-ink font-mono cursor-pointer">
+                    <option value="percentage">Percentage (e.g. CBSE / State Board %)</option>
+                    <option value="cgpa">10-Point CGPA Scale</option>
+                    <option value="none">No GPA / Evaluate Holistically</option>
+                  </select>
+                </div>
+
+                <div id="intl-input-row" class="flex items-center gap-3">
+                  <div class="flex-1">
+                    <label id="intl-input-label" for="intl-grade-val" class="block text-xs text-mute font-mono uppercase mb-1">Your Percentage (%)</label>
+                    <input 
+                      type="number" 
+                      id="intl-grade-val" 
+                      placeholder="e.g. 88" 
+                      min="40" 
+                      max="100" 
+                      step="0.5" 
+                      value="85"
+                      class="w-full px-3 py-1.5 bg-canvas-elevated border border-hairline rounded font-mono text-sm text-ink focus:outline-none focus:border-ink"
+                    />
+                  </div>
+                  <div class="p-2 rounded bg-canvas-elevated border border-hairline text-center shrink-0">
+                    <span class="block text-[10px] font-mono text-mute uppercase">Estimated US GPA</span>
+                    <span id="intl-estimated-gpa" class="font-mono text-sm font-bold text-link">~3.70</span>
+                  </div>
+                </div>
+
+                <p class="text-[11px] text-mute italic leading-relaxed">
+                  *Disclaimer: Conversions are rough estimates for guidance only, not official credential evaluations. Most US universities evaluate international secondary transcripts directly in context without demanding a 4.0 GPA conversion.
+                </p>
               </div>
             </div>
 
@@ -372,6 +422,11 @@ const MAJOR_CODES: Record<string, string> = {
       </div>
     </div>
 
+    <!-- Region Notice Banner (populated via JS when region is relaxed) -->
+    <div id="region-notice" class="mb-4 hidden">
+      <!-- Populated via JavaScript -->
+    </div>
+
     <!-- Active Criteria Tag Bar -->
     <div id="criteria-tags" class="flex flex-wrap items-center gap-2 mb-6 text-xs text-body">
       <!-- Populated via JavaScript -->
@@ -386,7 +441,7 @@ const MAJOR_CODES: Record<string, string> = {
 
 <script>
   import { COLLEGES } from '../data/colleges';
-  import { rankColleges, type StudentPreferences } from '../data/matching';
+  import { rankColleges, type StudentPreferences, type MatchMetadata } from '../data/matching';
   import { getCollegeImageUrl } from '../data/collegeImages';
 
   let currentStep = 1;
@@ -560,6 +615,91 @@ const MAJOR_CODES: Record<string, string> = {
     }
   });
 
+  // International Transcript / No US GPA Handlers (Part 2F)
+  const intlGpaToggle = document.getElementById('intl-gpa-toggle') as HTMLInputElement;
+  const usGpaContainer = document.getElementById('us-gpa-container');
+  const intlGpaDetails = document.getElementById('intl-gpa-details');
+  const intlGradeType = document.getElementById('intl-grade-type') as HTMLSelectElement;
+  const intlGradeVal = document.getElementById('intl-grade-val') as HTMLInputElement;
+  const intlInputLabel = document.getElementById('intl-input-label');
+  const intlInputRow = document.getElementById('intl-input-row');
+  const intlEstimatedGpa = document.getElementById('intl-estimated-gpa');
+
+  function calculateEstimatedGpa(): number | null {
+    if (!intlGpaToggle?.checked) return parseFloat(gpaInput?.value || '2.00');
+    const type = intlGradeType?.value || 'percentage';
+    if (type === 'none') return null;
+
+    const val = parseFloat(intlGradeVal?.value || '85');
+    if (isNaN(val)) return 3.5;
+
+    if (type === 'percentage') {
+      if (val >= 95) return 4.0;
+      if (val >= 90) return 3.9;
+      if (val >= 85) return 3.7;
+      if (val >= 80) return 3.5;
+      if (val >= 75) return 3.3;
+      if (val >= 70) return 3.0;
+      if (val >= 60) return 2.7;
+      return 2.4;
+    } else if (type === 'cgpa') {
+      if (val >= 9.5) return 4.0;
+      if (val >= 9.0) return 3.85;
+      if (val >= 8.5) return 3.7;
+      if (val >= 8.0) return 3.4;
+      if (val >= 7.5) return 3.1;
+      if (val >= 7.0) return 2.8;
+      return 2.5;
+    }
+    return 3.5;
+  }
+
+  function updateIntlGpaUI() {
+    if (!intlGpaToggle) return;
+    if (intlGpaToggle.checked) {
+      usGpaContainer?.classList.add('opacity-40', 'pointer-events-none');
+      intlGpaDetails?.classList.remove('hidden');
+    } else {
+      usGpaContainer?.classList.remove('opacity-40', 'pointer-events-none');
+      intlGpaDetails?.classList.add('hidden');
+    }
+
+    const type = intlGradeType?.value || 'percentage';
+    if (type === 'none') {
+      intlInputRow?.classList.add('hidden');
+    } else {
+      intlInputRow?.classList.remove('hidden');
+      if (type === 'percentage') {
+        if (intlInputLabel) intlInputLabel.textContent = 'Your Percentage (%)';
+        if (intlGradeVal) {
+          intlGradeVal.placeholder = 'e.g. 88';
+          intlGradeVal.min = '40';
+          intlGradeVal.max = '100';
+          intlGradeVal.step = '0.5';
+          if (parseFloat(intlGradeVal.value) <= 10) intlGradeVal.value = '85';
+        }
+      } else if (type === 'cgpa') {
+        if (intlInputLabel) intlInputLabel.textContent = 'Your 10-Point CGPA';
+        if (intlGradeVal) {
+          intlGradeVal.placeholder = 'e.g. 8.8';
+          intlGradeVal.min = '4.0';
+          intlGradeVal.max = '10.0';
+          intlGradeVal.step = '0.1';
+          if (parseFloat(intlGradeVal.value) > 10) intlGradeVal.value = '8.5';
+        }
+      }
+    }
+
+    const est = calculateEstimatedGpa();
+    if (intlEstimatedGpa) {
+      intlEstimatedGpa.textContent = est !== null ? `~${est.toFixed(2)}` : 'Holistic (N/A)';
+    }
+  }
+
+  intlGpaToggle?.addEventListener('change', updateIntlGpaUI);
+  intlGradeType?.addEventListener('change', updateIntlGpaUI);
+  intlGradeVal?.addEventListener('input', updateIntlGpaUI);
+
   // Radio button visual styling
   function setupRadioOptionStyles(containerId: string, dotSelector: string) {
     const container = document.getElementById(containerId);
@@ -663,12 +803,36 @@ const MAJOR_CODES: Record<string, string> = {
     if (satDisplay) satDisplay.textContent = '900';
     if (testOptionalToggle) testOptionalToggle.checked = false;
     satSliderWrap?.classList.remove('opacity-40', 'pointer-events-none');
+    if (intlGpaToggle) intlGpaToggle.checked = false;
+    updateIntlGpaUI();
   }
 
   function getFormPreferences(): StudentPreferences {
     const isTestOpt = (document.getElementById('test-optional-toggle') as HTMLInputElement)?.checked;
     const sat = isTestOpt ? null : parseInt((document.getElementById('sat-input') as HTMLInputElement)?.value || '900', 10);
-    const gpa = parseFloat((document.getElementById('gpa-input') as HTMLInputElement)?.value || '2.00');
+    
+    const hasIntlGpa = (document.getElementById('intl-gpa-toggle') as HTMLInputElement)?.checked;
+    const intlType = (document.getElementById('intl-grade-type') as HTMLSelectElement)?.value || 'percentage';
+    const intlVal = parseFloat((document.getElementById('intl-grade-val') as HTMLInputElement)?.value || '85');
+
+    let gpa: number | null = null;
+    let hasNoGpa = false;
+    let internationalGradeType: 'percentage' | 'cgpa' | 'none' | undefined = undefined;
+    let internationalGradeVal: number | undefined = undefined;
+
+    if (hasIntlGpa) {
+      if (intlType === 'none') {
+        hasNoGpa = true;
+        gpa = null;
+        internationalGradeType = 'none';
+      } else {
+        gpa = calculateEstimatedGpa();
+        internationalGradeType = intlType as 'percentage' | 'cgpa';
+        internationalGradeVal = isNaN(intlVal) ? 85 : intlVal;
+      }
+    } else {
+      gpa = parseFloat((document.getElementById('gpa-input') as HTMLInputElement)?.value || '2.00');
+    }
 
     const major = (document.querySelector('input[name="major"]:checked') as HTMLInputElement)?.value || 'undecided';
 
@@ -682,6 +846,9 @@ const MAJOR_CODES: Record<string, string> = {
     return {
       sat,
       gpa,
+      hasNoGpa,
+      internationalGradeType,
+      internationalGradeVal,
       major,
       regions,
       settings,
@@ -695,7 +862,7 @@ const MAJOR_CODES: Record<string, string> = {
 
   function calculateAndRenderMatches(prefs?: StudentPreferences) {
     const currentPrefs = prefs || getFormPreferences();
-    const ranked = rankColleges(currentPrefs, COLLEGES);
+    const { results: ranked, meta } = rankColleges(currentPrefs, COLLEGES);
     latestResults = ranked;
 
     // Set questionnaire progress bar to 100% completed
@@ -704,11 +871,36 @@ const MAJOR_CODES: Record<string, string> = {
     if (pctEl) pctEl.textContent = '100%';
     if (barEl) barEl.style.width = '100%';
 
+    // Render Region Notice (if region was relaxed)
+    const noticeContainer = document.getElementById('region-notice');
+    if (noticeContainer) {
+      if (meta.regionNotice) {
+        noticeContainer.innerHTML = `
+          <div class="flex items-start gap-2.5 p-3.5 rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 text-xs text-amber-800 dark:text-amber-200">
+            <svg class="w-4 h-4 shrink-0 mt-0.5 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <span class="leading-relaxed">${meta.regionNotice}</span>
+          </div>
+        `;
+        noticeContainer.classList.remove('hidden');
+      } else {
+        noticeContainer.innerHTML = '';
+        noticeContainer.classList.add('hidden');
+      }
+    }
+
     // Render Criteria Tags
     const tagsContainer = document.getElementById('criteria-tags');
     if (tagsContainer) {
+      const gpaTag = currentPrefs.hasNoGpa || currentPrefs.gpa === null
+        ? 'Transcript: International (Holistic)'
+        : currentPrefs.internationalGradeType && currentPrefs.internationalGradeVal
+          ? `Intl: ${currentPrefs.internationalGradeVal}${currentPrefs.internationalGradeType === 'percentage' ? '%' : ' CGPA'} (Est. ${currentPrefs.gpa.toFixed(2)} GPA)`
+          : `GPA: ${currentPrefs.gpa.toFixed(2)}`;
+
       const tags: string[] = [
-        `GPA: ${currentPrefs.gpa.toFixed(2)}`,
+        gpaTag,
         currentPrefs.sat ? `SAT: ${currentPrefs.sat}` : 'Test-Optional',
         `Major: ${currentPrefs.major.toUpperCase()}`,
         `Max Budget: $${(currentPrefs.maxBudget / 1000).toFixed(0)}k/yr`,
@@ -745,12 +937,13 @@ const MAJOR_CODES: Record<string, string> = {
     const top5 = results.slice(0, 5);
 
     list.innerHTML = top5.map((item, index) => {
-      const { college, overallScore, subscores, academicTier, reasons } = item;
+      const { college, overallScore, subscores, academicTier, reasons, regionFiltered } = item;
       const rank = index + 1;
       const imageUrl = getCollegeImageUrl(college.id);
       const isTopMatch = rank === 1;
       const rankBadge = rank === 1 ? '🥇 #1 Best Fit' : rank === 2 ? '🥈 #2 Top Fit' : rank === 3 ? '🥉 #3 Great Fit' : `#${rank} Fit Match`;
       const locationText = `${college.city}, ${college.country && college.country !== 'United States' ? college.country : college.state}`;
+      const outsideRegionBadge = regionFiltered ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-medium bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">Outside your region</span>' : '';
 
       return `
         <div 
@@ -795,6 +988,7 @@ const MAJOR_CODES: Record<string, string> = {
                 </span>
                 <span class="opacity-50">&bull;</span>
                 <span class="capitalize opacity-90 truncate max-w-[140px] sm:max-w-none">${college.setting} &middot; ${college.type}</span>
+                ${outsideRegionBadge}
                 <span class="opacity-50">&bull;</span>
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wide ${
                   academicTier === 'Safety' ? 'bg-emerald-500/90 text-white' :
@@ -828,9 +1022,15 @@ const MAJOR_CODES: Record<string, string> = {
                   <div class="text-[10px] font-mono uppercase text-mute">SAT Middle 50%</div>
                   <div class="text-xs font-mono font-bold text-ink mt-0.5">${college.academics.sat25}–${college.academics.sat75}</div>
                 </div>
-                <div class="p-1">
-                  <div class="text-[10px] font-mono uppercase text-mute">Avg. Net Price</div>
+                <div class="p-1 relative group/tip">
+                  <div class="text-[10px] font-mono uppercase text-mute flex items-center justify-center gap-0.5">
+                    <span>Avg. Net Price</span>
+                    <svg class="w-3 h-3 text-mute/60 cursor-help" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                  </div>
                   <div class="text-xs font-mono font-bold text-link mt-0.5">$${college.tuition.avgNetPrice.toLocaleString()}/yr</div>
+                  <div class="text-[9px] text-mute mt-0.5 leading-snug">${college.tuition.tuitionNote || (college.type === 'public' ? 'Avg. for aided in-state students. Out-of-state / intl. students pay more.' : 'Avg. for aided students (IPEDS). Actual cost varies by family income.')}</div>
                 </div>
                 <div class="p-1">
                   <div class="text-[10px] font-mono uppercase text-mute">Admit Rate</div>

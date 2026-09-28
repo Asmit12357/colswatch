@@ -10,6 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
+    "test:data": "node scripts/verify_repaired_data.mjs",
     "deploy": "astro build && wrangler pages deploy dist --project-name ezcollegefinder"
   },
   "dependencies": {
@@ -22,5 +23,8 @@
   },
   "allowScripts": {
     "esbuild": true
+  },
+  "devDependencies": {
+    "wrangler": "^4.142.0"
   }
 }

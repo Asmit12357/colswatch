@@ -16,6 +16,7 @@ const imageUrl = getCollegeImageUrl(college.id);
   data-college-card
   data-id={college.id}
   data-name={college.name}
+  data-shortname={college.shortName || ''}
   data-city={college.city}
   data-state={college.state}
   data-country={college.country || 'United States'}
@@ -23,10 +24,12 @@ const imageUrl = getCollegeImageUrl(college.id);
   data-setting={college.setting}
   data-type={college.type}
   data-size={college.sizeTier}
+  data-sat25={college.academics.sat25}
   data-sat75={college.academics.sat75}
   data-gpa={college.academics.avgGpa}
   data-netprice={college.tuition.avgNetPrice}
   data-acceptance={college.academics.acceptanceRate}
+  data-majors={college.popularMajors.map(m => m.category).join(',')}
 >
   <div>
     <!-- Campus Photography Banner -->
@@ -41,14 +44,19 @@ const imageUrl = getCollegeImageUrl(college.id);
       />
       <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
       
-      <!-- Top badges: Type & Setting -->
-      <div class="absolute top-3 left-3 right-3 flex items-center justify-between z-10">
-        <span class="text-[10px] font-mono font-medium px-2.5 py-0.5 rounded-full capitalize bg-black/60 backdrop-blur-md border border-white/20 text-white shadow-xs">
-          {college.type}
-        </span>
-        <span class="text-[10px] font-mono font-medium px-2.5 py-0.5 rounded-full capitalize bg-black/60 backdrop-blur-md border border-white/20 text-white shadow-xs">
-          {college.setting}
-        </span>
+      <!-- Top badges: Type & Setting & Standing (Reach/Target/Safety) -->
+      <div class="absolute top-3 left-3 right-3 flex items-center justify-between z-10 gap-1.5">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="text-[10px] font-mono font-medium px-2.5 py-0.5 rounded-full capitalize bg-black/60 backdrop-blur-md border border-white/20 text-white shadow-xs">
+            {college.type}
+          </span>
+          <span class="text-[10px] font-mono font-medium px-2.5 py-0.5 rounded-full capitalize bg-black/60 backdrop-blur-md border border-white/20 text-white shadow-xs">
+            {college.setting}
+          </span>
+        </div>
+        <span 
+          class="standing-badge hidden text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full shadow-xs shrink-0"
+        ></span>
       </div>
 
       <!-- Bottom overlay on photo: City, State/Country -->
@@ -103,10 +111,14 @@ const imageUrl = getCollegeImageUrl(college.id);
       </div>
       <div class="p-1.5 rounded-sm bg-canvas">
         <div class="text-[10px] font-mono text-mute uppercase">SAT Range</div>
-        <div class="text-xs font-mono font-bold text-ink mt-0.5">{college.academics.sat25}–{college.academics.sat75}</div>
+        <div class="text-xs font-mono font-bold text-ink mt-0.5">
+          {college.academics.sat25 === 0 || !college.academics.sat25 
+            ? 'Test-Optional' 
+            : `${college.academics.sat25}–${college.academics.sat75}`}
+        </div>
       </div>
       <div class="p-1.5 rounded-sm bg-canvas">
-        <div class="text-[10px] font-mono text-mute uppercase">Net Price</div>
+        <div class="text-[10px] font-mono text-mute uppercase">Net Price*</div>
         <div class="text-xs font-mono font-bold text-link mt-0.5">
           {college.tuition.avgNetPrice === 0 
             ? '$0/yr' 
@@ -114,6 +126,7 @@ const imageUrl = getCollegeImageUrl(college.id);
               ? `$${college.tuition.avgNetPrice}/yr` 
               : `$${(college.tuition.avgNetPrice / 1000).toFixed(0)}k/yr`}
         </div>
+        <div class="text-[8px] text-mute mt-0.5 leading-tight">Avg. aided students</div>
       </div>
     </div>
 

@@ -156,10 +156,11 @@ if (overallScore >= 90) {
         <strong class="text-ink ml-1 font-mono">{college.academics.sat25}–{college.academics.sat75}</strong>
       </div>
       <div>
-        <span class="text-mute">Avg. Net Price:</span>
+        <span class="text-mute">Avg. Net Price*:</span>
         <strong class="text-link ml-1 font-mono font-semibold">
           {college.tuition.avgNetPrice === 0 ? '$0/yr (Free Tuition)' : `$${college.tuition.avgNetPrice.toLocaleString()}`}
         </strong>
+        <span class="text-mute ml-1">(aided {college.type === 'public' ? 'in-state' : ''} students)</span>
       </div>
       <div>
         <span class="text-mute">Enrollment:</span>

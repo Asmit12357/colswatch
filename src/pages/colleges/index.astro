@@ -1,49 +1,58 @@
 ---
-// colleges/index.astro - Searchable and filterable college directory
+// colleges/index.astro - Advanced searchable and filterable college directory
 import Layout from '../../layouts/Layout.astro';
 import CollegeCard from '../../components/CollegeCard.astro';
-import { COLLEGES, REGIONS, SETTINGS, SIZE_TIERS } from '../../data/colleges';
+import { COLLEGES, REGIONS, SETTINGS, SIZE_TIERS, MAJOR_CATEGORIES } from '../../data/colleges';
 ---
 
 <Layout 
-  title="College Finder Directory: Search 1000+ Top Colleges | EZ College Finder"
-  description="Comprehensive college finder search directory. Filter and browse 1000+ top US and international universities by SAT score range, GPA, tuition net price, major, country, and campus setting."
+  title="College Directory: Search & Filter Top Colleges | EZ College Finder"
+  description="Comprehensive college finder directory. Search and filter top US and international universities by SAT score range, acceptance rate, net price, major, region, and admissions standards."
 >
-  <div class="py-12 bg-canvas">
+  <div class="py-10 bg-canvas">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Page Header -->
-      <div class="mb-10">
+      <div class="mb-8">
         <h1 class="text-3xl sm:text-4xl font-semibold text-ink tracking-[-0.03em]">
           All Curated Colleges
         </h1>
         <p class="text-sm text-body max-w-2xl mt-2 leading-relaxed">
-          Explore comprehensive profiles for 1000+ leading US and international universities, research institutions, and colleges that accept SAT scores worldwide. Filter by country, location, size, cost, and admissions standards.
+          Explore comprehensive profiles for 1,000+ leading US and international universities and colleges that evaluate SAT scores worldwide. Filter by admissions selectivity, test scores, field of study, cost, and location.
         </p>
       </div>
 
       <!-- Search & Filters Toolbar -->
-      <div class="bg-canvas-elevated border border-hairline rounded-lg p-3.5 sm:p-5 mb-8 whisper-shadow space-y-4">
-        <!-- Search bar & Quick Toggles -->
+      <div class="bg-canvas-elevated border border-hairline rounded-xl p-4 sm:p-5 mb-8 whisper-shadow space-y-4">
+        <!-- Row 1: Search bar, Sort & Reset -->
         <div class="flex flex-col md:flex-row items-stretch md:items-center gap-3">
           <div class="relative flex-1">
-            <svg class="w-4 h-4 text-mute absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 text-mute absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
             </svg>
             <input 
               type="text" 
               id="dir-search" 
-              placeholder="Search by university name, city, state, or country (e.g. Stanford, Oxford, Toronto, Tokyo, Germany)..."
-              class="w-full pl-10 pr-4 py-2 text-sm bg-canvas border border-hairline rounded-sm text-ink focus:outline-none focus:border-[#171717] transition-all font-sans"
+              placeholder="Search by university name, acronym (e.g. MIT, UCLA, NYU), city, state, or country..."
+              class="w-full pl-10 pr-9 py-2 text-sm bg-canvas border border-hairline rounded-md text-ink focus:outline-none focus:border-ink transition-all font-sans"
             />
+            <button 
+              id="dir-search-clear" 
+              class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-mute hover:text-ink text-sm p-1 rounded-full cursor-pointer"
+              title="Clear search"
+              aria-label="Clear search"
+            >
+              &times;
+            </button>
           </div>
 
           <div class="flex items-center gap-2">
             <select 
               id="dir-sort" 
-              class="flex-1 sm:flex-initial bg-canvas border border-hairline text-ink text-xs rounded-sm px-3 py-2 font-mono cursor-pointer"
+              class="flex-1 sm:flex-initial bg-canvas border border-hairline text-ink text-xs rounded-md px-3 py-2 font-mono cursor-pointer focus:outline-none focus:border-ink"
             >
               <option value="name-asc">Alphabetical (A–Z)</option>
               <option value="acceptance-asc">Acceptance Rate (Low &rarr; High)</option>
+              <option value="acceptance-desc">Acceptance Rate (High &rarr; Low)</option>
               <option value="netprice-asc">Net Price (Low &rarr; High)</option>
               <option value="sat-desc">SAT 75th (High &rarr; Low)</option>
               <option value="size-desc">Enrollment (Largest)</option>
@@ -51,64 +60,255 @@ import { COLLEGES, REGIONS, SETTINGS, SIZE_TIERS } from '../../data/colleges';
 
             <button 
               id="reset-filters-btn"
-              class="text-xs text-mute hover:text-ink border border-hairline hover:bg-hairline-soft px-3 py-2 rounded-sm font-mono transition-colors cursor-pointer shrink-0"
+              class="text-xs text-mute hover:text-ink border border-hairline hover:bg-hairline-soft px-3 py-2 rounded-md font-mono transition-colors cursor-pointer shrink-0"
             >
-              Reset
+              Reset All
             </button>
           </div>
         </div>
 
-        <!-- Filter Facets -->
-        <div class="pt-4 border-t border-hairline grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 text-xs">
-          <!-- Region Filter -->
-          <div>
-            <label for="filter-region" class="block font-mono text-[11px] text-mute uppercase mb-1">Region</label>
-            <select id="filter-region" class="w-full bg-canvas border border-hairline rounded-sm p-2 text-ink">
-              <option value="all">All Regions</option>
+        <!-- Row 2: Multi-select categories & Dropdowns -->
+        <div class="pt-3 border-t border-hairline grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-3 text-xs">
+          <!-- Multi-select: Region -->
+          <div class="relative dropdown-container" id="container-region">
+            <label class="block font-mono text-[10px] text-mute uppercase mb-1">Region</label>
+            <button 
+              type="button" 
+              id="btn-multi-region"
+              class="w-full bg-canvas border border-hairline rounded-md p-2 text-left text-ink flex items-center justify-between cursor-pointer hover:border-ink text-xs transition-colors"
+            >
+              <span id="label-multi-region" class="truncate">All Regions</span>
+              <svg class="w-3.5 h-3.5 text-mute shrink-0 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div id="popover-multi-region" class="hidden absolute top-full left-0 z-30 mt-1 w-56 bg-canvas-elevated border border-hairline rounded-lg shadow-lg p-2 space-y-1">
               {REGIONS.map(r => (
-                <option value={r.id}>{r.label}</option>
+                <label class="flex items-center gap-2 px-2 py-1.5 hover:bg-hairline-soft rounded cursor-pointer text-xs text-body">
+                  <input type="checkbox" name="filter-region-cb" value={r.id} class="rounded border-hairline text-ink accent-ink" />
+                  <span class="truncate">{r.label}</span>
+                </label>
               ))}
-            </select>
+            </div>
           </div>
 
-          <!-- Type Filter -->
-          <div>
-            <label for="filter-type" class="block font-mono text-[11px] text-mute uppercase mb-1">Type</label>
-            <select id="filter-type" class="w-full bg-canvas border border-hairline rounded-sm p-2 text-ink">
-              <option value="all">Public & Private</option>
-              <option value="public">Public Universities</option>
-              <option value="private">Private Universities</option>
-            </select>
+          <!-- Multi-select: Type -->
+          <div class="relative dropdown-container" id="container-type">
+            <label class="block font-mono text-[10px] text-mute uppercase mb-1">Type</label>
+            <button 
+              type="button" 
+              id="btn-multi-type"
+              class="w-full bg-canvas border border-hairline rounded-md p-2 text-left text-ink flex items-center justify-between cursor-pointer hover:border-ink text-xs transition-colors"
+            >
+              <span id="label-multi-type" class="truncate">Public & Private</span>
+              <svg class="w-3.5 h-3.5 text-mute shrink-0 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div id="popover-multi-type" class="hidden absolute top-full left-0 z-30 mt-1 w-48 bg-canvas-elevated border border-hairline rounded-lg shadow-lg p-2 space-y-1">
+              <label class="flex items-center gap-2 px-2 py-1.5 hover:bg-hairline-soft rounded cursor-pointer text-xs text-body">
+                <input type="checkbox" name="filter-type-cb" value="public" class="rounded border-hairline text-ink accent-ink" />
+                <span>Public Universities</span>
+              </label>
+              <label class="flex items-center gap-2 px-2 py-1.5 hover:bg-hairline-soft rounded cursor-pointer text-xs text-body">
+                <input type="checkbox" name="filter-type-cb" value="private" class="rounded border-hairline text-ink accent-ink" />
+                <span>Private Universities</span>
+              </label>
+            </div>
           </div>
 
-          <!-- Setting Filter -->
-          <div>
-            <label for="filter-setting" class="block font-mono text-[11px] text-mute uppercase mb-1">Campus Setting</label>
-            <select id="filter-setting" class="w-full bg-canvas border border-hairline rounded-sm p-2 text-ink">
-              <option value="all">All Settings</option>
+          <!-- Multi-select: Setting -->
+          <div class="relative dropdown-container" id="container-setting">
+            <label class="block font-mono text-[10px] text-mute uppercase mb-1">Setting</label>
+            <button 
+              type="button" 
+              id="btn-multi-setting"
+              class="w-full bg-canvas border border-hairline rounded-md p-2 text-left text-ink flex items-center justify-between cursor-pointer hover:border-ink text-xs transition-colors"
+            >
+              <span id="label-multi-setting" class="truncate">All Settings</span>
+              <svg class="w-3.5 h-3.5 text-mute shrink-0 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div id="popover-multi-setting" class="hidden absolute top-full left-0 z-30 mt-1 w-52 bg-canvas-elevated border border-hairline rounded-lg shadow-lg p-2 space-y-1">
               {SETTINGS.map(s => (
-                <option value={s.id}>{s.label}</option>
+                <label class="flex items-center gap-2 px-2 py-1.5 hover:bg-hairline-soft rounded cursor-pointer text-xs text-body">
+                  <input type="checkbox" name="filter-setting-cb" value={s.id} class="rounded border-hairline text-ink accent-ink" />
+                  <span class="truncate">{s.label}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+
+          <!-- Multi-select: Campus Size -->
+          <div class="relative dropdown-container" id="container-size">
+            <label class="block font-mono text-[10px] text-mute uppercase mb-1">Campus Size</label>
+            <button 
+              type="button" 
+              id="btn-multi-size"
+              class="w-full bg-canvas border border-hairline rounded-md p-2 text-left text-ink flex items-center justify-between cursor-pointer hover:border-ink text-xs transition-colors"
+            >
+              <span id="label-multi-size" class="truncate">All Sizes</span>
+              <svg class="w-3.5 h-3.5 text-mute shrink-0 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div id="popover-multi-size" class="hidden absolute top-full left-0 z-30 mt-1 w-52 bg-canvas-elevated border border-hairline rounded-lg shadow-lg p-2 space-y-1">
+              {SIZE_TIERS.map(s => (
+                <label class="flex items-center gap-2 px-2 py-1.5 hover:bg-hairline-soft rounded cursor-pointer text-xs text-body">
+                  <input type="checkbox" name="filter-size-cb" value={s.id} class="rounded border-hairline text-ink accent-ink" />
+                  <span class="truncate">{s.label}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+
+          <!-- Major / Field of Study Filter (2D) -->
+          <div>
+            <label for="filter-major" class="block font-mono text-[10px] text-mute uppercase mb-1">Major / Field</label>
+            <select id="filter-major" class="w-full bg-canvas border border-hairline rounded-md p-2 text-ink cursor-pointer focus:outline-none focus:border-ink">
+              <option value="all">All Fields of Study</option>
+              {MAJOR_CATEGORIES.map(m => (
+                <option value={m.id}>{m.label}</option>
               ))}
             </select>
           </div>
 
-          <!-- Campus Size Filter -->
+          <!-- Net Price / Cost Filter (2C) -->
           <div>
-            <label for="filter-size" class="block font-mono text-[11px] text-mute uppercase mb-1">Campus Size</label>
-            <select id="filter-size" class="w-full bg-canvas border border-hairline rounded-sm p-2 text-ink">
-              <option value="all">All Sizes</option>
-              {SIZE_TIERS.map(s => (
-                <option value={s.id}>{s.label}</option>
-              ))}
+            <label for="filter-price" class="block font-mono text-[10px] text-mute uppercase mb-1">Net Price / Cost</label>
+            <select id="filter-price" class="w-full bg-canvas border border-hairline rounded-md p-2 text-ink cursor-pointer focus:outline-none focus:border-ink">
+              <option value="all">All Budgets</option>
+              <option value="under-15k">Under $15k / yr</option>
+              <option value="15k-30k">$15k – $30k / yr</option>
+              <option value="30k-50k">$30k – $50k / yr</option>
+              <option value="50k-plus">$50k+ / yr</option>
             </select>
           </div>
         </div>
+
+        <!-- Row 3: SAT Score Range, Acceptance Rate & "Where Do I Stand?" (2B) -->
+        <div class="pt-3 border-t border-hairline flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 text-xs">
+          <!-- SAT Range dropdowns -->
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="font-mono text-[10px] text-mute uppercase shrink-0">SAT Range:</span>
+            <select id="filter-sat-min" class="bg-canvas border border-hairline rounded-md px-2.5 py-1.5 text-ink cursor-pointer font-mono text-xs">
+              <option value="0">Min SAT (Any)</option>
+              <option value="1000">1000+</option>
+              <option value="1100">1100+</option>
+              <option value="1200">1200+</option>
+              <option value="1300">1300+</option>
+              <option value="1400">1400+</option>
+              <option value="1500">1500+</option>
+            </select>
+            <span class="text-mute font-mono">to</span>
+            <select id="filter-sat-max" class="bg-canvas border border-hairline rounded-md px-2.5 py-1.5 text-ink cursor-pointer font-mono text-xs">
+              <option value="1600">Max SAT (1600)</option>
+              <option value="1500">Up to 1500</option>
+              <option value="1400">Up to 1400</option>
+              <option value="1300">Up to 1300</option>
+              <option value="1200">Up to 1200</option>
+            </select>
+          </div>
+
+          <!-- Acceptance Rate filter -->
+          <div class="flex items-center gap-2">
+            <span class="font-mono text-[10px] text-mute uppercase shrink-0">Acceptance Rate:</span>
+            <select id="filter-acceptance" class="bg-canvas border border-hairline rounded-md px-2.5 py-1.5 text-ink cursor-pointer text-xs">
+              <option value="all">All Selectivity</option>
+              <option value="under-15">Under 15% (Highly Selective)</option>
+              <option value="15-40">15% – 40% (Selective)</option>
+              <option value="40-70">40% – 70% (Moderately Selective)</option>
+              <option value="70-plus">70%+ (Open / High Acceptance)</option>
+            </select>
+          </div>
+
+          <!-- "Where Do I Stand?" Interactive Tool (Bonus 2B) -->
+          <div class="flex items-center gap-2 p-1.5 rounded-lg bg-canvas border border-hairline">
+            <span class="font-mono text-[10px] text-mute uppercase font-semibold shrink-0">Your SAT:</span>
+            <input 
+              type="number" 
+              id="user-sat-input" 
+              placeholder="e.g. 1380"
+              min="800" 
+              max="1600" 
+              step="10"
+              class="w-20 px-2 py-1 bg-canvas-elevated border border-hairline rounded font-mono text-xs text-ink focus:outline-none focus:border-ink"
+            />
+            <div id="standing-filter-group" class="hidden flex items-center gap-1">
+              <button type="button" data-standing="all" class="standing-btn px-2 py-1 rounded text-[11px] font-mono border border-ink bg-ink text-white cursor-pointer">All</button>
+              <button type="button" data-standing="Reach" class="standing-btn px-2 py-1 rounded text-[11px] font-mono border border-hairline hover:border-ink text-amber-600 bg-amber-500/10 cursor-pointer">Reach</button>
+              <button type="button" data-standing="Target" class="standing-btn px-2 py-1 rounded text-[11px] font-mono border border-hairline hover:border-ink text-blue-600 bg-blue-500/10 cursor-pointer">Target</button>
+              <button type="button" data-standing="Safety" class="standing-btn px-2 py-1 rounded text-[11px] font-mono border border-hairline hover:border-ink text-emerald-600 bg-emerald-500/10 cursor-pointer">Safety</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 4: International Applicant Guidance Drawer (2F) -->
+        <div class="pt-3 border-t border-hairline">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-link/10 text-link border border-link/20">
+                International Applicants
+              </span>
+              <span class="text-xs text-body font-medium">Applying with Indian / Non-US transcripts?</span>
+            </div>
+            <button 
+              type="button" 
+              id="intl-toggle-btn"
+              class="text-xs font-mono text-mute hover:text-ink flex items-center gap-1 cursor-pointer self-start sm:self-auto"
+            >
+              <span id="intl-toggle-text">View Transcript & CGPA Conversion Guide</span>
+              <svg id="intl-toggle-icon" class="w-3.5 h-3.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+          </div>
+
+          <!-- Expandable International Guidance Box -->
+          <div id="intl-info-box" class="hidden mt-3 p-3.5 rounded-lg bg-canvas border border-hairline text-xs text-body leading-relaxed space-y-2">
+            <div class="font-semibold text-ink flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-link" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>International Transcript & GPA Guidance</span>
+            </div>
+            <p>
+              Most US colleges <strong>do not require international students to convert their grades to a US 4.0 GPA</strong>. Admissions committees evaluate academic records directly within your national context (e.g. CBSE, ICSE, State Boards, IB Diploma, British A-Levels).
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 font-mono text-[11px] pt-1">
+              <div class="p-2 rounded bg-canvas-elevated border border-hairline">
+                <div class="text-ink font-bold">Indian CBSE / ICSE %</div>
+                <div class="text-mute mt-0.5">85%–100% &approx; 3.7–4.0 GPA</div>
+                <div class="text-mute">70%–84% &approx; 3.0–3.6 GPA</div>
+              </div>
+              <div class="p-2 rounded bg-canvas-elevated border border-hairline">
+                <div class="text-ink font-bold">10-Point CGPA Scale</div>
+                <div class="text-mute mt-0.5">9.0–10.0 &approx; 3.8–4.0 GPA</div>
+                <div class="text-mute">7.5–8.9 &approx; 3.2–3.7 GPA</div>
+              </div>
+              <div class="p-2 rounded bg-canvas-elevated border border-hairline">
+                <div class="text-ink font-bold">Standardized Testing</div>
+                <div class="text-mute mt-0.5">SAT accepted worldwide</div>
+                <div class="text-mute">TOEFL/IELTS for English waiver</div>
+              </div>
+            </div>
+            <p class="text-[11px] text-mute italic">
+              *Disclaimer: Grade conversions above are rough estimates for self-assessment only, not official credential evaluations. Universities and evaluation services (WES, ECE) use distinct proprietary scales.
+            </p>
+          </div>
+        </div>
+
+        <!-- Active Filter Tags Row -->
+        <div id="active-filters-row" class="hidden pt-2 border-t border-hairline flex flex-wrap items-center gap-1.5 text-xs">
+          <span class="text-[11px] font-mono text-mute mr-1">Active filters:</span>
+          <div id="active-tags-container" class="flex flex-wrap items-center gap-1.5"></div>
+          <button 
+            type="button" 
+            id="clear-all-tags-btn" 
+            class="text-[11px] font-mono text-mute hover:text-ink underline ml-1 cursor-pointer"
+          >
+            Clear all
+          </button>
+        </div>
       </div>
 
-      <!-- Result Info -->
-      <div class="flex items-center justify-end text-xs font-mono text-mute mb-6">
+      <!-- Result Counter & Quick Tips -->
+      <div class="flex items-center justify-between text-xs font-mono text-mute mb-6">
+        <div id="results-count-wrapper">
+          <span id="unfiltered-count-text">Showing <span class="font-bold text-ink">1,000+</span> curated colleges</span>
+          <span id="filtered-count-text" class="hidden">Showing <span id="results-count" class="font-bold text-ink"></span> matching colleges of 1,000+</span>
+        </div>
         <div class="hidden sm:block">
-          Click Official Site on any college for direct admissions
+          Official Site links navigate directly to university admissions
         </div>
       </div>
 
@@ -138,19 +338,153 @@ import { COLLEGES, REGIONS, SETTINGS, SIZE_TIERS } from '../../data/colleges';
 </Layout>
 
 <script>
-  function filterAndSortColleges() {
-    const query = (document.getElementById('dir-search') as HTMLInputElement)?.value.toLowerCase().trim() || '';
-    const region = (document.getElementById('filter-region') as HTMLSelectElement)?.value || 'all';
-    const type = (document.getElementById('filter-type') as HTMLSelectElement)?.value || 'all';
-    const setting = (document.getElementById('filter-setting') as HTMLSelectElement)?.value || 'all';
-    const size = (document.getElementById('filter-size') as HTMLSelectElement)?.value || 'all';
-    const sort = (document.getElementById('dir-sort') as HTMLSelectElement)?.value || 'name-asc';
+  // State
+  let selectedRegions: string[] = [];
+  let selectedTypes: string[] = [];
+  let selectedSettings: string[] = [];
+  let selectedSizes: string[] = [];
+  let selectedStanding: string = 'all';
 
-    const cards = Array.from(document.querySelectorAll('[data-college-card]')) as HTMLElement[];
+  const cards = Array.from(document.querySelectorAll('[data-college-card]')) as HTMLElement[];
+  const totalCollegesCount = cards.length;
+
+  // Elements
+  const searchInput = document.getElementById('dir-search') as HTMLInputElement;
+  const searchClearBtn = document.getElementById('dir-search-clear');
+  const sortSelect = document.getElementById('dir-sort') as HTMLSelectElement;
+  const majorSelect = document.getElementById('filter-major') as HTMLSelectElement;
+  const priceSelect = document.getElementById('filter-price') as HTMLSelectElement;
+  const satMinSelect = document.getElementById('filter-sat-min') as HTMLSelectElement;
+  const satMaxSelect = document.getElementById('filter-sat-max') as HTMLSelectElement;
+  const acceptanceSelect = document.getElementById('filter-acceptance') as HTMLSelectElement;
+  const userSatInput = document.getElementById('user-sat-input') as HTMLInputElement;
+  const standingFilterGroup = document.getElementById('standing-filter-group');
+  const resultsCountEl = document.getElementById('results-count');
+  const emptyState = document.getElementById('no-results-view');
+  const grid = document.getElementById('directory-grid');
+  const activeFiltersRow = document.getElementById('active-filters-row');
+  const activeTagsContainer = document.getElementById('active-tags-container');
+
+  // Multi-select dropdown popover toggles
+  function setupMultiSelect(containerId: string, buttonId: string, popoverId: string, labelId: string, cbName: string, defaultLabel: string, onUpdate: (values: string[]) => void) {
+    const btn = document.getElementById(buttonId);
+    const popover = document.getElementById(popoverId);
+    const label = document.getElementById(labelId);
+    const cbs = Array.from(document.querySelectorAll<HTMLInputElement>(`input[name="${cbName}"]`));
+
+    btn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      // Close other popovers
+      document.querySelectorAll('[id^="popover-multi-"]').forEach(p => {
+        if (p.id !== popoverId) p.classList.add('hidden');
+      });
+      popover?.classList.toggle('hidden');
+    });
+
+    cbs.forEach(cb => {
+      cb.addEventListener('change', () => {
+        const checked = cbs.filter(c => c.checked).map(c => c.value);
+        if (checked.length === 0) {
+          if (label) label.textContent = defaultLabel;
+        } else if (checked.length === 1) {
+          const itemLabel = cb.closest('label')?.querySelector('span')?.textContent || checked[0];
+          if (label) label.textContent = itemLabel;
+        } else {
+          if (label) label.textContent = `${defaultLabel.split(' ')[0]} (${checked.length})`;
+        }
+        onUpdate(checked);
+        filterAndSortColleges();
+      });
+    });
+  }
+
+  setupMultiSelect('container-region', 'btn-multi-region', 'popover-multi-region', 'label-multi-region', 'filter-region-cb', 'All Regions', (vals) => { selectedRegions = vals; });
+  setupMultiSelect('container-type', 'btn-multi-type', 'popover-multi-type', 'label-multi-type', 'filter-type-cb', 'Public & Private', (vals) => { selectedTypes = vals; });
+  setupMultiSelect('container-setting', 'btn-multi-setting', 'popover-multi-setting', 'label-multi-setting', 'filter-setting-cb', 'All Settings', (vals) => { selectedSettings = vals; });
+  setupMultiSelect('container-size', 'btn-multi-size', 'popover-multi-size', 'label-multi-size', 'filter-size-cb', 'All Sizes', (vals) => { selectedSizes = vals; });
+
+  // Close popovers on outer click
+  document.addEventListener('click', (e) => {
+    if (!(e.target as HTMLElement)?.closest('.dropdown-container')) {
+      document.querySelectorAll('[id^="popover-multi-"]').forEach(p => p.classList.add('hidden'));
+    }
+  });
+
+  // Search Clear button visibility
+  searchInput?.addEventListener('input', () => {
+    if (searchInput.value.trim().length > 0) {
+      searchClearBtn?.classList.remove('hidden');
+    } else {
+      searchClearBtn?.classList.add('hidden');
+    }
+    filterAndSortColleges();
+  });
+
+  searchClearBtn?.addEventListener('click', () => {
+    searchInput.value = '';
+    searchClearBtn.classList.add('hidden');
+    filterAndSortColleges();
+  });
+
+  // "Where do I stand?" mode button clicks
+  const standingBtns = document.querySelectorAll('.standing-btn');
+  standingBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      standingBtns.forEach(b => {
+        b.classList.remove('bg-ink', 'text-white', 'border-ink');
+        b.classList.add('border-hairline');
+      });
+      btn.classList.add('bg-ink', 'text-white', 'border-ink');
+      btn.classList.remove('border-hairline');
+      selectedStanding = (btn as HTMLElement).dataset.standing || 'all';
+      filterAndSortColleges();
+    });
+  });
+
+  userSatInput?.addEventListener('input', () => {
+    const val = parseInt(userSatInput.value, 10);
+    if (!isNaN(val) && val >= 800 && val <= 1600) {
+      standingFilterGroup?.classList.remove('hidden');
+    } else {
+      standingFilterGroup?.classList.add('hidden');
+      selectedStanding = 'all';
+    }
+    filterAndSortColleges();
+  });
+
+  // International info drawer toggle
+  const intlToggleBtn = document.getElementById('intl-toggle-btn');
+  const intlInfoBox = document.getElementById('intl-info-box');
+  const intlToggleText = document.getElementById('intl-toggle-text');
+  const intlToggleIcon = document.getElementById('intl-toggle-icon');
+
+  intlToggleBtn?.addEventListener('click', () => {
+    const isHidden = intlInfoBox?.classList.toggle('hidden');
+    if (intlToggleText) {
+      intlToggleText.textContent = isHidden ? 'View Transcript & CGPA Conversion Guide' : 'Hide Guide';
+    }
+    if (intlToggleIcon) {
+      intlToggleIcon.style.transform = isHidden ? '' : 'rotate(180deg)';
+    }
+  });
+
+  // Core Filter & Sort Function
+  function filterAndSortColleges() {
+    const query = searchInput?.value.toLowerCase().trim() || '';
+    const major = majorSelect?.value || 'all';
+    const priceBand = priceSelect?.value || 'all';
+    const minSat = parseInt(satMinSelect?.value || '0', 10);
+    const maxSat = parseInt(satMaxSelect?.value || '1600', 10);
+    const acceptanceTier = acceptanceSelect?.value || 'all';
+    const sort = sortSelect?.value || 'name-asc';
+    const userSat = parseInt(userSatInput?.value || '0', 10);
+    const hasUserSat = !isNaN(userSat) && userSat >= 800 && userSat <= 1600;
+
     let visibleCount = 0;
 
     cards.forEach(card => {
       const name = card.dataset.name?.toLowerCase() || '';
+      const shortName = card.dataset.shortname?.toLowerCase() || '';
       const state = card.dataset.state?.toLowerCase() || '';
       const city = card.dataset.city?.toLowerCase() || '';
       const country = card.dataset.country?.toLowerCase() || '';
@@ -158,14 +492,106 @@ import { COLLEGES, REGIONS, SETTINGS, SIZE_TIERS } from '../../data/colleges';
       const cardType = card.dataset.type || '';
       const cardSetting = card.dataset.setting || '';
       const cardSize = card.dataset.size || '';
+      const cardMajors = (card.dataset.majors || '').split(',');
+      const sat25 = parseInt(card.dataset.sat25 || '0', 10);
+      const sat75 = parseInt(card.dataset.sat75 || '0', 10);
+      const acceptance = parseFloat(card.dataset.acceptance || '0');
+      const netPrice = parseFloat(card.dataset.netprice || '0');
 
-      const matchesSearch = !query || name.includes(query) || state.includes(query) || city.includes(query) || country.includes(query);
-      const matchesRegion = region === 'all' || cardRegion === region;
-      const matchesType = type === 'all' || cardType === type;
-      const matchesSetting = setting === 'all' || cardSetting === setting;
-      const matchesSize = size === 'all' || cardSize === size;
+      // 1. Text Search (matches name, shortName acronym, city, state, country)
+      const matchesSearch = !query || 
+        name.includes(query) || 
+        shortName.includes(query) || 
+        state.includes(query) || 
+        city.includes(query) || 
+        country.includes(query);
 
-      if (matchesSearch && matchesRegion && matchesType && matchesSetting && matchesSize) {
+      // 2. Multi-select Region
+      const matchesRegion = selectedRegions.length === 0 || selectedRegions.includes(cardRegion);
+
+      // 3. Multi-select Type
+      const matchesType = selectedTypes.length === 0 || selectedTypes.includes(cardType);
+
+      // 4. Multi-select Setting
+      const matchesSetting = selectedSettings.length === 0 || selectedSettings.includes(cardSetting);
+
+      // 5. Multi-select Size
+      const matchesSize = selectedSizes.length === 0 || selectedSizes.includes(cardSize);
+
+      // 6. Major Filter
+      const matchesMajor = major === 'all' || cardMajors.includes(major);
+
+      // 7. Net Price Band Filter
+      let matchesPrice = true;
+      if (priceBand === 'under-15k') matchesPrice = netPrice <= 15000;
+      else if (priceBand === '15k-30k') matchesPrice = netPrice > 15000 && netPrice <= 30000;
+      else if (priceBand === '30k-50k') matchesPrice = netPrice > 30000 && netPrice <= 50000;
+      else if (priceBand === '50k-plus') matchesPrice = netPrice > 50000;
+
+      // 8. SAT Range Filter
+      let matchesSatRange = true;
+      if (sat25 > 0 && sat75 > 0) {
+        if (minSat > 0 && sat75 < minSat) matchesSatRange = false;
+        if (maxSat < 1600 && sat25 > maxSat) matchesSatRange = false;
+      }
+
+      // 9. Acceptance Rate Selectivity Filter
+      let matchesAcceptance = true;
+      if (acceptanceTier === 'under-15') matchesAcceptance = acceptance < 15;
+      else if (acceptanceTier === '15-40') matchesAcceptance = acceptance >= 15 && acceptance <= 40;
+      else if (acceptanceTier === '40-70') matchesAcceptance = acceptance > 40 && acceptance <= 70;
+      else if (acceptanceTier === '70-plus') matchesAcceptance = acceptance > 70;
+
+      // 10. "Where do I stand?" mode (Reach / Target / Safety)
+      let standingTier = '';
+      if (hasUserSat) {
+        if (sat25 === 0 || sat75 === 0) {
+          standingTier = acceptance < 25 ? 'Reach' : 'Target';
+        } else if (acceptance < 25) {
+          standingTier = 'Reach'; // Any school under 25% is always a Reach
+        } else if (acceptance < 50) {
+          if (userSat < sat25) {
+            standingTier = 'Reach';
+          } else if (acceptance >= 40 && userSat >= sat75 + 60) {
+            standingTier = 'Safety';
+          } else {
+            standingTier = 'Target';
+          }
+        } else if (acceptance < 75) {
+          if (userSat >= sat75) {
+            standingTier = 'Safety';
+          } else if (userSat >= sat25) {
+            standingTier = 'Target';
+          } else {
+            standingTier = 'Reach';
+          }
+        } else {
+          standingTier = userSat < sat25 - 80 ? 'Target' : 'Safety';
+        }
+
+        // Apply visual badge
+        const badge = card.querySelector('.standing-badge') as HTMLElement;
+        if (badge) {
+          badge.classList.remove('hidden', 'text-amber-400', 'bg-amber-950/80', 'border-amber-500/30', 'text-blue-400', 'bg-blue-950/80', 'border-blue-500/30', 'text-emerald-400', 'bg-emerald-950/80', 'border-emerald-500/30');
+          if (standingTier === 'Reach') {
+            badge.textContent = 'Reach';
+            badge.classList.add('text-amber-400', 'bg-amber-950/80', 'border-amber-500/30', 'border');
+          } else if (standingTier === 'Target') {
+            badge.textContent = 'Target';
+            badge.classList.add('text-blue-400', 'bg-blue-950/80', 'border-blue-500/30', 'border');
+          } else if (standingTier === 'Safety') {
+            badge.textContent = 'Safety';
+            badge.classList.add('text-emerald-400', 'bg-emerald-950/80', 'border-emerald-500/30', 'border');
+          }
+        }
+      } else {
+        const badge = card.querySelector('.standing-badge');
+        badge?.classList.add('hidden');
+      }
+
+      const matchesStanding = !hasUserSat || selectedStanding === 'all' || standingTier === selectedStanding;
+
+      if (matchesSearch && matchesRegion && matchesType && matchesSetting && matchesSize && matchesMajor && matchesPrice && matchesSatRange && matchesAcceptance && matchesStanding) {
         card.style.display = '';
         visibleCount++;
       } else {
@@ -173,10 +599,23 @@ import { COLLEGES, REGIONS, SETTINGS, SIZE_TIERS } from '../../data/colleges';
       }
     });
 
+    // Update Counter (Hide exact total when viewing without any filters)
+    const isFiltered = query !== '' || major !== 'all' || priceBand !== 'all' || minSat > 0 || maxSat < 1600 || acceptanceTier !== 'all' || hasUserSat || selectedRegions.length > 0 || selectedTypes.length > 0 || selectedSettings.length > 0 || selectedSizes.length > 0 || selectedStanding !== 'all';
 
-    // Show / hide empty state
-    const emptyState = document.getElementById('no-results-view');
-    const grid = document.getElementById('directory-grid');
+    const unfilteredText = document.getElementById('unfiltered-count-text');
+    const filteredText = document.getElementById('filtered-count-text');
+    if (unfilteredText && filteredText) {
+      if (isFiltered) {
+        unfilteredText.classList.add('hidden');
+        filteredText.classList.remove('hidden');
+        if (resultsCountEl) resultsCountEl.textContent = visibleCount.toLocaleString();
+      } else {
+        unfilteredText.classList.remove('hidden');
+        filteredText.classList.add('hidden');
+      }
+    }
+
+    // Show/hide empty state
     if (emptyState && grid) {
       if (visibleCount === 0) {
         emptyState.classList.remove('hidden');
@@ -187,13 +626,16 @@ import { COLLEGES, REGIONS, SETTINGS, SIZE_TIERS } from '../../data/colleges';
       }
     }
 
-    // Sort visible cards
+    // Sort visible cards with DocumentFragment for max speed
     if (grid && visibleCount > 0) {
+      const fragment = document.createDocumentFragment();
       cards.sort((a, b) => {
         if (sort === 'name-asc') {
           return (a.dataset.name || '').localeCompare(b.dataset.name || '');
         } else if (sort === 'acceptance-asc') {
           return parseFloat(a.dataset.acceptance || '0') - parseFloat(b.dataset.acceptance || '0');
+        } else if (sort === 'acceptance-desc') {
+          return parseFloat(b.dataset.acceptance || '0') - parseFloat(a.dataset.acceptance || '0');
         } else if (sort === 'netprice-asc') {
           return parseFloat(a.dataset.netprice || '0') - parseFloat(b.dataset.netprice || '0');
         } else if (sort === 'sat-desc') {
@@ -205,31 +647,172 @@ import { COLLEGES, REGIONS, SETTINGS, SIZE_TIERS } from '../../data/colleges';
         return 0;
       });
 
-      cards.forEach(card => grid.appendChild(card));
+      cards.forEach(card => fragment.appendChild(card));
+      grid.appendChild(fragment);
+    }
+
+    renderActiveFilterTags();
+  }
+
+  // Active filter tags rendering
+  function renderActiveFilterTags() {
+    if (!activeFiltersRow || !activeTagsContainer) return;
+    const tags: Array<{ label: string; onRemove: () => void }> = [];
+
+    if (searchInput?.value.trim()) {
+      tags.push({ label: `"${searchInput.value.trim()}"`, onRemove: () => { searchInput.value = ''; searchClearBtn?.classList.add('hidden'); filterAndSortColleges(); } });
+    }
+
+    selectedRegions.forEach(r => {
+      tags.push({ label: `Region: ${r}`, onRemove: () => {
+        const cb = document.querySelector<HTMLInputElement>(`input[name="filter-region-cb"][value="${r}"]`);
+        if (cb) cb.checked = false;
+        selectedRegions = selectedRegions.filter(x => x !== r);
+        updateDropdownLabel('btn-multi-region', 'label-multi-region', selectedRegions, 'All Regions');
+        filterAndSortColleges();
+      }});
+    });
+
+    selectedTypes.forEach(t => {
+      tags.push({ label: `Type: ${t}`, onRemove: () => {
+        const cb = document.querySelector<HTMLInputElement>(`input[name="filter-type-cb"][value="${t}"]`);
+        if (cb) cb.checked = false;
+        selectedTypes = selectedTypes.filter(x => x !== t);
+        updateDropdownLabel('btn-multi-type', 'label-multi-type', selectedTypes, 'Public & Private');
+        filterAndSortColleges();
+      }});
+    });
+
+    selectedSettings.forEach(s => {
+      tags.push({ label: `Setting: ${s}`, onRemove: () => {
+        const cb = document.querySelector<HTMLInputElement>(`input[name="filter-setting-cb"][value="${s}"]`);
+        if (cb) cb.checked = false;
+        selectedSettings = selectedSettings.filter(x => x !== s);
+        updateDropdownLabel('btn-multi-setting', 'label-multi-setting', selectedSettings, 'All Settings');
+        filterAndSortColleges();
+      }});
+    });
+
+    selectedSizes.forEach(s => {
+      tags.push({ label: `Size: ${s}`, onRemove: () => {
+        const cb = document.querySelector<HTMLInputElement>(`input[name="filter-size-cb"][value="${s}"]`);
+        if (cb) cb.checked = false;
+        selectedSizes = selectedSizes.filter(x => x !== s);
+        updateDropdownLabel('btn-multi-size', 'label-multi-size', selectedSizes, 'All Sizes');
+        filterAndSortColleges();
+      }});
+    });
+
+    if (majorSelect && majorSelect.value !== 'all') {
+      const optText = majorSelect.options[majorSelect.selectedIndex].text;
+      tags.push({ label: `Major: ${optText}`, onRemove: () => { majorSelect.value = 'all'; filterAndSortColleges(); } });
+    }
+
+    if (priceSelect && priceSelect.value !== 'all') {
+      const optText = priceSelect.options[priceSelect.selectedIndex].text;
+      tags.push({ label: `Cost: ${optText}`, onRemove: () => { priceSelect.value = 'all'; filterAndSortColleges(); } });
+    }
+
+    if (satMinSelect && satMinSelect.value !== '0') {
+      tags.push({ label: `Min SAT: ${satMinSelect.value}`, onRemove: () => { satMinSelect.value = '0'; filterAndSortColleges(); } });
+    }
+    if (satMaxSelect && satMaxSelect.value !== '1600') {
+      tags.push({ label: `Max SAT: ${satMaxSelect.value}`, onRemove: () => { satMaxSelect.value = '1600'; filterAndSortColleges(); } });
+    }
+
+    if (acceptanceSelect && acceptanceSelect.value !== 'all') {
+      const optText = acceptanceSelect.options[acceptanceSelect.selectedIndex].text;
+      tags.push({ label: `Acceptance: ${optText.split(' ')[0]}`, onRemove: () => { acceptanceSelect.value = 'all'; filterAndSortColleges(); } });
+    }
+
+    if (selectedStanding !== 'all') {
+      tags.push({ label: `Tier: ${selectedStanding}`, onRemove: () => {
+        selectedStanding = 'all';
+        standingBtns.forEach(b => {
+          if ((b as HTMLElement).dataset.standing === 'all') {
+            b.classList.add('bg-ink', 'text-white', 'border-ink');
+            b.classList.remove('border-hairline');
+          } else {
+            b.classList.remove('bg-ink', 'text-white', 'border-ink');
+            b.classList.add('border-hairline');
+          }
+        });
+        filterAndSortColleges();
+      }});
+    }
+
+    if (tags.length > 0) {
+      activeFiltersRow.classList.remove('hidden');
+      activeTagsContainer.innerHTML = '';
+      tags.forEach(t => {
+        const span = document.createElement('span');
+        span.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-canvas border border-hairline font-mono text-[11px] text-ink';
+        span.innerHTML = `<span>${t.label}</span><button class="hover:text-red-500 font-bold ml-0.5 cursor-pointer">&times;</button>`;
+        span.querySelector('button')?.addEventListener('click', t.onRemove);
+        activeTagsContainer.appendChild(span);
+      });
+    } else {
+      activeFiltersRow.classList.add('hidden');
+      activeTagsContainer.innerHTML = '';
     }
   }
 
-  // Setup Event Listeners
-  const searchInput = document.getElementById('dir-search');
-  searchInput?.addEventListener('input', filterAndSortColleges);
+  function updateDropdownLabel(btnId: string, labelId: string, vals: string[], defaultText: string) {
+    const label = document.getElementById(labelId);
+    if (!label) return;
+    if (vals.length === 0) label.textContent = defaultText;
+    else if (vals.length === 1) label.textContent = vals[0];
+    else label.textContent = `${defaultText.split(' ')[0]} (${vals.length})`;
+  }
 
-  document.getElementById('dir-sort')?.addEventListener('change', filterAndSortColleges);
-  document.getElementById('filter-region')?.addEventListener('change', filterAndSortColleges);
-  document.getElementById('filter-type')?.addEventListener('change', filterAndSortColleges);
-  document.getElementById('filter-setting')?.addEventListener('change', filterAndSortColleges);
-  document.getElementById('filter-size')?.addEventListener('change', filterAndSortColleges);
+  function resetAllFilters() {
+    if (searchInput) searchInput.value = '';
+    searchClearBtn?.classList.add('hidden');
 
-  function resetFilters() {
-    if (searchInput) (searchInput as HTMLInputElement).value = '';
-    (document.getElementById('filter-region') as HTMLSelectElement).value = 'all';
-    (document.getElementById('filter-type') as HTMLSelectElement).value = 'all';
-    (document.getElementById('filter-setting') as HTMLSelectElement).value = 'all';
-    (document.getElementById('filter-size') as HTMLSelectElement).value = 'all';
-    (document.getElementById('dir-sort') as HTMLSelectElement).value = 'name-asc';
+    // Uncheck all multi-selects
+    document.querySelectorAll<HTMLInputElement>('input[type="checkbox"][name$="-cb"]').forEach(cb => cb.checked = false);
+    selectedRegions = [];
+    selectedTypes = [];
+    selectedSettings = [];
+    selectedSizes = [];
+    updateDropdownLabel('btn-multi-region', 'label-multi-region', [], 'All Regions');
+    updateDropdownLabel('btn-multi-type', 'label-multi-type', [], 'Public & Private');
+    updateDropdownLabel('btn-multi-setting', 'label-multi-setting', [], 'All Settings');
+    updateDropdownLabel('btn-multi-size', 'label-multi-size', [], 'All Sizes');
+
+    if (majorSelect) majorSelect.value = 'all';
+    if (priceSelect) priceSelect.value = 'all';
+    if (satMinSelect) satMinSelect.value = '0';
+    if (satMaxSelect) satMaxSelect.value = '1600';
+    if (acceptanceSelect) acceptanceSelect.value = 'all';
+    if (sortSelect) sortSelect.value = 'name-asc';
+
+    if (userSatInput) userSatInput.value = '';
+    standingFilterGroup?.classList.add('hidden');
+    selectedStanding = 'all';
+    standingBtns.forEach(b => {
+      if ((b as HTMLElement).dataset.standing === 'all') {
+        b.classList.add('bg-ink', 'text-white', 'border-ink');
+        b.classList.remove('border-hairline');
+      } else {
+        b.classList.remove('bg-ink', 'text-white', 'border-ink');
+        b.classList.add('border-hairline');
+      }
+    });
+
     filterAndSortColleges();
   }
 
-  document.getElementById('reset-filters-btn')?.addEventListener('click', resetFilters);
-  document.getElementById('empty-reset-btn')?.addEventListener('click', resetFilters);
+  // Event Listeners
+  sortSelect?.addEventListener('change', filterAndSortColleges);
+  majorSelect?.addEventListener('change', filterAndSortColleges);
+  priceSelect?.addEventListener('change', filterAndSortColleges);
+  satMinSelect?.addEventListener('change', filterAndSortColleges);
+  satMaxSelect?.addEventListener('change', filterAndSortColleges);
+  acceptanceSelect?.addEventListener('change', filterAndSortColleges);
+
+  document.getElementById('reset-filters-btn')?.addEventListener('click', resetAllFilters);
+  document.getElementById('empty-reset-btn')?.addEventListener('click', resetAllFilters);
+  document.getElementById('clear-all-tags-btn')?.addEventListener('click', resetAllFilters);
 
 </script>

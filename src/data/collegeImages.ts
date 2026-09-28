@@ -1,6 +1,9 @@
 // Curated, freely licensed (CC / Public Domain) campus photography from Wikimedia Commons for university flashcards
 
 export const COLLEGE_IMAGES: Record<string, string> = {
+  "unr-reno": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/UN_RENO.jpg/960px-UN_RENO.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "uncw-wilmington": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Cameron_School_of_Business.jpg/960px-Cameron_School_of_Business.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "babson": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Tomasso_Hall%2C_Babson_College.jpg/960px-Tomasso_Hall%2C_Babson_College.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "mit": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/MIT_Dome_night1_Edit.jpg/960px-MIT_Dome_night1_Edit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "stanford": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Stanford_Oval_May_2011_panorama.jpg/960px-Stanford_Oval_May_2011_panorama.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "harvard": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Sanders_theater_2009y.JPG/960px-Sanders_theater_2009y.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",

@@ -15,7 +15,7 @@ export interface College {
     inState: number;
     outOfState: number;
     avgNetPrice: number;
-  tuitionNote?: string;
+    tuitionNote?: string;
   };
   financialAid: {
     meetsFullNeed: boolean;
@@ -97,7 +97,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Bioengineering",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -154,7 +154,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Management Science & Engineering",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Human Biology / Pre-Med",
@@ -221,7 +221,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Economics & Finance",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Government & Public Policy",
@@ -231,7 +231,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Applied Mathematics & CS",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "top-10"
       },
       {
         "name": "Molecular & Cellular Biology",
@@ -308,7 +308,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Integrative Biology / Pre-Med",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "top-5"
       },
       {
         "name": "Economics",
@@ -365,17 +365,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Biology & Life Sciences",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "top-10"
       },
       {
         "name": "Computer Science",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "top-10"
       },
       {
         "name": "Business Economics",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Film, TV & Digital Media",
@@ -442,17 +442,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science & Engineering",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "top-10"
       },
       {
         "name": "Mechanical & Aerospace Eng.",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "top-10"
       },
       {
         "name": "Biomedical Sciences / Pre-Med",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "top-10"
       },
       {
         "name": "Political Science",
@@ -524,7 +524,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Biomedical Engineering",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Scheller Business Analytics",
@@ -591,12 +591,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Electrical & Computer Eng.",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "top-10"
       },
       {
         "name": "Tepper Business Administration",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Drama & Fine Arts",
@@ -658,22 +658,22 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "top-10"
       },
       {
         "name": "Economics",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Operations Research & Financial Eng.",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "top-15"
       },
       {
         "name": "Molecular Biology",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -725,17 +725,17 @@ export const COLLEGES: College[] = [
       {
         "name": "McCombs School of Business",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "top-10"
       },
       {
         "name": "Cockrell School of Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "top-10"
       },
       {
         "name": "Turing Scholars Computer Science",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "top-10"
       },
       {
         "name": "Advertising & Public Relations",
@@ -889,7 +889,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Global Public Health",
         "category": "pre-med",
-        "rankTier": "strong"
+        "rankTier": "top-15"
       }
     ],
     "strengths": [
@@ -941,12 +941,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Aerospace & Aviation Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "top-10"
       },
       {
         "name": "Mechanical & Civil Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "top-10"
       },
       {
         "name": "Computer Science & Cyber",
@@ -961,7 +961,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Pharmacy & Pharmaceutical Sci.",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -1018,7 +1018,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Public Health & Pre-Med",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "top-10"
       },
       {
         "name": "Journalism & Media",
@@ -1085,7 +1085,7 @@ export const COLLEGES: College[] = [
       {
         "name": "McIntire School of Commerce",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "top-10"
       },
       {
         "name": "Batten Leadership & Public Policy",
@@ -1095,7 +1095,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Biomedical & Systems Eng.",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Economics & History",
@@ -1162,17 +1162,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Economics & Financial Engineering",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science (SEAS)",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "top-10"
       },
       {
         "name": "Biochemistry & Pre-Med",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "top-5"
       },
       {
         "name": "Political Science & IR",
@@ -1229,17 +1229,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Health Science & Pre-Med",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Warrington College of Business",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Herbert Wertheim Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Computer & Information Sciences",
@@ -1301,7 +1301,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Economics & Econometrics",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Mathematics & Statistics",
@@ -1316,7 +1316,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Biology & Pre-Med",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science",
@@ -1383,12 +1383,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Mathematics & Computer Science",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Neuroscience & Pre-Med",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Political Science & Law",
@@ -1445,17 +1445,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science & Software",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Khoury Cybersecurity",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "D’Amore-McKim Business",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Bioengineering & Health",
@@ -1522,7 +1522,7 @@ export const COLLEGES: College[] = [
       {
         "name": "McDonough School of Business",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "top-10"
       },
       {
         "name": "Government & Political Science",
@@ -1532,7 +1532,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Human Science & Pre-Med",
         "category": "pre-med",
-        "rankTier": "strong"
+        "rankTier": "top-15"
       },
       {
         "name": "Computer Science",
@@ -1589,7 +1589,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Biomedical Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "top-15"
       },
       {
         "name": "Public Health & Pre-Med",
@@ -1661,22 +1661,22 @@ export const COLLEGES: College[] = [
       {
         "name": "Paul G. Allen School of CS",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Biochemistry & Pre-Med",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Foster School of Business",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Bioengineering & Nursing",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Environmental Science",
@@ -1733,12 +1733,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Petroleum & Mechanical Eng.",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "top-10"
       },
       {
         "name": "Mays Business School",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science",
@@ -1810,7 +1810,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Economics & Financial Markets",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Biomedical Engineering & Pre-Med",
@@ -1820,7 +1820,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Music Performance (Blair)",
@@ -1877,7 +1877,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Bioengineering & Materials Science",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "top-15"
       },
       {
         "name": "Computer Science",
@@ -1887,12 +1887,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Economics & Sport Management",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Biochemistry & Pre-Med",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Architecture",
@@ -1954,7 +1954,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Kellogg Certificate in Financial Econ",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Theatre & Communication",
@@ -1964,7 +1964,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Biomedical Engineering & Pre-Med",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "top-10"
       },
       {
         "name": "Computer Science",
@@ -2036,7 +2036,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Bioengineering",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Chemistry",
@@ -2093,7 +2093,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Biomedical Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "top-15"
       },
       {
         "name": "Biology & Pre-Med Track",
@@ -2108,7 +2108,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Economics & Finance",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science",
@@ -2170,12 +2170,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Engineering Disciplines",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Pre-Med & Health Sciences",
         "category": "pre-med",
-        "rankTier": "strong"
+        "rankTier": "top-15"
       },
       {
         "name": "Computer Science & Engineering",
@@ -2242,7 +2242,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Engineering (ABET accredited LAC)",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Economics",
@@ -2252,7 +2252,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Biology & Pre-Med",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science",
@@ -2314,12 +2314,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science & AI",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Molecular Biology & Pre-Med",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Math & Statistics",
@@ -2381,17 +2381,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science & Quantum",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Clark School of Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Smith School of Business",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Criminology & Criminal Justice",
@@ -2453,7 +2453,7 @@ export const COLLEGES: College[] = [
       {
         "name": "College of Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science",
@@ -2530,7 +2530,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Marshall School of Business",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "top-10"
       },
       {
         "name": "Viterbi School of Engineering",
@@ -2540,7 +2540,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Game Design & Interactive Media",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "top-15"
       },
       {
         "name": "Annenberg Communication & Journalism",
@@ -2669,12 +2669,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Questrom School of Business",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Biomedical Engineering & Health",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "College of Communication",
@@ -2741,17 +2741,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Goizueta Business School",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "top-10"
       },
       {
         "name": "Biology & Neuroscience (Pre-Med)",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "top-10"
       },
       {
         "name": "Nursing & Healthcare",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "top-10"
       },
       {
         "name": "Quantitative Sciences (QTM)",
@@ -2818,7 +2818,7 @@ export const COLLEGES: College[] = [
       {
         "name": "W. P. Carey School of Business",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Walter Cronkite Journalism",
@@ -2885,12 +2885,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Chemical Engineering & Materials",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Carlson School of Management",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science",
@@ -2957,17 +2957,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Biomedical Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Pre-Med & Pre-Health Tracks",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "top-15"
       },
       {
         "name": "Nursing (Frances Payne Bolton)",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "top-15"
       },
       {
         "name": "Computer & Data Science",
@@ -2977,7 +2977,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Mechanical & Materials Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -3029,7 +3029,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Aerospace Engineering & Space Sci.",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Environmental & Earth Sciences",
@@ -3101,17 +3101,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Mendoza College of Business (Finance)",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "top-15"
       },
       {
         "name": "Pre-Professional Studies / Pre-Med",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Mechanical & Civil Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Political Science & Philosophy",
@@ -3193,7 +3193,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Neuroscience & Pre-Med",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -3245,12 +3245,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Biology & Biochemistry",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Geology & Earth Sciences",
@@ -3331,12 +3331,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Molecular Biophysics & Biochemistry",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "top-10"
       },
       {
         "name": "Computer Science",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -3398,7 +3398,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science & Bioengineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Philosophy, Politics & Economics (PPE)",
@@ -3532,17 +3532,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Economics & Quantitative Social Science",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering Sciences (Thayer)",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Government & Public Policy",
@@ -3609,22 +3609,22 @@ export const COLLEGES: College[] = [
       {
         "name": "Engineering (Mechanical, Electrical, Bio)",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "top-10"
       },
       {
         "name": "Hotel Administration & Real Estate",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "top-10"
       },
       {
         "name": "Applied Economics & Management (Dyson)",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "top-10"
       },
       {
         "name": "Biological Sciences & Pre-Med",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "top-10"
       }
     ],
     "strengths": [
@@ -3676,7 +3676,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Economics (Chicago School of Economics)",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Mathematics & Statistics",
@@ -3691,12 +3691,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science & Data Science",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Biological Sciences",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -3753,7 +3753,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Biomedical Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Finance & Business (Olin)",
@@ -3768,7 +3768,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -3825,7 +3825,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Biomedical Engineering & Pre-Med",
@@ -3902,7 +3902,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Biology & Pre-Med",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Political Science & Law",
@@ -3974,7 +3974,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Health & Exercise Science (Pre-Med)",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Communication & Media",
@@ -4036,17 +4036,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Finance & Real Estate (Freeman)",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Public Health & Tropical Medicine",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Cellular & Molecular Biology",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Political Economy",
@@ -4108,7 +4108,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Optics & Photonics",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Music & Performance (Eastman)",
@@ -4118,12 +4118,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Biomedical Engineering & Pre-Med",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Brain & Cognitive Sciences",
@@ -4179,22 +4179,22 @@ export const COLLEGES: College[] = [
       {
         "name": "Mechanical & Chemical Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Finance & Accounting",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Integrated Business & Engineering (IBE)",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science & Business (CSB)",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Bioengineering",
@@ -4250,17 +4250,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Finance (Villanova School of Business)",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Nursing",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Civil & Environmental Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Economics",
@@ -4270,7 +4270,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Mechanical Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -4322,17 +4322,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Finance & Energy Commerce (Cox)",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science (Guildhall Video Games)",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Advertising & Marketing",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Mechanical & Civil Engineering",
@@ -4399,12 +4399,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Finance & Real Estate",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Nursing & Health Studies",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Music Industry & Production (Frost)",
@@ -4476,7 +4476,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Public Health (Milken)",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Finance & Business",
@@ -4538,12 +4538,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "General Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Physics",
@@ -4610,17 +4610,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Mechanical Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Petroleum & Mining Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Geological & Geophysical Engineering",
@@ -4630,7 +4630,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Chemical & Biological Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -4682,17 +4682,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Mechanical Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science & AI",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Aeronautical Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Electronic Media, Arts & Communication",
@@ -4754,22 +4754,22 @@ export const COLLEGES: College[] = [
       {
         "name": "Robotics Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science & Game Development",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Mechanical Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Biomedical Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Interactive Media & Game Development",
@@ -4826,27 +4826,27 @@ export const COLLEGES: College[] = [
       {
         "name": "Quantitative Finance",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science & Cybersecurity",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Mechanical Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Civil & Naval Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Software Engineering",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -4902,12 +4902,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Biological Sciences & Pre-Med",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Political Science",
@@ -4989,7 +4989,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Neuroscience & Biology",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -5040,7 +5040,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Economics & Finance",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Government & Public Affairs",
@@ -5055,7 +5055,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science & Data Science",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "International Relations",
@@ -5116,7 +5116,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Biology & Pre-Med",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Economics",
@@ -5253,7 +5253,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Mechanical & Nuclear Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Supply Chain & Information Systems (Smeal)",
@@ -5273,7 +5273,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Finance",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "top-5"
       }
     ],
     "strengths": [
@@ -5325,17 +5325,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Pharmacy & Pharmaceutical Sciences",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Finance & Business Analytics",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Philosophy",
@@ -5345,7 +5345,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Biomedical & Mechanical Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -5397,7 +5397,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Finance & Real Estate (Terry)",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Journalism & Public Relations (Grady)",
@@ -5407,7 +5407,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Biological Sciences & Ecology",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Veterinary / Animal Science",
@@ -5479,12 +5479,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Business Administration & Risk Management",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Biological Science & Pre-Med",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Meteorology & Physics",
@@ -5546,17 +5546,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Civil & Environmental Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "top-15"
       },
       {
         "name": "Business Information Technology (Pamplin)",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "top-10"
       },
       {
         "name": "Architecture & Industrial Design",
@@ -5613,17 +5613,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Engineering (Mechanical, Industrial, Civil)",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Automotive Engineering (CU-ICAR)",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Marketing",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Biological Sciences & Pre-Med",
@@ -5685,7 +5685,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Finance & Accounting (Kelley)",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "top-10"
       },
       {
         "name": "Music & Opera (Jacobs)",
@@ -5700,7 +5700,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Informatics & Cybersecurity (Luddy)",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Psychology & Brain Sciences",
@@ -5767,7 +5767,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Packaging Science",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "top-10"
       },
       {
         "name": "Nuclear Physics & Astrophysics",
@@ -5829,27 +5829,27 @@ export const COLLEGES: College[] = [
       {
         "name": "Pre-Medicine & Health Sciences",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Bioengineering & Rehabilitation Tech",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Nursing",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science & AI",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Finance & Accounting",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -5901,17 +5901,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Nursing & Healthcare Management",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Finance & Real Estate",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Mechanical & Biomedical Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Psychology & Human Development",
@@ -5973,7 +5973,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science & AI (Manning)",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Linguistics",
@@ -5983,12 +5983,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Finance & Operations (Isenberg)",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Polymer Science & Chemical Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Psychology & Neuroscience",
@@ -6045,17 +6045,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Bioengineering & Biotechnology",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science & Data Science",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Biology & Neurobiology",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Oceanography (Scripps)",
@@ -6127,12 +6127,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Biological Sciences & Pre-Med",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Viticulture & Enology (Wine Science)",
@@ -6189,7 +6189,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Materials Science & Chemical Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Physics (Kavli Institute)",
@@ -6199,7 +6199,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Economics & Accounting",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Environmental Studies",
@@ -6209,7 +6209,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -6261,7 +6261,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Mechanical & Aerospace Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Architecture & Environmental Design",
@@ -6271,17 +6271,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science & Software Engineering",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Agricultural Business & Wine",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Civil & Environmental Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -6332,17 +6332,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Video Game Development (EAE)",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Biomedical Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration (Eccles)",
@@ -6352,7 +6352,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Mining & Metallurgical Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -6404,7 +6404,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Sports Product Management & Marketing (Lundquist)",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Journalism & Advertising",
@@ -6481,7 +6481,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Biology & Pre-Med",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Communications & Journalism (Cathy Hughes)",
@@ -6491,12 +6491,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Business Administration (School of Business)",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science & Cybersecurity",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -6548,7 +6548,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Biology & Pre-Medical Studies",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Psychology",
@@ -6563,7 +6563,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer & Information Sciences",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Economics & Mathematics",
@@ -6620,12 +6620,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Finance & Economics (Culverhouse)",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Mechanical & Aerospace Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Public Relations & Advertising",
@@ -6635,7 +6635,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Nursing",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science",
@@ -6692,12 +6692,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Aerospace & Mechanical Engineering (Ginn)",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Supply Chain Management (Harbert)",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Veterinary & Animal Science",
@@ -6764,12 +6764,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Petroleum Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Finance & Real Estate (Ourso)",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Coast & Environment Marine Science",
@@ -6841,17 +6841,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Petroleum & Energy Management (Mewbourne)",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Aviation & Aerospace Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Accounting & Finance (Price)",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Health & Exercise Science",
@@ -6908,27 +6908,27 @@ export const COLLEGES: College[] = [
       {
         "name": "Supply Chain Management (Haslam)",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Nuclear Engineering (Tickle)",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Kinesiology & Pre-Physical Therapy",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Mechanical & Aerospace Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Business Analytics",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -6980,7 +6980,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Pharmacy & Pharmaceutical Sciences",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Equine Science & Agriculture",
@@ -6990,17 +6990,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Finance & Marketing (Gatton)",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Mechanical & Biomedical Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Nursing",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -7052,27 +7052,27 @@ export const COLLEGES: College[] = [
       {
         "name": "International Business (Moore)",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Hospitality & Sports Management",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Nursing",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Exercise Science & Physical Therapy",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Public Health",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -7124,7 +7124,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Supply Chain & Retail Marketing (Walton)",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Poultry & Agricultural Science",
@@ -7134,17 +7134,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Mechanical & Biomedical Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Nursing",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Finance & Accounting",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -7201,22 +7201,22 @@ export const COLLEGES: College[] = [
       {
         "name": "Nursing",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Finance & Business Analytics (Tippie)",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Speech Pathology & Audiology",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Biomedical Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -7268,12 +7268,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Aerospace & Mechanical Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Agricultural Engineering & Agronomy",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Veterinary Medicine",
@@ -7283,7 +7283,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Software Engineering & Computer Science",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Architecture",
@@ -7340,12 +7340,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Pharmacy & Drug Design",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Aerospace & Petroleum Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Journalism & Strategic Communication",
@@ -7355,7 +7355,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Finance & Accounting",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Special Education & Teaching",
@@ -7417,17 +7417,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Health Sciences & Nursing",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Accountancy (Trulaske)",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Mechanical & Civil Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Agriculture & Plant Science",
@@ -7489,12 +7489,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Optical Sciences (Wyant College)",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Management Information Systems (Eller)",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Planetary Sciences & Space Exploration",
@@ -7504,7 +7504,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Nursing & Pre-Med",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -7566,12 +7566,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science & AI",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Robotics & Mechanical Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Agricultural Sciences",
@@ -7638,7 +7638,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Mechanical & Power Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Communications (Murrow College)",
@@ -7700,7 +7700,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Applied Mathematics & Statistics",
@@ -7710,7 +7710,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Biochemistry & Pre-Med",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Physics & Astronomy",
@@ -7772,22 +7772,22 @@ export const COLLEGES: College[] = [
       {
         "name": "Accounting & Finance (School of Management)",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science & Software",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Integrative Neuroscience & Pre-Med",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Industrial & Systems Engineering (Watson)",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Economics",
@@ -7858,7 +7858,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Mathematics & Computer Science",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Psychology & Neuroscience",
@@ -7915,7 +7915,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Economics & Finance",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Political Science & International Relations",
@@ -7925,12 +7925,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Biology & Pre-Med",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "History & Art History",
@@ -8002,7 +8002,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Biological Sciences & Pre-Med",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Psychology & Neuroscience",
@@ -8063,12 +8063,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Economics & Financial Markets",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Computational Biology & AI (Davis Institute)",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Environmental Policy",
@@ -8150,7 +8150,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Molecular Biology & Biochemistry",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -8217,7 +8217,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Biology & Pre-Med",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Psychology",
@@ -8283,12 +8283,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Neuroscience & Pre-Med",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science (via Columbia)",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Dance & Theater",
@@ -8350,12 +8350,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Finance & Marketing (Robins)",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Biology & Pre-Med",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Political Science & Law",
@@ -8417,12 +8417,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Business Administration & Finance",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Biology & Pre-Med",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Political Science & Pre-Law",
@@ -8432,7 +8432,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science & Software",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Psychology",
@@ -8489,17 +8489,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Nursing & Health Care Administration",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Aviation & Flight Education",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Accounting",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Journalism & Mass Communications",
@@ -8561,17 +8561,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Pharmacy & Pharmaceutical Sciences",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration (SBI)",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering (FAMU-FSU Joint College)",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Journalism & Graphic Communication",
@@ -8643,12 +8643,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Biology & Pre-Med",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Finance & Business (Mason)",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science",
@@ -8705,12 +8705,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Finance & Accountancy (Farmer)",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Marketing & Supply Chain",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Mechanical & Biomedical Engineering",
@@ -8725,7 +8725,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Zoology & Pre-Med",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -8776,22 +8776,22 @@ export const COLLEGES: College[] = [
       {
         "name": "Nursing & Health Professions",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Mechanical & Electrical Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science & Software",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Finance & Business Analytics (LeBow)",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Animation & Visual Effects (Westphal)",
@@ -8853,17 +8853,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Mechanical & Aerospace Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Nursing & Pre-Medicine",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Finance & Operations (Lindner)",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Criminal Justice",
@@ -8920,17 +8920,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science & Software Engineering",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Electrical & Computer Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration (Lucas)",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Animation & Illustration",
@@ -8940,7 +8940,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Nursing",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -8992,17 +8992,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Civil & Mechanical Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Hospitality Management (Collins)",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Architecture & Environmental Design",
@@ -9064,12 +9064,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science: Computer Game Design",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Biomolecular Engineering & Genomics",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Marine Biology & Ocean Sciences",
@@ -9141,12 +9141,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Biomedical Sciences & Pre-Med",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science (Bourns)",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration",
@@ -9208,22 +9208,22 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science & Software Engineering",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Information Technology & Management (Jindal)",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Bioengineering & Electrical Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Accounting & Finance",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Arts, Technology & Emerging Communication (ATEC)",
@@ -9280,22 +9280,22 @@ export const COLLEGES: College[] = [
       {
         "name": "Petroleum & Subsea Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Hospitality Management (Hilton College)",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Finance & Supply Chain (Bauer)",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Biomedical Sciences (Texas Medical Center)",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science",
@@ -9352,7 +9352,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Petroleum & Wind Energy Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Agricultural Sciences & Meat Science",
@@ -9362,7 +9362,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Personal Financial Planning (Rawls)",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Architecture",
@@ -9372,7 +9372,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Mechanical Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -9424,27 +9424,27 @@ export const COLLEGES: College[] = [
       {
         "name": "Optics & Photonics (CREOL)",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Video Game Design (FIEA)",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science & Cybersecurity",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Aerospace & Mechanical Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Hospitality Management (Rosen)",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -9496,17 +9496,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Nursing & Public Health",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Biomedical Sciences & Pre-Med",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Finance & Business (Muma)",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Criminology",
@@ -9568,17 +9568,17 @@ export const COLLEGES: College[] = [
       {
         "name": "International Business",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Hospitality & Tourism (Chaplin)",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science & AI",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Marine Biology (Aquarius Reef Base)",
@@ -9640,27 +9640,27 @@ export const COLLEGES: College[] = [
       {
         "name": "Finance & Investments (Zicklin)",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Accountancy",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Financial Mathematics (Quant Finance)",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Information Systems",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Marketing & Digital Communication",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -9712,27 +9712,27 @@ export const COLLEGES: College[] = [
       {
         "name": "Pharmacy & Pharmaceutical Sciences",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Civil & Structural Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science & AI",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Biomedical Sciences & Pre-Med (Jacobs)",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration (School of Management)",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -9784,7 +9784,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Risk Management & Insurance (Fox)",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Media Studies & Film Production",
@@ -9794,7 +9794,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Kinesiology & Physical Therapy",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Music & Dance (Boyer)",
@@ -9856,17 +9856,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Nursing & Human Physiology",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Accounting & Finance",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Civil & Mechanical Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Political Science & Pre-Law",
@@ -9933,7 +9933,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Finance & Real Estate (Daniels)",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Psychology & Neuroscience",
@@ -10000,17 +10000,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Agricultural Engineering & Agronomy",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Actuarial Science (College of Business)",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Software Engineering (Raikes School)",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Journalism & Broadcasting",
@@ -10020,7 +10020,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Biological Systems Engineering",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -10073,22 +10073,22 @@ export const COLLEGES: College[] = [
       {
         "name": "Donald Bren School of Information & CS",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Biomedical & Software Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Paul Merage School of Business",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Biological & Pharmaceutical Sciences",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -10104,274 +10104,6 @@ export const COLLEGES: College[] = [
     "description": "Top-ranked public university recognized for computing, engineering, organic chemistry, and health sciences.",
     "website": "https://uci.edu",
     "founded": 1965
-  },
-  {
-    "id": "uc-santa-barbara",
-    "name": "University of California, Santa Barbara",
-    "shortName": "UCSB",
-    "slug": "uc-santa-barbara",
-    "city": "Santa Barbara",
-    "state": "CA",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "suburban",
-    "type": "public",
-    "undergradEnrollment": 23000,
-    "sizeTier": "large",
-    "tuition": {
-      "inState": 14500,
-      "outOfState": 44500,
-      "avgNetPrice": 10875
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 26,
-      "sat25": 1340,
-      "sat75": 1520,
-      "act25": 28,
-      "act75": 34,
-      "avgGpa": 3.95
-    },
-    "popularMajors": [
-      {
-        "name": "Physics & Quantum Materials",
-        "category": "natural-sciences",
-        "rankTier": "top-5"
-      },
-      {
-        "name": "Chemical & Materials Engineering",
-        "category": "engineering",
-        "rankTier": "top-5"
-      },
-      {
-        "name": "Computer Science",
-        "category": "cs",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Economics & Communication",
-        "category": "social-sciences",
-        "rankTier": "top-10"
-      }
-    ],
-    "strengths": [
-      "research",
-      "career",
-      "sports"
-    ],
-    "highlights": [
-      "6 Nobel Prize winners on faculty in physics, chemistry, and economics",
-      "World-renowned Institute for Theoretical Physics (KITP) and Materials research",
-      "Spectacular oceanfront campus with direct beach access and lively student culture"
-    ],
-    "description": "World-class coastal research powerhouse distinguished in quantum physics, materials science, and economics.",
-    "website": "https://ucsb.edu",
-    "founded": 1909
-  },
-  {
-    "id": "uc-san-diego",
-    "name": "University of California, San Diego",
-    "shortName": "UC San Diego",
-    "slug": "uc-san-diego",
-    "city": "La Jolla",
-    "state": "CA",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "suburban",
-    "type": "public",
-    "undergradEnrollment": 33000,
-    "sizeTier": "large",
-    "tuition": {
-      "inState": 14500,
-      "outOfState": 44500,
-      "avgNetPrice": 10875
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": true,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 24,
-      "sat25": 1330,
-      "sat75": 1530,
-      "act25": 28,
-      "act75": 34,
-      "avgGpa": 3.95
-    },
-    "popularMajors": [
-      {
-        "name": "Bioengineering & Pre-Med",
-        "category": "pre-med",
-        "rankTier": "top-5"
-      },
-      {
-        "name": "Computer Science & Data Science (Halıcıoğlu)",
-        "category": "cs",
-        "rankTier": "top-5"
-      },
-      {
-        "name": "Oceanography & Marine Biology (Scripps)",
-        "category": "natural-sciences",
-        "rankTier": "top-5"
-      },
-      {
-        "name": "Jacobs School of Engineering",
-        "category": "engineering",
-        "rankTier": "top-5"
-      }
-    ],
-    "strengths": [
-      "research",
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "#1 Bioengineering program in the country with top NIH research grant funding",
-      "Halıcıoğlu Data Science Institute and direct pipelines to Qualcomm and San Diego biotech",
-      "Scripps Institution of Oceanography is an international pioneer in climate and marine science"
-    ],
-    "description": "Elite Pacific Rim science and engineering titan famed for bioengineering, computing, and oceanography.",
-    "website": "https://ucsd.edu",
-    "founded": 1960
-  },
-  {
-    "id": "uc-santa-cruz",
-    "name": "University of California, Santa Cruz",
-    "shortName": "UCSC",
-    "slug": "uc-santa-cruz",
-    "city": "Santa Cruz",
-    "state": "CA",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "suburban",
-    "type": "public",
-    "undergradEnrollment": 17500,
-    "sizeTier": "large",
-    "tuition": {
-      "inState": 14500,
-      "outOfState": 44500,
-      "avgNetPrice": 10875
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 47,
-      "sat25": 1220,
-      "sat75": 1440,
-      "act25": 25,
-      "act75": 32,
-      "avgGpa": 3.75
-    },
-    "popularMajors": [
-      {
-        "name": "Computer Game Design & Software",
-        "category": "cs",
-        "rankTier": "top-5"
-      },
-      {
-        "name": "Astrophysics & Space Science",
-        "category": "natural-sciences",
-        "rankTier": "top-5"
-      },
-      {
-        "name": "Genomics & Bioinformatics",
-        "category": "natural-sciences",
-        "rankTier": "top-5"
-      },
-      {
-        "name": "Film & Digital Media",
-        "category": "arts",
-        "rankTier": "top-10"
-      }
-    ],
-    "strengths": [
-      "research",
-      "diversity",
-      "value"
-    ],
-    "highlights": [
-      "Assembled the first working draft of the Human Genome Project in 2000",
-      "Top-ranked undergraduate Video Game Design program adjacent to Silicon Valley",
-      "Enchanting coastal redwood forest campus overlooking the Monterey Bay Marine Sanctuary"
-    ],
-    "description": "Pioneering research university celebrated for astrophysics, genomics, game design, and environmental ecology.",
-    "website": "https://ucsc.edu",
-    "founded": 1965
-  },
-  {
-    "id": "uc-riverside",
-    "name": "University of California, Riverside",
-    "shortName": "UC Riverside",
-    "slug": "uc-riverside",
-    "city": "Riverside",
-    "state": "CA",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "suburban",
-    "type": "public",
-    "undergradEnrollment": 22000,
-    "sizeTier": "large",
-    "tuition": {
-      "inState": 14500,
-      "outOfState": 44500,
-      "avgNetPrice": 10875
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 68,
-      "sat25": 1140,
-      "sat75": 1370,
-      "act25": 22,
-      "act75": 29,
-      "avgGpa": 3.65
-    },
-    "popularMajors": [
-      {
-        "name": "Entomology & Citrus Research",
-        "category": "natural-sciences",
-        "rankTier": "top-5"
-      },
-      {
-        "name": "Bourns College of Engineering",
-        "category": "engineering",
-        "rankTier": "top-15"
-      },
-      {
-        "name": "Biomedical Sciences",
-        "category": "pre-med",
-        "rankTier": "top-15"
-      },
-      {
-        "name": "School of Business",
-        "category": "business",
-        "rankTier": "top-15"
-      }
-    ],
-    "strengths": [
-      "diversity",
-      "value",
-      "research"
-    ],
-    "highlights": [
-      "Ranked #1 in the nation for social mobility multiple consecutive years by U.S. News",
-      "Historic Citrus Experiment Station evolved into world-leading entomology and plant genetics labs",
-      "Rapidly rising medical school focused on healthcare access and underserved communities"
-    ],
-    "description": "Leading research university celebrated as America's top engine for social mobility and diverse STEM talent.",
-    "website": "https://ucr.edu",
-    "founded": 1954
   },
   {
     "id": "uc-merced",
@@ -10408,12 +10140,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Mechanical & Environmental Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Sierra Nevada Climate Science",
@@ -10470,17 +10202,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Fowler College of Business",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Aerospace & Mechanical Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Nursing & Public Health",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Television, Film & New Media",
@@ -10542,17 +10274,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Biomedical & Aerospace Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "College of Business",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Nursing",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -10604,7 +10336,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Mihaylo College of Business and Economics",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Musical Theatre & Entertainment Art",
@@ -10614,7 +10346,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -10666,17 +10398,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Leavey School of Business",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science & Engineering",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Bioengineering & Silicon Valley Tech",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Ethics & Technology Policy",
@@ -10732,7 +10464,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Seaver College Business",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Communication & Public Relations",
@@ -10742,7 +10474,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Sports Medicine & Biology",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -10799,12 +10531,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Entrepreneurship & Marketing",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Frank R. Seaver College of Science & Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -10861,7 +10593,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Argyros School of Business and Economics",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Schmid College of Science and Technology",
@@ -10918,12 +10650,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Knauss School of Business",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Shiley-Marcos School of Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Peace & Justice Studies (Kroc)",
@@ -11008,135 +10740,6 @@ export const COLLEGES: College[] = [
     "founded": 1887
   },
   {
-    "id": "claremont-mckenna",
-    "name": "Claremont McKenna College",
-    "shortName": "CMC",
-    "slug": "claremont-mckenna",
-    "city": "Claremont",
-    "state": "CA",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "suburban",
-    "type": "private",
-    "undergradEnrollment": 1400,
-    "sizeTier": "small",
-    "tuition": {
-      "inState": 64000,
-      "outOfState": 64000,
-      "avgNetPrice": 48000
-    },
-    "financialAid": {
-      "meetsFullNeed": true,
-      "needBlind": true,
-      "pctReceivingAid": 75
-    },
-    "academics": {
-      "acceptanceRate": 10,
-      "sat25": 1470,
-      "sat75": 1550,
-      "act25": 32,
-      "act75": 35,
-      "avgGpa": 3.95
-    },
-    "popularMajors": [
-      {
-        "name": "Government & International Relations",
-        "category": "social-sciences",
-        "rankTier": "top-5"
-      },
-      {
-        "name": "Economics & Financial Economics",
-        "category": "business",
-        "rankTier": "top-5"
-      },
-      {
-        "name": "Philosophy, Politics & Economics (PPE)",
-        "category": "humanities",
-        "rankTier": "top-5"
-      }
-    ],
-    "strengths": [
-      "career",
-      "research",
-      "value"
-    ],
-    "highlights": [
-      "Undisputed national powerhouse for finance, consulting, and political leadership",
-      "Home to 11 specialized research institutes where undergraduates produce policy papers",
-      "Member of the Claremont Colleges sharing cross-registration across all 5 undergraduate colleges"
-    ],
-    "description": "Top-ranked liberal arts powerhouse focused on economics, government, finance, and public affairs.",
-    "website": "https://cmc.edu",
-    "founded": 1946
-  },
-  {
-    "id": "colorado-mines",
-    "name": "Colorado School of Mines",
-    "shortName": "Mines",
-    "slug": "colorado-mines",
-    "city": "Golden",
-    "state": "CO",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "college-town",
-    "type": "public",
-    "undergradEnrollment": 5500,
-    "sizeTier": "medium",
-    "tuition": {
-      "inState": 20500,
-      "outOfState": 42000,
-      "avgNetPrice": 15375
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 58,
-      "sat25": 1340,
-      "sat75": 1490,
-      "act25": 28,
-      "act75": 33,
-      "avgGpa": 3.9
-    },
-    "popularMajors": [
-      {
-        "name": "Mining & Geological Engineering",
-        "category": "engineering",
-        "rankTier": "top-5"
-      },
-      {
-        "name": "Petroleum & Energy Systems",
-        "category": "engineering",
-        "rankTier": "top-5"
-      },
-      {
-        "name": "Mechanical & Chemical Engineering",
-        "category": "engineering",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Computer Science",
-        "category": "cs",
-        "rankTier": "top-10"
-      }
-    ],
-    "strengths": [
-      "career",
-      "research",
-      "value"
-    ],
-    "highlights": [
-      "#1 Mining and Mineral Engineering program in the world (QS World University Rankings)",
-      "Graduates command the highest starting salaries of any Colorado public or private university",
-      "Scenic Rocky Mountain foothills location just minutes from Denver tech corridors and ski slopes"
-    ],
-    "description": "World-renowned public research university devoted to engineering, earth sciences, and applied technology.",
-    "website": "https://mines.edu",
-    "founded": 1874
-  },
-  {
     "id": "colorado-state",
     "name": "Colorado State University",
     "shortName": "CSU",
@@ -11176,17 +10779,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Veterinary Medicine & Biomedical",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Walter Scott, Jr. College of Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "College of Business",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -11202,68 +10805,6 @@ export const COLLEGES: College[] = [
     "description": "Premier Rocky Mountain land-grant research university renowned for climate science, vet med, and engineering.",
     "website": "https://colostate.edu",
     "founded": 1870
-  },
-  {
-    "id": "u-denver",
-    "name": "University of Denver",
-    "shortName": "DU",
-    "slug": "u-denver",
-    "city": "Denver",
-    "state": "CO",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "urban",
-    "type": "private",
-    "undergradEnrollment": 5800,
-    "sizeTier": "medium",
-    "tuition": {
-      "inState": 58000,
-      "outOfState": 58000,
-      "avgNetPrice": 43500
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 75
-    },
-    "academics": {
-      "acceptanceRate": 78,
-      "sat25": 1210,
-      "sat75": 1390,
-      "act25": 25,
-      "act75": 30,
-      "avgGpa": 3.75
-    },
-    "popularMajors": [
-      {
-        "name": "Josef Korbel School of International Studies",
-        "category": "social-sciences",
-        "rankTier": "top-5"
-      },
-      {
-        "name": "Daniels College of Business",
-        "category": "business",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Environmental Science & Sustainability",
-        "category": "natural-sciences",
-        "rankTier": "top-15"
-      }
-    ],
-    "strengths": [
-      "career",
-      "research",
-      "value"
-    ],
-    "highlights": [
-      "Josef Korbel School educated Madeleine Albright and Condoleezza Rice",
-      "Daniels College of Business features deeply integrated corporate mentorship and ski retreats",
-      "Vibrant private campus adjacent to the Rocky Mountains with private light rail access to downtown Denver"
-    ],
-    "description": "Distinguished Rocky Mountain private university celebrated for international studies and business.",
-    "website": "https://du.edu",
-    "founded": 1864
   },
   {
     "id": "colorado-college",
@@ -11362,12 +10903,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Marriott School of Business & Accounting",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Mechanical & Computer Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Linguistics & Foreign Languages",
@@ -11377,7 +10918,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Animation & Computer Science",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -11392,73 +10933,6 @@ export const COLLEGES: College[] = [
     "description": "Renowned private institution famed for accounting, business, foreign languages, and extraordinary value.",
     "website": "https://byu.edu",
     "founded": 1875
-  },
-  {
-    "id": "u-utah",
-    "name": "University of Utah",
-    "shortName": "The U",
-    "slug": "u-utah",
-    "city": "Salt Lake City",
-    "state": "UT",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "urban",
-    "type": "public",
-    "undergradEnrollment": 26000,
-    "sizeTier": "large",
-    "tuition": {
-      "inState": 9500,
-      "outOfState": 32000,
-      "avgNetPrice": 7125
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 89,
-      "sat25": 1180,
-      "sat75": 1400,
-      "act25": 24,
-      "act75": 30,
-      "avgGpa": 3.7
-    },
-    "popularMajors": [
-      {
-        "name": "Entertainment Arts & Engineering (Game Design)",
-        "category": "cs",
-        "rankTier": "top-5"
-      },
-      {
-        "name": "Huntsman Cancer Institute & Bioengineering",
-        "category": "pre-med",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "David Eccles School of Business",
-        "category": "business",
-        "rankTier": "top-15"
-      },
-      {
-        "name": "John and Marcia Price College of Engineering",
-        "category": "engineering",
-        "rankTier": "top-15"
-      }
-    ],
-    "strengths": [
-      "research",
-      "sports",
-      "career"
-    ],
-    "highlights": [
-      "Entertainment Arts & Engineering (EAE) program is ranked #1 in the nation for video game design",
-      "Member of the elite Association of American Universities (AAU) and Huntsman Cancer research",
-      "Spectacular Wasatch Mountain setting with world-class skiing 25 minutes from campus transit"
-    ],
-    "description": "Tier-one public research titan leading in video game development, bioengineering, and outdoor access.",
-    "website": "https://utah.edu",
-    "founded": 1850
   },
   {
     "id": "seattle-u",
@@ -11495,17 +10969,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Albers School of Business & Economics",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science & Software",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "College of Nursing",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -11680,17 +11154,17 @@ export const COLLEGES: College[] = [
       {
         "name": "School of Nursing & Health Innovations",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Shiley School of Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Pamplin School of Business",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -11803,7 +11277,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Gabelli School of Business",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Communications & Media Studies",
@@ -11875,7 +11349,7 @@ export const COLLEGES: College[] = [
       {
         "name": "School of Architecture",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Maxwell School of Citizenship and Public Affairs",
@@ -11885,7 +11359,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Whitman School of Management",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -11937,7 +11411,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Game Design & Cybersecurity",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Photography, Film & Animation",
@@ -11947,12 +11421,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Microelectronic & Robotics Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Industrial & Software Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -12004,17 +11478,17 @@ export const COLLEGES: College[] = [
       {
         "name": "School of Engineering & Applied Sciences",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Jacobs School of Medicine & Pharmacy",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "School of Management",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Architecture & Urban Planning",
@@ -12070,17 +11544,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Engineering & Management",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Mechanical & Aeronautical",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "David D. Reh School of Business",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -12131,12 +11605,12 @@ export const COLLEGES: College[] = [
       {
         "name": "College of Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Freeman College of Management",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Arts & Sciences",
@@ -12192,7 +11666,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Civil & Mechanical Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Policy Studies & Government",
@@ -12202,7 +11676,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Economics & Finance",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -12254,17 +11728,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Chemical & Biomolecular Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Physical Therapy & Health Sciences",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Lerner College of Business and Economics",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Art Conservation (Winterthur)",
@@ -12321,17 +11795,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Cybersecurity & Computer Science",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Meyerhoff Scholars & Biochemistry",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Mechanical & Chemical Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -12398,7 +11872,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Kogod School of Business",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -12414,73 +11888,6 @@ export const COLLEGES: College[] = [
     "description": "Preeminent capital university renowned for international service, diplomacy, communications, and public policy.",
     "website": "https://american.edu",
     "founded": 1893
-  },
-  {
-    "id": "howard",
-    "name": "Howard University",
-    "shortName": "Howard",
-    "slug": "howard",
-    "city": "Washington",
-    "state": "DC",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "urban",
-    "type": "private",
-    "undergradEnrollment": 9500,
-    "sizeTier": "medium",
-    "tuition": {
-      "inState": 32000,
-      "outOfState": 32000,
-      "avgNetPrice": 24000
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 75
-    },
-    "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1180,
-      "sat75": 1360,
-      "act25": 24,
-      "act75": 29,
-      "avgGpa": 3.65
-    },
-    "popularMajors": [
-      {
-        "name": "Political Science & African American Studies",
-        "category": "social-sciences",
-        "rankTier": "top-5"
-      },
-      {
-        "name": "Medicine, Nursing & Health Sciences",
-        "category": "pre-med",
-        "rankTier": "top-5"
-      },
-      {
-        "name": "School of Business",
-        "category": "business",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Chadwick A. Boseman College of Fine Arts",
-        "category": "arts",
-        "rankTier": "top-5"
-      }
-    ],
-    "strengths": [
-      "diversity",
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "The historic 'Mecca' of Black higher education and America's premier HBCU",
-      "Produced Vice President Kamala Harris, Supreme Court Justice Thurgood Marshall, and Toni Morrison",
-      "Top producer of African American undergraduates entering medical schools and legal careers"
-    ],
-    "description": "America's flagship Historically Black University, revered for civil rights, medicine, business, and fine arts.",
-    "website": "https://howard.edu",
-    "founded": 1867
   },
   {
     "id": "jmu",
@@ -12517,12 +11924,12 @@ export const COLLEGES: College[] = [
       {
         "name": "College of Business (COB)",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Health Sciences & Nursing",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "School of Media Arts and Design (SMAD)",
@@ -12532,7 +11939,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Integrated Science and Technology (ISAT)",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -12589,7 +11996,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Cybersecurity & Computing",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Schar School of Policy and Government",
@@ -12599,7 +12006,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Costello College of Business",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -12615,73 +12022,6 @@ export const COLLEGES: College[] = [
     "description": "Innovative public research titan driving policy, cybersecurity, economics, and Northern Virginia tech.",
     "website": "https://gmu.edu",
     "founded": 1972
-  },
-  {
-    "id": "u-richmond",
-    "name": "University of Richmond",
-    "shortName": "Richmond",
-    "slug": "u-richmond",
-    "city": "Richmond",
-    "state": "VA",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "suburban",
-    "type": "private",
-    "undergradEnrollment": 3200,
-    "sizeTier": "small",
-    "tuition": {
-      "inState": 62500,
-      "outOfState": 62500,
-      "avgNetPrice": 46875
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": true,
-      "pctReceivingAid": 75
-    },
-    "academics": {
-      "acceptanceRate": 24,
-      "sat25": 1390,
-      "sat75": 1520,
-      "act25": 30,
-      "act75": 34,
-      "avgGpa": 3.9
-    },
-    "popularMajors": [
-      {
-        "name": "Jepson School of Leadership Studies",
-        "category": "social-sciences",
-        "rankTier": "top-5"
-      },
-      {
-        "name": "Robins School of Business",
-        "category": "business",
-        "rankTier": "top-5"
-      },
-      {
-        "name": "Biochemistry & Molecular Biology",
-        "category": "pre-med",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Politics & International Studies",
-        "category": "social-sciences",
-        "rankTier": "top-10"
-      }
-    ],
-    "strengths": [
-      "career",
-      "research",
-      "value"
-    ],
-    "highlights": [
-      "Home to the Jepson School, America's first undergraduate school of leadership studies",
-      "Robins School of Business is ranked top 15 nationally with guaranteed $4,000 summer research grants",
-      "Breathtaking red-brick collegiate Gothic campus surrounding Westhampton Lake"
-    ],
-    "description": "Elite private liberal arts university renowned for leadership studies, business, and guaranteed research grants.",
-    "website": "https://richmond.edu",
-    "founded": 1830
   },
   {
     "id": "washington-and-lee",
@@ -12718,7 +12058,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Williams School of Commerce, Economics, and Politics",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "History & Classics",
@@ -12743,68 +12083,6 @@ export const COLLEGES: College[] = [
     "description": "Top-tier Southern liberal arts college famous for honor, commerce, journalism, and intense alumni loyalty.",
     "website": "https://wlu.edu",
     "founded": 1749
-  },
-  {
-    "id": "u-south-carolina",
-    "name": "University of South Carolina",
-    "shortName": "South Carolina",
-    "slug": "u-south-carolina",
-    "city": "Columbia",
-    "state": "SC",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "urban",
-    "type": "public",
-    "undergradEnrollment": 27500,
-    "sizeTier": "large",
-    "tuition": {
-      "inState": 13000,
-      "outOfState": 34500,
-      "avgNetPrice": 9750
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 64,
-      "sat25": 1210,
-      "sat75": 1390,
-      "act25": 25,
-      "act75": 30,
-      "avgGpa": 3.8
-    },
-    "popularMajors": [
-      {
-        "name": "Darla Moore School of Business (International Business)",
-        "category": "business",
-        "rankTier": "top-5"
-      },
-      {
-        "name": "Arnold School of Public Health",
-        "category": "pre-med",
-        "rankTier": "top-5"
-      },
-      {
-        "name": "School of Hotel, Restaurant and Tourism Management",
-        "category": "arts",
-        "rankTier": "top-10"
-      }
-    ],
-    "strengths": [
-      "career",
-      "sports",
-      "value"
-    ],
-    "highlights": [
-      "Darla Moore School of Business is ranked #1 in the nation for International Business for 25+ years",
-      "Historic Horseshoe campus dating back to 1801 with live oaks and antebellum brick quads",
-      "Top-ranked South Carolina Honors College recognized as the nation's premier public honors program"
-    ],
-    "description": "Major Southeastern research flagship famed for #1 international business, public health, and Gamecock spirit.",
-    "website": "https://sc.edu",
-    "founded": 1801
   },
   {
     "id": "furman",
@@ -12841,12 +12119,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Health Sciences & Pre-Med",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Music & Performing Arts",
@@ -12866,398 +12144,6 @@ export const COLLEGES: College[] = [
     "description": "Premier Southern liberal arts university celebrated for the Furman Advantage, pre-health, and campus beauty.",
     "website": "https://furman.edu",
     "founded": 1826
-  },
-  {
-    "id": "u-georgia",
-    "name": "University of Georgia",
-    "shortName": "UGA",
-    "slug": "u-georgia",
-    "city": "Athens",
-    "state": "GA",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "college-town",
-    "type": "public",
-    "undergradEnrollment": 30500,
-    "sizeTier": "large",
-    "tuition": {
-      "inState": 12500,
-      "outOfState": 32000,
-      "avgNetPrice": 9375
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1300,
-      "sat75": 1480,
-      "act25": 27,
-      "act75": 33,
-      "avgGpa": 4
-    },
-    "popularMajors": [
-      {
-        "name": "Terry College of Business (Finance & Risk)",
-        "category": "business",
-        "rankTier": "top-5"
-      },
-      {
-        "name": "Grady College of Journalism and Mass Communication",
-        "category": "arts",
-        "rankTier": "top-5"
-      },
-      {
-        "name": "School of Public and International Affairs (SPIA)",
-        "category": "social-sciences",
-        "rankTier": "top-5"
-      },
-      {
-        "name": "Ecology & Veterinary Medicine",
-        "category": "pre-med",
-        "rankTier": "top-10"
-      }
-    ],
-    "strengths": [
-      "sports",
-      "career",
-      "research"
-    ],
-    "highlights": [
-      "America's first state-chartered university (founded 1785) with historic North Campus Arch",
-      "Terry College of Business and Grady Journalism (Peabody Awards) rank among the nation's best",
-      "Athens is universally celebrated as America's greatest college music town and SEC football capital"
-    ],
-    "description": "Historic public flagship celebrated for Terry business, Grady journalism, and back-to-back national championships.",
-    "website": "https://uga.edu",
-    "founded": 1785
-  },
-  {
-    "id": "florida-state",
-    "name": "Florida State University",
-    "shortName": "FSU",
-    "slug": "florida-state",
-    "city": "Tallahassee",
-    "state": "FL",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "urban",
-    "type": "public",
-    "undergradEnrollment": 33000,
-    "sizeTier": "large",
-    "tuition": {
-      "inState": 6500,
-      "outOfState": 21500,
-      "avgNetPrice": 4875
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 25,
-      "sat25": 1280,
-      "sat75": 1430,
-      "act25": 27,
-      "act75": 31,
-      "avgGpa": 3.9
-    },
-    "popularMajors": [
-      {
-        "name": "College of Motion Picture Arts (Film)",
-        "category": "arts",
-        "rankTier": "top-5"
-      },
-      {
-        "name": "Risk Management & Real Estate",
-        "category": "business",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Criminology & Criminal Justice",
-        "category": "social-sciences",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "National High Magnetic Field Laboratory",
-        "category": "natural-sciences",
-        "rankTier": "top-5"
-      }
-    ],
-    "strengths": [
-      "sports",
-      "research",
-      "value"
-    ],
-    "highlights": [
-      "Home to the National High Magnetic Field Laboratory, the largest and highest-powered magnet lab in the world",
-      "College of Motion Picture Arts boasts a 100% production funding guarantee for student thesis films",
-      "Recognized as a Top 20 National Public University with exceptional 4-year graduation rates"
-    ],
-    "description": "Top-ranked Florida public flagship renowned for high-field physics, cinema arts, business, and Seminole sports.",
-    "website": "https://fsu.edu",
-    "founded": 1851
-  },
-  {
-    "id": "miami-fl",
-    "name": "University of Miami",
-    "shortName": "UMiami",
-    "slug": "miami-fl",
-    "city": "Coral Gables",
-    "state": "FL",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "suburban",
-    "type": "private",
-    "undergradEnrollment": 12000,
-    "sizeTier": "medium",
-    "tuition": {
-      "inState": 58000,
-      "outOfState": 58000,
-      "avgNetPrice": 43500
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": true,
-      "pctReceivingAid": 75
-    },
-    "academics": {
-      "acceptanceRate": 19,
-      "sat25": 1350,
-      "sat75": 1500,
-      "act25": 29,
-      "act75": 33,
-      "avgGpa": 3.85
-    },
-    "popularMajors": [
-      {
-        "name": "Rosenstiel School of Marine, Atmospheric & Earth Science",
-        "category": "natural-sciences",
-        "rankTier": "top-5"
-      },
-      {
-        "name": "Miami Herbert Business School",
-        "category": "business",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Miller School of Medicine & Neuroscience",
-        "category": "pre-med",
-        "rankTier": "top-5"
-      },
-      {
-        "name": "Frost School of Music",
-        "category": "arts",
-        "rankTier": "top-5"
-      }
-    ],
-    "strengths": [
-      "research",
-      "career",
-      "diversity"
-    ],
-    "highlights": [
-      "Rosenstiel School is an international leader in tropical cyclone research and coral reef restoration",
-      "Frost School of Music pioneered the innovative Frost Method, revolutionizing contemporary music education",
-      "Lush subtropical campus in Coral Gables with intense alumni loyalty across South Florida and Latin America"
-    ],
-    "description": "Preeminent private research university known as 'The U', celebrated for marine science, music, and business.",
-    "website": "https://miami.edu",
-    "founded": 1925
-  },
-  {
-    "id": "u-alabama",
-    "name": "University of Alabama",
-    "shortName": "Bama",
-    "slug": "u-alabama",
-    "city": "Tuscaloosa",
-    "state": "AL",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "college-town",
-    "type": "public",
-    "undergradEnrollment": 32000,
-    "sizeTier": "large",
-    "tuition": {
-      "inState": 11500,
-      "outOfState": 32500,
-      "avgNetPrice": 8625
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 80,
-      "sat25": 1180,
-      "sat75": 1390,
-      "act25": 24,
-      "act75": 30,
-      "avgGpa": 3.75
-    },
-    "popularMajors": [
-      {
-        "name": "Culverhouse College of Business",
-        "category": "business",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Public Relations & Advertising",
-        "category": "social-sciences",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Mechanical & Aerospace Engineering",
-        "category": "engineering",
-        "rankTier": "top-15"
-      },
-      {
-        "name": "Nursing",
-        "category": "pre-med",
-        "rankTier": "top-15"
-      }
-    ],
-    "strengths": [
-      "sports",
-      "value",
-      "career"
-    ],
-    "highlights": [
-      "#1 university in the nation for enrolling National Merit Scholars among all public flagships",
-      "Culverhouse College of Business features the state-of-the-art Hewson Hall and Wall Street trading labs",
-      "Historic Crimson Tide athletics dynasty with 18 national football championships"
-    ],
-    "description": "Premier Southern flagship famed for National Merit scholar recruitment, business, and Crimson Tide athletics.",
-    "website": "https://ua.edu",
-    "founded": 1831
-  },
-  {
-    "id": "u-tennessee",
-    "name": "University of Tennessee, Knoxville",
-    "shortName": "UT Knoxville",
-    "slug": "u-tennessee",
-    "city": "Knoxville",
-    "state": "TN",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "urban",
-    "type": "public",
-    "undergradEnrollment": 27000,
-    "sizeTier": "large",
-    "tuition": {
-      "inState": 13500,
-      "outOfState": 32000,
-      "avgNetPrice": 10125
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 68,
-      "sat25": 1200,
-      "sat75": 1380,
-      "act25": 24,
-      "act75": 30,
-      "avgGpa": 3.8
-    },
-    "popularMajors": [
-      {
-        "name": "Nuclear Engineering",
-        "category": "engineering",
-        "rankTier": "top-5"
-      },
-      {
-        "name": "Haslam College of Business (Supply Chain)",
-        "category": "business",
-        "rankTier": "top-5"
-      },
-      {
-        "name": "Oak Ridge National Laboratory Partnerships",
-        "category": "natural-sciences",
-        "rankTier": "top-5"
-      }
-    ],
-    "strengths": [
-      "sports",
-      "career",
-      "research"
-    ],
-    "highlights": [
-      "Co-manages Oak Ridge National Laboratory (ORNL), giving undergraduates direct supercomputer access",
-      "Haslam College of Business is ranked top 3 in North America for Supply Chain Management",
-      "High-energy campus along the Tennessee River with 100,000-fan Neyland Stadium game days"
-    ],
-    "description": "Tennessee's flagship research university renowned for supply chain management, nuclear engineering, and ORNL.",
-    "website": "https://utk.edu",
-    "founded": 1794
-  },
-  {
-    "id": "u-arkansas",
-    "name": "University of Arkansas",
-    "shortName": "Arkansas",
-    "slug": "u-arkansas",
-    "city": "Fayetteville",
-    "state": "AR",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "college-town",
-    "type": "public",
-    "undergradEnrollment": 25000,
-    "sizeTier": "large",
-    "tuition": {
-      "inState": 9500,
-      "outOfState": 28500,
-      "avgNetPrice": 7125
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 79,
-      "sat25": 1170,
-      "sat75": 1370,
-      "act25": 23,
-      "act75": 29,
-      "avgGpa": 3.7
-    },
-    "popularMajors": [
-      {
-        "name": "Sam M. Walton College of Business (Supply Chain)",
-        "category": "business",
-        "rankTier": "top-5"
-      },
-      {
-        "name": "Biological & Agricultural Engineering",
-        "category": "engineering",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Fay Jones School of Architecture and Design",
-        "category": "arts",
-        "rankTier": "top-5"
-      }
-    ],
-    "strengths": [
-      "career",
-      "sports",
-      "value"
-    ],
-    "highlights": [
-      "Sam M. Walton College of Business is globally renowned, backed by Walmart, Tyson, and J.B. Hunt",
-      "Fay Jones School is an international leader in mass timber sustainable architectural design",
-      "Vibrant Ozark Mountain setting in Fayetteville, consistently ranked a top 10 best place to live in the US"
-    ],
-    "description": "Arkansas flagship powerhouse celebrated for supply chain business, mass timber architecture, and Razorbacks.",
-    "website": "https://uark.edu",
-    "founded": 1871
   },
   {
     "id": "brandeis",
@@ -13294,12 +12180,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Neuroscience & Biology",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "International Business & Economics",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Near Eastern & Judaic Studies",
@@ -13356,17 +12242,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Entrepreneurship & Venture Creation",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Corporate Finance & Real Estate",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Business Analytics",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -13418,17 +12304,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Accountancy & Auditing",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Corporate Finance & Banking",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Information Systems",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -13542,7 +12428,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Nursing & Health Sciences",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Library & Information Science",
@@ -13604,7 +12490,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Economics & Accounting",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Classics & Philosophy",
@@ -13728,7 +12614,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Plastics & Materials Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Sound Recording Technology & Music",
@@ -13795,12 +12681,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Engineering (B.S. ABET accredited)",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Neuroscience",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -13914,17 +12800,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Charles F. Dolan School of Business",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Egan School of Nursing and Health Studies",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Finance & Accounting",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -13981,12 +12867,12 @@ export const COLLEGES: College[] = [
       {
         "name": "College of Pharmacy (PharmD)",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "International Engineering Program (IEP)",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -14038,7 +12924,7 @@ export const COLLEGES: College[] = [
       {
         "name": "School of Business (Finance & Marketing)",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Development of Western Civilization (Civ)",
@@ -14048,7 +12934,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Biology & Health Policy",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -14100,17 +12986,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Data Analytics & Financial Services",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Accounting & Auditing",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "International Business",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -14167,12 +13053,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Grossman School of Business (Sustainable Business)",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Larner College of Medicine & Nursing",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -14229,12 +13115,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Peter T. Paul College of Business and Economics",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Ocean Engineering & Marine Research",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -14286,7 +13172,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Advanced Structures and Composites Center (ASCC)",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Forest Resources & Climate Change",
@@ -14312,135 +13198,6 @@ export const COLLEGES: College[] = [
     "description": "University of Maine is an internationally recognized institution in Orono, offering world-class academics, research, and career preparation.",
     "website": "https://umaine.edu",
     "founded": 1865
-  },
-  {
-    "id": "rutgers-nb",
-    "name": "Rutgers University–New Brunswick",
-    "shortName": "Rutgers",
-    "slug": "rutgers-nb",
-    "city": "New Brunswick",
-    "state": "NJ",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "urban",
-    "type": "public",
-    "undergradEnrollment": 36000,
-    "sizeTier": "large",
-    "tuition": {
-      "inState": 16500,
-      "outOfState": 34500,
-      "avgNetPrice": 11550
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 65,
-      "sat25": 1280,
-      "sat75": 1480,
-      "act25": 27,
-      "act75": 33,
-      "avgGpa": 3.8
-    },
-    "popularMajors": [
-      {
-        "name": "Pharmacy (Ernest Mario School)",
-        "category": "pre-med",
-        "rankTier": "top-5"
-      },
-      {
-        "name": "Rutgers Business School (Supply Chain)",
-        "category": "business",
-        "rankTier": "top-5"
-      },
-      {
-        "name": "Computer Science",
-        "category": "cs",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "History & Women's Studies",
-        "category": "humanities",
-        "rankTier": "top-5"
-      }
-    ],
-    "strengths": [
-      "career",
-      "research",
-      "value"
-    ],
-    "highlights": [
-      "One of the nine colonial colleges founded before the American Revolution (1766) and Big Ten research titan",
-      "Rutgers Business School is ranked #2 in North America for undergraduate Supply Chain Management",
-      "Direct NJ Transit rail link right on campus whisking students to New York Penn Station in 45 minutes"
-    ],
-    "description": "Rutgers University–New Brunswick is an internationally recognized institution in New Brunswick, offering world-class academics, research, and career preparation.",
-    "website": "https://rutgers.edu",
-    "founded": 1766
-  },
-  {
-    "id": "stevens-tech",
-    "name": "Stevens Institute of Technology",
-    "shortName": "Stevens",
-    "slug": "stevens-tech",
-    "city": "Hoboken",
-    "state": "NJ",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "urban",
-    "type": "private",
-    "undergradEnrollment": 4200,
-    "sizeTier": "small",
-    "tuition": {
-      "inState": 59000,
-      "outOfState": 59000,
-      "avgNetPrice": 41300
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 75
-    },
-    "academics": {
-      "acceptanceRate": 46,
-      "sat25": 1370,
-      "sat75": 1520,
-      "act25": 29,
-      "act75": 34,
-      "avgGpa": 3.9
-    },
-    "popularMajors": [
-      {
-        "name": "Quantitative Finance & Financial Tech",
-        "category": "business",
-        "rankTier": "top-5"
-      },
-      {
-        "name": "Computer Science & Cybersecurity",
-        "category": "cs",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Mechanical & Civil Engineering",
-        "category": "engineering",
-        "rankTier": "top-10"
-      }
-    ],
-    "strengths": [
-      "career",
-      "research",
-      "value"
-    ],
-    "highlights": [
-      "Waterfront campus in Hoboken perched directly across the Hudson River with panoramic Manhattan skyline views",
-      "Pioneered undergraduate Quantitative Finance, feeding top Wall Street algorithmic trading desks",
-      "Ranked top 15 in the nation for mid-career salaries and return on investment by PayScale"
-    ],
-    "description": "Stevens Institute of Technology is an internationally recognized institution in Hoboken, offering world-class academics, research, and career preparation.",
-    "website": "https://stevens.edu",
-    "founded": 1870
   },
   {
     "id": "tcnj",
@@ -14477,12 +13234,12 @@ export const COLLEGES: College[] = [
       {
         "name": "School of Nursing and Health Sciences",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "School of Business (Accounting)",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "School of Education (Elementary & Special Ed)",
@@ -14539,12 +13296,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Henry M. Rowan College of Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Cooper Medical School of Rowan University",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "School of Earth & Environment",
@@ -14601,17 +13358,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Ying Wu College of Computing",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Biomedical & Civil Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Hillier College of Architecture and Design",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -14663,7 +13420,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Stillman School of Business (Sport Management)",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "School of Diplomacy and International Relations",
@@ -14673,7 +13430,7 @@ export const COLLEGES: College[] = [
       {
         "name": "College of Nursing",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -14689,68 +13446,6 @@ export const COLLEGES: College[] = [
     "description": "Seton Hall University is an internationally recognized institution in South Orange, offering world-class academics, research, and career preparation.",
     "website": "https://shu.edu",
     "founded": 1856
-  },
-  {
-    "id": "u-kentucky",
-    "name": "University of Kentucky",
-    "shortName": "Kentucky",
-    "slug": "u-kentucky",
-    "city": "Lexington",
-    "state": "KY",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "urban",
-    "type": "public",
-    "undergradEnrollment": 23000,
-    "sizeTier": "large",
-    "tuition": {
-      "inState": 12500,
-      "outOfState": 32500,
-      "avgNetPrice": 8750
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 94,
-      "sat25": 1120,
-      "sat75": 1350,
-      "act25": 22,
-      "act75": 29,
-      "avgGpa": 3.6
-    },
-    "popularMajors": [
-      {
-        "name": "Equine Science & Agriculture",
-        "category": "natural-sciences",
-        "rankTier": "top-5"
-      },
-      {
-        "name": "College of Pharmacy",
-        "category": "pre-med",
-        "rankTier": "top-5"
-      },
-      {
-        "name": "Gatton College of Business and Economics",
-        "category": "business",
-        "rankTier": "top-15"
-      }
-    ],
-    "strengths": [
-      "career",
-      "research",
-      "value"
-    ],
-    "highlights": [
-      "Located in the Horse Capital of the World with the world's premier Equine Science and Management program",
-      "College of Pharmacy consistently ranks top 10 nationally with cutting-edge drug discovery labs",
-      "Storied UK Wildcat basketball dynasty inside legendary Rupp Arena with 8 national championships"
-    ],
-    "description": "University of Kentucky is an internationally recognized institution in Lexington, offering world-class academics, research, and career preparation.",
-    "website": "https://uky.edu",
-    "founded": 1865
   },
   {
     "id": "u-louisville",
@@ -14787,17 +13482,17 @@ export const COLLEGES: College[] = [
       {
         "name": "J.B. Speed School of Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Cardiovascular Medicine & Surgery",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "College of Business (Equine Industry)",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -14849,17 +13544,17 @@ export const COLLEGES: College[] = [
       {
         "name": "James Worth Bagley College of Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "School of Architecture",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "College of Veterinary Medicine",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -14911,7 +13606,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Patterson School of Accountancy",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Sally McDonnell Barksdale Honors College",
@@ -14921,7 +13616,7 @@ export const COLLEGES: College[] = [
       {
         "name": "School of Pharmacy",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -14973,17 +13668,17 @@ export const COLLEGES: College[] = [
       {
         "name": "UAB Health System & Medicine",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Biomedical Engineering & Genomics",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "School of Nursing",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -15011,12 +13706,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "suburban",
     "type": "public",
-    "undergradEnrollment": 6500,
+    "undergradEnrollment": 6086,
     "sizeTier": "medium",
     "tuition": {
-      "inState": 8520,
-      "outOfState": 18980,
-      "avgNetPrice": 15400
+      "inState": 8572,
+      "outOfState": 18822,
+      "avgNetPrice": 18809
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -15024,11 +13719,11 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
+      "acceptanceRate": 62,
+      "sat25": 1170,
       "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "act25": 25,
+      "act75": 29,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -15059,11 +13754,11 @@ export const COLLEGES: College[] = [
       "diversity"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Fine Arts & Graphic Design",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in New Paltz, NY with high career placement"
+      "Premier SUNY Fine & Performing Arts School",
+      "Picturesque Hudson Valley campus near New Paltz",
+      "Strong undergraduate research & liberal arts honors"
     ],
-    "description": "SUNY New Paltz is an acclaimed public institution located in New Paltz, NY, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Public university in the scenic Hudson Valley celebrated for exceptional fine arts, education programs, and strong liberal arts tradition.",
     "website": "https://www.newpaltz.edu",
     "founded": 1828
   },
@@ -15078,12 +13773,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "college-town",
     "type": "public",
-    "undergradEnrollment": 5400,
-    "sizeTier": "medium",
+    "undergradEnrollment": 4643,
+    "sizeTier": "small",
     "tuition": {
-      "inState": 8520,
-      "outOfState": 18980,
-      "avgNetPrice": 15200
+      "inState": 8831,
+      "outOfState": 19781,
+      "avgNetPrice": 19158
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -15091,17 +13786,17 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 70,
+      "sat25": 1120,
+      "sat75": 1310,
+      "act25": 25,
+      "act75": 30,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "category": "business",
-        "rankTier": "top-10",
+        "rankTier": "strong",
         "name": "Music Industry & Business"
       },
       {
@@ -15126,11 +13821,11 @@ export const COLLEGES: College[] = [
       "diversity"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Music Industry & Business",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Oneonta, NY with high career placement"
+      "Nationally recognized Music Industry program",
+      "AACSB-accredited School of Business",
+      "Extensive experiential learning & cooperative internships"
     ],
-    "description": "SUNY Oneonta is an acclaimed public institution located in Oneonta, NY, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Vibrant upstate New York public college renowned for its standout Music Industry major, AACSB-accredited business school, and close-knit community.",
     "website": "https://suny.oneonta.edu",
     "founded": 1889
   },
@@ -15145,12 +13840,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "college-town",
     "type": "public",
-    "undergradEnrollment": 6800,
+    "undergradEnrollment": 5473,
     "sizeTier": "medium",
     "tuition": {
-      "inState": 8520,
-      "outOfState": 18980,
-      "avgNetPrice": 15600
+      "inState": 8825,
+      "outOfState": 18735,
+      "avgNetPrice": 16236
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -15158,17 +13853,17 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 81,
+      "sat25": 1070,
+      "sat75": 1270,
+      "act25": 23,
+      "act75": 29,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "category": "cs",
-        "rankTier": "top-10",
+        "rankTier": "strong",
         "name": "Broadcasting & Computer Science"
       },
       {
@@ -15193,11 +13888,11 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Broadcasting & Computer Science",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Oswego, NY with high career placement"
+      "Storied broadcasting and mass communication program",
+      "Shineman Center for Science, Engineering & Innovation",
+      "Lakefront campus with rich student organizations"
     ],
-    "description": "SUNY Oswego is an acclaimed public institution located in Oswego, NY, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Lakeside public university on Lake Ontario acclaimed for broadcasting, education, meteorology, and cutting-edge STEM research facilities.",
     "website": "https://www.oswego.edu",
     "founded": 1861
   },
@@ -15212,12 +13907,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "college-town",
     "type": "public",
-    "undergradEnrollment": 6200,
+    "undergradEnrollment": 5784,
     "sizeTier": "medium",
     "tuition": {
-      "inState": 8520,
-      "outOfState": 18980,
-      "avgNetPrice": 15100
+      "inState": 8752,
+      "outOfState": 15822,
+      "avgNetPrice": 16353
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -15225,17 +13920,17 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 71,
+      "sat25": 1100,
+      "sat75": 1280,
+      "act25": 23,
+      "act75": 26,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "category": "pre-med",
-        "rankTier": "top-10",
+        "rankTier": "strong",
         "name": "Kinesiology & Nursing"
       },
       {
@@ -15260,11 +13955,11 @@ export const COLLEGES: College[] = [
       "sports"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Kinesiology & Nursing",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Brockport, NY with high career placement"
+      "Top-ranked nursing and kinesiology departments",
+      "Nationally acclaimed Department of Dance",
+      "Located along the historic Erie Canal"
     ],
-    "description": "SUNY Brockport is an acclaimed public institution located in Brockport, NY, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Western New York institution known for premier kinesiology, nursing, and dance departments alongside comprehensive professional programs.",
     "website": "https://www.brockport.edu",
     "founded": 1835
   },
@@ -15279,12 +13974,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "college-town",
     "type": "public",
-    "undergradEnrollment": 6100,
+    "undergradEnrollment": 5901,
     "sizeTier": "medium",
     "tuition": {
-      "inState": 8520,
-      "outOfState": 18980,
-      "avgNetPrice": 15300
+      "inState": 8874,
+      "outOfState": 18784,
+      "avgNetPrice": 22345
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -15292,17 +13987,17 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
+      "acceptanceRate": 60,
+      "sat25": 1080,
+      "sat75": 1240,
+      "act25": 22,
       "act75": 28,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "category": "pre-med",
-        "rankTier": "top-10",
+        "rankTier": "strong",
         "name": "Kinesiology & Sports Management"
       },
       {
@@ -15327,11 +14022,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Kinesiology & Sports Management",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Cortland, NY with high career placement"
+      "Renowned kinesiology, physical education, and sport management",
+      "New $56M Student Life Center",
+      "High placement in teacher education statewide"
     ],
-    "description": "SUNY Cortland is an acclaimed public institution located in Cortland, NY, renowned for rigorous academics, athletic leadership, and high career mobility.",
+    "description": "Leading public institution distinguished as New York premier educator of physical education teachers, athletic trainers, and health specialists.",
     "website": "https://cortland.edu",
     "founded": 1868
   },
@@ -15346,12 +14041,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "college-town",
     "type": "public",
-    "undergradEnrollment": 4600,
+    "undergradEnrollment": 3769,
     "sizeTier": "small",
     "tuition": {
-      "inState": 8520,
-      "outOfState": 18980,
-      "avgNetPrice": 14900
+      "inState": 9035,
+      "outOfState": 18945,
+      "avgNetPrice": 17156
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -15359,10 +14054,10 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
+      "acceptanceRate": 78,
+      "sat25": 1080,
+      "sat75": 1250,
+      "act25": 22,
       "act75": 28,
       "avgGpa": 3.75
     },
@@ -15394,11 +14089,11 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Expeditionary Studies & Ecology",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Plattsburgh, NY with high career placement"
+      "Unique expeditionary studies & environmental science programs",
+      "State-of-the-art nursing simulation labs",
+      "Minutes from Lake Champlain and the Adirondack High Peaks"
     ],
-    "description": "SUNY Plattsburgh is an acclaimed public institution located in Plattsburgh, NY, renowned for rigorous academics, environmental research, and high career mobility.",
+    "description": "Champlain Valley university known for expeditionary studies, nursing, robotics, and cross-border Canadian studies near the Adirondacks.",
     "website": "https://www.plattsburgh.edu",
     "founded": 1889
   },
@@ -15413,12 +14108,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "college-town",
     "type": "public",
-    "undergradEnrollment": 3500,
+    "undergradEnrollment": 2755,
     "sizeTier": "small",
     "tuition": {
-      "inState": 8520,
-      "outOfState": 18980,
-      "avgNetPrice": 14700
+      "inState": 8831,
+      "outOfState": 19771,
+      "avgNetPrice": 15897
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -15426,10 +14121,10 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
+      "acceptanceRate": 78,
+      "sat25": 1160,
+      "sat75": 1370,
+      "act25": 23,
       "act75": 28,
       "avgGpa": 3.75
     },
@@ -15461,11 +14156,11 @@ export const COLLEGES: College[] = [
       "diversity"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in School of Music & Sound Recording",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Fredonia, NY with high career placement"
+      "World-renowned Rockefeller Arts Center & School of Music",
+      "Sound recording technology & music therapy programs",
+      "Charming village campus near Lake Erie"
     ],
-    "description": "SUNY Fredonia is an acclaimed public institution located in Fredonia, NY, renowned for rigorous academics, performing arts, and high career mobility.",
+    "description": "Renowned for its world-class School of Music, performing arts conservatories, and strong education and natural sciences curricula.",
     "website": "https://www.fredonia.edu",
     "founded": 1826
   },
@@ -15480,12 +14175,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "suburban",
     "type": "public",
-    "undergradEnrollment": 3400,
+    "undergradEnrollment": 3197,
     "sizeTier": "small",
     "tuition": {
-      "inState": 8520,
-      "outOfState": 18980,
-      "avgNetPrice": 15800
+      "inState": 8953,
+      "outOfState": 19203,
+      "avgNetPrice": 18913
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -15493,11 +14188,11 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 74,
+      "sat25": 1185,
+      "sat75": 1380,
+      "act25": 27,
+      "act75": 30,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -15528,11 +14223,11 @@ export const COLLEGES: College[] = [
       "diversity"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Conservatory of Theatre Arts & Film",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Purchase, NY with high career placement"
+      "Top-tier Conservatory of Music & Theater Arts",
+      "Home to the Neuberger Museum of Art",
+      "Just 30 miles from New York City cultural hubs"
     ],
-    "description": "SUNY Purchase is an acclaimed public institution located in Purchase, NY, renowned for rigorous conservatory arts, liberal studies, and high career mobility.",
+    "description": "Acclaimed public arts conservatory and liberal arts college where world-renowned performing arts programs meet rigorous intellectual inquiry.",
     "website": "https://www.purchase.edu",
     "founded": 1967
   },
@@ -15547,12 +14242,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "college-town",
     "type": "public",
-    "undergradEnrollment": 4200,
+    "undergradEnrollment": 3869,
     "sizeTier": "small",
     "tuition": {
-      "inState": 8520,
-      "outOfState": 18980,
-      "avgNetPrice": 15100
+      "inState": 8999,
+      "outOfState": 19569,
+      "avgNetPrice": 18211
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -15560,11 +14255,11 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
+      "acceptanceRate": 66,
+      "sat25": 1190,
       "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "act25": 26,
+      "act75": 31,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -15595,11 +14290,11 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in School of Business & Liberal Arts",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Geneseo, NY with high career placement"
+      "New York premier public liberal arts college",
+      "Phi Beta Kappa chapter with high medical & law school acceptance",
+      "Historic village setting in the Genesee Valley"
     ],
-    "description": "SUNY Geneseo is an acclaimed public honors college located in Geneseo, NY, renowned for exceptional undergraduate teaching and academic rigor.",
+    "description": "Premier public liberal arts honors college consistently ranked among the top regional universities in the North for undergraduate teaching.",
     "website": "https://www.geneseo.edu",
     "founded": 1871
   },
@@ -15614,12 +14309,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "urban",
     "type": "public",
-    "undergradEnrollment": 12500,
+    "undergradEnrollment": 12564,
     "sizeTier": "medium",
     "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
+      "inState": 10866,
+      "outOfState": 31256,
+      "avgNetPrice": 17167
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -15627,11 +14322,11 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 65
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 69,
+      "sat25": 1140,
+      "sat75": 1330,
+      "act25": 23,
+      "act75": 29,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -15662,11 +14357,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Emergency Preparedness & Cybersecurity",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Albany, NY with high career placement"
+      "Top 5 nationally ranked School of Criminal Justice",
+      "Atmospheric Sciences Research Center & emergency preparedness",
+      "Direct internship pipelines into New York state government"
     ],
-    "description": "University at Albany, SUNY is an acclaimed institution located in Albany, NY, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Major research university offering national prominence in criminal justice, atmospheric science, cybersecurity, and public policy in New York capital.",
     "website": "https://u-albany.edu",
     "founded": 1910
   },
@@ -15681,12 +14376,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "college-town",
     "type": "private",
-    "undergradEnrollment": 4900,
+    "undergradEnrollment": 4242,
     "sizeTier": "small",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 53540,
+      "outOfState": 53540,
+      "avgNetPrice": 33926
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -15694,11 +14389,11 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 69,
+      "sat25": 1230,
+      "sat75": 1390,
+      "act25": 27,
+      "act75": 30,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -15729,11 +14424,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Roy H. Park School of Communications",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Ithaca, NY with high career placement"
+      "Roy H. Park School of Communications",
+      "Renowned School of Music, Theatre, and Dance",
+      "Overlooks picturesque Cayuga Lake in Ithaca"
     ],
-    "description": "Ithaca College is an acclaimed institution located in Ithaca, NY, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Distinguished private college overlooking Cayuga Lake, internationally celebrated for communications, music, physical therapy, and theater arts.",
     "website": "https://ithaca-college.edu",
     "founded": 1910
   },
@@ -15748,12 +14443,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "suburban",
     "type": "private",
-    "undergradEnrollment": 5400,
+    "undergradEnrollment": 5182,
     "sizeTier": "medium",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 47750,
+      "outOfState": 47750,
+      "avgNetPrice": 41544
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -15761,18 +14456,18 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
+      "acceptanceRate": 57,
+      "sat25": 1190,
       "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "act25": 25,
+      "act75": 31,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "name": "Computer Science & Fashion Design",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -15796,11 +14491,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Computer Science & Fashion Design",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Poughkeepsie, NY with high career placement"
+      "Long-standing joint technology research partnership with IBM",
+      "Top-ranked Florence, Italy campus and study abroad",
+      "Waterfront campus on the scenic Hudson River"
     ],
-    "description": "Marist College is an acclaimed institution located in Poughkeepsie, NY, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Hudson River valley institution celebrated for IBM technology partnerships, high-ranking study abroad programs, and fashion design.",
     "website": "https://marist.edu",
     "founded": 1910
   },
@@ -15815,12 +14510,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "suburban",
     "type": "private",
-    "undergradEnrollment": 3400,
+    "undergradEnrollment": 3409,
     "sizeTier": "small",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 46580,
+      "outOfState": 46580,
+      "avgNetPrice": 33733
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -15828,18 +14523,18 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 69,
+      "sat25": 1110,
+      "sat75": 1360,
+      "act25": 27,
+      "act75": 33,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "name": "School of Business & Franciscan Values",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -15862,11 +14557,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in School of Business & Franciscan Values",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Loudonville, NY with high career placement"
+      "Franciscan values emphasizing service and community",
+      "Siena/Albany Medical College direct 8-year program",
+      "Standout business programs with live trading floor"
     ],
-    "description": "Siena College is an acclaimed institution located in Loudonville, NY, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Franciscan liberal arts college near Albany recognized for community engagement, robust business school, and direct medical pathway programs.",
     "website": "https://siena-college.edu",
     "founded": 1910
   },
@@ -15881,12 +14576,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "suburban",
     "type": "private",
-    "undergradEnrollment": 5100,
+    "undergradEnrollment": 5276,
     "sizeTier": "medium",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 49110,
+      "outOfState": 49110,
+      "avgNetPrice": 30783
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -15894,18 +14589,18 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
+      "acceptanceRate": 66,
+      "sat25": 1120,
       "sat75": 1340,
       "act25": 24,
-      "act75": 28,
+      "act75": 30,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "name": "College of Nursing and Public Health",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -15929,11 +14624,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in College of Nursing and Public Health",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Garden City, NY with high career placement"
+      "High-tech Nexus Building for nursing and health sciences",
+      "Recognized doctoral programs in clinical psychology",
+      "Garden City campus 45 minutes from Manhattan"
     ],
-    "description": "Adelphi University is an acclaimed institution located in Garden City, NY, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Private Long Island university recognized for nursing, clinical psychology, business, and performing arts close to New York City.",
     "website": "https://adelphi.edu",
     "founded": 1910
   },
@@ -15948,12 +14643,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "suburban",
     "type": "private",
-    "undergradEnrollment": 6000,
+    "undergradEnrollment": 6488,
     "sizeTier": "medium",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 57660,
+      "outOfState": 57660,
+      "avgNetPrice": 34176
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -15961,11 +14656,11 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 68,
+      "sat25": 1230,
+      "sat75": 1400,
+      "act25": 28,
+      "act75": 32,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -15996,11 +14691,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Presidential Debate Host & Law",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Hempstead, NY with high career placement"
+      "Only university to host three consecutive US Presidential Debates",
+      "Zucker School of Medicine & Northwell Health partnership",
+      "Lawrence Herbert School of Communication with digital studios"
     ],
-    "description": "Hofstra University is an acclaimed institution located in Hempstead, NY, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Dynamic private university in Long Island with dedicated schools of law, medicine, communication, and engineering, host to multiple Presidential Debates.",
     "website": "https://hofstra.edu",
     "founded": 1910
   },
@@ -16015,12 +14710,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "urban",
     "type": "private",
-    "undergradEnrollment": 8000,
+    "undergradEnrollment": 7665,
     "sizeTier": "medium",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 53290,
+      "outOfState": 53290,
+      "avgNetPrice": 30892
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -16028,18 +14723,18 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
+      "acceptanceRate": 76,
+      "sat25": 1180,
       "sat75": 1340,
       "act25": 24,
-      "act75": 28,
+      "act75": 29,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "name": "Lubin School of Business (Wall St)",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -16062,11 +14757,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Lubin School of Business (Wall St)",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in New York, NY with high career placement"
+      "Steps from Wall Street, City Hall, and Manhattan financial core",
+      "Lubin School of Business dual-accreditation (AACSB)",
+      "Top-ranked Sands College of Performing Arts"
     ],
-    "description": "Pace University is an acclaimed institution located in New York, NY, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Private university in Lower Manhattan and Westchester delivering practical career immersion, Lubin School of Business, and performing arts.",
     "website": "https://pace-u.edu",
     "founded": 1910
   },
@@ -16081,12 +14776,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "urban",
     "type": "private",
-    "undergradEnrollment": 15500,
-    "sizeTier": "large",
+    "undergradEnrollment": 9477,
+    "sizeTier": "medium",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 53020,
+      "outOfState": 53020,
+      "avgNetPrice": 29999
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -16094,18 +14789,18 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
+      "acceptanceRate": 83,
+      "sat25": 1150,
       "sat75": 1340,
       "act25": 24,
-      "act75": 28,
+      "act75": 29,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "name": "College of Pharmacy & Health Sciences",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -16129,11 +14824,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in College of Pharmacy & Health Sciences",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Queens, NY with high career placement"
+      "Storied College of Pharmacy and Health Sciences",
+      "Peter J. Tobin College of Business risk management program",
+      "Global campuses in Rome, Paris, and Limerick"
     ],
-    "description": "St. John's University is an acclaimed institution located in Queens, NY, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Major Vincentian university in Queens known for pharmacy, risk management, business, and global campus locations in Rome and Paris.",
     "website": "https://st-johns.edu",
     "founded": 1910
   },
@@ -16148,12 +14843,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "urban",
     "type": "private",
-    "undergradEnrollment": 2700,
+    "undergradEnrollment": 2852,
     "sizeTier": "small",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 51800,
+      "outOfState": 51800,
+      "avgNetPrice": 49965
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -16161,18 +14856,18 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 56,
+      "sat25": 1340,
+      "sat75": 1510,
+      "act25": 29,
+      "act75": 33,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "name": "Sy Syms School of Business",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -16195,11 +14890,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Sy Syms School of Business",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in New York, NY with high career placement"
+      "Sy Syms School of Business & Yeshiva College",
+      "Affiliated with Cardozo School of Law & Einstein Medicine",
+      "Centrally located campuses across Manhattan"
     ],
-    "description": "Yeshiva University is an acclaimed institution located in New York, NY, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Premier Jewish research institution in New York City combining rigorous secular academics with Jewish scholarship and heritage.",
     "website": "https://yeshiva-u.edu",
     "founded": 1910
   },
@@ -16214,12 +14909,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "suburban",
     "type": "private",
-    "undergradEnrollment": 2100,
+    "undergradEnrollment": 2046,
     "sizeTier": "small",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 69039,
+      "outOfState": 69039,
+      "avgNetPrice": 34561
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -16227,18 +14922,18 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 44,
+      "sat25": 1310,
+      "sat75": 1480,
+      "act25": 29,
+      "act75": 33,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "name": "Integrated Engineering & Liberal Arts",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -16262,11 +14957,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Integrated Engineering & Liberal Arts",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Schenectady, NY with high career placement"
+      "Pioneering integration of engineering and liberal arts",
+      "Trimester calendar enabling immersive terms abroad",
+      "Historic campus with distinctive Nott Memorial rotunda"
     ],
-    "description": "Union College is an acclaimed institution located in Schenectady, NY, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Historic liberal arts college in Schenectady renowned as the first in America to integrate engineering into a traditional liberal arts curriculum.",
     "website": "https://union-college.edu",
     "founded": 1910
   },
@@ -16281,12 +14976,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "college-town",
     "type": "private",
-    "undergradEnrollment": 2600,
+    "undergradEnrollment": 2694,
     "sizeTier": "small",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 67290,
+      "outOfState": 67290,
+      "avgNetPrice": 32297
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -16294,11 +14989,11 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 21,
+      "sat25": 1340,
+      "sat75": 1480,
+      "act25": 31,
+      "act75": 33,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -16329,11 +15024,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Studio Art & Creative Writing",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Saratoga Springs, NY with high career placement"
+      "Tang Teaching Museum and Art Gallery",
+      "Renowned studio art, English, and management programs",
+      "Vibrant cultural setting in Saratoga Springs"
     ],
-    "description": "Skidmore College is an acclaimed institution located in Saratoga Springs, NY, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Highly selective liberal arts college in Saratoga Springs celebrating creativity, interdisciplinary study, and vibrant studio arts.",
     "website": "https://skidmore.edu",
     "founded": 1910
   },
@@ -16348,12 +15043,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "rural",
     "type": "private",
-    "undergradEnrollment": 2200,
+    "undergradEnrollment": 1918,
     "sizeTier": "small",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 65900,
+      "outOfState": 65900,
+      "avgNetPrice": 28651
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -16361,11 +15056,11 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 54,
+      "sat25": 1255,
+      "sat75": 1420,
+      "act25": 30,
+      "act75": 33,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -16396,11 +15091,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Environmental Studies & Outdoor Leadership",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Canton, NY with high career placement"
+      "Fiercely supportive Laurentian alumni network",
+      "Semester in the Adirondacks wilderness residency",
+      "Championship Division I men and women ice hockey"
     ],
-    "description": "St. Lawrence University is an acclaimed institution located in Canton, NY, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Close-knit liberal arts college in northern New York celebrated for Adirondack experiential learning, environmental studies, and fierce alumni loyalty.",
     "website": "https://st-lawrence.edu",
     "founded": 1910
   },
@@ -16415,12 +15110,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "college-town",
     "type": "private",
-    "undergradEnrollment": 1700,
+    "undergradEnrollment": 1786,
     "sizeTier": "small",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 65117,
+      "outOfState": 65117,
+      "avgNetPrice": 31563
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -16428,11 +15123,11 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 64,
+      "sat25": 1190,
+      "sat75": 1385,
+      "act25": 28,
+      "act75": 32,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -16463,11 +15158,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Finger Lakes Geoscience & Architecture",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Geneva, NY with high career placement"
+      "Located directly on the shores of Seneca Lake",
+      "Finger Lakes Institute for environmental research",
+      "Exceptional alumni mentoring and career placement"
     ],
-    "description": "Hobart and William Smith Colleges is an acclaimed institution located in Geneva, NY, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Co-educational coordinate liberal arts colleges on Seneca Lake recognized for environmental research, international study, and leadership development.",
     "website": "https://hobart-william-smith.edu",
     "founded": 1910
   },
@@ -16482,12 +15177,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "suburban",
     "type": "public",
-    "undergradEnrollment": 14000,
+    "undergradEnrollment": 14164,
     "sizeTier": "medium",
     "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
+      "inState": 10775,
+      "outOfState": 22599,
+      "avgNetPrice": 23331
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -16495,9 +15190,9 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 65
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
+      "acceptanceRate": 78,
+      "sat25": 1100,
+      "sat75": 1270,
       "act25": 24,
       "act75": 28,
       "avgGpa": 3.75
@@ -16506,7 +15201,7 @@ export const COLLEGES: College[] = [
       {
         "name": "College of Health Sciences & Music",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -16530,11 +15225,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in College of Health Sciences & Music",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in West Chester, PA with high career placement"
+      "Swope School of Music with All-Steinway status",
+      "Vibrant historic borough campus near Philadelphia",
+      "AACSB-accredited College of Business & Public Management"
     ],
-    "description": "West Chester University is an acclaimed institution located in West Chester, PA, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Largest state system university in Pennsylvania, celebrated for music education, business, health sciences, and high student retention.",
     "website": "https://west-chester.edu",
     "founded": 1910
   },
@@ -16549,12 +15244,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "suburban",
     "type": "public",
-    "undergradEnrollment": 6000,
+    "undergradEnrollment": 5728,
     "sizeTier": "medium",
     "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
+      "inState": 11128,
+      "outOfState": 22952,
+      "avgNetPrice": 20787
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -16562,9 +15257,9 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 65
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
+      "acceptanceRate": 86,
+      "sat25": 1020,
+      "sat75": 1210,
       "act25": 24,
       "act75": 28,
       "avgGpa": 3.75
@@ -16597,11 +15292,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Meteorology & Applied Engineering",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Millersville, PA with high career placement"
+      "Nationally renowned meteorology program",
+      "Foundational leader in Pennsylvania teacher preparation",
+      "Marine science consortium at Chincoteague Bay"
     ],
-    "description": "Millersville University is an acclaimed institution located in Millersville, PA, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Historic Lancaster County university known for premier meteorology, teacher education, applied engineering, and coastal marine science.",
     "website": "https://millersville.edu",
     "founded": 1910
   },
@@ -16616,12 +15311,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "college-town",
     "type": "public",
-    "undergradEnrollment": 7200,
+    "undergradEnrollment": 6788,
     "sizeTier": "medium",
     "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
+      "inState": 10568,
+      "outOfState": 14676,
+      "avgNetPrice": 19608
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -16629,18 +15324,18 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 65
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 71,
+      "sat25": 980,
+      "sat75": 1190,
+      "act25": 18,
+      "act75": 26,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "name": "Physical Therapy & Safety Management",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -16664,11 +15359,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Physical Therapy & Safety Management",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Slippery Rock, PA with high career placement"
+      "Nationally acclaimed safety management curriculum",
+      "Pre-physical therapy & doctorate in physical therapy",
+      "Beautiful 660-acre rolling campus near Pittsburgh"
     ],
-    "description": "Slippery Rock University is an acclaimed institution located in Slippery Rock, PA, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Western Pennsylvania public university known for exceptional programs in safety management, physical therapy, parks and recreation, and athletics.",
     "website": "https://slippery-rock.edu",
     "founded": 1910
   },
@@ -16683,12 +15378,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "urban",
     "type": "private",
-    "undergradEnrollment": 5200,
+    "undergradEnrollment": 5350,
     "sizeTier": "medium",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 48986,
+      "outOfState": 48986,
+      "avgNetPrice": 37730
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -16696,18 +15391,18 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
+      "acceptanceRate": 84,
+      "sat25": 1180,
       "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "act25": 26,
+      "act75": 32,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "name": "School of Pharmacy & Nursing",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -16731,11 +15426,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in School of Pharmacy & Nursing",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Pittsburgh, PA with high career placement"
+      "Mylan School of Pharmacy with century-old legacy",
+      "New College of Osteopathic Medicine in Pittsburgh",
+      "Overlooks the confluence of Pittsburgh Golden Triangle"
     ],
-    "description": "Duquesne University is an acclaimed institution located in Pittsburgh, PA, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Top-tier Catholic Spiritan university in downtown Pittsburgh noted for pharmacy, law, music, nursing, and medical sciences.",
     "website": "https://duquesne.edu",
     "founded": 1910
   },
@@ -16750,12 +15445,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "urban",
     "type": "private",
-    "undergradEnrollment": 4300,
+    "undergradEnrollment": 4948,
     "sizeTier": "small",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 53260,
+      "outOfState": 53260,
+      "avgNetPrice": 29689
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -16763,18 +15458,18 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 89,
+      "sat25": 1170,
+      "sat75": 1350,
+      "act25": 28,
+      "act75": 31,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "name": "Haub School of Business (Food Marketing)",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -16797,11 +15492,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Haub School of Business (Food Marketing)",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Philadelphia, PA with high career placement"
+      "Nationally unique Food Marketing academy and institute",
+      "Haub School of Business & expanded health sciences",
+      "Rich Jesuit tradition of cura personalis (care for the whole person)"
     ],
-    "description": "Saint Joseph's University is an acclaimed institution located in Philadelphia, PA, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Jesuit university in Philadelphia celebrated for food marketing, healthcare sciences, business analytics, and ethical leadership.",
     "website": "https://saint-josephs.edu",
     "founded": 1910
   },
@@ -16816,12 +15511,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "urban",
     "type": "private",
-    "undergradEnrollment": 3600,
+    "undergradEnrollment": 3554,
     "sizeTier": "small",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 53983,
+      "outOfState": 53983,
+      "avgNetPrice": 32568
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -16829,18 +15524,18 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 81,
+      "sat25": 1160,
+      "sat75": 1318,
+      "act25": 25,
+      "act75": 30,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "name": "Pre-Med & Occupational Therapy",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -16864,11 +15559,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Pre-Med & Occupational Therapy",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Scranton, PA with high career placement"
+      "Over 80% medical/health professional school acceptance",
+      "Loyola Science Center and state-of-the-art laboratories",
+      "Ranked among top universities in the North for undergraduate teaching"
     ],
-    "description": "University of Scranton is an acclaimed institution located in Scranton, PA, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Jesuit university in northeastern Pennsylvania renowned for stellar medical and dental school placement, physical therapy, and business ethics.",
     "website": "https://u-scranton.edu",
     "founded": 1910
   },
@@ -16883,12 +15578,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "suburban",
     "type": "private",
-    "undergradEnrollment": 1900,
+    "undergradEnrollment": 1949,
     "sizeTier": "small",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 53500,
+      "outOfState": 53500,
+      "avgNetPrice": 30670
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -16896,18 +15591,18 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
+      "acceptanceRate": 54,
+      "sat25": 1070,
+      "sat75": 1285,
       "act25": 24,
-      "act75": 28,
+      "act75": 29,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "name": "Nursing & Sixth Oldest College in America",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -16931,145 +15626,12 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Nursing & Sixth Oldest College in America",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Bethlehem, PA with high career placement"
+      "Sixth-oldest college in the United States (founded 1742)",
+      "Cutting-edge Helen S. Breidegam School of Nursing",
+      "Pioneering Apple Distinguished School with universal Mac/iPad access"
     ],
-    "description": "Moravian University is an acclaimed institution located in Bethlehem, PA, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Historic Bethlehem university, sixth oldest in America, celebrated for nursing, business, music, and an innovative all-Apple campus.",
     "website": "https://moravian.edu",
-    "founded": 1910
-  },
-  {
-    "id": "juniata",
-    "name": "Juniata College",
-    "shortName": "Juniata",
-    "slug": "juniata",
-    "city": "Huntingdon",
-    "state": "PA",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "rural",
-    "type": "private",
-    "undergradEnrollment": 1200,
-    "sizeTier": "small",
-    "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 75
-    },
-    "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
-      "avgGpa": 3.75
-    },
-    "popularMajors": [
-      {
-        "name": "Program of Emphasis (POE) & Pre-Med",
-        "category": "natural-sciences",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Science & Tech",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Biomedical & Pre-Health",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "research",
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Program of Emphasis (POE) & Pre-Med",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Huntingdon, PA with high career placement"
-    ],
-    "description": "Juniata College is an acclaimed institution located in Huntingdon, PA, renowned for rigorous academics, leadership, and high career mobility.",
-    "website": "https://juniata.edu",
-    "founded": 1910
-  },
-  {
-    "id": "susquehanna",
-    "name": "Susquehanna University",
-    "shortName": "Susquehanna",
-    "slug": "susquehanna",
-    "city": "Selinsgrove",
-    "state": "PA",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "college-town",
-    "type": "private",
-    "undergradEnrollment": 2100,
-    "sizeTier": "small",
-    "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 75
-    },
-    "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
-      "avgGpa": 3.75
-    },
-    "popularMajors": [
-      {
-        "name": "Sigmund Weis School of Business (GO Study)",
-        "category": "business",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Science & Tech",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Biomedical & Pre-Health",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Sigmund Weis School of Business (GO Study)",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Selinsgrove, PA with high career placement"
-    ],
-    "description": "Susquehanna University is an acclaimed institution located in Selinsgrove, PA, renowned for rigorous academics, leadership, and high career mobility.",
-    "website": "https://susquehanna.edu",
     "founded": 1910
   },
   {
@@ -17083,12 +15645,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "college-town",
     "type": "private",
-    "undergradEnrollment": 2200,
+    "undergradEnrollment": 2273,
     "sizeTier": "small",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 65650,
+      "outOfState": 65650,
+      "avgNetPrice": 37607
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -17096,11 +15658,11 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 42,
+      "sat25": 1310,
+      "sat75": 1460,
+      "act25": 30,
+      "act75": 33,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -17131,11 +15693,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in International Studies & Sustainability",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Carlisle, PA with high career placement"
+      "Chartered in 1783 by signer of the Declaration Benjamin Rush",
+      "Leader in global sustainability and on-campus organic farm",
+      "Over 60% of students study abroad in immersive centers"
     ],
-    "description": "Dickinson College is an acclaimed institution located in Carlisle, PA, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Historic Pennsylvania liberal arts college founded by Benjamin Rush, globally recognized for sustainability, languages, and international education.",
     "website": "https://dickinson.edu",
     "founded": 1910
   },
@@ -17150,12 +15712,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "college-town",
     "type": "private",
-    "undergradEnrollment": 2400,
+    "undergradEnrollment": 2099,
     "sizeTier": "small",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 66640,
+      "outOfState": 66640,
+      "avgNetPrice": 31490
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -17163,11 +15725,11 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 39,
+      "sat25": 1270,
+      "sat75": 1460,
+      "act25": 29,
+      "act75": 32,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -17198,11 +15760,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Civil War Era Studies & Eisenhower Institute",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Gettysburg, PA with high career placement"
+      "Eisenhower Institute for public policy and leadership",
+      "Historic battlefield location offering unique research access",
+      "Sunderman Conservatory of Music & rigorous liberal arts"
     ],
-    "description": "Gettysburg College is an acclaimed institution located in Gettysburg, PA, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Highly selective liberal arts college adjacent to the Gettysburg Battlefield, celebrated for history, public policy, and leadership development.",
     "website": "https://gettysburg.edu",
     "founded": 1910
   },
@@ -17217,12 +15779,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "suburban",
     "type": "private",
-    "undergradEnrollment": 2000,
+    "undergradEnrollment": 1727,
     "sizeTier": "small",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 62805,
+      "outOfState": 62805,
+      "avgNetPrice": 28905
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -17230,11 +15792,11 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 72,
+      "sat25": 1250,
+      "sat75": 1410,
+      "act25": 29,
+      "act75": 33,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -17265,11 +15827,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Top Ranked Theatre Arts & Pre-Health",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Allentown, PA with high career placement"
+      "Nationally top-ranked undergraduate theatre and dance program",
+      "High medical and veterinary school acceptance rate",
+      "Trilateral research opportunities in liberal arts and sciences"
     ],
-    "description": "Muhlenberg College is an acclaimed institution located in Allentown, PA, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Selective liberal arts college in Allentown renowned for top-tier pre-med preparation, accounting, and one of the finest undergraduate theater programs in the nation.",
     "website": "https://muhlenberg.edu",
     "founded": 1910
   },
@@ -17284,12 +15846,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "suburban",
     "type": "private",
-    "undergradEnrollment": 1500,
+    "undergradEnrollment": 1491,
     "sizeTier": "small",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 61210,
+      "outOfState": 61210,
+      "avgNetPrice": 30536
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -17297,18 +15859,18 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
+      "acceptanceRate": 92,
       "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "sat75": 1385,
+      "act25": 28,
+      "act75": 32,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "name": "CIE Common Intellectual Experience & Pre-Med",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -17332,11 +15894,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in CIE Common Intellectual Experience & Pre-Med",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Collegeville, PA with high career placement"
+      "Signature Quest core curriculum questioning common life",
+      "Berman Museum of Art and Pfahler Science Hall",
+      "Phi Beta Kappa chapter and robust health career placement"
     ],
-    "description": "Ursinus College is an acclaimed institution located in Collegeville, PA, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Suburban Philadelphia liberal arts college famous for its Quest common curriculum, undergraduate research in sciences, and pre-law pipelines.",
     "website": "https://ursinus.edu",
     "founded": 1910
   },
@@ -17351,12 +15913,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "suburban",
     "type": "private",
-    "undergradEnrollment": 2200,
+    "undergradEnrollment": 1799,
     "sizeTier": "small",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 70794,
+      "outOfState": 70794,
+      "avgNetPrice": 36425
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -17364,11 +15926,11 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 28,
+      "sat25": 1310,
+      "sat75": 1463,
+      "act25": 30,
+      "act75": 33,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -17399,11 +15961,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Government, Economics & Hackman Research",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Lancaster, PA with high career placement"
+      "Franklin & Marshall College College House residential system",
+      "Hackman Summer Scholars undergraduate research program",
+      "Exceptional alumni pipelines to Wall Street and top medical schools"
     ],
-    "description": "Franklin & Marshall College is an acclaimed institution located in Lancaster, PA, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Prestigious liberal arts college in Lancaster renowned for faculty-mentored research, government, business, and pre-med pathways.",
     "website": "https://f-and-m.edu",
     "founded": 1910
   },
@@ -17418,12 +15980,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "suburban",
     "type": "public",
-    "undergradEnrollment": 17000,
+    "undergradEnrollment": 18376,
     "sizeTier": "large",
     "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
+      "inState": 15912,
+      "outOfState": 26022,
+      "avgNetPrice": 15566
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -17431,9 +15993,9 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 65
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
+      "acceptanceRate": 88,
+      "sat25": 910,
+      "sat75": 1210,
       "act25": 24,
       "act75": 28,
       "avgGpa": 3.75
@@ -17466,11 +16028,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in School of Communication and Media",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Montclair, NJ with high career placement"
+      "School of Communication and Media with 4K broadcast studios",
+      "Carnegie-classified R2 public research institution",
+      "Only 12 miles from Midtown Manhattan with direct campus train"
     ],
-    "description": "Montclair State University is an acclaimed institution located in Montclair, NJ, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Major New Jersey public research university offering nationally recognized programs in teacher education, dance, business, and media production.",
     "website": "https://montclair-state.edu",
     "founded": 1910
   },
@@ -17485,12 +16047,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "suburban",
     "type": "private",
-    "undergradEnrollment": 3400,
+    "undergradEnrollment": 3106,
     "sizeTier": "small",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 41120,
+      "outOfState": 41120,
+      "avgNetPrice": 24792
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -17498,11 +16060,11 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 79,
+      "sat25": 1100,
+      "sat75": 1320,
+      "act25": 27,
+      "act75": 31,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -17533,11 +16095,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Westminster Choir College & Business",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Lawrenceville, NJ with high career placement"
+      "Westminster Choir College vocal arts legacy",
+      "Norm Brodsky College of Business with AACSB dual-accreditation",
+      "Engaged Learning program guaranteeing experiential internships"
     ],
-    "description": "Rider University is an acclaimed institution located in Lawrenceville, NJ, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Private university in Lawrenceville renowned for the Westminster Choir College heritage, accounting, education, and musical theater.",
     "website": "https://rider-u.edu",
     "founded": 1910
   },
@@ -17552,12 +16114,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "suburban",
     "type": "private",
-    "undergradEnrollment": 1600,
+    "undergradEnrollment": 1533,
     "sizeTier": "small",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 47100,
+      "outOfState": 47100,
+      "avgNetPrice": 24280
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -17565,11 +16127,11 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
+      "acceptanceRate": 68,
+      "sat25": 1103,
+      "sat75": 1338,
       "act25": 24,
-      "act75": 28,
+      "act75": 30,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -17600,11 +16162,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in NYC Semester in Wall Street & Theatre",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Madison, NJ with high career placement"
+      "University in the Forest located 30 miles from NYC",
+      "Signature NYC Semesters on Wall Street and at the UN",
+      "Caspersen School of Graduate Studies & theological seminary"
     ],
-    "description": "Drew University is an acclaimed institution located in Madison, NJ, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Idyllic wooded campus in Madison, NJ, famous for semester-long Manhattan immersion programs in Wall Street, the United Nations, and communications.",
     "website": "https://drew-u.edu",
     "founded": 1910
   },
@@ -17619,12 +16181,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "suburban",
     "type": "private",
-    "undergradEnrollment": 4100,
+    "undergradEnrollment": 3684,
     "sizeTier": "small",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 46552,
+      "outOfState": 46552,
+      "avgNetPrice": 30988
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -17632,18 +16194,18 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
+      "acceptanceRate": 89,
+      "sat25": 1140,
+      "sat75": 1310,
       "act25": 24,
-      "act75": 28,
+      "act75": 29,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "name": "Bruce Springsteen Archives & Coastal Science",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -17666,11 +16228,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Bruce Springsteen Archives & Coastal Science",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in West Long Branch, NJ with high career placement"
+      "Steps from the Atlantic Ocean with Urban Coast Institute",
+      "Official home of the Bruce Springsteen Archives & Center for American Music",
+      "Historic Great Hall at Shadow Lawn (National Historic Landmark)"
     ],
-    "description": "Monmouth University is an acclaimed institution located in West Long Branch, NJ, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Private coastal university in New Jersey known for marine biology, business, the Bruce Springsteen Archives, and historic Wilson Hall.",
     "website": "https://monmouth-u.edu",
     "founded": 1910
   },
@@ -17685,12 +16247,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "suburban",
     "type": "public",
-    "undergradEnrollment": 5200,
-    "sizeTier": "medium",
+    "undergradEnrollment": 4898,
+    "sizeTier": "small",
     "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
+      "inState": 16777,
+      "outOfState": 27708,
+      "avgNetPrice": 18173
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -17698,18 +16260,18 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 65
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 71,
+      "sat25": 1130,
+      "sat75": 1300,
+      "act25": 22,
+      "act75": 30,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "name": "Anisfield School of Business & Nursing",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -17732,79 +16294,12 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Anisfield School of Business & Nursing",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Mahwah, NJ with high career placement"
+      "Anisfield School of Business with live financial trading lab",
+      "Adler Center for Nursing Excellence",
+      "Ranked among the most beautiful and safest campuses in the region"
     ],
-    "description": "Ramapo College of New Jersey is an acclaimed institution located in Mahwah, NJ, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "New Jersey public liberal arts college nestled in the Ramapo Mountains, noted for small classes, nursing, business, and high graduation rates.",
     "website": "https://ramapo.edu",
-    "founded": 1910
-  },
-  {
-    "id": "stockton-u",
-    "name": "Stockton University",
-    "shortName": "Stockton",
-    "slug": "stockton-u",
-    "city": "Galloway",
-    "state": "NJ",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "suburban",
-    "type": "public",
-    "undergradEnrollment": 8500,
-    "sizeTier": "medium",
-    "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
-      "avgGpa": 3.75
-    },
-    "popularMajors": [
-      {
-        "name": "Coastal & Marine Science (Pinelands)",
-        "category": "natural-sciences",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Science & Tech",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Biomedical & Pre-Health",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "research",
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Coastal & Marine Science (Pinelands)",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Galloway, NJ with high career placement"
-    ],
-    "description": "Stockton University is an acclaimed institution located in Galloway, NJ, renowned for rigorous academics, leadership, and high career mobility.",
-    "website": "https://stockton-u.edu",
     "founded": 1910
   },
   {
@@ -17818,12 +16313,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "suburban",
     "type": "public",
-    "undergradEnrollment": 17500,
+    "undergradEnrollment": 16136,
     "sizeTier": "large",
     "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
+      "inState": 11728,
+      "outOfState": 29820,
+      "avgNetPrice": 17413
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -17831,18 +16326,18 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 65
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 82,
+      "sat25": 950,
+      "sat75": 1235,
+      "act25": 19,
+      "act75": 27,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "name": "College of Health Professions & Education",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -17866,11 +16361,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in College of Health Professions & Education",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Towson, MD with high career placement"
+      "Largest producer of healthcare professionals and educators in MD",
+      "NSA-designated National Center of Academic Excellence in Cyber Defense",
+      "Modern science complex and thriving suburban Baltimore campus"
     ],
-    "description": "Towson University is an acclaimed institution located in Towson, MD, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Maryland second-largest university, recognized for health professions, education, business, cybersecurity, and vibrant campus life near Baltimore.",
     "website": "https://towson.edu",
     "founded": 1910
   },
@@ -17885,12 +16380,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "college-town",
     "type": "public",
-    "undergradEnrollment": 6800,
+    "undergradEnrollment": 6057,
     "sizeTier": "medium",
     "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
+      "inState": 11084,
+      "outOfState": 22174,
+      "avgNetPrice": 17743
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -17898,18 +16393,18 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 65
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 87,
+      "sat25": 1180,
+      "sat75": 1320,
+      "act25": 20,
+      "act75": 29,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "name": "Perdue School of Business & Geography",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -17932,11 +16427,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Perdue School of Business & Geography",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Salisbury, MD with high career placement"
+      "Perdue School of Business with massive student entrepreneurship prizes",
+      "Henson School of Science and Technology & GIS expertise",
+      "Top-tier nursing simulation center and athletics"
     ],
-    "description": "Salisbury University is an acclaimed institution located in Salisbury, MD, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Maryland Eastern Shore public institution praised for teacher education, nursing, geographic information science, and entrepreneurial pitch competitions.",
     "website": "https://salisbury.edu",
     "founded": 1910
   },
@@ -17951,12 +16446,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "rural",
     "type": "public",
-    "undergradEnrollment": 1500,
+    "undergradEnrollment": 1603,
     "sizeTier": "small",
     "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
+      "inState": 15298,
+      "outOfState": 31374,
+      "avgNetPrice": 18441
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -17964,11 +16459,11 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 65
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
+      "acceptanceRate": 69,
+      "sat25": 1143,
       "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "act25": 26,
+      "act75": 31,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -17999,11 +16494,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in National Public Honors College on the Bay",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in St. Mary's City, MD with high career placement"
+      "Designated Public Honors College of Maryland",
+      "St. Marys Project capstone required for every graduate",
+      "Waterfront campus with varsity national-champion sailing"
     ],
-    "description": "St. Mary's College of Maryland is an acclaimed institution located in St. Mary's City, MD, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Maryland public honors college on the St. Marys River, celebrated for waterfront environmental science, sailing, and rigorous honors academics.",
     "website": "https://st-marys.edu",
     "founded": 1910
   },
@@ -18018,12 +16513,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "suburban",
     "type": "private",
-    "undergradEnrollment": 1800,
+    "undergradEnrollment": 1617,
     "sizeTier": "small",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 52081,
+      "outOfState": 52081,
+      "avgNetPrice": 21916
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -18031,11 +16526,11 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 78,
+      "sat25": 1120,
+      "sat75": 1330,
+      "act25": 22,
+      "act75": 29,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -18066,11 +16561,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Deaf Education & McDaniel Plan",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Westminster, MD with high career placement"
+      "McDaniel Plan flexible curriculum and customized mentorship",
+      "Nationally unique Deaf Studies and ASL education programs",
+      "Overlooks the rolling hills of historic Carroll County"
     ],
-    "description": "McDaniel College is an acclaimed institution located in Westminster, MD, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Private liberal arts college in Westminster, MD, noted for individualized majors, Deaf studies, education, and experiential First-Year Seminars.",
     "website": "https://mcdaniel.edu",
     "founded": 1910
   },
@@ -18085,12 +16580,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "urban",
     "type": "private",
-    "undergradEnrollment": 3000,
+    "undergradEnrollment": 3154,
     "sizeTier": "small",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 58378,
+      "outOfState": 58378,
+      "avgNetPrice": 29561
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -18098,11 +16593,11 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
+      "acceptanceRate": 83,
+      "sat25": 1160,
+      "sat75": 1350,
       "act25": 24,
-      "act75": 28,
+      "act75": 31,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -18133,11 +16628,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Papal Charter University & Philosophy",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Washington, DC with high career placement"
+      "Largest green campus in Washington, D.C. with direct Metro stop",
+      "Columbus School of Law & School of Architecture and Planning",
+      "Rich partnerships with Smithsonian and federal research agencies"
     ],
-    "description": "The Catholic University of America is an acclaimed institution located in Washington, DC, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "National university of the Catholic Church located in Washington, D.C., renowned for philosophy, theology, architecture, music, and law.",
     "website": "https://catholic-u.edu",
     "founded": 1910
   },
@@ -18152,12 +16647,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "urban",
     "type": "public",
-    "undergradEnrollment": 18500,
+    "undergradEnrollment": 17514,
     "sizeTier": "large",
     "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
+      "inState": 12750,
+      "outOfState": 33780,
+      "avgNetPrice": 14638
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -18165,18 +16660,18 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 65
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
+      "acceptanceRate": 90,
+      "sat25": 1100,
+      "sat75": 1280,
       "act25": 24,
-      "act75": 28,
+      "act75": 29,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "name": "Maritime & Port Logistics (Batten)",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -18200,11 +16695,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Maritime & Port Logistics (Batten)",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Norfolk, VA with high career placement"
+      "Institute for Coastal Adaptation and Resilience",
+      "Top-ranked maritime business and supply chain management",
+      "Carnegie R1 very high research activity classification"
     ],
-    "description": "Old Dominion University is an acclaimed institution located in Norfolk, VA, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Forward-looking public research university in Norfolk, recognized for maritime logistics, aerospace, coastal resilience, and cybersecurity.",
     "website": "https://odu.edu",
     "founded": 1910
   },
@@ -18219,12 +16714,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "urban",
     "type": "public",
-    "undergradEnrollment": 21000,
+    "undergradEnrollment": 20753,
     "sizeTier": "large",
     "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
+      "inState": 16945,
+      "outOfState": 40109,
+      "avgNetPrice": 23433
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -18232,11 +16727,11 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 65
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 93,
+      "sat25": 1010,
+      "sat75": 1270,
+      "act25": 22,
+      "act75": 30,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -18267,11 +16762,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in VCUarts (#1 Public Art School) & Medicine",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Richmond, VA with high career placement"
+      "VCUarts consistently ranked #1 public arts and design school",
+      "VCU Medical Center and Massey Comprehensive Cancer Center",
+      "Vibrant urban campus embedded in historic Richmond neighborhoods"
     ],
-    "description": "Virginia Commonwealth University is an acclaimed institution located in Richmond, VA, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Urban research university in Richmond famous for the #1 public university arts school (VCUarts), medicine, pharmacy, and creative advertising.",
     "website": "https://vcu.edu",
     "founded": 1910
   },
@@ -18286,12 +16781,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "suburban",
     "type": "public",
-    "undergradEnrollment": 4500,
+    "undergradEnrollment": 4365,
     "sizeTier": "small",
     "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
+      "inState": 16828,
+      "outOfState": 31178,
+      "avgNetPrice": 23015
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -18299,11 +16794,11 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 65
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 86,
+      "sat25": 1060,
+      "sat75": 1290,
+      "act25": 25,
+      "act75": 30,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -18334,11 +16829,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in President's Leadership Program & Pre-Law",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Newport News, VA with high career placement"
+      "President Hall of Leadership and President Leadership Program",
+      "Ferguson Center for the Arts world-class performances",
+      "High medical school and law school acceptance rates"
     ],
-    "description": "Christopher Newport University is an acclaimed institution located in Newport News, VA, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Public university in Newport News emphasizing leadership, classical liberal learning, pre-law, and undergraduate research in Virginia.",
     "website": "https://christopher-newport.edu",
     "founded": 1910
   },
@@ -18353,12 +16848,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "suburban",
     "type": "public",
-    "undergradEnrollment": 3700,
+    "undergradEnrollment": 3566,
     "sizeTier": "small",
     "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
+      "inState": 14640,
+      "outOfState": 27560,
+      "avgNetPrice": 20667
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -18366,11 +16861,11 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 65
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 80,
+      "sat25": 1170,
+      "sat75": 1370,
+      "act25": 27,
+      "act75": 31,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -18387,7 +16882,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science & Tech",
         "category": "cs",
-        "rankTier": "strong"
+        "rankTier": "top-10"
       },
       {
         "name": "Biomedical & Pre-Health",
@@ -18401,11 +16896,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Historic Preservation & Political Science",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Fredericksburg, VA with high career placement"
+      "Nationally preeminent Department of Historic Preservation",
+      "Historic Fredericksburg location midway between Richmond and D.C.",
+      "Undergraduate research symposium and honors curriculum"
     ],
-    "description": "University of Mary Washington is an acclaimed institution located in Fredericksburg, VA, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Historic public liberal arts university in Fredericksburg noted for historic preservation, political science, small seminars, and civic engagement.",
     "website": "https://mary-washington.edu",
     "founded": 1910
   },
@@ -18420,12 +16915,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "suburban",
     "type": "private",
-    "undergradEnrollment": 1900,
+    "undergradEnrollment": 1767,
     "sizeTier": "small",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 38068,
+      "outOfState": 38068,
+      "avgNetPrice": 24503
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -18433,18 +16928,18 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
+      "acceptanceRate": 83,
+      "sat25": 1090,
+      "sat75": 1300,
       "act25": 24,
-      "act75": 28,
+      "act75": 31,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "name": "Pre-Medicine & Blue Ridge Mountains",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -18468,79 +16963,12 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Pre-Medicine & Blue Ridge Mountains",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Salem, VA with high career placement"
+      "Picturesque campus in Salem, VA with Blue Ridge backdrop",
+      "Robust research fellowship opportunities with Carilion Clinic",
+      "Intimate student-to-faculty ratio and experiential internships"
     ],
-    "description": "Roanoke College is an acclaimed institution located in Salem, VA, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Scenic liberal arts college in the Blue Ridge Mountains offering hands-on research, actuarial science, creative writing, and environmental studies.",
     "website": "https://roanoke-college.edu",
-    "founded": 1910
-  },
-  {
-    "id": "hampden-sydney",
-    "name": "Hampden-Sydney College",
-    "shortName": "H-SC",
-    "slug": "hampden-sydney",
-    "city": "Hampden-Sydney",
-    "state": "VA",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "rural",
-    "type": "private",
-    "undergradEnrollment": 1000,
-    "sizeTier": "small",
-    "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 75
-    },
-    "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
-      "avgGpa": 3.75
-    },
-    "popularMajors": [
-      {
-        "name": "All-Men Liberal Arts College (Founded 1775)",
-        "category": "social-sciences",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Science & Tech",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Biomedical & Pre-Health",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "diversity",
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in All-Men Liberal Arts College (Founded 1775)",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Hampden-Sydney, VA with high career placement"
-    ],
-    "description": "Hampden-Sydney College is an acclaimed institution located in Hampden-Sydney, VA, renowned for rigorous academics, leadership, and high career mobility.",
-    "website": "https://hampden-sydney.edu",
     "founded": 1910
   },
   {
@@ -18554,12 +16982,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "urban",
     "type": "public",
-    "undergradEnrollment": 24000,
+    "undergradEnrollment": 24453,
     "sizeTier": "large",
     "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
+      "inState": 7239,
+      "outOfState": 22492,
+      "avgNetPrice": 15435
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -18567,10 +16995,10 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 65
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
+      "acceptanceRate": 80,
+      "sat25": 1140,
+      "sat75": 1330,
+      "act25": 21,
       "act75": 28,
       "avgGpa": 3.75
     },
@@ -18578,12 +17006,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Belk College of Business & Banking",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "top-15"
       },
       {
         "name": "Business & Management",
         "category": "business",
-        "rankTier": "strong"
+        "rankTier": "top-15"
       },
       {
         "name": "Computer Science & Tech",
@@ -18593,7 +17021,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Biomedical & Pre-Health",
         "category": "pre-med",
-        "rankTier": "strong"
+        "rankTier": "top-10"
       }
     ],
     "strengths": [
@@ -18601,213 +17029,12 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Belk College of Business & Banking",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Charlotte, NC with high career placement"
+      "College of Computing and Informatics (largest in the Carolinas)",
+      "Strong corporate recruiting ties with Bank of America and Duke Energy",
+      "Light rail connection directly linking campus to Uptown Charlotte"
     ],
-    "description": "University of North Carolina at Charlotte is an acclaimed institution located in Charlotte, NC, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Urban research university in North Carolina fastest growing metro, celebrated for computing, data science, energy engineering, and finance pipelines.",
     "website": "https://unc-charlotte.edu",
-    "founded": 1910
-  },
-  {
-    "id": "unc-wilmington",
-    "name": "University of North Carolina Wilmington",
-    "shortName": "UNCW",
-    "slug": "unc-wilmington",
-    "city": "Wilmington",
-    "state": "NC",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "suburban",
-    "type": "public",
-    "undergradEnrollment": 14500,
-    "sizeTier": "medium",
-    "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
-      "avgGpa": 3.75
-    },
-    "popularMajors": [
-      {
-        "name": "Coastal Marine Science & Screenwriting",
-        "category": "natural-sciences",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Science & Tech",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Biomedical & Pre-Health",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "research",
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Coastal Marine Science & Screenwriting",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Wilmington, NC with high career placement"
-    ],
-    "description": "University of North Carolina Wilmington is an acclaimed institution located in Wilmington, NC, renowned for rigorous academics, leadership, and high career mobility.",
-    "website": "https://unc-wilmington.edu",
-    "founded": 1910
-  },
-  {
-    "id": "appalachian-state",
-    "name": "Appalachian State University",
-    "shortName": "App State",
-    "slug": "appalachian-state",
-    "city": "Boone",
-    "state": "NC",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "college-town",
-    "type": "public",
-    "undergradEnrollment": 18500,
-    "sizeTier": "large",
-    "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
-      "avgGpa": 3.75
-    },
-    "popularMajors": [
-      {
-        "name": "Sustainable Energy & Blue Ridge Mountains",
-        "category": "natural-sciences",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Science & Tech",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Biomedical & Pre-Health",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "research",
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Sustainable Energy & Blue Ridge Mountains",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Boone, NC with high career placement"
-    ],
-    "description": "Appalachian State University is an acclaimed institution located in Boone, NC, renowned for rigorous academics, leadership, and high career mobility.",
-    "website": "https://appalachian-state.edu",
-    "founded": 1910
-  },
-  {
-    "id": "ecu",
-    "name": "East Carolina University",
-    "shortName": "ECU",
-    "slug": "ecu",
-    "city": "Greenville",
-    "state": "NC",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "college-town",
-    "type": "public",
-    "undergradEnrollment": 21000,
-    "sizeTier": "large",
-    "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
-      "avgGpa": 3.75
-    },
-    "popularMajors": [
-      {
-        "name": "Brody School of Medicine & Pirate Athletics",
-        "category": "pre-med",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Science & Tech",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Biomedical & Pre-Health",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "research",
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Brody School of Medicine & Pirate Athletics",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Greenville, NC with high career placement"
-    ],
-    "description": "East Carolina University is an acclaimed institution located in Greenville, NC, renowned for rigorous academics, leadership, and high career mobility.",
-    "website": "https://ecu.edu",
     "founded": 1910
   },
   {
@@ -18821,12 +17048,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "suburban",
     "type": "private",
-    "undergradEnrollment": 6300,
+    "undergradEnrollment": 6452,
     "sizeTier": "medium",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 46958,
+      "outOfState": 46958,
+      "avgNetPrice": 41555
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -18834,10 +17061,10 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
+      "acceptanceRate": 66,
+      "sat25": 1130,
+      "sat75": 1280,
+      "act25": 23,
       "act75": 28,
       "avgGpa": 3.75
     },
@@ -18869,11 +17096,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in #1 in US for Undergraduate Teaching & Study Abroad",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Elon, NC with high career placement"
+      "Ranked #1 for Undergraduate Teaching by U.S. News",
+      "Global leader in study abroad participation (over 80%)",
+      "Elon Experiences emphasizing internships, service, and leadership"
     ],
-    "description": "Elon University is an acclaimed institution located in Elon, NC, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Private North Carolina university nationally celebrated as the #1 institution for undergraduate teaching, study abroad, and student engagement.",
     "website": "https://elon-u.edu",
     "founded": 1910
   },
@@ -18888,12 +17115,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "suburban",
     "type": "private",
-    "undergradEnrollment": 5000,
+    "undergradEnrollment": 5129,
     "sizeTier": "medium",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 45312,
+      "outOfState": 45312,
+      "avgNetPrice": 38707
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -18901,18 +17128,18 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
+      "acceptanceRate": 75,
+      "sat25": 1110,
+      "sat75": 1320,
       "act25": 24,
-      "act75": 28,
+      "act75": 33,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "name": "The Premier Life Skills University & Furniture Hub",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -18935,145 +17162,12 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in The Premier Life Skills University & Furniture Hub",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in High Point, NC with high career placement"
+      "Earl N. Phillips School of Business & entrepreneurship centers",
+      "State-of-the-art campus amenities and innovation laboratories",
+      "Premier programs in interior design and health sciences"
     ],
-    "description": "High Point University is an acclaimed institution located in High Point, NC, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Dynamic private university in North Carolina known for premier business, interior design, pharmacy, and focus on life skills and mentorship.",
     "website": "https://high-point-u.edu",
-    "founded": 1910
-  },
-  {
-    "id": "wofford",
-    "name": "Wofford College",
-    "shortName": "Wofford",
-    "slug": "wofford",
-    "city": "Spartanburg",
-    "state": "SC",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "suburban",
-    "type": "private",
-    "undergradEnrollment": 1800,
-    "sizeTier": "small",
-    "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 75
-    },
-    "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
-      "avgGpa": 3.75
-    },
-    "popularMajors": [
-      {
-        "name": "Biology Pre-Med & Historic Arboretum Quad",
-        "category": "business",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Science & Tech",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Biomedical & Pre-Health",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Biology Pre-Med & Historic Arboretum Quad",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Spartanburg, SC with high career placement"
-    ],
-    "description": "Wofford College is an acclaimed institution located in Spartanburg, SC, renowned for rigorous academics, leadership, and high career mobility.",
-    "website": "https://wofford.edu",
-    "founded": 1910
-  },
-  {
-    "id": "cofc",
-    "name": "College of Charleston",
-    "shortName": "CofC",
-    "slug": "cofc",
-    "city": "Charleston",
-    "state": "SC",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "urban",
-    "type": "public",
-    "undergradEnrollment": 9500,
-    "sizeTier": "medium",
-    "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
-      "avgGpa": 3.75
-    },
-    "popularMajors": [
-      {
-        "name": "Historic Charleston District (Founded 1770)",
-        "category": "humanities",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Science & Tech",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Biomedical & Pre-Health",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "diversity",
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Historic Charleston District (Founded 1770)",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Charleston, SC with high career placement"
-    ],
-    "description": "College of Charleston is an acclaimed institution located in Charleston, SC, renowned for rigorous academics, leadership, and high career mobility.",
-    "website": "https://cofc.edu",
     "founded": 1910
   },
   {
@@ -19087,12 +17181,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "urban",
     "type": "public",
-    "undergradEnrollment": 23000,
-    "sizeTier": "large",
+    "undergradEnrollment": 2705,
+    "sizeTier": "small",
     "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
+      "inState": 12570,
+      "outOfState": 38508,
+      "avgNetPrice": 20723
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -19100,18 +17194,18 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 65
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 23,
+      "sat25": 1085,
+      "sat75": 1285,
+      "act25": 22,
+      "act75": 27,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "name": "Military College of South Carolina & Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -19135,11 +17229,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Military College of South Carolina & Engineering",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Charleston, SC with high career placement"
+      "South Carolina Corps of Cadets leadership development",
+      "Baker School of Business and nationally ranked engineering",
+      "Storied Charleston campus on the banks of the Ashley River"
     ],
-    "description": "The Citadel is an acclaimed institution located in Charleston, SC, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Historic South Carolina military college renowned for engineering, business, criminal justice, and producing disciplined leaders for industry and service.",
     "website": "https://the-citadel.edu",
     "founded": 1910
   },
@@ -19154,12 +17248,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "suburban",
     "type": "public",
-    "undergradEnrollment": 10000,
+    "undergradEnrollment": 10377,
     "sizeTier": "medium",
     "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
+      "inState": 11640,
+      "outOfState": 29628,
+      "avgNetPrice": 13966
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -19167,11 +17261,11 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 65
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 75,
+      "sat25": 1050,
+      "sat75": 1220,
+      "act25": 21,
+      "act75": 26,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -19202,11 +17296,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Marine Science & Chanticleer Sports (Myrtle Beach)",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Conway, SC with high career placement"
+      "Burroughs & Chapin Center for Marine and Wetland Studies",
+      "PGA Golf Management program accredited by the PGA of America",
+      "Championship NCAA Division I athletic programs"
     ],
-    "description": "Coastal Carolina University is an acclaimed institution located in Conway, SC, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Dynamic public university near Myrtle Beach recognized for marine science, professional golf management, resort tourism, and theater.",
     "website": "https://coastal-carolina.edu",
     "founded": 1910
   },
@@ -19221,12 +17315,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "urban",
     "type": "public",
-    "undergradEnrollment": 27000,
+    "undergradEnrollment": 26623,
     "sizeTier": "large",
     "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
+      "inState": 8664,
+      "outOfState": 24840,
+      "avgNetPrice": 15931
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -19234,18 +17328,18 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 65
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 55,
+      "sat25": 940,
+      "sat75": 1180,
+      "act25": 19,
+      "act75": 26,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "name": "J. Mack Robinson College of Business (FinTech)",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -19268,11 +17362,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in J. Mack Robinson College of Business (FinTech)",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Atlanta, GA with high career placement"
+      "National model for student success and eliminating achievement gaps",
+      "Creative Media Industries Institute & music production",
+      "Pioneering public health, law, and biomedical research centers"
     ],
-    "description": "Georgia State University is an acclaimed institution located in Atlanta, GA, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Innovative downtown Atlanta research powerhouse nationally celebrated as an engine of social mobility, biomedical research, and music industry study.",
     "website": "https://georgia-state.edu",
     "founded": 1910
   },
@@ -19287,12 +17381,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "suburban",
     "type": "public",
-    "undergradEnrollment": 37000,
+    "undergradEnrollment": 41254,
     "sizeTier": "large",
     "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
+      "inState": 5808,
+      "outOfState": 17736,
+      "avgNetPrice": 15048
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -19300,18 +17394,18 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 65
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 69,
+      "sat25": 1000,
+      "sat75": 1220,
+      "act25": 19,
+      "act75": 26,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "name": "Southern Polytechnic College of Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -19335,11 +17429,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Southern Polytechnic College of Engineering",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Kennesaw, GA with high career placement"
+      "Southern Polytechnic College of Engineering and Engineering Technology",
+      "Top nursing program and healthcare workforce provider in Georgia",
+      "Modern suburban Atlanta campuses in Kennesaw and Marietta"
     ],
-    "description": "Kennesaw State University is an acclaimed institution located in Kennesaw, GA, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Rapidly growing public research university in metro Atlanta offering comprehensive engineering, nursing, cybersecurity, and computing programs.",
     "website": "https://kennesaw-state.edu",
     "founded": 1910
   },
@@ -19354,12 +17448,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "urban",
     "type": "private",
-    "undergradEnrollment": 4900,
+    "undergradEnrollment": 4500,
     "sizeTier": "small",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 42312,
+      "outOfState": 42312,
+      "avgNetPrice": 23847
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -19367,18 +17461,18 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 69,
+      "sat25": 1160,
+      "sat75": 1350,
+      "act25": 25,
+      "act75": 31,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "name": "School of Medicine & Engineering",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -19402,146 +17496,12 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in School of Medicine & Engineering",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Macon, GA with high career placement"
+      "Mercer On Mission global humanitarian service-learning initiatives",
+      "School of Engineering with direct aerospace & defense pipelines",
+      "Walter F. George School of Law & comprehensive medical school"
     ],
-    "description": "Mercer University is an acclaimed institution located in Macon, GA, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Historic private university in Macon with campuses in Atlanta and Savannah, noted for engineering, pharmacy, medicine, law, and Mercer On Mission.",
     "website": "https://mercer-u.edu",
-    "founded": 1910
-  },
-  {
-    "id": "spelman",
-    "name": "Spelman College",
-    "shortName": "Spelman",
-    "slug": "spelman",
-    "city": "Atlanta",
-    "state": "GA",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "urban",
-    "type": "private",
-    "undergradEnrollment": 2300,
-    "sizeTier": "small",
-    "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 75
-    },
-    "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
-      "avgGpa": 3.75
-    },
-    "popularMajors": [
-      {
-        "name": "#1 HBCU in America & Premier Women's College",
-        "category": "pre-med",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Science & Tech",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Biomedical & Pre-Health",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "research",
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in #1 HBCU in America & Premier Women's College",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Atlanta, GA with high career placement"
-    ],
-    "description": "Spelman College is an acclaimed institution located in Atlanta, GA, renowned for rigorous academics, leadership, and high career mobility.",
-    "website": "https://spelman.edu",
-    "founded": 1910
-  },
-  {
-    "id": "morehouse",
-    "name": "Morehouse College",
-    "shortName": "Morehouse",
-    "slug": "morehouse",
-    "city": "Atlanta",
-    "state": "GA",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "urban",
-    "type": "private",
-    "undergradEnrollment": 2200,
-    "sizeTier": "small",
-    "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 75
-    },
-    "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
-      "avgGpa": 3.75
-    },
-    "popularMajors": [
-      {
-        "name": "Alma Mater of Dr. Martin Luther King Jr.",
-        "category": "social-sciences",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Science & Tech",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Biomedical & Pre-Health",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "diversity",
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Alma Mater of Dr. Martin Luther King Jr.",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Atlanta, GA with high career placement"
-    ],
-    "description": "Morehouse College is an acclaimed institution located in Atlanta, GA, renowned for rigorous academics, leadership, and high career mobility.",
-    "website": "https://morehouse.edu",
     "founded": 1910
   },
   {
@@ -19555,12 +17515,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "urban",
     "type": "private",
-    "undergradEnrollment": 13000,
-    "sizeTier": "medium",
+    "undergradEnrollment": 15243,
+    "sizeTier": "large",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 41630,
+      "outOfState": 41630,
+      "avgNetPrice": 49430
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -19568,10 +17528,10 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
+      "acceptanceRate": 83,
+      "sat25": 1030,
+      "sat75": 1270,
+      "act25": 21,
       "act75": 28,
       "avgGpa": 3.75
     },
@@ -19603,79 +17563,12 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Animation, Visual Effects & Interior Design",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Savannah, GA with high career placement"
+      "Ranked among the world top art and design universities",
+      "Campuses in Savannah, Atlanta, and Lacoste, France",
+      "Industry-leading career placement across Hollywood and tech giants"
     ],
-    "description": "Savannah College of Art and Design is an acclaimed institution located in Savannah, GA, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Preeminent global university for creative careers, offering premier programs in animation, fashion, film, architecture, and industrial design.",
     "website": "https://scad.edu",
-    "founded": 1910
-  },
-  {
-    "id": "fau",
-    "name": "Florida Atlantic University",
-    "shortName": "FAU",
-    "slug": "fau",
-    "city": "Boca Raton",
-    "state": "FL",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "suburban",
-    "type": "public",
-    "undergradEnrollment": 24000,
-    "sizeTier": "large",
-    "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
-      "avgGpa": 3.75
-    },
-    "popularMajors": [
-      {
-        "name": "Harbor Branch Oceanographic & Neuroscience",
-        "category": "natural-sciences",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Science & Tech",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Biomedical & Pre-Health",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "research",
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Harbor Branch Oceanographic & Neuroscience",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Boca Raton, FL with high career placement"
-    ],
-    "description": "Florida Atlantic University is an acclaimed institution located in Boca Raton, FL, renowned for rigorous academics, leadership, and high career mobility.",
-    "website": "https://fau.edu",
     "founded": 1910
   },
   {
@@ -19689,12 +17582,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "suburban",
     "type": "private",
-    "undergradEnrollment": 3400,
+    "undergradEnrollment": 3404,
     "sizeTier": "small",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 45900,
+      "outOfState": 45900,
+      "avgNetPrice": 35639
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -19702,10 +17595,10 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
+      "acceptanceRate": 58,
+      "sat25": 1120,
+      "sat75": 1320,
+      "act25": 23,
       "act75": 28,
       "avgGpa": 3.75
     },
@@ -19713,7 +17606,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Aerospace, Aviation & Space Coast Science",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -19737,78 +17630,12 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Aerospace, Aviation & Space Coast Science",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Melbourne, FL with high career placement"
+      "Adjacent to NASA Kennedy Space Center and aerospace giants",
+      "College of Aeronautics with flight training and air traffic control",
+      "Pioneering marine science, cybersecurity, and planetary research"
     ],
-    "description": "Florida Institute of Technology is an acclaimed institution located in Melbourne, FL, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Private technological university on Florida Space Coast founded to train engineers for NASA, acclaimed for aerospace, robotics, and ocean engineering.",
     "website": "https://florida-tech.edu",
-    "founded": 1910
-  },
-  {
-    "id": "unf",
-    "name": "University of North Florida",
-    "shortName": "UNF",
-    "slug": "unf",
-    "city": "Jacksonville",
-    "state": "FL",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "suburban",
-    "type": "public",
-    "undergradEnrollment": 14000,
-    "sizeTier": "medium",
-    "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
-      "avgGpa": 3.75
-    },
-    "popularMajors": [
-      {
-        "name": "Coggin College of Business (Transportation)",
-        "category": "business",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Science & Tech",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Biomedical & Pre-Health",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Coggin College of Business (Transportation)",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Jacksonville, FL with high career placement"
-    ],
-    "description": "University of North Florida is an acclaimed institution located in Jacksonville, FL, renowned for rigorous academics, leadership, and high career mobility.",
-    "website": "https://unf.edu",
     "founded": 1910
   },
   {
@@ -19822,12 +17649,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "urban",
     "type": "private",
-    "undergradEnrollment": 9500,
+    "undergradEnrollment": 10572,
     "sizeTier": "medium",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 34408,
+      "outOfState": 34408,
+      "avgNetPrice": 36211
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -19835,18 +17662,18 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 40,
+      "sat25": 1100,
+      "sat75": 1270,
+      "act25": 23,
+      "act75": 29,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "name": "Sykes College of Business (Historic Plant Hall)",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -19869,78 +17696,12 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Sykes College of Business (Historic Plant Hall)",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Tampa, FL with high career placement"
+      "Historic Plant Hall with iconic Moorish minarets",
+      "Sykes College of Business with high-tech financial trading room",
+      "Waterfront campus in downtown Tampa near burgeoning tech hub"
     ],
-    "description": "University of Tampa is an acclaimed institution located in Tampa, FL, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Private urban university on the Hillsborough River recognized for international business, finance, nursing, sport management, and marine science.",
     "website": "https://u-tampa.edu",
-    "founded": 1910
-  },
-  {
-    "id": "rollins",
-    "name": "Rollins College",
-    "shortName": "Rollins",
-    "slug": "rollins",
-    "city": "Winter Park",
-    "state": "FL",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "suburban",
-    "type": "private",
-    "undergradEnrollment": 2600,
-    "sizeTier": "small",
-    "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 75
-    },
-    "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
-      "avgGpa": 3.75
-    },
-    "popularMajors": [
-      {
-        "name": "Crummer Business & Lake Virginia Water Sports",
-        "category": "business",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Science & Tech",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Biomedical & Pre-Health",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Crummer Business & Lake Virginia Water Sports",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Winter Park, FL with high career placement"
-    ],
-    "description": "Rollins College is an acclaimed institution located in Winter Park, FL, renowned for rigorous academics, leadership, and high career mobility.",
-    "website": "https://rollins.edu",
     "founded": 1910
   },
   {
@@ -19954,12 +17715,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "suburban",
     "type": "private",
-    "undergradEnrollment": 7000,
+    "undergradEnrollment": 7860,
     "sizeTier": "medium",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 44249,
+      "outOfState": 44249,
+      "avgNetPrice": 41272
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -19967,18 +17728,18 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
+      "acceptanceRate": 65,
+      "sat25": 1160,
+      "sat75": 1360,
       "act25": 24,
-      "act75": 28,
+      "act75": 30,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "name": "#1 Aerospace & Commercial Pilot Flight Academy",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -20002,11 +17763,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in #1 Aerospace & Commercial Pilot Flight Academy",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Daytona Beach, FL with high career placement"
+      "World leader in aviation and aerospace education",
+      "Direct corporate pipelines to Boeing, Lockheed Martin, NASA, and airlines",
+      "Daytona Beach campus with active flight line and aerospace research park"
     ],
-    "description": "Embry-Riddle Aeronautical University is an acclaimed institution located in Daytona Beach, FL, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "World largest and most prestigious aviation and aerospace university, acclaimed for aerospace engineering, pilot training, and space physics.",
     "website": "https://embry-riddle.edu",
     "founded": 1910
   },
@@ -20021,12 +17782,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "urban",
     "type": "public",
-    "undergradEnrollment": 16500,
+    "undergradEnrollment": 15587,
     "sizeTier": "large",
     "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
+      "inState": 15190,
+      "outOfState": 32037,
+      "avgNetPrice": 12766
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -20034,18 +17795,18 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 65
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 81,
+      "sat25": 1060,
+      "sat75": 1270,
+      "act25": 23,
+      "act75": 29,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "name": "School of Medicine & Midtown Detroit Innovation",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -20069,11 +17830,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in School of Medicine & Midtown Detroit Innovation",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Detroit, MI with high career placement"
+      "Carnegie R1 very high research institution in Detroit cultural center",
+      "School of Medicine with one of America largest single-campus medical classes",
+      "Strong industry co-ops with automotive, healthcare, and robotics firms"
     ],
-    "description": "Wayne State University is an acclaimed institution located in Detroit, MI, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Major urban research university in Midtown Detroit renowned for medicine, biomedical engineering, nursing, law, and fine arts.",
     "website": "https://wayne-state.edu",
     "founded": 1910
   },
@@ -20088,12 +17849,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "rural",
     "type": "public",
-    "undergradEnrollment": 5800,
+    "undergradEnrollment": 5955,
     "sizeTier": "medium",
     "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
+      "inState": 19123,
+      "outOfState": 42988,
+      "avgNetPrice": 14182
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -20101,11 +17862,11 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 65
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 92,
+      "sat25": 1130,
+      "sat75": 1350,
+      "act25": 25,
+      "act75": 31,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -20117,17 +17878,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Business & Management",
         "category": "business",
-        "rankTier": "strong"
+        "rankTier": "top-5"
       },
       {
         "name": "Computer Science & Tech",
         "category": "cs",
-        "rankTier": "strong"
+        "rankTier": "top-10"
       },
       {
         "name": "Biomedical & Pre-Health",
         "category": "pre-med",
-        "rankTier": "strong"
+        "rankTier": "top-10"
       }
     ],
     "strengths": [
@@ -20136,146 +17897,12 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Keweenaw Peninsula Snow Research & Engineering",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Houghton, MI with high career placement"
+      "High-ranking engineering departments with exceptional starting salaries",
+      "Enterprise Program enabling multi-year student industry consulting",
+      "Over 200 inches of annual snowfall in historic Houghton, MI"
     ],
-    "description": "Michigan Technological University is an acclaimed institution located in Houghton, MI, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Upper Peninsula research university acclaimed for rigorous engineering, forestry, computing, snow science, and enterprise team projects.",
     "website": "https://michigan-tech.edu",
-    "founded": 1910
-  },
-  {
-    "id": "western-michigan",
-    "name": "Western Michigan University",
-    "shortName": "WMU",
-    "slug": "western-michigan",
-    "city": "Kalamazoo",
-    "state": "MI",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "suburban",
-    "type": "public",
-    "undergradEnrollment": 14500,
-    "sizeTier": "medium",
-    "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
-      "avgGpa": 3.75
-    },
-    "popularMajors": [
-      {
-        "name": "College of Aviation & Paper Engineering",
-        "category": "engineering",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Science & Tech",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Biomedical & Pre-Health",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "career",
-      "research",
-      "value"
-    ],
-    "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in College of Aviation & Paper Engineering",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Kalamazoo, MI with high career placement"
-    ],
-    "description": "Western Michigan University is an acclaimed institution located in Kalamazoo, MI, renowned for rigorous academics, leadership, and high career mobility.",
-    "website": "https://western-michigan.edu",
-    "founded": 1910
-  },
-  {
-    "id": "grand-valley",
-    "name": "Grand Valley State University",
-    "shortName": "GVSU",
-    "slug": "grand-valley",
-    "city": "Allendale",
-    "state": "MI",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "suburban",
-    "type": "public",
-    "undergradEnrollment": 19000,
-    "sizeTier": "large",
-    "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
-      "avgGpa": 3.75
-    },
-    "popularMajors": [
-      {
-        "name": "Kirkhof College of Nursing & Seidman Business",
-        "category": "pre-med",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Science & Tech",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Biomedical & Pre-Health",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "research",
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Kirkhof College of Nursing & Seidman Business",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Allendale, MI with high career placement"
-    ],
-    "description": "Grand Valley State University is an acclaimed institution located in Allendale, MI, renowned for rigorous academics, leadership, and high career mobility.",
-    "website": "https://grand-valley.edu",
     "founded": 1910
   },
   {
@@ -20289,12 +17916,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "college-town",
     "type": "private",
-    "undergradEnrollment": 3100,
+    "undergradEnrollment": 3288,
     "sizeTier": "small",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 41970,
+      "outOfState": 41970,
+      "avgNetPrice": 27182
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -20302,11 +17929,11 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
+      "acceptanceRate": 79,
+      "sat25": 1100,
       "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "act25": 25,
+      "act75": 31,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -20337,11 +17964,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Top 5 for Undergraduate Chemistry Research",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Holland, MI with high career placement"
+      "National leader in undergraduate faculty-mentored research",
+      "A. Paul Schaap Science Center and modern dance facilities",
+      "Historic campus minutes from Lake Michigan beaches"
     ],
-    "description": "Hope College is an acclaimed institution located in Holland, MI, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Selective Christian liberal arts college in Holland, MI, acclaimed for national leadership in undergraduate science research, dance, and humanities.",
     "website": "https://hope-college.edu",
     "founded": 1910
   },
@@ -20356,12 +17983,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "urban",
     "type": "private",
-    "undergradEnrollment": 1400,
+    "undergradEnrollment": 1149,
     "sizeTier": "small",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 61050,
+      "outOfState": 61050,
+      "avgNetPrice": 19072
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -20369,11 +17996,11 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 75,
+      "sat25": 1170,
+      "sat75": 1380,
+      "act25": 20,
+      "act75": 29,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -20404,11 +18031,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in K-Plan Open Curriculum & 80% Study Abroad",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Kalamazoo, MI with high career placement"
+      "Signature K-Plan customized education framework",
+      "Over 70% of students study abroad across six continents",
+      "High ranking for alumni pursuing PhD degrees in sciences"
     ],
-    "description": "Kalamazoo College is an acclaimed institution located in Kalamazoo, MI, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Innovative liberal arts college recognized for the K-Plan, combining rigorous academics, experiential learning, and immersive international study.",
     "website": "https://kalamazoo-college.edu",
     "founded": 1910
   },
@@ -20423,12 +18050,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "suburban",
     "type": "private",
-    "undergradEnrollment": 1800,
+    "undergradEnrollment": 1205,
     "sizeTier": "small",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 48470,
+      "outOfState": 48470,
+      "avgNetPrice": 34660
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -20436,18 +18063,18 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 79,
+      "sat25": 1160,
+      "sat75": 1330,
+      "act25": 26,
+      "act75": 30,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "name": "Co-op Engineering Model with GM and Ford",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -20471,11 +18098,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Co-op Engineering Model with GM and Ford",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Flint, MI with high career placement"
+      "100% cooperative education with paid engineering internships",
+      "First-in-the-nation Mobility Research Center and autonomous vehicle proving ground",
+      "Top-tier starting salaries and alumni corporate leadership"
     ],
-    "description": "Kettering University is an acclaimed institution located in Flint, MI, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "STEM and business university in Flint featuring an intensive cooperative education model where students alternate classroom terms with paid corporate work.",
     "website": "https://kettering-u.edu",
     "founded": 1910
   },
@@ -20490,12 +18117,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "college-town",
     "type": "private",
-    "undergradEnrollment": 1750,
+    "undergradEnrollment": 1905,
     "sizeTier": "small",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 59070,
+      "outOfState": 59070,
+      "avgNetPrice": 22264
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -20503,11 +18130,11 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
+      "acceptanceRate": 57,
       "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "sat75": 1410,
+      "act25": 28,
+      "act75": 32,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -20538,11 +18165,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Pulliam Center for Contemporary Media & Society",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Greencastle, IN with high career placement"
+      "Home to the Society of Professional Journalists and historic The DePauw",
+      "Management Fellows and Science Research Fellows honors programs",
+      "Vibrant Greek life and athletic traditions like the Monon Bell Game"
     ],
-    "description": "DePauw University is an acclaimed institution located in Greencastle, IN, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Distinguished Indiana liberal arts college celebrated for its pulliam Media Center, business fellows, management institute, and alumni network.",
     "website": "https://depauw.edu",
     "founded": 1910
   },
@@ -20557,12 +18184,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "college-town",
     "type": "private",
-    "undergradEnrollment": 850,
+    "undergradEnrollment": 866,
     "sizeTier": "small",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 50800,
+      "outOfState": 50800,
+      "avgNetPrice": 24336
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -20570,10 +18197,10 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
+      "acceptanceRate": 63,
+      "sat25": 1060,
+      "sat75": 1270,
+      "act25": 23,
       "act75": 28,
       "avgGpa": 3.75
     },
@@ -20605,11 +18232,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in All-Men College (Gentleman's Rule) & Top ROI",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Crawfordsville, IN with high career placement"
+      "One of only three traditional men liberal arts colleges in the US",
+      "The Gentleman Rule: Conduct yourself at all times as a gentleman",
+      "Exceptional alumni career mentoring and postgraduate placement"
     ],
-    "description": "Wabash College is an acclaimed institution located in Crawfordsville, IN, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Historic men liberal arts college in Crawfordsville, IN, renowned for producing leaders in business, medicine, and law guided by the Gentleman Rule.",
     "website": "https://wabash-college.edu",
     "founded": 1910
   },
@@ -20624,12 +18251,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "suburban",
     "type": "private",
-    "undergradEnrollment": 4400,
+    "undergradEnrollment": 3574,
     "sizeTier": "small",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 42160,
+      "outOfState": 42160,
+      "avgNetPrice": 22719
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -20637,18 +18264,18 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 77,
+      "sat25": 1080,
+      "sat75": 1300,
+      "act25": 23,
+      "act75": 30,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "name": "Game Design (Top 10 Nationally) & Engineering",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -20672,11 +18299,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Game Design (Top 10 Nationally) & Engineering",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Peoria, IL with high career placement"
+      "Top 10 nationally ranked game design and interactive media program",
+      "Foster College of Business & Caterpillar collaboration laboratories",
+      "Convergence Center for engineering and business innovation"
     ],
-    "description": "Bradley University is an acclaimed institution located in Peoria, IL, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Midwest private university in Peoria acclaimed for game design, engineering, nursing, communications, and Caterpillar industry partnerships.",
     "website": "https://bradley-u.edu",
     "founded": 1910
   },
@@ -20691,12 +18318,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "college-town",
     "type": "public",
-    "undergradEnrollment": 18000,
+    "undergradEnrollment": 19057,
     "sizeTier": "large",
     "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
+      "inState": 16144,
+      "outOfState": 28210,
+      "avgNetPrice": 19398
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -20704,18 +18331,18 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 65
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 88,
+      "sat25": 990,
+      "sat75": 1210,
+      "act25": 21,
+      "act75": 27,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "name": "Mennonite College of Nursing & Teacher Training",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -20739,11 +18366,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Mennonite College of Nursing & Teacher Training",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Normal, IL with high career placement"
+      "Largest producer of teachers in Illinois and top 10 nationally",
+      "Katie School of Insurance and Actuarial Science",
+      "Uptown Normal college-town atmosphere with high retention"
     ],
-    "description": "Illinois State University is an acclaimed institution located in Normal, IL, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Public university in Normal recognized as Illinois premier teacher education institution, alongside strong business, actuarial science, and arts programs.",
     "website": "https://illinois-state.edu",
     "founded": 1910
   },
@@ -20758,12 +18385,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "suburban",
     "type": "private",
-    "undergradEnrollment": 2300,
+    "undergradEnrollment": 2121,
     "sizeTier": "small",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 45546,
+      "outOfState": 45546,
+      "avgNetPrice": 26975
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -20771,11 +18398,11 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 87,
+      "sat25": 1260,
+      "sat75": 1470,
+      "act25": 28,
+      "act75": 32,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -20806,11 +18433,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Billy Graham Center & Evangelical Liberal Arts",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Wheaton, IL with high career placement"
+      "Top-ranked evangelical Christian liberal arts college",
+      "Marion E. Wade Center housing archives of C.S. Lewis and J.R.R. Tolkien",
+      "Suburban Chicago location with direct Metra train into the Loop"
     ],
-    "description": "Wheaton College is an acclaimed institution located in Wheaton, IL, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Premier Christian liberal arts college in suburban Chicago renowned for academic rigor, theological heritage, literature, and Billy Graham Center.",
     "website": "https://wheaton.edu",
     "founded": 1910
   },
@@ -20825,12 +18452,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "urban",
     "type": "private",
-    "undergradEnrollment": 2400,
+    "undergradEnrollment": 2490,
     "sizeTier": "small",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 51598,
+      "outOfState": 51598,
+      "avgNetPrice": 22736
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -20838,18 +18465,18 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 63,
+      "sat25": 1030,
+      "sat75": 1270,
+      "act25": 21,
+      "act75": 29,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "name": "Augie Choice $2,000 Experiential Learning Grant",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -20873,11 +18500,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Augie Choice $2,000 Experiential Learning Grant",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Rock Island, IL with high career placement"
+      "Augie Choice: $2,000 grant guaranteed for every student internship/research",
+      "Storied Fryxell Geology Museum and pre-medicine advisory network",
+      "Picturesque wooded campus overlooking the Mississippi River"
     ],
-    "description": "Augustana College is an acclaimed institution located in Rock Island, IL, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Quad Cities liberal arts college noted for pre-health programs, geology, music, and the Augie Choice fund financing student internships and research.",
     "website": "https://augustana.edu",
     "founded": 1910
   },
@@ -20892,12 +18519,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "college-town",
     "type": "private",
-    "undergradEnrollment": 1200,
+    "undergradEnrollment": 1127,
     "sizeTier": "small",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 57903,
+      "outOfState": 57903,
+      "avgNetPrice": 24595
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -20905,11 +18532,11 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 71,
+      "sat25": 1180,
+      "sat75": 1440,
+      "act25": 21,
+      "act75": 32,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -20940,11 +18567,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Site of Lincoln-Douglas Debate & Creative Writing",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Galesburg, IL with high career placement"
+      "Site of the historic 1858 Lincoln-Douglas Debate at Old Main",
+      "Renowned creative writing department and Catch literary journal",
+      "Renewed trimester academic calendar with deep immersion"
     ],
-    "description": "Knox College is an acclaimed institution located in Galesburg, IL, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Pioneering liberal arts college in Galesburg, IL, famous for the Lincoln-Douglas Debates, creative writing, and student-faculty collaboration.",
     "website": "https://knox-college.edu",
     "founded": 1910
   },
@@ -20959,12 +18586,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "suburban",
     "type": "private",
-    "undergradEnrollment": 1750,
+    "undergradEnrollment": 1813,
     "sizeTier": "small",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 56402,
+      "outOfState": 56402,
+      "avgNetPrice": 28673
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -20972,18 +18599,18 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 57,
+      "sat25": 1190,
+      "sat75": 1393,
+      "act25": 28,
+      "act75": 32,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "name": "In The Loop Chicago Career Acceleration",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -21006,11 +18633,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in In The Loop Chicago Career Acceleration",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Lake Forest, IL with high career placement"
+      "Loop connection: regular Metra transit to downtown Chicago internships",
+      "Lillard Science Center and standout undergraduate neuroscience",
+      "Idyllic wooded campus adjacent to Lake Michigan bluffs"
     ],
-    "description": "Lake Forest College is an acclaimed institution located in Lake Forest, IL, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Suburban Chicago liberal arts college just steps from Lake Michigan, recognized for neuroscience, finance, and Chicago career internship pipelines.",
     "website": "https://lake-forest.edu",
     "founded": 1910
   },
@@ -21025,12 +18652,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "urban",
     "type": "private",
-    "undergradEnrollment": 1400,
+    "undergradEnrollment": 1396,
     "sizeTier": "small",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 56982,
+      "outOfState": 56982,
+      "avgNetPrice": 23401
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -21038,11 +18665,11 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
+      "acceptanceRate": 64,
       "sat25": 1200,
-      "sat75": 1340,
+      "sat75": 1420,
       "act25": 24,
-      "act75": 28,
+      "act75": 31,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -21073,11 +18700,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Conservatory of Music & Liberal Arts Dual Degree",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Appleton, WI with high career placement"
+      "World-renowned Lawrence Conservatory of Music",
+      "Century-old Freshman Studies liberal arts core tradition",
+      "Bjorklunden 441-acre northern retreat on Lake Michigan"
     ],
-    "description": "Lawrence University is an acclaimed institution located in Appleton, WI, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Wisconsin college and conservatory combining rigorous liberal arts with a world-class Conservatory of Music, famed for its Freshman Studies tradition.",
     "website": "https://lawrence-u.edu",
     "founded": 1910
   },
@@ -21092,12 +18719,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "college-town",
     "type": "private",
-    "undergradEnrollment": 1000,
+    "undergradEnrollment": 926,
     "sizeTier": "small",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 60886,
+      "outOfState": 60886,
+      "avgNetPrice": 21526
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -21105,11 +18732,11 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
+      "acceptanceRate": 63,
       "sat25": 1200,
-      "sat75": 1340,
+      "sat75": 1430,
       "act25": 24,
-      "act75": 28,
+      "act75": 30,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -21140,11 +18767,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Beloit Action Plan & Logan Museum of Anthropology",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Beloit, WI with high career placement"
+      "Logan Museum of Anthropology & Wright Museum of Art on campus",
+      "Innovative Powerhouse student union housed in converted power plant",
+      "Career Channels connecting liberal arts to high-demand industries"
     ],
-    "description": "Beloit College is an acclaimed institution located in Beloit, WI, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Innovative Wisconsin liberal arts college celebrated for anthropology, museum studies, creative entrepreneurship, and career channels.",
     "website": "https://beloit-college.edu",
     "founded": 1910
   },
@@ -21159,12 +18786,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "urban",
     "type": "public",
-    "undergradEnrollment": 18500,
+    "undergradEnrollment": 16758,
     "sizeTier": "large",
     "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
+      "inState": 10398,
+      "outOfState": 22398,
+      "avgNetPrice": 15014
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -21172,11 +18799,11 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 65
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 91,
+      "sat25": 1020,
+      "sat75": 1230,
+      "act25": 18,
+      "act75": 25,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -21207,11 +18834,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in School of Freshwater Sciences (Only One in US)",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Milwaukee, WI with high career placement"
+      "School of Freshwater Sciences (only one of its kind in North America)",
+      "Carnegie R1 research classification with vast corporate partnerships",
+      "Peck School of the Arts with top-ranked film and theatre programs"
     ],
-    "description": "University of Wisconsin-Milwaukee is an acclaimed institution located in Milwaukee, WI, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Major urban research university on Lake Michigan, home to Wisconsin only school of freshwater sciences, architecture, and film school.",
     "website": "https://uw-milwaukee.edu",
     "founded": 1910
   },
@@ -21226,12 +18853,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "college-town",
     "type": "public",
-    "undergradEnrollment": 9200,
+    "undergradEnrollment": 9277,
     "sizeTier": "medium",
     "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
+      "inState": 10070,
+      "outOfState": 19517,
+      "avgNetPrice": 16210
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -21239,18 +18866,18 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 65
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 76,
+      "sat25": 1110,
+      "sat75": 1280,
+      "act25": 22,
+      "act75": 27,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "name": "Physical Therapy, Exercise Science & Health",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -21274,11 +18901,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Physical Therapy, Exercise Science & Health",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in La Crosse, WI with high career placement"
+      "Renowned health professions and pre-physical therapy pathways",
+      "Prairie Springs Science Center with modern laboratories",
+      "Active outdoor lifestyle surrounded by scenic bluffs and waterways"
     ],
-    "description": "University of Wisconsin-La Crosse is an acclaimed institution located in La Crosse, WI, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Top-ranked public university nestled among the Mississippi River bluffs, celebrated for physical therapy, occupational therapy, and biology.",
     "website": "https://uw-la-crosse.edu",
     "founded": 1910
   },
@@ -21293,12 +18920,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "college-town",
     "type": "public",
-    "undergradEnrollment": 9800,
+    "undergradEnrollment": 8895,
     "sizeTier": "medium",
     "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
+      "inState": 9642,
+      "outOfState": 19228,
+      "avgNetPrice": 16550
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -21306,18 +18933,18 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 65
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 82,
+      "sat25": 1080,
+      "sat75": 1270,
+      "act25": 22,
+      "act75": 27,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "name": "Mayo Clinic Health System Research Partnership",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -21341,11 +18968,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Mayo Clinic Health System Research Partnership",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Eau Claire, WI with high career placement"
+      "Wisconsin Undergraduate Research University designation",
+      "Renowned nursing and healthcare simulation facilities",
+      "Picturesque campus bisected by the Chippewa River"
     ],
-    "description": "University of Wisconsin-Eau Claire is an acclaimed institution located in Eau Claire, WI, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Wisconsin Chippewa Valley university acclaimed for nursing, business, music, and national leadership in faculty-mentored undergraduate research.",
     "website": "https://uw-eau-claire.edu",
     "founded": 1910
   },
@@ -21360,12 +18987,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "college-town",
     "type": "private",
-    "undergradEnrollment": 2100,
+    "undergradEnrollment": 1878,
     "sizeTier": "small",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 56076,
+      "outOfState": 56076,
+      "avgNetPrice": 22900
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -21373,11 +19000,11 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
+      "acceptanceRate": 61,
+      "sat25": 1150,
+      "sat75": 1360,
       "act25": 24,
-      "act75": 28,
+      "act75": 30,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -21408,11 +19035,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Nobel Conference (Only One in US Outside Sweden)",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in St. Peter, MN with high career placement"
+      "Host of the world-famous annual Nobel Conference since 1965",
+      "Olin and Schaefer Science Halls with cutting-edge laboratories",
+      "High graduate acceptance to medical, dental, and graduate schools"
     ],
-    "description": "Gustavus Adolphus College is an acclaimed institution located in St. Peter, MN, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Swedish-heritage Lutheran liberal arts college in Minnesota known for the Nobel Conference, physics, music, and athletics.",
     "website": "https://gustavus-adolphus.edu",
     "founded": 1910
   },
@@ -21427,12 +19054,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "rural",
     "type": "public",
-    "undergradEnrollment": 5500,
+    "undergradEnrollment": 5612,
     "sizeTier": "medium",
     "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
+      "inState": 8250,
+      "outOfState": 20850,
+      "avgNetPrice": 13171
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -21440,11 +19067,11 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 65
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 98,
+      "sat25": 980,
+      "sat75": 1200,
+      "act25": 19,
+      "act75": 25,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -21475,11 +19102,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Coastal Redwoods & Oceanographic Research Ship",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Arcata, CA with high career placement"
+      "Third polytechnic university in California, designated in 2022",
+      "Premier programs in forestry, oceanography, wildlife, and botany",
+      "Surrounded by redwood forests, marine sanctuaries, and Humboldt Bay"
     ],
-    "description": "California State Polytechnic University, Humboldt is an acclaimed institution located in Arcata, CA, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Northern California polytechnic university surrounded by ancient redwoods and Pacific coastline, renowned for forestry, wildlife, and oceanography.",
     "website": "https://cal-poly-humboldt.edu",
     "founded": 1910
   },
@@ -21494,12 +19121,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "college-town",
     "type": "public",
-    "undergradEnrollment": 14000,
+    "undergradEnrollment": 13631,
     "sizeTier": "medium",
     "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
+      "inState": 8472,
+      "outOfState": 21072,
+      "avgNetPrice": 14480
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -21507,18 +19134,18 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 65
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 93,
+      "sat25": 1010,
+      "sat75": 1210,
+      "act25": 19,
+      "act75": 24,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "name": "Concrete Industry Management & College Town",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -21542,11 +19169,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Concrete Industry Management & College Town",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Chico, CA with high career placement"
+      "Concrete Industry Management & Construction Management leadership",
+      "800-acre University Farm offering hands-on agricultural research",
+      "Bidwell Park adjacent campus with classic brick architecture"
     ],
-    "description": "California State University, Chico is an acclaimed institution located in Chico, CA, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Northern California university celebrated for engineering, business, agriculture, construction management, and vibrant campus community.",
     "website": "https://chico-state.edu",
     "founded": 1910
   },
@@ -21561,12 +19188,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "urban",
     "type": "public",
-    "undergradEnrollment": 21000,
+    "undergradEnrollment": 21605,
     "sizeTier": "large",
     "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
+      "inState": 7350,
+      "outOfState": 19950,
+      "avgNetPrice": 7000
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -21574,11 +19201,11 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 65
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 95,
+      "sat25": 930,
+      "sat75": 1140,
+      "act25": 16,
+      "act75": 22,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -21609,11 +19236,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Jordan College of Agricultural Sciences & Winery",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Fresno, CA with high career placement"
+      "Jordan College of Agricultural Sciences and commercial university winery",
+      "Lyles College of Engineering & state-of-the-art water research",
+      "Massive alumni impact driving the economic engine of California Central Valley"
     ],
-    "description": "California State University, Fresno is an acclaimed institution located in Fresno, CA, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Central Valley powerhouse celebrated for agriculture, engineering, nursing, criminology, and vibrant athletic traditions.",
     "website": "https://fresno-state.edu",
     "founded": 1910
   },
@@ -21628,12 +19255,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "suburban",
     "type": "public",
-    "undergradEnrollment": 6200,
+    "undergradEnrollment": 5166,
     "sizeTier": "medium",
     "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
+      "inState": 8624,
+      "outOfState": 21224,
+      "avgNetPrice": 12885
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -21641,18 +19268,18 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 65
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 93,
+      "sat25": 990,
+      "sat75": 1190,
+      "act25": 18,
+      "act75": 24,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "name": "Wine Business Institute & Green Music Center",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -21675,279 +19302,12 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Wine Business Institute & Green Music Center",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Rohnert Park, CA with high career placement"
+      "Wine Business Institute (first dedicated academic program in the US)",
+      "World-class Joan and Sanford I. Weill Hall at the Green Music Center",
+      "Tranquil suburban campus located 45 miles north of San Francisco"
     ],
-    "description": "Sonoma State University is an acclaimed institution located in Rohnert Park, CA, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Wine Country university in Rohnert Park known for the Wine Business Institute, Green Music Center, and strong liberal arts and sciences.",
     "website": "https://sonoma-state.edu",
-    "founded": 1910
-  },
-  {
-    "id": "csu-san-marcos",
-    "name": "California State University San Marcos",
-    "shortName": "CSUSM",
-    "slug": "csu-san-marcos",
-    "city": "San Marcos",
-    "state": "CA",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "suburban",
-    "type": "public",
-    "undergradEnrollment": 14000,
-    "sizeTier": "medium",
-    "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
-      "avgGpa": 3.75
-    },
-    "popularMajors": [
-      {
-        "name": "School of Nursing & North County San Diego Tech",
-        "category": "pre-med",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Science & Tech",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Biomedical & Pre-Health",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "research",
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in School of Nursing & North County San Diego Tech",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in San Marcos, CA with high career placement"
-    ],
-    "description": "California State University San Marcos is an acclaimed institution located in San Marcos, CA, renowned for rigorous academics, leadership, and high career mobility.",
-    "website": "https://csu-san-marcos.edu",
-    "founded": 1910
-  },
-  {
-    "id": "csu-northridge",
-    "name": "California State University, Northridge",
-    "shortName": "CSUN",
-    "slug": "csu-northridge",
-    "city": "Northridge",
-    "state": "CA",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "urban",
-    "type": "public",
-    "undergradEnrollment": 32000,
-    "sizeTier": "large",
-    "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
-      "avgGpa": 3.75
-    },
-    "popularMajors": [
-      {
-        "name": "Cinema and Television Arts (Hollywood Feeder)",
-        "category": "arts",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Science & Tech",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Biomedical & Pre-Health",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "diversity",
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Cinema and Television Arts (Hollywood Feeder)",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Northridge, CA with high career placement"
-    ],
-    "description": "California State University, Northridge is an acclaimed institution located in Northridge, CA, renowned for rigorous academics, leadership, and high career mobility.",
-    "website": "https://csu-northridge.edu",
-    "founded": 1910
-  },
-  {
-    "id": "csu-fullerton",
-    "name": "California State University, Fullerton",
-    "shortName": "CSUF",
-    "slug": "csu-fullerton",
-    "city": "Fullerton",
-    "state": "CA",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "suburban",
-    "type": "public",
-    "undergradEnrollment": 34000,
-    "sizeTier": "large",
-    "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
-      "avgGpa": 3.75
-    },
-    "popularMajors": [
-      {
-        "name": "Mihaylo College of Business and Economics",
-        "category": "business",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Science & Tech",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Biomedical & Pre-Health",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Mihaylo College of Business and Economics",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Fullerton, CA with high career placement"
-    ],
-    "description": "California State University, Fullerton is an acclaimed institution located in Fullerton, CA, renowned for rigorous academics, leadership, and high career mobility.",
-    "website": "https://csu-fullerton.edu",
-    "founded": 1910
-  },
-  {
-    "id": "sf-state",
-    "name": "San Francisco State University",
-    "shortName": "SF State",
-    "slug": "sf-state",
-    "city": "San Francisco",
-    "state": "CA",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "urban",
-    "type": "public",
-    "undergradEnrollment": 22000,
-    "sizeTier": "large",
-    "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
-      "avgGpa": 3.75
-    },
-    "popularMajors": [
-      {
-        "name": "College of Ethnic Studies & School of Cinema",
-        "category": "arts",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Science & Tech",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Biomedical & Pre-Health",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "diversity",
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in College of Ethnic Studies & School of Cinema",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in San Francisco, CA with high career placement"
-    ],
-    "description": "San Francisco State University is an acclaimed institution located in San Francisco, CA, renowned for rigorous academics, leadership, and high career mobility.",
-    "website": "https://sf-state.edu",
     "founded": 1910
   },
   {
@@ -21961,12 +19321,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "urban",
     "type": "private",
-    "undergradEnrollment": 3300,
+    "undergradEnrollment": 3204,
     "sizeTier": "small",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 57080,
+      "outOfState": 57080,
+      "avgNetPrice": 25447
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -21974,18 +19334,18 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 71,
+      "sat25": 1183,
+      "sat75": 1480,
+      "act25": 23,
+      "act75": 32,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "name": "Arthur A. Dugoni School of Dentistry (Fast-Track)",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -22009,11 +19369,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Arthur A. Dugoni School of Dentistry (Fast-Track)",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Stockton, CA with high career placement"
+      "Arthur A. Dugoni School of Dentistry in San Francisco",
+      "Thomas J. Long School of Pharmacy direct pathway programs",
+      "Historic ivy-covered brick campus in Stockton with tree-lined quads"
     ],
-    "description": "University of the Pacific is an acclaimed institution located in Stockton, CA, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "California first chartered university, offering top accelerated programs in dentistry, pharmacy, speech pathology, and engineering.",
     "website": "https://u-pacific.edu",
     "founded": 1910
   },
@@ -22028,12 +19388,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "suburban",
     "type": "private",
-    "undergradEnrollment": 2400,
+    "undergradEnrollment": 2049,
     "sizeTier": "small",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 60878,
+      "outOfState": 60878,
+      "avgNetPrice": 30031
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -22041,10 +19401,10 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
+      "acceptanceRate": 83,
+      "sat25": 1107,
+      "sat75": 1350,
+      "act25": 21,
       "act75": 28,
       "avgGpa": 3.75
     },
@@ -22076,11 +19436,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Johnston Center for Integrative Studies & Music",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Redlands, CA with high career placement"
+      "World leader in spatial studies and GIS partnered with Esri headquarters",
+      "Johnston Center for Integrative Studies custom-designed majors",
+      "Picturesque citrus grove campus in Redlands with mountain views"
     ],
-    "description": "University of Redlands is an acclaimed institution located in Redlands, CA, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Southern California private university known for spatial studies (GIS), music, communication disorders, and individualized Johnston Center degrees.",
     "website": "https://u-redlands.edu",
     "founded": 1910
   },
@@ -22095,12 +19455,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "suburban",
     "type": "private",
-    "undergradEnrollment": 2500,
+    "undergradEnrollment": 2296,
     "sizeTier": "small",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 52560,
+      "outOfState": 52560,
+      "avgNetPrice": 30109
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -22108,18 +19468,18 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
+      "acceptanceRate": 76,
+      "sat25": 1150,
+      "sat75": 1330,
       "act25": 24,
-      "act75": 28,
+      "act75": 31,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "name": "School of Management & Training Camp of LA Rams",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -22142,78 +19502,12 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in School of Management & Training Camp of LA Rams",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Thousand Oaks, CA with high career placement"
+      "Swenson Center for the Social and Behavioral Sciences",
+      "School of Management with specialized entrepreneurship centers",
+      "Consistently ranked among the safest and most scenic campuses in California"
     ],
-    "description": "California Lutheran University is an acclaimed institution located in Thousand Oaks, CA, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Southern California university in Thousand Oaks offering strong business, computer science, psychology, and direct faculty mentorship.",
     "website": "https://cal-lutheran.edu",
-    "founded": 1910
-  },
-  {
-    "id": "saint-marys-ca",
-    "name": "Saint Mary's College of California",
-    "shortName": "Saint Mary's",
-    "slug": "saint-marys-ca",
-    "city": "Moraga",
-    "state": "CA",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "suburban",
-    "type": "private",
-    "undergradEnrollment": 2000,
-    "sizeTier": "small",
-    "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 75
-    },
-    "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
-      "avgGpa": 3.75
-    },
-    "popularMajors": [
-      {
-        "name": "Collegiate Seminar Great Books & WCC Basketball",
-        "category": "business",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Science & Tech",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Biomedical & Pre-Health",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Collegiate Seminar Great Books & WCC Basketball",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Moraga, CA with high career placement"
-    ],
-    "description": "Saint Mary's College of California is an acclaimed institution located in Moraga, CA, renowned for rigorous academics, leadership, and high career mobility.",
-    "website": "https://saint-marys.edu",
     "founded": 1910
   },
   {
@@ -22227,12 +19521,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "suburban",
     "type": "private",
-    "undergradEnrollment": 2700,
+    "undergradEnrollment": 3188,
     "sizeTier": "small",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 46250,
+      "outOfState": 46250,
+      "avgNetPrice": 38729
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -22240,18 +19534,18 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 84,
+      "sat25": 1175,
+      "sat75": 1365,
+      "act25": 25,
+      "act75": 32,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "name": "Sunset Cliffs Oceanfront Campus & Nursing",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -22275,11 +19569,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Sunset Cliffs Oceanfront Campus & Nursing",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in San Diego, CA with high career placement"
+      "Spectacular oceanfront campus overlooking the Pacific surf",
+      "Exceptional medical school acceptance rate for biology and pre-health",
+      "Small classes grounded in service, character, and faith"
     ],
-    "description": "Point Loma Nazarene University is an acclaimed institution located in San Diego, CA, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Coastal Christian university in San Diego perched directly on the Pacific Ocean bluffs, acclaimed for nursing, biology, and business.",
     "website": "https://point-loma.edu",
     "founded": 1910
   },
@@ -22294,12 +19588,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "suburban",
     "type": "private",
-    "undergradEnrollment": 1300,
+    "undergradEnrollment": 1302,
     "sizeTier": "small",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 53584,
+      "outOfState": 53584,
+      "avgNetPrice": 29053
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -22307,11 +19601,11 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 77,
+      "sat25": 1240,
+      "sat75": 1450,
+      "act25": 25,
+      "act75": 32,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -22342,79 +19636,12 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Montecito Foothills Campus & Liberal Arts",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Santa Barbara, CA with high career placement"
+      "Beautiful 110-acre Mediterranean-style campus in Montecito",
+      "Winter Hall for Science and Mathematics with state-of-the-art labs",
+      "Undergraduate research focus with high medical school acceptance"
     ],
-    "description": "Westmont College is an acclaimed institution located in Santa Barbara, CA, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Selective Christian liberal arts college nestled in the foothills of Santa Barbara, acclaimed for sciences, economics, and humanities.",
     "website": "https://westmont.edu",
-    "founded": 1910
-  },
-  {
-    "id": "wwu",
-    "name": "Western Washington University",
-    "shortName": "WWU",
-    "slug": "wwu",
-    "city": "Bellingham",
-    "state": "WA",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "college-town",
-    "type": "public",
-    "undergradEnrollment": 13500,
-    "sizeTier": "medium",
-    "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
-      "avgGpa": 3.75
-    },
-    "popularMajors": [
-      {
-        "name": "Huxley College of the Environment & Bellingham Bay",
-        "category": "natural-sciences",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Science & Tech",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Biomedical & Pre-Health",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "research",
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Huxley College of the Environment & Bellingham Bay",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Bellingham, WA with high career placement"
-    ],
-    "description": "Western Washington University is an acclaimed institution located in Bellingham, WA, renowned for rigorous academics, leadership, and high career mobility.",
-    "website": "https://wwu.edu",
     "founded": 1910
   },
   {
@@ -22428,12 +19655,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "urban",
     "type": "private",
-    "undergradEnrollment": 2600,
+    "undergradEnrollment": 1762,
     "sizeTier": "small",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 40407,
+      "outOfState": 40407,
+      "avgNetPrice": 24488
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -22441,18 +19668,18 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 83,
+      "sat25": 1110,
+      "sat75": 1330,
+      "act25": 23,
+      "act75": 30,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "name": "School of Health Sciences & Queen Anne Hill",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -22476,11 +19703,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in School of Health Sciences & Queen Anne Hill",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Seattle, WA with high career placement"
+      "Located in Queen Anne minutes from Amazon and Seattle tech core",
+      "Highly respected School of Health Sciences and nursing clinic networks",
+      "Emphasizes gospel reconciliation, global engagement, and ethics"
     ],
-    "description": "Seattle Pacific University is an acclaimed institution located in Seattle, WA, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Christian university located in Seattle Queen Anne neighborhood, recognized for nursing, business, education, and tech industry internships.",
     "website": "https://seattle-pacific.edu",
     "founded": 1910
   },
@@ -22495,12 +19722,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "urban",
     "type": "public",
-    "undergradEnrollment": 18000,
-    "sizeTier": "large",
+    "undergradEnrollment": 13182,
+    "sizeTier": "medium",
     "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
+      "inState": 11679,
+      "outOfState": 31074,
+      "avgNetPrice": 9552
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -22508,11 +19735,11 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 65
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 91,
+      "sat25": 1030,
+      "sat75": 1260,
+      "act25": 20,
+      "act75": 27,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -22543,11 +19770,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Urban Planning & Maseeh College of Engineering",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Portland, OR with high career placement"
+      "Top 10 nationally ranked Master of Urban and Regional Planning",
+      "Embedded in the downtown Portland park blocks with transit access",
+      "Leader in green architecture, sustainability research, and social mobility"
     ],
-    "description": "Portland State University is an acclaimed institution located in Portland, OR, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Oregon major urban research university in downtown Portland, acclaimed for urban planning, sustainability, graphic design, and social work.",
     "website": "https://portland-state.edu",
     "founded": 1910
   },
@@ -22562,12 +19789,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "suburban",
     "type": "private",
-    "undergradEnrollment": 2100,
+    "undergradEnrollment": 2120,
     "sizeTier": "small",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 64828,
+      "outOfState": 64828,
+      "avgNetPrice": 36013
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -22575,11 +19802,11 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 78,
+      "sat25": 1260,
+      "sat75": 1440,
+      "act25": 28,
+      "act75": 33,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -22610,11 +19837,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Environmental Law & Palatine Hill Forest Campus",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Portland, OR with high career placement"
+      "Top-ranked environmental law program at Lewis & Clark Law School",
+      "Over 60% of students participate in global overseas study programs",
+      "Stunning forested campus adjacent to Tryon Creek State Natural Area"
     ],
-    "description": "Lewis & Clark College is an acclaimed institution located in Portland, OR, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Selective Portland liberal arts college nestled in scenic forest bluffs, celebrated for environmental law, overseas study, and humanities.",
     "website": "https://lewis-and-clark.edu",
     "founded": 1910
   },
@@ -22629,12 +19856,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "college-town",
     "type": "private",
-    "undergradEnrollment": 1300,
+    "undergradEnrollment": 1621,
     "sizeTier": "small",
     "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 37800
+      "inState": 50850,
+      "outOfState": 50850,
+      "avgNetPrice": 26536
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -22642,10 +19869,10 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 75
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
+      "acceptanceRate": 85,
+      "sat25": 1080,
+      "sat75": 1290,
+      "act25": 22,
       "act75": 28,
       "avgGpa": 3.75
     },
@@ -22653,7 +19880,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Wine Studies Program in Willamette Valley",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -22676,11 +19903,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Wine Studies Program in Willamette Valley",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in McMinnville, OR with high career placement"
+      "First interdisciplinary Center for Wine Education in the Pacific Northwest",
+      "Dedicated Linfield-Good Samaritan School of Nursing in Portland",
+      "National record for consecutive winning seasons in NCAA college football"
     ],
-    "description": "Linfield University is an acclaimed institution located in McMinnville, OR, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Historic Willamette Valley university acclaimed for nursing, wine studies, business, and Division III athletic excellence.",
     "website": "https://linfield-u.edu",
     "founded": 1910
   },
@@ -22695,12 +19922,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "urban",
     "type": "public",
-    "undergradEnrollment": 20000,
+    "undergradEnrollment": 17674,
     "sizeTier": "large",
     "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
+      "inState": 9048,
+      "outOfState": 27788,
+      "avgNetPrice": 21610
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -22708,18 +19935,18 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 65
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 87,
+      "sat25": 1040,
+      "sat75": 1240,
+      "act25": 21,
+      "act75": 27,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "name": "Micron School of Materials Science & Blue Turf",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -22743,11 +19970,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Micron School of Materials Science & Blue Turf",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Boise, ID with high career placement"
+      "Micron School of Materials Science and Engineering",
+      "Located along the Boise River Greenbelt in Idaho booming tech capital",
+      "Rapidly growing research expenditures and Carnegie research elevation"
     ],
-    "description": "Boise State University is an acclaimed institution located in Boise, ID, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Idaho largest public research university, recognized for materials science, cybersecurity, nursing, and the iconic blue football turf.",
     "website": "https://boise-state.edu",
     "founded": 1910
   },
@@ -22762,12 +19989,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "college-town",
     "type": "public",
-    "undergradEnrollment": 8500,
+    "undergradEnrollment": 7747,
     "sizeTier": "medium",
     "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
+      "inState": 9084,
+      "outOfState": 28320,
+      "avgNetPrice": 14831
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -22775,11 +20002,11 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 65
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 76,
+      "sat25": 990,
+      "sat75": 1230,
+      "act25": 20,
+      "act75": 26,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -22810,11 +20037,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in College of Natural Resources & Agriculture",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Moscow, ID with high career placement"
+      "College of Natural Resources with 10,000-acre experimental forest",
+      "College of Law with campuses in Moscow and Boise",
+      "Voted best value public university in the West for high ROI"
     ],
-    "description": "University of Idaho is an acclaimed institution located in Moscow, ID, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Idaho historic land-grant research university in Moscow, acclaimed for agricultural sciences, natural resources, engineering, and law.",
     "website": "https://u-idaho.edu",
     "founded": 1910
   },
@@ -22829,12 +20056,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "college-town",
     "type": "public",
-    "undergradEnrollment": 14500,
+    "undergradEnrollment": 14451,
     "sizeTier": "medium",
     "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
+      "inState": 8460,
+      "outOfState": 33287,
+      "avgNetPrice": 22499
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -22842,18 +20069,18 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 65
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 82,
+      "sat25": 1065,
+      "sat75": 1285,
+      "act25": 21,
+      "act75": 27,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "name": "Norm Asbjornson College of Engineering & Skiing",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -22877,11 +20104,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Norm Asbjornson College of Engineering & Skiing",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Bozeman, MT with high career placement"
+      "Carnegie R1 very high research activity classification",
+      "World-leading subzero science and cold-regions engineering labs",
+      "Minutes from Yellowstone National Park and world-class skiing"
     ],
-    "description": "Montana State University is an acclaimed institution located in Bozeman, MT, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Premier land-grant research university in Bozeman surrounded by mountain ranges, renowned for STEM, optics, agriculture, and snow science.",
     "website": "https://montana-state.edu",
     "founded": 1910
   },
@@ -22896,12 +20123,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "college-town",
     "type": "public",
-    "undergradEnrollment": 7500,
-    "sizeTier": "medium",
+    "undergradEnrollment": 585,
+    "sizeTier": "small",
     "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
+      "inState": 4146,
+      "outOfState": 11318,
+      "avgNetPrice": 11593
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -22909,10 +20136,10 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 65
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
+      "acceptanceRate": 82,
+      "sat25": 1060,
+      "sat75": 1290,
+      "act25": 21,
       "act75": 28,
       "avgGpa": 3.75
     },
@@ -22944,11 +20171,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in W.A. Franke College of Forestry & Wildlife",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Missoula, MT with high career placement"
+      "#1 ranked wildlife biology program in North America",
+      "Storied creative writing program and Mansfield Center",
+      "Historic campus at the base of Mount Sentinel in Missoula"
     ],
-    "description": "University of Montana is an acclaimed institution located in Missoula, MT, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Flagship university in Missoula renowned for forestry, wildlife biology, creative writing, journalism, and environmental science.",
     "website": "https://u-montana.edu",
     "founded": 1910
   },
@@ -22963,12 +20190,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "college-town",
     "type": "public",
-    "undergradEnrollment": 9000,
+    "undergradEnrollment": 7944,
     "sizeTier": "medium",
     "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
+      "inState": 7768,
+      "outOfState": 24178,
+      "avgNetPrice": 13599
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -22976,10 +20203,10 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 65
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
+      "acceptanceRate": 97,
+      "sat25": 1060,
+      "sat75": 1280,
+      "act25": 21,
       "act75": 28,
       "avgGpa": 3.75
     },
@@ -22987,7 +20214,7 @@ export const COLLEGES: College[] = [
       {
         "name": "School of Energy Resources (7,220 ft Elevation)",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -23011,145 +20238,12 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in School of Energy Resources (7,220 ft Elevation)",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Laramie, WY with high career placement"
+      "High Plains research facilities and School of Energy Resources",
+      "Lowest in-state tuition among US four-year research universities",
+      "Nestled between the Snowy Range and Laramie Range at 7,220 feet"
     ],
-    "description": "University of Wyoming is an acclaimed institution located in Laramie, WY, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Wyoming only four-year university, offering exceptional value and resources in petroleum engineering, geology, agriculture, and rodeo.",
     "website": "https://u-wyoming.edu",
-    "founded": 1910
-  },
-  {
-    "id": "unlv",
-    "name": "University of Nevada, Las Vegas",
-    "shortName": "UNLV",
-    "slug": "unlv",
-    "city": "Las Vegas",
-    "state": "NV",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "urban",
-    "type": "public",
-    "undergradEnrollment": 25000,
-    "sizeTier": "large",
-    "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
-      "avgGpa": 3.75
-    },
-    "popularMajors": [
-      {
-        "name": "William F. Harrah College of Hospitality (#1 in US)",
-        "category": "business",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Science & Tech",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Biomedical & Pre-Health",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in William F. Harrah College of Hospitality (#1 in US)",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Las Vegas, NV with high career placement"
-    ],
-    "description": "University of Nevada, Las Vegas is an acclaimed institution located in Las Vegas, NV, renowned for rigorous academics, leadership, and high career mobility.",
-    "website": "https://unlv.edu",
-    "founded": 1910
-  },
-  {
-    "id": "unr",
-    "name": "University of Nevada, Reno",
-    "shortName": "UNR",
-    "slug": "unr",
-    "city": "Reno",
-    "state": "NV",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "urban",
-    "type": "public",
-    "undergradEnrollment": 16500,
-    "sizeTier": "large",
-    "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
-      "avgGpa": 3.75
-    },
-    "popularMajors": [
-      {
-        "name": "Earthquake Engineering Lab & Lake Tahoe Access",
-        "category": "engineering",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Science & Tech",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Biomedical & Pre-Health",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "career",
-      "research",
-      "value"
-    ],
-    "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Earthquake Engineering Lab & Lake Tahoe Access",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Reno, NV with high career placement"
-    ],
-    "description": "University of Nevada, Reno is an acclaimed institution located in Reno, NV, renowned for rigorous academics, leadership, and high career mobility.",
-    "website": "https://unr.edu",
     "founded": 1910
   },
   {
@@ -23163,12 +20257,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "rural",
     "type": "public",
-    "undergradEnrollment": 1200,
+    "undergradEnrollment": 995,
     "sizeTier": "small",
     "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
+      "inState": 9476,
+      "outOfState": 27247,
+      "avgNetPrice": 9873
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -23176,18 +20270,18 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 65
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 44,
+      "sat25": 1080,
+      "sat75": 1310,
+      "act25": 20,
+      "act75": 29,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "name": "Energetic Materials Research (Explosives Tech)",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -23211,11 +20305,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Energetic Materials Research (Explosives Tech)",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Socorro, NM with high career placement"
+      "Energetic Materials Research and Testing Center (EMRTC)",
+      "Affiliated with the Karl G. Jansky Very Large Array (VLA) radio observatory",
+      "Top 1% in ROI nationwide for science and engineering graduates"
     ],
-    "description": "New Mexico Institute of Mining and Technology is an acclaimed institution located in Socorro, NM, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Specialized STEM research university in Socorro renowned for astrophysics, hydrology, cybersecurity, and materials engineering.",
     "website": "https://new-mexico-tech.edu",
     "founded": 1910
   },
@@ -23230,12 +20324,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "urban",
     "type": "public",
-    "undergradEnrollment": 16000,
+    "undergradEnrollment": 17244,
     "sizeTier": "large",
     "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
+      "inState": 10140,
+      "outOfState": 33060,
+      "avgNetPrice": 15489
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -23243,18 +20337,18 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 65
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 95,
+      "sat25": 890,
+      "sat75": 1170,
+      "act25": 19,
+      "act75": 26,
       "avgGpa": 3.75
     },
     "popularMajors": [
       {
         "name": "Sandia & Los Alamos National Labs Partnerships",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business & Management",
@@ -23278,79 +20372,12 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Sandia & Los Alamos National Labs Partnerships",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Albuquerque, NM with high career placement"
+      "Carnegie R1 research university with UNM Health Sciences Center",
+      "Internationally preeminent Latin American Studies and anthropology",
+      "Unique Pueblo Revival architecture across the central Albuquerque campus"
     ],
-    "description": "University of New Mexico is an acclaimed institution located in Albuquerque, NM, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Flagship research university in Albuquerque noted for Latin American studies, medicine, nuclear engineering, and distinctive Pueblo Revival architecture.",
     "website": "https://u-new-mexico.edu",
-    "founded": 1910
-  },
-  {
-    "id": "nau",
-    "name": "Northern Arizona University",
-    "shortName": "NAU",
-    "slug": "nau",
-    "city": "Flagstaff",
-    "state": "AZ",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "college-town",
-    "type": "public",
-    "undergradEnrollment": 21000,
-    "sizeTier": "large",
-    "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
-      "avgGpa": 3.75
-    },
-    "popularMajors": [
-      {
-        "name": "Astronomy (Pluto Discovery Lowell Obs) & Forestry",
-        "category": "natural-sciences",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Science & Tech",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Biomedical & Pre-Health",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "research",
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Astronomy (Pluto Discovery Lowell Obs) & Forestry",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Flagstaff, AZ with high career placement"
-    ],
-    "description": "Northern Arizona University is an acclaimed institution located in Flagstaff, AZ, renowned for rigorous academics, leadership, and high career mobility.",
-    "website": "https://nau.edu",
     "founded": 1910
   },
   {
@@ -23364,12 +20391,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "urban",
     "type": "public",
-    "undergradEnrollment": 14000,
-    "sizeTier": "medium",
+    "undergradEnrollment": 15029,
+    "sizeTier": "large",
     "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
+      "inState": 12186,
+      "outOfState": 34218,
+      "avgNetPrice": 15664
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -23377,11 +20404,11 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 65
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 87,
+      "sat25": 1081,
+      "sat75": 1293,
+      "act25": 17,
+      "act75": 25,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -23412,11 +20439,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in School of Ocean and Earth Science and Technology",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Honolulu, HI with high career placement"
+      "Global leader in oceanography and marine biology research",
+      "Maunakea Observatories partner through the Institute for Astronomy",
+      "Designated land-, sea-, and space-grant research university"
     ],
-    "description": "University of Hawaii at Manoa is an acclaimed institution located in Honolulu, HI, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "Pacific flagship research university celebrated for oceanography, astronomy, tropical agriculture, marine biology, and indigenous language revitalization.",
     "website": "https://u-hawaii-manoa.edu",
     "founded": 1910
   },
@@ -23431,12 +20458,12 @@ export const COLLEGES: College[] = [
     "region": "northeast",
     "setting": "college-town",
     "type": "public",
-    "undergradEnrollment": 5500,
-    "sizeTier": "medium",
+    "undergradEnrollment": 4207,
+    "sizeTier": "small",
     "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
+      "inState": 8736,
+      "outOfState": 22320,
+      "avgNetPrice": 10892
     },
     "financialAid": {
       "meetsFullNeed": false,
@@ -23444,11 +20471,11 @@ export const COLLEGES: College[] = [
       "pctReceivingAid": 65
     },
     "academics": {
-      "acceptanceRate": 35,
-      "sat25": 1200,
-      "sat75": 1340,
-      "act25": 24,
-      "act75": 28,
+      "acceptanceRate": 67,
+      "sat25": 1050,
+      "sat75": 1270,
+      "act25": 20,
+      "act75": 27,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -23479,11 +20506,11 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Recognized for outstanding academic departments and faculty mentorship in Geophysical Institute & International Arctic Research",
-      "Direct holistic evaluations and merit scholarship consideration for SAT test-takers",
-      "Thriving campus life in Fairbanks, AK with high career placement"
+      "Geophysical Institute and Poker Flat Research Rocket Range",
+      "International Arctic Research Center (IARC)",
+      "Leading global authority on Arctic climate, permafrost, and aurora borealis"
     ],
-    "description": "University of Alaska Fairbanks is an acclaimed institution located in Fairbanks, AK, renowned for rigorous academics, leadership, and high career mobility.",
+    "description": "America Arctic research university, internationally recognized for climate science, geophysics, permafrost studies, and indigenous scholarship.",
     "website": "https://u-alaska-fairbanks.edu",
     "founded": 1910
   },
@@ -23522,7 +20549,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Chemical & Solar Energy Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -23790,7 +20817,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Washkewicz College of Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -23857,7 +20884,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Aerospace & Wright-Patterson AFB Partnerships",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -23954,73 +20981,6 @@ export const COLLEGES: College[] = [
     ],
     "description": "Denison University is an esteemed institution situated in Granville, OH, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://denison-u.edu",
-    "founded": 1910
-  },
-  {
-    "id": "kenyon-college",
-    "name": "Kenyon College",
-    "shortName": "Kenyon",
-    "slug": "kenyon-college",
-    "city": "Gambier",
-    "state": "OH",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "college-town",
-    "type": "private",
-    "undergradEnrollment": 1750,
-    "sizeTier": "small",
-    "tuition": {
-      "inState": 66000,
-      "outOfState": 66000,
-      "avgNetPrice": 47520
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 75
-    },
-    "academics": {
-      "acceptanceRate": 34,
-      "sat25": 1360,
-      "sat75": 1520,
-      "act25": 29,
-      "act75": 34,
-      "avgGpa": 3.9
-    },
-    "popularMajors": [
-      {
-        "name": "The Kenyon Review & English Literature",
-        "category": "humanities",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business Administration & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Information Systems",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Health Sciences & Nursing",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "diversity",
-      "career",
-      "research"
-    ],
-    "highlights": [
-      "Acclaimed regional academic programs and faculty research in The Kenyon Review & English Literature",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Gambier, OH with dedicated career pathways"
-    ],
-    "description": "Kenyon College is an esteemed institution situated in Gambier, OH, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://kenyon-college.edu",
     "founded": 1910
   },
   {
@@ -24192,22 +21152,22 @@ export const COLLEGES: College[] = [
       {
         "name": "College of Medicine & Logistics Management",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "top-5"
       },
       {
         "name": "Business Administration & Management",
         "category": "business",
-        "rankTier": "strong"
+        "rankTier": "top-5"
       },
       {
         "name": "Computer Information Systems",
         "category": "cs",
-        "rankTier": "strong"
+        "rankTier": "top-10"
       },
       {
         "name": "Health Sciences & Nursing",
         "category": "pre-med",
-        "rankTier": "strong"
+        "rankTier": "top-10"
       }
     ],
     "strengths": [
@@ -24264,17 +21224,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Business Administration & Management",
         "category": "business",
-        "rankTier": "strong"
+        "rankTier": "top-5"
       },
       {
         "name": "Computer Information Systems",
         "category": "cs",
-        "rankTier": "strong"
+        "rankTier": "top-10"
       },
       {
         "name": "Health Sciences & Nursing",
         "category": "pre-med",
-        "rankTier": "strong"
+        "rankTier": "top-10"
       }
     ],
     "strengths": [
@@ -24326,7 +21286,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Automotive Engineering & Meadow Brook Hall",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -24393,7 +21353,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Michigan College of Optometry & Pharmacy",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -24465,17 +21425,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Business Administration & Management",
         "category": "business",
-        "rankTier": "strong"
+        "rankTier": "top-5"
       },
       {
         "name": "Computer Information Systems",
         "category": "cs",
-        "rankTier": "strong"
+        "rankTier": "top-10"
       },
       {
         "name": "Health Sciences & Nursing",
         "category": "pre-med",
-        "rankTier": "strong"
+        "rankTier": "top-10"
       }
     ],
     "strengths": [
@@ -24594,7 +21554,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Reformed Christian Academics & Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -24661,7 +21621,7 @@ export const COLLEGES: College[] = [
       {
         "name": "School of Dentistry & Architecture",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -24795,12 +21755,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Aviation Flight Technology & Packaging Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
         "category": "business",
-        "rankTier": "strong"
+        "rankTier": "top-10"
       },
       {
         "name": "Computer Information Systems",
@@ -24862,7 +21822,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Harlaxton College Manor Study Abroad in England",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -24996,7 +21956,7 @@ export const COLLEGES: College[] = [
       {
         "name": "#1 Regional College in the Midwest for Decades",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -25063,7 +22023,7 @@ export const COLLEGES: College[] = [
       {
         "name": "College of Business & Barsema Hall",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -25130,7 +22090,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Aviation Technologies & Saluki Athletics",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -25264,7 +22224,7 @@ export const COLLEGES: College[] = [
       {
         "name": "School of Nursing & Action Research Center",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -25331,7 +22291,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Speech-Language Pathology & Nursing",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -25398,7 +22358,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Track & Field Dynasty & Downtown Naperville",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -25465,7 +22425,7 @@ export const COLLEGES: College[] = [
       {
         "name": "College of Nursing & EAA AirVenture Hub",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -25599,7 +22559,7 @@ export const COLLEGES: College[] = [
       {
         "name": "College of Business and Economics & Wheelchair Basketball",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -25666,7 +22626,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Schneider School of Business & Fox River Campus",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -25867,7 +22827,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Automotive Engineering Technology & Aviation",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -25934,7 +22894,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Lake Valentine Campus & Nursing Leadership",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -26068,7 +23028,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Wilson College of Business (Top CPA Pass Rate)",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -26135,7 +23095,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Direct Medical & Writing Center Partnerships",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -26175,7 +23135,7 @@ export const COLLEGES: College[] = [
     "city": "Mount Vernon",
     "state": "IA",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "college-town",
     "type": "private",
     "undergradEnrollment": 1100,
@@ -26207,7 +23167,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Business Administration & Management",
         "category": "business",
-        "rankTier": "strong"
+        "rankTier": "top-10"
       },
       {
         "name": "Computer Information Systems",
@@ -26217,7 +23177,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Health Sciences & Nursing",
         "category": "pre-med",
-        "rankTier": "strong"
+        "rankTier": "top-10"
       }
     ],
     "strengths": [
@@ -26403,7 +23363,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Public Affairs Mission & College of Business",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -26470,7 +23430,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Conservatory of Music and Dance & School of Medicine",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -26537,7 +23497,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Hammons School of Architecture & Your Drury Fusion",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -26604,7 +23564,7 @@ export const COLLEGES: College[] = [
       {
         "name": "National Institute for Aviation Research (NIAR)",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -26671,7 +23631,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Peter Kiewit Institute of Information Science & Tech",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -26738,7 +23698,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Petroleum Engineering & Cyber Corps Center",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -26805,7 +23765,7 @@ export const COLLEGES: College[] = [
       {
         "name": "College of Veterinary Medicine & Aviation",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -26835,73 +23795,6 @@ export const COLLEGES: College[] = [
     ],
     "description": "Oklahoma State University is an esteemed institution situated in Stillwater, OK, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://oklahoma-state.edu",
-    "founded": 1910
-  },
-  {
-    "id": "u-oklahoma",
-    "name": "University of Oklahoma",
-    "shortName": "OU",
-    "slug": "u-oklahoma",
-    "city": "Norman",
-    "state": "OK",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "college-town",
-    "type": "public",
-    "undergradEnrollment": 22000,
-    "sizeTier": "large",
-    "tuition": {
-      "inState": 9500,
-      "outOfState": 25500,
-      "avgNetPrice": 6840
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 73,
-      "sat25": 1160,
-      "sat75": 1360,
-      "act25": 23,
-      "act75": 29,
-      "avgGpa": 3.65
-    },
-    "popularMajors": [
-      {
-        "name": "National Weather Center & Price College of Business",
-        "category": "natural-sciences",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business Administration & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Information Systems",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Health Sciences & Nursing",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "research",
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Acclaimed regional academic programs and faculty research in National Weather Center & Price College of Business",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Norman, OK with dedicated career pathways"
-    ],
-    "description": "University of Oklahoma is an esteemed institution situated in Norman, OK, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://u-oklahoma.edu",
     "founded": 1910
   },
   {
@@ -27006,7 +23899,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Coatings & Polymeric Materials & Bison Athletics",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -27073,7 +23966,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Space Dynamics Laboratory & College of Agriculture",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -27140,7 +24033,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Dumke College of Health Professions & Hill AFB",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -27408,7 +24301,7 @@ export const COLLEGES: College[] = [
       {
         "name": "National Security Collaboration Center & Cybersecurity",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -27475,7 +24368,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Bhutanese Architecture Campus & W.M. Keck 3D Lab",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -27743,7 +24636,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Institute for Micromanufacturing & Cyber Center",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -27944,7 +24837,7 @@ export const COLLEGES: College[] = [
       {
         "name": "NYIT College of Osteopathic Medicine Campus",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -28078,7 +24971,7 @@ export const COLLEGES: College[] = [
       {
         "name": "USA Health & Gulf Coast Medical Center",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -28145,7 +25038,7 @@ export const COLLEGES: College[] = [
       {
         "name": "NASA Marshall Space Flight Center & Cummings Research Park",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -28175,73 +25068,6 @@ export const COLLEGES: College[] = [
     ],
     "description": "University of Alabama in Huntsville is an esteemed institution situated in Huntsville, AL, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://uah.edu",
-    "founded": 1910
-  },
-  {
-    "id": "csupomona",
-    "name": "California State Polytechnic University, Pomona",
-    "shortName": "Cal Poly Pomona",
-    "slug": "csupomona",
-    "city": "Pomona",
-    "state": "CA",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "suburban",
-    "type": "public",
-    "undergradEnrollment": 26000,
-    "sizeTier": "large",
-    "tuition": {
-      "inState": 7400,
-      "outOfState": 19300,
-      "avgNetPrice": 5328
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 55,
-      "sat25": 1140,
-      "sat75": 1360,
-      "act25": 22,
-      "act75": 29,
-      "avgGpa": 3.65
-    },
-    "popularMajors": [
-      {
-        "name": "Learn by Doing Mechanical & Civil Engineering",
-        "category": "engineering",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business Administration & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Information Systems",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Health Sciences & Nursing",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "career",
-      "research",
-      "value"
-    ],
-    "highlights": [
-      "Acclaimed regional academic programs and faculty research in Learn by Doing Mechanical & Civil Engineering",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Pomona, CA with dedicated career pathways"
-    ],
-    "description": "California State Polytechnic University, Pomona is an esteemed institution situated in Pomona, CA, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://csupomona.edu",
     "founded": 1910
   },
   {
@@ -28307,7 +25133,7 @@ export const COLLEGES: College[] = [
       "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
       "Thriving campus culture in San Francisco, CA with dedicated career pathways"
     ],
-    "description": "San Francisco State University is an esteemed institution situated in San Francisco, CA, offering comprehensive degree pathways and strong career readiness.",
+    "description": "Vibrant urban university in San Francisco acclaimed for the College of Ethnic Studies, cinema, creative writing, and social justice activism.",
     "website": "https://sfsu.edu",
     "founded": 1910
   },
@@ -28374,7 +25200,7 @@ export const COLLEGES: College[] = [
       "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
       "Thriving campus culture in Northridge, CA with dedicated career pathways"
     ],
-    "description": "California State University, Northridge is an esteemed institution situated in Northridge, CA, offering comprehensive degree pathways and strong career readiness.",
+    "description": "Major Los Angeles public university in the San Fernando Valley celebrated for media arts, film production, Deaf studies, and business.",
     "website": "https://csun.edu",
     "founded": 1910
   },
@@ -28413,7 +25239,7 @@ export const COLLEGES: College[] = [
       {
         "name": "School of Nursing & Biotechnology",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -28441,209 +25267,8 @@ export const COLLEGES: College[] = [
       "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
       "Thriving campus culture in San Marcos, CA with dedicated career pathways"
     ],
-    "description": "California State University San Marcos is an esteemed institution situated in San Marcos, CA, offering comprehensive degree pathways and strong career readiness.",
+    "description": "Modern Southern California state university in northern San Diego County acclaimed for nursing, biotechnology, and veterans services.",
     "website": "https://csusm.edu",
-    "founded": 1910
-  },
-  {
-    "id": "lmu-la",
-    "name": "Loyola Marymount University",
-    "shortName": "LMU",
-    "slug": "lmu-la",
-    "city": "Los Angeles",
-    "state": "CA",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "suburban",
-    "type": "private",
-    "undergradEnrollment": 7200,
-    "sizeTier": "medium",
-    "tuition": {
-      "inState": 56000,
-      "outOfState": 56000,
-      "avgNetPrice": 40320
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 75
-    },
-    "academics": {
-      "acceptanceRate": 41,
-      "sat25": 1290,
-      "sat75": 1450,
-      "act25": 27,
-      "act75": 32,
-      "avgGpa": 3.8
-    },
-    "popularMajors": [
-      {
-        "name": "School of Film and Television (Top 5 in US)",
-        "category": "arts",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business Administration & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Information Systems",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Health Sciences & Nursing",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "diversity",
-      "career",
-      "research"
-    ],
-    "highlights": [
-      "Acclaimed regional academic programs and faculty research in School of Film and Television (Top 5 in US)",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Los Angeles, CA with dedicated career pathways"
-    ],
-    "description": "Loyola Marymount University is an esteemed institution situated in Los Angeles, CA, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://lmu.edu",
-    "founded": 1910
-  },
-  {
-    "id": "chapman-u",
-    "name": "Chapman University",
-    "shortName": "Chapman",
-    "slug": "chapman-u",
-    "city": "Orange",
-    "state": "CA",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "suburban",
-    "type": "private",
-    "undergradEnrollment": 7500,
-    "sizeTier": "medium",
-    "tuition": {
-      "inState": 62000,
-      "outOfState": 62000,
-      "avgNetPrice": 44640
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 75
-    },
-    "academics": {
-      "acceptanceRate": 72,
-      "sat25": 1230,
-      "sat75": 1410,
-      "act25": 25,
-      "act75": 31,
-      "avgGpa": 3.75
-    },
-    "popularMajors": [
-      {
-        "name": "Dodge College of Film and Media Arts",
-        "category": "arts",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business Administration & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Information Systems",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Health Sciences & Nursing",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "diversity",
-      "career",
-      "research"
-    ],
-    "highlights": [
-      "Acclaimed regional academic programs and faculty research in Dodge College of Film and Media Arts",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Orange, CA with dedicated career pathways"
-    ],
-    "description": "Chapman University is an esteemed institution situated in Orange, CA, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://chapman-u.edu",
-    "founded": 1910
-  },
-  {
-    "id": "santa-clara-u",
-    "name": "Santa Clara University",
-    "shortName": "SCU",
-    "slug": "santa-clara-u",
-    "city": "Santa Clara",
-    "state": "CA",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "suburban",
-    "type": "private",
-    "undergradEnrollment": 6000,
-    "sizeTier": "medium",
-    "tuition": {
-      "inState": 59000,
-      "outOfState": 59000,
-      "avgNetPrice": 42480
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 75
-    },
-    "academics": {
-      "acceptanceRate": 52,
-      "sat25": 1320,
-      "sat75": 1480,
-      "act25": 28,
-      "act75": 33,
-      "avgGpa": 3.85
-    },
-    "popularMajors": [
-      {
-        "name": "Leavey School of Business & Silicon Valley Tech",
-        "category": "cs",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business Administration & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Information Systems",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Health Sciences & Nursing",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "career",
-      "research",
-      "value"
-    ],
-    "highlights": [
-      "Acclaimed regional academic programs and faculty research in Leavey School of Business & Silicon Valley Tech",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Santa Clara, CA with dedicated career pathways"
-    ],
-    "description": "Santa Clara University is an esteemed institution situated in Santa Clara, CA, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://santa-clara-u.edu",
     "founded": 1910
   },
   {
@@ -28681,7 +25306,7 @@ export const COLLEGES: College[] = [
       {
         "name": "School of Nursing and Health Professions",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -28748,7 +25373,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Collegiate Seminar Great Books & Business",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -28776,75 +25401,8 @@ export const COLLEGES: College[] = [
       "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
       "Thriving campus culture in Moraga, CA with dedicated career pathways"
     ],
-    "description": "Saint Mary's College of California is an esteemed institution situated in Moraga, CA, offering comprehensive degree pathways and strong career readiness.",
+    "description": "Lasallian Catholic liberal arts college in the Moraga hills, renowned for its Collegiate Seminar Great Books curriculum and business programs.",
     "website": "https://st-marys.edu",
-    "founded": 1910
-  },
-  {
-    "id": "oxy-college",
-    "name": "Occidental College",
-    "shortName": "Oxy",
-    "slug": "oxy-college",
-    "city": "Los Angeles",
-    "state": "CA",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "urban",
-    "type": "private",
-    "undergradEnrollment": 1950,
-    "sizeTier": "small",
-    "tuition": {
-      "inState": 63000,
-      "outOfState": 63000,
-      "avgNetPrice": 45360
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 75
-    },
-    "academics": {
-      "acceptanceRate": 39,
-      "sat25": 1360,
-      "sat75": 1510,
-      "act25": 29,
-      "act75": 34,
-      "avgGpa": 3.85
-    },
-    "popularMajors": [
-      {
-        "name": "Diplomacy & World Affairs (Barack Obama Alma Mater)",
-        "category": "social-sciences",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business Administration & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Information Systems",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Health Sciences & Nursing",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "diversity",
-      "career",
-      "research"
-    ],
-    "highlights": [
-      "Acclaimed regional academic programs and faculty research in Diplomacy & World Affairs (Barack Obama Alma Mater)",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Los Angeles, CA with dedicated career pathways"
-    ],
-    "description": "Occidental College is an esteemed institution situated in Los Angeles, CA, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://oxy-college.edu",
     "founded": 1910
   },
   {
@@ -28977,7 +25535,7 @@ export const COLLEGES: College[] = [
       "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
       "Thriving campus culture in Bellingham, WA with dedicated career pathways"
     ],
-    "description": "Western Washington University is an esteemed institution situated in Bellingham, WA, offering comprehensive degree pathways and strong career readiness.",
+    "description": "Bellingham public university overlooking Puget Sound, recognized for environmental sciences at Huxley College, industrial design, and education.",
     "website": "https://wwu.edu",
     "founded": 1910
   },
@@ -29016,7 +25574,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Mechanical Engineering & Eastern Eagles Red Turf",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -29083,7 +25641,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Aviation Flight Technology & Supply Chain Management",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -29113,73 +25671,6 @@ export const COLLEGES: College[] = [
     ],
     "description": "Central Washington University is an esteemed institution situated in Ellensburg, WA, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://cwu.edu",
-    "founded": 1910
-  },
-  {
-    "id": "gonzaga-u",
-    "name": "Gonzaga University",
-    "shortName": "Gonzaga",
-    "slug": "gonzaga-u",
-    "city": "Spokane",
-    "state": "WA",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "urban",
-    "type": "private",
-    "undergradEnrollment": 5000,
-    "sizeTier": "medium",
-    "tuition": {
-      "inState": 51000,
-      "outOfState": 51000,
-      "avgNetPrice": 36720
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 75
-    },
-    "academics": {
-      "acceptanceRate": 70,
-      "sat25": 1230,
-      "sat75": 1400,
-      "act25": 25,
-      "act75": 30,
-      "avgGpa": 3.8
-    },
-    "popularMajors": [
-      {
-        "name": "School of Business Administration & NCAA Basketball Dynasty",
-        "category": "business",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business Administration & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Information Systems",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Health Sciences & Nursing",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "career",
-      "value",
-      "research"
-    ],
-    "highlights": [
-      "Acclaimed regional academic programs and faculty research in School of Business Administration & NCAA Basketball Dynasty",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Spokane, WA with dedicated career pathways"
-    ],
-    "description": "Gonzaga University is an esteemed institution situated in Spokane, WA, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://gonzaga-u.edu",
     "founded": 1910
   },
   {
@@ -29284,7 +25775,7 @@ export const COLLEGES: College[] = [
       {
         "name": "School of Nursing & Scandinavian Studies",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -29384,73 +25875,6 @@ export const COLLEGES: College[] = [
     "founded": 1910
   },
   {
-    "id": "willamette-u",
-    "name": "Willamette University",
-    "shortName": "Willamette",
-    "slug": "willamette-u",
-    "city": "Salem",
-    "state": "OR",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "urban",
-    "type": "private",
-    "undergradEnrollment": 1800,
-    "sizeTier": "small",
-    "tuition": {
-      "inState": 56000,
-      "outOfState": 56000,
-      "avgNetPrice": 40320
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 75
-    },
-    "academics": {
-      "acceptanceRate": 80,
-      "sat25": 1210,
-      "sat75": 1400,
-      "act25": 25,
-      "act75": 30,
-      "avgGpa": 3.7
-    },
-    "popularMajors": [
-      {
-        "name": "First University in the American West (Founded 1842)",
-        "category": "social-sciences",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business Administration & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Information Systems",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Health Sciences & Nursing",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "diversity",
-      "career",
-      "research"
-    ],
-    "highlights": [
-      "Acclaimed regional academic programs and faculty research in First University in the American West (Founded 1842)",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Salem, OR with dedicated career pathways"
-    ],
-    "description": "Willamette University is an esteemed institution situated in Salem, OR, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://willamette-u.edu",
-    "founded": 1910
-  },
-  {
     "id": "oregon-tech",
     "name": "Oregon Institute of Technology",
     "shortName": "Oregon Tech",
@@ -29485,7 +25909,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Renewable Energy Engineering & Medical Imaging",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -29619,7 +26043,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Kasiska Division of Health Sciences & Nuclear Engineering",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -29686,7 +26110,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Mackay School of Earth Sciences and Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -29714,7 +26138,7 @@ export const COLLEGES: College[] = [
       "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
       "Thriving campus culture in Reno, NV with dedicated career pathways"
     ],
-    "description": "University of Nevada, Reno is an esteemed institution situated in Reno, NV, offering comprehensive degree pathways and strong career readiness.",
+    "description": "Nevada historic land-grant research university at the foot of the Sierra Nevada, famed for earthquake engineering, journalism, and mining.",
     "website": "https://unr-reno.edu",
     "founded": 1910
   },
@@ -29753,7 +26177,7 @@ export const COLLEGES: College[] = [
       {
         "name": "William F. Harrah College of Hospitality (World #1)",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -29781,7 +26205,7 @@ export const COLLEGES: College[] = [
       "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
       "Thriving campus culture in Las Vegas, NV with dedicated career pathways"
     ],
-    "description": "University of Nevada, Las Vegas is an esteemed institution situated in Las Vegas, NV, offering comprehensive degree pathways and strong career readiness.",
+    "description": "Top-tier urban research university in Las Vegas, home to the world #1 William F. Harrah College of Hospitality, law, and gaming innovation.",
     "website": "https://unlv-nevada.edu",
     "founded": 1910
   },
@@ -29848,7 +26272,7 @@ export const COLLEGES: College[] = [
       "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
       "Thriving campus culture in Flagstaff, AZ with dedicated career pathways"
     ],
-    "description": "Northern Arizona University is an esteemed institution situated in Flagstaff, AZ, offering comprehensive degree pathways and strong career readiness.",
+    "description": "High-altitude public research university in Flagstaff acclaimed for forestry, astronomy, hotel and restaurant management, and physical therapy.",
     "website": "https://nau-arizona.edu",
     "founded": 1910
   },
@@ -29887,7 +26311,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Aerospace Engineering & NASA White Sands Liaison",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -29959,7 +26383,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Business Administration & Management",
         "category": "business",
-        "rankTier": "strong"
+        "rankTier": "top-15"
       },
       {
         "name": "Computer Information Systems",
@@ -29969,7 +26393,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Health Sciences & Nursing",
         "category": "pre-med",
-        "rankTier": "strong"
+        "rankTier": "top-10"
       }
     ],
     "strengths": [
@@ -30021,7 +26445,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Health Sciences, Nursing & Western Slope Geology",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -30222,7 +26646,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Rueckert-Hartman College for Health Professions",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -30289,7 +26713,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Jarvis College of Computing and Digital Media",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -30356,7 +26780,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Marcella Niehoff School of Nursing & Lake Shore Campus",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -30423,7 +26847,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Solar Research Reactor & College of Nursing",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -30490,7 +26914,7 @@ export const COLLEGES: College[] = [
       {
         "name": "College of Pharmacy and Health Sciences & Hinkle Fieldhouse",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -30557,7 +26981,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Williams College of Business & Health Administration",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -30624,7 +27048,7 @@ export const COLLEGES: College[] = [
       {
         "name": "University of Dayton Research Institute (UDRI)",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -30691,7 +27115,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Boler College of Business & Jesuit Traditions",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -30763,17 +27187,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Business Administration & Management",
         "category": "business",
-        "rankTier": "strong"
+        "rankTier": "top-5"
       },
       {
         "name": "Computer Information Systems",
         "category": "cs",
-        "rankTier": "strong"
+        "rankTier": "top-10"
       },
       {
         "name": "Health Sciences & Nursing",
         "category": "pre-med",
-        "rankTier": "strong"
+        "rankTier": "top-10"
       }
     ],
     "strengths": [
@@ -30786,7 +27210,7 @@ export const COLLEGES: College[] = [
       "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
       "Thriving campus culture in Allendale, MI with dedicated career pathways"
     ],
-    "description": "Grand Valley State University is an esteemed institution situated in Allendale, MI, offering comprehensive degree pathways and strong career readiness.",
+    "description": "Comprehensive public university in Allendale and Grand Rapids known for health professions, engineering, education, and high undergraduate engagement.",
     "website": "https://gvsu-michigan.edu",
     "founded": 1910
   },
@@ -30830,17 +27254,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Business Administration & Management",
         "category": "business",
-        "rankTier": "strong"
+        "rankTier": "top-5"
       },
       {
         "name": "Computer Information Systems",
         "category": "cs",
-        "rankTier": "strong"
+        "rankTier": "top-10"
       },
       {
         "name": "Health Sciences & Nursing",
         "category": "pre-med",
-        "rankTier": "strong"
+        "rankTier": "top-10"
       }
     ],
     "strengths": [
@@ -30853,7 +27277,7 @@ export const COLLEGES: College[] = [
       "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
       "Thriving campus culture in Kalamazoo, MI with dedicated career pathways"
     ],
-    "description": "Western Michigan University is an esteemed institution situated in Kalamazoo, MI, offering comprehensive degree pathways and strong career readiness.",
+    "description": "Major public research university in Kalamazoo recognized for the College of Aviation, paper engineering, music performance, and the Haworth College of Business.",
     "website": "https://wmu-michigan.edu",
     "founded": 1910
   },
@@ -30892,7 +27316,7 @@ export const COLLEGES: College[] = [
       {
         "name": "School of Dentistry & Biomedical Engineering",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -30959,7 +27383,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Dwight and Dian Diercks Supercomputer Artificial Intelligence Center",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -31026,7 +27450,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Opus College of Business & Schulze School of Entrepreneurship",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -31123,73 +27547,6 @@ export const COLLEGES: College[] = [
     ],
     "description": "St. Olaf College is an esteemed institution situated in Northfield, MN, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://st-olaf-college.edu",
-    "founded": 1910
-  },
-  {
-    "id": "carleton-mn",
-    "name": "Carleton College",
-    "shortName": "Carleton",
-    "slug": "carleton-mn",
-    "city": "Northfield",
-    "state": "MN",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "college-town",
-    "type": "private",
-    "undergradEnrollment": 2000,
-    "sizeTier": "small",
-    "tuition": {
-      "inState": 65000,
-      "outOfState": 65000,
-      "avgNetPrice": 46800
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": true,
-      "pctReceivingAid": 75
-    },
-    "academics": {
-      "acceptanceRate": 17,
-      "sat25": 1440,
-      "sat75": 1560,
-      "act25": 32,
-      "act75": 35,
-      "avgGpa": 3.95
-    },
-    "popularMajors": [
-      {
-        "name": "#1 in US for Undergraduate Teaching & PhD Production",
-        "category": "natural-sciences",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business Administration & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Information Systems",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Health Sciences & Nursing",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "research",
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Acclaimed regional academic programs and faculty research in #1 in US for Undergraduate Teaching & PhD Production",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Northfield, MN with dedicated career pathways"
-    ],
-    "description": "Carleton College is an esteemed institution situated in Northfield, MN, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://carleton.edu",
     "founded": 1910
   },
   {
@@ -31294,7 +27651,7 @@ export const COLLEGES: College[] = [
       {
         "name": "College of Pharmacy & Drake Relays",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -31428,7 +27785,7 @@ export const COLLEGES: College[] = [
       {
         "name": "School of Medicine & Health Sciences Campuses",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -31495,7 +27852,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Parks College of Engineering, Aviation and Technology",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -31562,7 +27919,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Saint Luke's College of Nursing and Health Sciences",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -31696,7 +28053,7 @@ export const COLLEGES: College[] = [
       {
         "name": "College of Pharmacy & Health Sciences",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -31830,7 +28187,7 @@ export const COLLEGES: College[] = [
       {
         "name": "St. Jude Children's Research Hospital Partnership",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -31964,7 +28321,7 @@ export const COLLEGES: College[] = [
       {
         "name": "McWhorter School of Pharmacy & Cumberland School of Law",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -32031,7 +28388,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Crummer Graduate School of Business & Lake Virginia",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -32059,7 +28416,7 @@ export const COLLEGES: College[] = [
       "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
       "Thriving campus culture in Winter Park, FL with dedicated career pathways"
     ],
-    "description": "Rollins College is an esteemed institution situated in Winter Park, FL, offering comprehensive degree pathways and strong career readiness.",
+    "description": "Premier liberal arts college on Lake Virginia in Winter Park, celebrated for Crummer Graduate School of Business, international relations, and close faculty mentorship.",
     "website": "https://rollins-college.edu",
     "founded": 1910
   },
@@ -32098,7 +28455,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Roland George Investments Program & Historic Campus",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -32232,7 +28589,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Coggin College of Business & Coastal Biology",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -32260,7 +28617,7 @@ export const COLLEGES: College[] = [
       "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
       "Thriving campus culture in Jacksonville, FL with dedicated career pathways"
     ],
-    "description": "University of North Florida is an esteemed institution situated in Jacksonville, FL, offering comprehensive degree pathways and strong career readiness.",
+    "description": "Public university in Jacksonville nestled in a 1,300-acre nature preserve, known for coastal biology, transportation and logistics, and nursing.",
     "website": "https://unf-florida.edu",
     "founded": 1910
   },
@@ -32299,7 +28656,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Charles E. Schmidt College of Medicine & Harbor Branch",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -32327,7 +28684,7 @@ export const COLLEGES: College[] = [
       "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
       "Thriving campus culture in Boca Raton, FL with dedicated career pathways"
     ],
-    "description": "Florida Atlantic University is an esteemed institution situated in Boca Raton, FL, offering comprehensive degree pathways and strong career readiness.",
+    "description": "Rapidly rising public research institution in Boca Raton, recognized for ocean engineering, neuroscience partnerships with Max Planck, and business.",
     "website": "https://fau-florida.edu",
     "founded": 1910
   },
@@ -32394,7 +28751,7 @@ export const COLLEGES: College[] = [
       "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
       "Thriving campus culture in Boone, NC with dedicated career pathways"
     ],
-    "description": "Appalachian State University is an esteemed institution situated in Boone, NC, offering comprehensive degree pathways and strong career readiness.",
+    "description": "Blue Ridge Mountain public university in Boone celebrated for sustainable development, building sciences, teacher education, and outdoor recreation.",
     "website": "https://app-state.edu",
     "founded": 1910
   },
@@ -32438,7 +28795,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Business Administration & Management",
         "category": "business",
-        "rankTier": "strong"
+        "rankTier": "top-15"
       },
       {
         "name": "Computer Information Systems",
@@ -32448,7 +28805,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Health Sciences & Nursing",
         "category": "pre-med",
-        "rankTier": "strong"
+        "rankTier": "top-10"
       }
     ],
     "strengths": [
@@ -32461,7 +28818,7 @@ export const COLLEGES: College[] = [
       "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
       "Thriving campus culture in Wilmington, NC with dedicated career pathways"
     ],
-    "description": "University of North Carolina Wilmington is an esteemed institution situated in Wilmington, NC, offering comprehensive degree pathways and strong career readiness.",
+    "description": "Coastal North Carolina research university acclaimed for marine biology, coastal engineering, nursing, and creative writing near Wrightsville Beach.",
     "website": "https://uncw-wilmington.edu",
     "founded": 1910
   },
@@ -32500,7 +28857,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Brody School of Medicine & Pirate Athletics",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -32528,75 +28885,8 @@ export const COLLEGES: College[] = [
       "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
       "Thriving campus culture in Greenville, NC with dedicated career pathways"
     ],
-    "description": "East Carolina University is an esteemed institution situated in Greenville, NC, offering comprehensive degree pathways and strong career readiness.",
+    "description": "Public research university in Greenville recognized as North Carolina top producer of healthcare workers and educators, with renowned programs in nursing and medicine.",
     "website": "https://ecu-carolina.edu",
-    "founded": 1910
-  },
-  {
-    "id": "furman-u",
-    "name": "Furman University",
-    "shortName": "Furman",
-    "slug": "furman-u",
-    "city": "Greenville",
-    "state": "SC",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "suburban",
-    "type": "private",
-    "undergradEnrollment": 2500,
-    "sizeTier": "small",
-    "tuition": {
-      "inState": 56000,
-      "outOfState": 56000,
-      "avgNetPrice": 40320
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 75
-    },
-    "academics": {
-      "acceptanceRate": 51,
-      "sat25": 1260,
-      "sat75": 1430,
-      "act25": 26,
-      "act75": 31,
-      "avgGpa": 3.8
-    },
-    "popularMajors": [
-      {
-        "name": "The Furman Advantage 100% Guaranteed Internships",
-        "category": "social-sciences",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business Administration & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Information Systems",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Health Sciences & Nursing",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "diversity",
-      "career",
-      "research"
-    ],
-    "highlights": [
-      "Acclaimed regional academic programs and faculty research in The Furman Advantage 100% Guaranteed Internships",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Greenville, SC with dedicated career pathways"
-    ],
-    "description": "Furman University is an esteemed institution situated in Greenville, SC, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://furman-u.edu",
     "founded": 1910
   },
   {
@@ -32634,7 +28924,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Interim Term Study Abroad & Pre-Law Pathways",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -32662,7 +28952,7 @@ export const COLLEGES: College[] = [
       "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
       "Thriving campus culture in Spartanburg, SC with dedicated career pathways"
     ],
-    "description": "Wofford College is an esteemed institution situated in Spartanburg, SC, offering comprehensive degree pathways and strong career readiness.",
+    "description": "Historic Spartanburg liberal arts college known for pre-law, pre-med, business economics, and its distinctive January Interim term.",
     "website": "https://wofford-college.edu",
     "founded": 1910
   },
@@ -32729,75 +29019,8 @@ export const COLLEGES: College[] = [
       "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
       "Thriving campus culture in Charleston, SC with dedicated career pathways"
     ],
-    "description": "College of Charleston is an esteemed institution situated in Charleston, SC, offering comprehensive degree pathways and strong career readiness.",
+    "description": "Public liberal arts and sciences university in historic Charleston, SC, known for marine biology, historic preservation, international business, and Southern charm.",
     "website": "https://cofc-charleston.edu",
-    "founded": 1910
-  },
-  {
-    "id": "tcnj-nj",
-    "name": "The College of New Jersey",
-    "shortName": "TCNJ",
-    "slug": "tcnj-nj",
-    "city": "Ewing",
-    "state": "NJ",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "suburban",
-    "type": "public",
-    "undergradEnrollment": 7000,
-    "sizeTier": "medium",
-    "tuition": {
-      "inState": 17500,
-      "outOfState": 30500,
-      "avgNetPrice": 12600
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 64,
-      "sat25": 1190,
-      "sat75": 1370,
-      "act25": 24,
-      "act75": 29,
-      "avgGpa": 3.8
-    },
-    "popularMajors": [
-      {
-        "name": "#1 Public College in the Regional North & Georgian Architecture",
-        "category": "social-sciences",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business Administration & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Information Systems",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Health Sciences & Nursing",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "diversity",
-      "career",
-      "research"
-    ],
-    "highlights": [
-      "Acclaimed regional academic programs and faculty research in #1 Public College in the Regional North & Georgian Architecture",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Ewing, NJ with dedicated career pathways"
-    ],
-    "description": "The College of New Jersey is an esteemed institution situated in Ewing, NJ, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://tcnj.edu",
     "founded": 1910
   },
   {
@@ -32863,745 +29086,8 @@ export const COLLEGES: College[] = [
       "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
       "Thriving campus culture in Galloway, NJ with dedicated career pathways"
     ],
-    "description": "Stockton University is an esteemed institution situated in Galloway, NJ, offering comprehensive degree pathways and strong career readiness.",
+    "description": "Public university in southern New Jersey adjacent to the Pinelands National Reserve, known for marine science, environmental studies, and health sciences.",
     "website": "https://stockton.edu",
-    "founded": 1910
-  },
-  {
-    "id": "uri-rhode-island",
-    "name": "University of Rhode Island",
-    "shortName": "URI",
-    "slug": "uri-rhode-island",
-    "city": "Kingston",
-    "state": "RI",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "college-town",
-    "type": "public",
-    "undergradEnrollment": 14000,
-    "sizeTier": "medium",
-    "tuition": {
-      "inState": 15500,
-      "outOfState": 34500,
-      "avgNetPrice": 11160
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 76,
-      "sat25": 1110,
-      "sat75": 1300,
-      "act25": 22,
-      "act75": 27,
-      "avgGpa": 3.55
-    },
-    "popularMajors": [
-      {
-        "name": "Graduate School of Oceanography & Narragansett Bay Marine Labs",
-        "category": "natural-sciences",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business Administration & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Information Systems",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Health Sciences & Nursing",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "research",
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Acclaimed regional academic programs and faculty research in Graduate School of Oceanography & Narragansett Bay Marine Labs",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Kingston, RI with dedicated career pathways"
-    ],
-    "description": "University of Rhode Island is an esteemed institution situated in Kingston, RI, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://uri-rhode-island.edu",
-    "founded": 1910
-  },
-  {
-    "id": "providence-college",
-    "name": "Providence College",
-    "shortName": "PC",
-    "slug": "providence-college",
-    "city": "Providence",
-    "state": "RI",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "urban",
-    "type": "private",
-    "undergradEnrollment": 4100,
-    "sizeTier": "small",
-    "tuition": {
-      "inState": 58000,
-      "outOfState": 58000,
-      "avgNetPrice": 41760
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 75
-    },
-    "academics": {
-      "acceptanceRate": 54,
-      "sat25": 1240,
-      "sat75": 1400,
-      "act25": 25,
-      "act75": 30,
-      "avgGpa": 3.75
-    },
-    "popularMajors": [
-      {
-        "name": "Development of Western Civilization Program & Big East Athletics",
-        "category": "humanities",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business Administration & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Information Systems",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Health Sciences & Nursing",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "diversity",
-      "career",
-      "research"
-    ],
-    "highlights": [
-      "Acclaimed regional academic programs and faculty research in Development of Western Civilization Program & Big East Athletics",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Providence, RI with dedicated career pathways"
-    ],
-    "description": "Providence College is an esteemed institution situated in Providence, RI, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://providence-college.edu",
-    "founded": 1910
-  },
-  {
-    "id": "bryant-u",
-    "name": "Bryant University",
-    "shortName": "Bryant",
-    "slug": "bryant-u",
-    "city": "Smithfield",
-    "state": "RI",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "suburban",
-    "type": "private",
-    "undergradEnrollment": 3400,
-    "sizeTier": "small",
-    "tuition": {
-      "inState": 50000,
-      "outOfState": 50000,
-      "avgNetPrice": 36000
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 75
-    },
-    "academics": {
-      "acceptanceRate": 69,
-      "sat25": 1200,
-      "sat75": 1370,
-      "act25": 24,
-      "act75": 29,
-      "avgGpa": 3.65
-    },
-    "popularMajors": [
-      {
-        "name": "College of Business & Sophomore International Experience",
-        "category": "business",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business Administration & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Information Systems",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Health Sciences & Nursing",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "career",
-      "value",
-      "research"
-    ],
-    "highlights": [
-      "Acclaimed regional academic programs and faculty research in College of Business & Sophomore International Experience",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Smithfield, RI with dedicated career pathways"
-    ],
-    "description": "Bryant University is an esteemed institution situated in Smithfield, RI, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://bryant-u.edu",
-    "founded": 1910
-  },
-  {
-    "id": "unh-durham",
-    "name": "University of New Hampshire",
-    "shortName": "UNH",
-    "slug": "unh-durham",
-    "city": "Durham",
-    "state": "NH",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "college-town",
-    "type": "public",
-    "undergradEnrollment": 11500,
-    "sizeTier": "medium",
-    "tuition": {
-      "inState": 19000,
-      "outOfState": 37500,
-      "avgNetPrice": 13680
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 87,
-      "sat25": 1120,
-      "sat75": 1310,
-      "act25": 22,
-      "act75": 28,
-      "avgGpa": 3.6
-    },
-    "popularMajors": [
-      {
-        "name": "Space Science Center & Ocean Engineering Water Tunnel",
-        "category": "engineering",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business Administration & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Information Systems",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Health Sciences & Nursing",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "career",
-      "research",
-      "value"
-    ],
-    "highlights": [
-      "Acclaimed regional academic programs and faculty research in Space Science Center & Ocean Engineering Water Tunnel",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Durham, NH with dedicated career pathways"
-    ],
-    "description": "University of New Hampshire is an esteemed institution situated in Durham, NH, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://unh-durham.edu",
-    "founded": 1910
-  },
-  {
-    "id": "middlebury-college",
-    "name": "Middlebury College",
-    "shortName": "Middlebury",
-    "slug": "middlebury-college",
-    "city": "Middlebury",
-    "state": "VT",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "college-town",
-    "type": "private",
-    "undergradEnrollment": 2800,
-    "sizeTier": "small",
-    "tuition": {
-      "inState": 64000,
-      "outOfState": 64000,
-      "avgNetPrice": 46080
-    },
-    "financialAid": {
-      "meetsFullNeed": true,
-      "needBlind": true,
-      "pctReceivingAid": 75
-    },
-    "academics": {
-      "acceptanceRate": 13,
-      "sat25": 1430,
-      "sat75": 1550,
-      "act25": 31,
-      "act75": 35,
-      "avgGpa": 3.95
-    },
-    "popularMajors": [
-      {
-        "name": "World Famous Language Schools & Bread Loaf Writers' Conference",
-        "category": "humanities",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business Administration & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Information Systems",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Health Sciences & Nursing",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "diversity",
-      "career",
-      "research"
-    ],
-    "highlights": [
-      "Acclaimed regional academic programs and faculty research in World Famous Language Schools & Bread Loaf Writers' Conference",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Middlebury, VT with dedicated career pathways"
-    ],
-    "description": "Middlebury College is an esteemed institution situated in Middlebury, VT, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://middlebury-college.edu",
-    "founded": 1910
-  },
-  {
-    "id": "bowdoin-college",
-    "name": "Bowdoin College",
-    "shortName": "Bowdoin",
-    "slug": "bowdoin-college",
-    "city": "Brunswick",
-    "state": "ME",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "college-town",
-    "type": "private",
-    "undergradEnrollment": 1900,
-    "sizeTier": "small",
-    "tuition": {
-      "inState": 64000,
-      "outOfState": 64000,
-      "avgNetPrice": 46080
-    },
-    "financialAid": {
-      "meetsFullNeed": true,
-      "needBlind": true,
-      "pctReceivingAid": 75
-    },
-    "academics": {
-      "acceptanceRate": 9,
-      "sat25": 1450,
-      "sat75": 1560,
-      "act25": 32,
-      "act75": 35,
-      "avgGpa": 3.95
-    },
-    "popularMajors": [
-      {
-        "name": "Government & Legal Studies, Arctic Studies & Coastal Ecology",
-        "category": "social-sciences",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business Administration & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Information Systems",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Health Sciences & Nursing",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "diversity",
-      "career",
-      "research"
-    ],
-    "highlights": [
-      "Acclaimed regional academic programs and faculty research in Government & Legal Studies, Arctic Studies & Coastal Ecology",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Brunswick, ME with dedicated career pathways"
-    ],
-    "description": "Bowdoin College is an esteemed institution situated in Brunswick, ME, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://bowdoin-college.edu",
-    "founded": 1910
-  },
-  {
-    "id": "colby-college",
-    "name": "Colby College",
-    "shortName": "Colby",
-    "slug": "colby-college",
-    "city": "Waterville",
-    "state": "ME",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "college-town",
-    "type": "private",
-    "undergradEnrollment": 2200,
-    "sizeTier": "small",
-    "tuition": {
-      "inState": 65000,
-      "outOfState": 65000,
-      "avgNetPrice": 46800
-    },
-    "financialAid": {
-      "meetsFullNeed": true,
-      "needBlind": true,
-      "pctReceivingAid": 75
-    },
-    "academics": {
-      "acceptanceRate": 8,
-      "sat25": 1440,
-      "sat75": 1560,
-      "act25": 32,
-      "act75": 35,
-      "avgGpa": 3.95
-    },
-    "popularMajors": [
-      {
-        "name": "Davis Institute for Artificial Intelligence & Colby Museum of Art",
-        "category": "natural-sciences",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business Administration & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Information Systems",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Health Sciences & Nursing",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "research",
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Acclaimed regional academic programs and faculty research in Davis Institute for Artificial Intelligence & Colby Museum of Art",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Waterville, ME with dedicated career pathways"
-    ],
-    "description": "Colby College is an esteemed institution situated in Waterville, ME, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://colby-college.edu",
-    "founded": 1910
-  },
-  {
-    "id": "bates-college",
-    "name": "Bates College",
-    "shortName": "Bates",
-    "slug": "bates-college",
-    "city": "Lewiston",
-    "state": "ME",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "college-town",
-    "type": "private",
-    "undergradEnrollment": 1800,
-    "sizeTier": "small",
-    "tuition": {
-      "inState": 63000,
-      "outOfState": 63000,
-      "avgNetPrice": 45360
-    },
-    "financialAid": {
-      "meetsFullNeed": true,
-      "needBlind": true,
-      "pctReceivingAid": 75
-    },
-    "academics": {
-      "acceptanceRate": 14,
-      "sat25": 1410,
-      "sat75": 1530,
-      "act25": 31,
-      "act75": 34,
-      "avgGpa": 3.9
-    },
-    "popularMajors": [
-      {
-        "name": "Short Term Spring Immersive Term & Senior Thesis Tradition",
-        "category": "social-sciences",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business Administration & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Information Systems",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Health Sciences & Nursing",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "diversity",
-      "career",
-      "research"
-    ],
-    "highlights": [
-      "Acclaimed regional academic programs and faculty research in Short Term Spring Immersive Term & Senior Thesis Tradition",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Lewiston, ME with dedicated career pathways"
-    ],
-    "description": "Bates College is an esteemed institution situated in Lewiston, ME, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://bates-college.edu",
-    "founded": 1910
-  },
-  {
-    "id": "bentley-u",
-    "name": "Bentley University",
-    "shortName": "Bentley",
-    "slug": "bentley-u",
-    "city": "Waltham",
-    "state": "MA",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "suburban",
-    "type": "private",
-    "undergradEnrollment": 4100,
-    "sizeTier": "small",
-    "tuition": {
-      "inState": 57000,
-      "outOfState": 57000,
-      "avgNetPrice": 41040
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 75
-    },
-    "academics": {
-      "acceptanceRate": 58,
-      "sat25": 1270,
-      "sat75": 1430,
-      "act25": 26,
-      "act75": 31,
-      "avgGpa": 3.8
-    },
-    "popularMajors": [
-      {
-        "name": "Trading Room Financial Center & Business Analytics Leadership",
-        "category": "business",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business Administration & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Information Systems",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Health Sciences & Nursing",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "career",
-      "value",
-      "research"
-    ],
-    "highlights": [
-      "Acclaimed regional academic programs and faculty research in Trading Room Financial Center & Business Analytics Leadership",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Waltham, MA with dedicated career pathways"
-    ],
-    "description": "Bentley University is an esteemed institution situated in Waltham, MA, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://bentley-u.edu",
-    "founded": 1910
-  },
-  {
-    "id": "babson-college",
-    "name": "Babson College",
-    "shortName": "Babson",
-    "slug": "babson-college",
-    "city": "Wellesley",
-    "state": "MA",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "suburban",
-    "type": "private",
-    "undergradEnrollment": 2600,
-    "sizeTier": "small",
-    "tuition": {
-      "inState": 58000,
-      "outOfState": 58000,
-      "avgNetPrice": 41760
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": true,
-      "pctReceivingAid": 75
-    },
-    "academics": {
-      "acceptanceRate": 22,
-      "sat25": 1360,
-      "sat75": 1510,
-      "act25": 29,
-      "act75": 34,
-      "avgGpa": 3.9
-    },
-    "popularMajors": [
-      {
-        "name": "#1 in the Nation for Entrepreneurship for 27 Consecutive Years",
-        "category": "business",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business Administration & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Information Systems",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Health Sciences & Nursing",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "career",
-      "value",
-      "research"
-    ],
-    "highlights": [
-      "Acclaimed regional academic programs and faculty research in #1 in the Nation for Entrepreneurship for 27 Consecutive Years",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Wellesley, MA with dedicated career pathways"
-    ],
-    "description": "Babson College is an esteemed institution situated in Wellesley, MA, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://babson-college.edu",
-    "founded": 1910
-  },
-  {
-    "id": "emerson-college",
-    "name": "Emerson College",
-    "shortName": "Emerson",
-    "slug": "emerson-college",
-    "city": "Boston",
-    "state": "MA",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "urban",
-    "type": "private",
-    "undergradEnrollment": 3800,
-    "sizeTier": "small",
-    "tuition": {
-      "inState": 54000,
-      "outOfState": 54000,
-      "avgNetPrice": 38880
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 75
-    },
-    "academics": {
-      "acceptanceRate": 43,
-      "sat25": 1240,
-      "sat75": 1420,
-      "act25": 25,
-      "act75": 31,
-      "avgGpa": 3.7
-    },
-    "popularMajors": [
-      {
-        "name": "Visual and Media Arts, Journalism & Theatre in Boston Theatre District",
-        "category": "arts",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business Administration & Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Information Systems",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Health Sciences & Nursing",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "diversity",
-      "career",
-      "research"
-    ],
-    "highlights": [
-      "Acclaimed regional academic programs and faculty research in Visual and Media Arts, Journalism & Theatre in Boston Theatre District",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Boston, MA with dedicated career pathways"
-    ],
-    "description": "Emerson College is an esteemed institution situated in Boston, MA, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://emerson-college.edu",
     "founded": 1910
   },
   {
@@ -33639,7 +29125,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Hands-On Co-Op Program in Architecture, Engineering & Construction",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -33734,7 +29220,7 @@ export const COLLEGES: College[] = [
       "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
       "Thriving campus culture in Hampden Sydney, VA with dedicated career pathways"
     ],
-    "description": "Hampden-Sydney College is an esteemed institution situated in Hampden Sydney, VA, offering comprehensive degree pathways and strong career readiness.",
+    "description": "Historic Virginia men liberal arts college dedicated to forming good men and good citizens, acclaimed for rhetoric, economics, and leadership development.",
     "website": "https://hampden-sydney.edu",
     "founded": 1910
   },
@@ -33773,7 +29259,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Pre-Health & Magellan Project Research Fellowships",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -33868,7 +29354,7 @@ export const COLLEGES: College[] = [
       "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
       "Thriving campus culture in Huntingdon, PA with dedicated career pathways"
     ],
-    "description": "Juniata College is an esteemed institution situated in Huntingdon, PA, offering comprehensive degree pathways and strong career readiness.",
+    "description": "Distinctive Pennsylvania liberal arts college renowned for its student-designed Programs of Emphasis (POE), Peace Studies institute, and standout pre-health outcomes.",
     "website": "https://juniata-college.edu",
     "founded": 1910
   },
@@ -33907,7 +29393,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Sigmund Weis School of Business & GO Study Abroad Program",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Management",
@@ -33935,7 +29421,7 @@ export const COLLEGES: College[] = [
       "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
       "Thriving campus culture in Selinsgrove, PA with dedicated career pathways"
     ],
-    "description": "Susquehanna University is an esteemed institution situated in Selinsgrove, PA, offering comprehensive degree pathways and strong career readiness.",
+    "description": "Central Pennsylvania university recognized for the Sigmund Weis School of Business, creative writing, and the GO program requiring cross-cultural study for all students.",
     "website": "https://susquehanna-univ.edu",
     "founded": 1910
   },
@@ -33974,22 +29460,22 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science & AI (Vector Institute)",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Rotman Commerce & Finance",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering Science (EngSci)",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Biological Sciences & Pre-Med",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Economics & Political Science",
@@ -34046,12 +29532,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Medicine & Biomedical Sciences",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Desautels Global Management",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Neuroscience & Psychology",
@@ -34061,7 +29547,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Mechanical & Chemical Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "International Development Studies",
@@ -34118,12 +29604,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Sauder School of Business & Commerce",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science & Software",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Forestry & Environmental Sciences",
@@ -34133,7 +29619,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Biomedical & Civil Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "International Relations & Asian Studies",
@@ -34190,7 +29676,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science & Software Engineering",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Mathematics & Combinatorics",
@@ -34200,17 +29686,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Mechatronics & Quantum Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Actuarial Science & Statistics",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Biomedical Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -34262,22 +29748,22 @@ export const COLLEGES: College[] = [
       {
         "name": "Health Sciences (BHSc Pre-Med)",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Integrated Biomedical Engineering (iBioMed)",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science & Software",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Materials Science & Nuclear Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Commerce & Finance (DeGroote)",
@@ -34339,12 +29825,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Mathematics & Computer Science",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Medicine & Biomedical Sciences",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "History & Modern Languages",
@@ -34411,12 +29897,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science (Silicon Fen)",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering Tripos",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Mathematics (Mathematical Tripos)",
@@ -34478,22 +29964,22 @@ export const COLLEGES: College[] = [
       {
         "name": "Computing & Artificial Intelligence",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Mechanical & Aeronautical Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Medicine & Biomedical Engineering",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Electrical & Electronic Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Physics & Quantum Tech",
@@ -34565,7 +30051,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Law & International Public Policy",
@@ -34627,7 +30113,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Finance & Accounting",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "International Relations & Diplomacy",
@@ -34642,7 +30128,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Management & Data Science",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -34694,12 +30180,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Informatics & Artificial Intelligence",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Medicine & Veterinary Medicine (Royal Dick)",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Philosophy & Cognitive Science",
@@ -34714,7 +30200,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Business Administration",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -34766,12 +30252,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Petroleum & Chemical Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Artificial Intelligence & Computing",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Paleontology & Earth Sciences",
@@ -34781,7 +30267,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Business & Commerce",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -34833,22 +30319,22 @@ export const COLLEGES: College[] = [
       {
         "name": "Schulich School of Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Haskayne School of Business",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Kinesiology & Sports Science",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -34961,7 +30447,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Nursing & Health Studies",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Aviation & Flight Training",
@@ -35027,7 +30513,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Nursing & Healthcare",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Commerce & Marketing",
@@ -35084,17 +30570,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Computing Science & Software",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Beedie School of Business",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Mechatronics Systems Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Interactive Arts & Technology (SIAT)",
@@ -35156,12 +30642,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science & Games",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Gustavson School of Business",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Law & Environmental Studies",
@@ -35218,12 +30704,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Engineering & Applied Science",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Management & Sustainability",
@@ -35280,12 +30766,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Software Development & Network Security",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Civil & Architectural Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration",
@@ -35346,7 +30832,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Tourism & Adventure Management",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Computing Science",
@@ -35407,7 +30893,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Environmental Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Northern Medical Program",
@@ -35647,7 +31133,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Nursing & Health Sciences",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Business Leadership",
@@ -35714,17 +31200,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Medicine & Health Professions",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science & Cybersecurity",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Rowe School of Business",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -35776,7 +31262,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Schwartz School of Business",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Public Policy & Leadership (Coady)",
@@ -35843,7 +31329,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Nutrition & Dietetics",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Manning School of Business",
@@ -35899,7 +31385,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Sobey School of Business",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Astrophysics & Astronomy",
@@ -35961,17 +31447,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Cybersecurity & Software Engineering",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Geodesy & Geomatics Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Kinesiology",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -36084,7 +31570,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Ocean & Naval Architectural Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Marine Biology & Cold Ocean Ecology",
@@ -36094,7 +31580,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Medicine & Rural Health",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -36145,22 +31631,22 @@ export const COLLEGES: College[] = [
       {
         "name": "Smith School of Business",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Applied Science",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Life Sciences & Health Sciences",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Computing & Software Development",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -36212,17 +31698,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Ivey Honours Business Administration (HBA)",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Medical Sciences & BMSc",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Software & Computer Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Psychology & Neuroscience",
@@ -36289,12 +31775,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Biomedical Science",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Software Engineering & AI",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -36351,7 +31837,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Aerospace & Mechanical Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Public Affairs & Policy Management (BPAPM)",
@@ -36361,7 +31847,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -36413,7 +31899,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Schulich School of Business",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Osgoode Hall Law School",
@@ -36423,7 +31909,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Lassonde School of Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Film & Media Arts (AMPD)",
@@ -36480,7 +31966,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Ted Rogers School of Management",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "RTA School of Media & Film",
@@ -36490,12 +31976,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science & DMZ Incubator",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Architectural Science",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -36547,7 +32033,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Veterinary Medicine & Animal Science",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Agricultural Science & Food Tech",
@@ -36562,7 +32048,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -36613,12 +32099,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Lazaridis School of Business & Economics",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Double Degree: BBA & Waterloo CS",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Music Therapy & Contemporary Music",
@@ -36680,12 +32166,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Goodman School of Business",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Sport Management",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -36736,17 +32222,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Automotive & Mechanical Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Odette School of Business",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -36798,17 +32284,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Nuclear Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Game Development & Software",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Automotive Engineering (ACE)",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -36926,12 +32412,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Northern Ontario School of Medicine",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Civil Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -36982,12 +32468,12 @@ export const COLLEGES: College[] = [
       {
         "name": "John Molson School of Business (JMSB)",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Gina Cody School of Engineering & CS",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Mel Hoppenheim School of Cinema",
@@ -36997,7 +32483,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Software Systems & Video Game Tech",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -37049,12 +32535,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Artificial Intelligence & MILA Institute",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Medicine & Pharmacy",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Mathematics & Statistics",
@@ -37064,7 +32550,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Polytechnique Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -37121,12 +32607,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Optics, Photonics & Laser Science",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -37177,7 +32663,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Williams School of Business",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Drama & Theatre Arts",
@@ -37238,17 +32724,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Price Faculty of Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Asper School of Business",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Infectious Disease Research & Pre-Med",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -37370,12 +32856,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Veterinary Medicine & Toxicology",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Edwards School of Business",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -37426,12 +32912,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Petroleum & Energy Systems Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science & Machine Learning",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Paul J. Hill School of Business",
@@ -37492,7 +32978,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Medicine & Psychiatry",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Law & Jurisprudence",
@@ -37502,7 +32988,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -37559,17 +33045,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science & Artificial Intelligence",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Alliance Manchester Business School",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Chemical & Aerospace Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -37621,12 +33107,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Aerospace & Mechanical Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science & Robotics",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Law & Criminology",
@@ -37693,7 +33179,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Warwick Business School (WBS)",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Economics",
@@ -37703,7 +33189,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -37755,17 +33241,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Medicine & Life Sciences",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Adam Smith Business School",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Computing",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "English Literature & History",
@@ -37832,7 +33318,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Physics & Astronomy",
@@ -37904,7 +33390,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Durham University Business School",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -37956,22 +33442,22 @@ export const COLLEGES: College[] = [
       {
         "name": "Architecture & Civil Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "School of Management",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Sports Science & Kinesiology",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -38023,22 +33509,22 @@ export const COLLEGES: College[] = [
       {
         "name": "Medicine & Dentistry",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Mechanical & Civil Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Birmingham Business School",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -38090,12 +33576,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Optoelectronics & Photonics",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science & Web Science",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Oceanography & Marine Biology",
@@ -38105,7 +33591,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Acoustical & Ship Science Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -38157,12 +33643,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Leeds University Business School (LUBS)",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Electronic & Electrical Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Food Science & Nutrition",
@@ -38224,22 +33710,22 @@ export const COLLEGES: College[] = [
       {
         "name": "Advanced Manufacturing & Materials",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Automated Control & Systems Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Architecture & Landscape",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Management School",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -38291,7 +33777,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Pharmacy & Pharmacology",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Law & Criminal Justice",
@@ -38306,7 +33792,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Nottingham University Business School",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -38358,7 +33844,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Dentistry & Medicine (Barts)",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Law & Commercial Law",
@@ -38368,7 +33854,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Electronic Engineering & Computer Science",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "English & Drama",
@@ -38430,7 +33916,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science & Cybersecurity",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Chemistry & Green Nanotechnology",
@@ -38440,7 +33926,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Economics & Finance",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -38491,12 +33977,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Mining & Renewable Energy Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Business School",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Geography & Environmental Science",
@@ -38506,7 +33992,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Sports & Health Sciences",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -38563,17 +34049,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Architecture (Welsh School of Architecture)",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Cardiff Business School",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Medicine & Healthcare Sciences",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -38625,17 +34111,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Cyber Security (CSIT)",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Pharmacy & Pharmaceutical Sciences",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Aerospace & Mechanical Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Law",
@@ -38691,17 +34177,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Sports Science & Kinesiology",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Mechanical & Automotive Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "School of Business & Economics",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Design & Product Innovation",
@@ -38758,7 +34244,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Lancaster University Management School (LUMS)",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Linguistics & English Language",
@@ -38768,7 +34254,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science & Info Systems",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Environmental Science",
@@ -38840,7 +34326,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Creative Computing & AI Media",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -38949,7 +34435,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Mining Engineering & Mineral Exploration",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Forensic Science",
@@ -39011,7 +34497,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Nursing",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -39073,7 +34559,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Business & Supply Chain",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -39130,7 +34616,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Nursing & Health Studies",
         "category": "pre-med",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -39244,7 +34730,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Global Tourism & Hospitality",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Environmental Management",
@@ -39306,17 +34792,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Automated Manufacturing Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Software & Information Technology Engineering",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Mechanical & Aerospace Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -39368,17 +34854,17 @@ export const COLLEGES: College[] = [
       {
         "name": "International Business (Trilingual BBA)",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Finance & Financial Engineering",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Business Analytics & AI",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -39435,12 +34921,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Cooperative Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Faculty of Medicine and Health Sciences",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -39492,7 +34978,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Petroleum & Energy Transition Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Theology & Divinity",
@@ -39502,7 +34988,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Medicine & Medical Sciences",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -39554,7 +35040,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Henley Business School (Real Estate)",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Meteorology & Climate Science",
@@ -39621,7 +35107,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Neuroscience & Cognitive Science",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "American Studies & History",
@@ -39678,17 +35164,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Strathclyde Business School",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Naval Architecture & Marine Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Pharmacy & Biomedical Science",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -39740,7 +35226,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Information Security (ISG)",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Drama & Theatre Arts",
@@ -39864,17 +35350,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Surrey Space Centre (Small Satellites)",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "5G/6G Innovation Centre",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "School of Hospitality & Tourism",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -39926,17 +35412,17 @@ export const COLLEGES: College[] = [
       {
         "name": "National Robotarium (Robotics & AI)",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Petroleum Engineering & Energy Transition",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Actuarial Science & Mathematics",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -39993,12 +35479,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Motorsport & Mechanical Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Physiotherapy & Sports Science",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -40380,7 +35866,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Shannon School of Business (Community Econ)",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Management & Commerce",
@@ -40513,7 +35999,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Atlantic Veterinary College (AVC)",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Management & Commerce",
@@ -40580,7 +36066,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Hydrogen Research Institute (IRH)",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Management & Commerce",
@@ -41049,7 +36535,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Liberal Arts & Ivey HBA Pathway",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Management & Commerce",
@@ -41249,7 +36735,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science & Shingwauk Residential Schools Archive",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Management & Commerce",
@@ -41316,7 +36802,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Aeronautical Engineering & Military Strategy",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Management & Commerce",
@@ -41383,7 +36869,7 @@ export const COLLEGES: College[] = [
       {
         "name": "UBC and SFU University Transfer Program",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Management & Commerce",
@@ -41482,73 +36968,6 @@ export const COLLEGES: College[] = [
     "founded": 1950
   },
   {
-    "id": "twu-bc",
-    "name": "Trinity Western University",
-    "shortName": "TWU",
-    "slug": "twu-bc",
-    "city": "Langley",
-    "state": "BC",
-    "country": "Canada",
-    "region": "international",
-    "setting": "suburban",
-    "type": "private",
-    "undergradEnrollment": 4200,
-    "sizeTier": "small",
-    "tuition": {
-      "inState": 22000,
-      "outOfState": 22000,
-      "avgNetPrice": 16500
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 75
-    },
-    "academics": {
-      "acceptanceRate": 65,
-      "sat25": 1150,
-      "sat75": 1330,
-      "act25": 23,
-      "act75": 28,
-      "avgGpa": 3.45
-    },
-    "popularMajors": [
-      {
-        "name": "School of Nursing & Christian Liberal Arts",
-        "category": "pre-med",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business Management & Commerce",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer & Data Science",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Health & Applied Sciences",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "research",
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Internationally recognized for student success and specialized departments in School of Nursing & Christian Liberal Arts",
-      "Direct application review considering SAT scores for international applicants",
-      "Dynamic campus community in Langley with rich extracurricular and student life"
-    ],
-    "description": "Trinity Western University is an accredited university located in Langley, Canada, offering rigorous international curriculum and high career employability.",
-    "website": "https://twu.ac.uk",
-    "founded": 1950
-  },
-  {
     "id": "keele-u",
     "name": "Keele University",
     "shortName": "Keele",
@@ -41583,7 +37002,7 @@ export const COLLEGES: College[] = [
       {
         "name": "School of Medicine & Forensic Science",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Management & Commerce",
@@ -41784,7 +37203,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Nursing & Historic Roman Walled City Campus",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Management & Commerce",
@@ -41918,7 +37337,7 @@ export const COLLEGES: College[] = [
       {
         "name": "The Hive Library & Inclusive Sports Science",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Management & Commerce",
@@ -41985,7 +37404,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Motorsport Engineering with Rolls-Royce & Toyota",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Management & Commerce",
@@ -42052,7 +37471,7 @@ export const COLLEGES: College[] = [
       {
         "name": "School of Medicine & Nissan Automotive Cluster",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Management & Commerce",
@@ -42119,7 +37538,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Animex International Festival of Animation & Games",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Management & Commerce",
@@ -42196,12 +37615,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer & Data Science",
         "category": "cs",
-        "rankTier": "strong"
+        "rankTier": "top-10"
       },
       {
         "name": "Health & Applied Sciences",
         "category": "pre-med",
-        "rankTier": "strong"
+        "rankTier": "top-10"
       }
     ],
     "strengths": [
@@ -42253,7 +37672,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Carnegie School of Sport & Athletic Training",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Management & Commerce",
@@ -42386,7 +37805,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Esports & Next-Gen Video Game Design Hub",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Management & Commerce",
@@ -42453,7 +37872,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Telford Innovation Campus & Aerospace Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Management & Commerce",
@@ -42520,7 +37939,7 @@ export const COLLEGES: College[] = [
       {
         "name": "School of Medicine & Police Education Hub",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Management & Commerce",
@@ -42587,7 +38006,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Business School & Broadcast Television Studios",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Management & Commerce",
@@ -42653,7 +38072,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Institute for Creative Leather Technologies",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Management & Commerce",
@@ -42787,7 +38206,7 @@ export const COLLEGES: College[] = [
       {
         "name": "SportsDock Olympic Training Center & Architecture",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Management & Commerce",
@@ -42920,7 +38339,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Endurance Running & Sir Mo Farah Training Track",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Management & Commerce",
@@ -42986,7 +38405,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Kent and Medway Medical School (KMMS)",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Management & Commerce",
@@ -43120,7 +38539,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Composite Materials with Airbus Broughton",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Management & Commerce",
@@ -43187,7 +38606,7 @@ export const COLLEGES: College[] = [
       {
         "name": "National Cyber Security Academy of Wales",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Management & Commerce",
@@ -43254,7 +38673,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Cardiff School of Sport and Health Sciences",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Management & Commerce",
@@ -43320,7 +38739,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Ultrasonic Engineering & Micro-Scale Manufacturing",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Management & Commerce",
@@ -43387,7 +38806,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Speech and Language Therapy & Food Sciences",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Management & Commerce",
@@ -43454,7 +38873,7 @@ export const COLLEGES: College[] = [
       {
         "name": "World's First Video Game Degree (Birthplace of GTA)",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Management & Commerce",
@@ -43588,7 +39007,7 @@ export const COLLEGES: College[] = [
       {
         "name": "First Independent University in UK (Two-Year Degrees)",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Management & Commerce",
@@ -43722,7 +39141,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Warsash Maritime Academy (Superyacht Training)",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Management & Commerce",
@@ -43818,1143 +39237,6 @@ export const COLLEGES: College[] = [
     ],
     "description": "Hartpury University is an accredited university located in Gloucester, United Kingdom, offering rigorous international curriculum and high career employability.",
     "website": "https://hartpury-u.ac.uk",
-    "founded": 1950
-  },
-  {
-    "id": "mount-allison",
-    "name": "Mount Allison University",
-    "shortName": "Mount A",
-    "slug": "mount-allison",
-    "city": "Sackville",
-    "state": "NB",
-    "country": "Canada",
-    "region": "international",
-    "setting": "college-town",
-    "type": "public",
-    "undergradEnrollment": 2300,
-    "sizeTier": "small",
-    "tuition": {
-      "inState": 9500,
-      "outOfState": 20500,
-      "avgNetPrice": 7125
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 68,
-      "sat25": 1160,
-      "sat75": 1340,
-      "act25": 23,
-      "act75": 28,
-      "avgGpa": 3.5
-    },
-    "popularMajors": [
-      {
-        "name": "#1 Undergraduate University in Canada for 23 Years",
-        "category": "arts",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business Management & Commerce",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer & Data Science",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Health & Applied Sciences",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "diversity",
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Internationally recognized for student success and specialized departments in #1 Undergraduate University in Canada for 23 Years",
-      "Direct application review considering SAT scores for international applicants",
-      "Dynamic campus community in Sackville with rich extracurricular and student life"
-    ],
-    "description": "Mount Allison University is an accredited university located in Sackville, Canada, offering rigorous international curriculum and high career employability.",
-    "website": "https://mount-allison.ac.uk",
-    "founded": 1950
-  },
-  {
-    "id": "unb-canada",
-    "name": "University of New Brunswick",
-    "shortName": "UNB",
-    "slug": "unb-canada",
-    "city": "Fredericton",
-    "state": "NB",
-    "country": "Canada",
-    "region": "international",
-    "setting": "college-town",
-    "type": "public",
-    "undergradEnrollment": 7200,
-    "sizeTier": "medium",
-    "tuition": {
-      "inState": 8900,
-      "outOfState": 19500,
-      "avgNetPrice": 6675
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 74,
-      "sat25": 1130,
-      "sat75": 1310,
-      "act25": 22,
-      "act75": 28,
-      "avgGpa": 3.4
-    },
-    "popularMajors": [
-      {
-        "name": "Canada's Oldest English-Language University (1785)",
-        "category": "engineering",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business Management & Commerce",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer & Data Science",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Health & Applied Sciences",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "career",
-      "research",
-      "value"
-    ],
-    "highlights": [
-      "Internationally recognized for student success and specialized departments in Canada's Oldest English-Language University (1785)",
-      "Direct application review considering SAT scores for international applicants",
-      "Dynamic campus community in Fredericton with rich extracurricular and student life"
-    ],
-    "description": "University of New Brunswick is an accredited university located in Fredericton, Canada, offering rigorous international curriculum and high career employability.",
-    "website": "https://unb-canada.ac.uk",
-    "founded": 1950
-  },
-  {
-    "id": "macewan-u",
-    "name": "MacEwan University",
-    "shortName": "MacEwan",
-    "slug": "macewan-u",
-    "city": "Edmonton",
-    "state": "AB",
-    "country": "Canada",
-    "region": "international",
-    "setting": "urban",
-    "type": "public",
-    "undergradEnrollment": 13000,
-    "sizeTier": "medium",
-    "tuition": {
-      "inState": 6800,
-      "outOfState": 24000,
-      "avgNetPrice": 5100
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 70,
-      "sat25": 1120,
-      "sat75": 1300,
-      "act25": 22,
-      "act75": 27,
-      "avgGpa": 3.35
-    },
-    "popularMajors": [
-      {
-        "name": "Allard Hall Centre for Arts & Nursing Degree",
-        "category": "pre-med",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business Management & Commerce",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer & Data Science",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Health & Applied Sciences",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "research",
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Internationally recognized for student success and specialized departments in Allard Hall Centre for Arts & Nursing Degree",
-      "Direct application review considering SAT scores for international applicants",
-      "Dynamic campus community in Edmonton with rich extracurricular and student life"
-    ],
-    "description": "MacEwan University is an accredited university located in Edmonton, Canada, offering rigorous international curriculum and high career employability.",
-    "website": "https://macewan-u.ac.uk",
-    "founded": 1950
-  },
-  {
-    "id": "tru-bc",
-    "name": "Thompson Rivers University",
-    "shortName": "TRU",
-    "slug": "tru-bc",
-    "city": "Kamloops",
-    "state": "BC",
-    "country": "Canada",
-    "region": "international",
-    "setting": "college-town",
-    "type": "public",
-    "undergradEnrollment": 10500,
-    "sizeTier": "medium",
-    "tuition": {
-      "inState": 6200,
-      "outOfState": 21500,
-      "avgNetPrice": 4650
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 78,
-      "sat25": 1090,
-      "sat75": 1270,
-      "act25": 21,
-      "act75": 26,
-      "avgGpa": 3.3
-    },
-    "popularMajors": [
-      {
-        "name": "Kamloops River Confluence Campus & Adventure Tourism",
-        "category": "natural-sciences",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business Management & Commerce",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer & Data Science",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Health & Applied Sciences",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "research",
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Internationally recognized for student success and specialized departments in Kamloops River Confluence Campus & Adventure Tourism",
-      "Direct application review considering SAT scores for international applicants",
-      "Dynamic campus community in Kamloops with rich extracurricular and student life"
-    ],
-    "description": "Thompson Rivers University is an accredited university located in Kamloops, Canada, offering rigorous international curriculum and high career employability.",
-    "website": "https://tru.ac.uk",
-    "founded": 1950
-  },
-  {
-    "id": "ufv-bc",
-    "name": "University of the Fraser Valley",
-    "shortName": "UFV",
-    "slug": "ufv-bc",
-    "city": "Abbotsford",
-    "state": "BC",
-    "country": "Canada",
-    "region": "international",
-    "setting": "suburban",
-    "type": "public",
-    "undergradEnrollment": 9000,
-    "sizeTier": "medium",
-    "tuition": {
-      "inState": 5800,
-      "outOfState": 20500,
-      "avgNetPrice": 4350
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 76,
-      "sat25": 1100,
-      "sat75": 1280,
-      "act25": 21,
-      "act75": 27,
-      "avgGpa": 3.3
-    },
-    "popularMajors": [
-      {
-        "name": "School of Agriculture & Aviation Flight Training",
-        "category": "engineering",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business Management & Commerce",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer & Data Science",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Health & Applied Sciences",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "career",
-      "research",
-      "value"
-    ],
-    "highlights": [
-      "Internationally recognized for student success and specialized departments in School of Agriculture & Aviation Flight Training",
-      "Direct application review considering SAT scores for international applicants",
-      "Dynamic campus community in Abbotsford with rich extracurricular and student life"
-    ],
-    "description": "University of the Fraser Valley is an accredited university located in Abbotsford, Canada, offering rigorous international curriculum and high career employability.",
-    "website": "https://ufv.ac.uk",
-    "founded": 1950
-  },
-  {
-    "id": "trent-u",
-    "name": "Trent University",
-    "shortName": "Trent",
-    "slug": "trent-u",
-    "city": "Peterborough",
-    "state": "ON",
-    "country": "Canada",
-    "region": "international",
-    "setting": "college-town",
-    "type": "public",
-    "undergradEnrollment": 9500,
-    "sizeTier": "medium",
-    "tuition": {
-      "inState": 7900,
-      "outOfState": 28000,
-      "avgNetPrice": 5925
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 74,
-      "sat25": 1140,
-      "sat75": 1320,
-      "act25": 22,
-      "act75": 28,
-      "avgGpa": 3.45
-    },
-    "popularMajors": [
-      {
-        "name": "Otonabee River Campus & Forensic Science Leadership",
-        "category": "natural-sciences",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business Management & Commerce",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer & Data Science",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Health & Applied Sciences",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "research",
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Internationally recognized for student success and specialized departments in Otonabee River Campus & Forensic Science Leadership",
-      "Direct application review considering SAT scores for international applicants",
-      "Dynamic campus community in Peterborough with rich extracurricular and student life"
-    ],
-    "description": "Trent University is an accredited university located in Peterborough, Canada, offering rigorous international curriculum and high career employability.",
-    "website": "https://trent-u.ac.uk",
-    "founded": 1950
-  },
-  {
-    "id": "brock-u",
-    "name": "Brock University",
-    "shortName": "Brock",
-    "slug": "brock-u",
-    "city": "St. Catharines",
-    "state": "ON",
-    "country": "Canada",
-    "region": "international",
-    "setting": "suburban",
-    "type": "public",
-    "undergradEnrollment": 16000,
-    "sizeTier": "large",
-    "tuition": {
-      "inState": 7800,
-      "outOfState": 32000,
-      "avgNetPrice": 5850
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 73,
-      "sat25": 1130,
-      "sat75": 1310,
-      "act25": 22,
-      "act75": 28,
-      "avgGpa": 3.4
-    },
-    "popularMajors": [
-      {
-        "name": "Goodman School of Business & Oenology (CCOVI)",
-        "category": "business",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business Management & Commerce",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer & Data Science",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Health & Applied Sciences",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Internationally recognized for student success and specialized departments in Goodman School of Business & Oenology (CCOVI)",
-      "Direct application review considering SAT scores for international applicants",
-      "Dynamic campus community in St. Catharines with rich extracurricular and student life"
-    ],
-    "description": "Brock University is an accredited university located in St. Catharines, Canada, offering rigorous international curriculum and high career employability.",
-    "website": "https://brock-u.ac.uk",
-    "founded": 1950
-  },
-  {
-    "id": "lakehead-u",
-    "name": "Lakehead University",
-    "shortName": "Lakehead",
-    "slug": "lakehead-u",
-    "city": "Thunder Bay",
-    "state": "ON",
-    "country": "Canada",
-    "region": "international",
-    "setting": "college-town",
-    "type": "public",
-    "undergradEnrollment": 7500,
-    "sizeTier": "medium",
-    "tuition": {
-      "inState": 7600,
-      "outOfState": 29000,
-      "avgNetPrice": 5700
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 78,
-      "sat25": 1110,
-      "sat75": 1290,
-      "act25": 22,
-      "act75": 27,
-      "avgGpa": 3.35
-    },
-    "popularMajors": [
-      {
-        "name": "Boreal Forest Research & Paleo-DNA Laboratory",
-        "category": "natural-sciences",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business Management & Commerce",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer & Data Science",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Health & Applied Sciences",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "research",
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Internationally recognized for student success and specialized departments in Boreal Forest Research & Paleo-DNA Laboratory",
-      "Direct application review considering SAT scores for international applicants",
-      "Dynamic campus community in Thunder Bay with rich extracurricular and student life"
-    ],
-    "description": "Lakehead University is an accredited university located in Thunder Bay, Canada, offering rigorous international curriculum and high career employability.",
-    "website": "https://lakehead-u.ac.uk",
-    "founded": 1950
-  },
-  {
-    "id": "nipissing-u",
-    "name": "Nipissing University",
-    "shortName": "Nipissing",
-    "slug": "nipissing-u",
-    "city": "North Bay",
-    "state": "ON",
-    "country": "Canada",
-    "region": "international",
-    "setting": "college-town",
-    "type": "public",
-    "undergradEnrollment": 3500,
-    "sizeTier": "small",
-    "tuition": {
-      "inState": 7400,
-      "outOfState": 24000,
-      "avgNetPrice": 5550
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 80,
-      "sat25": 1100,
-      "sat75": 1270,
-      "act25": 21,
-      "act75": 26,
-      "avgGpa": 3.3
-    },
-    "popularMajors": [
-      {
-        "name": "Schulich School of Education & Lake Nipissing Campus",
-        "category": "social-sciences",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business Management & Commerce",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer & Data Science",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Health & Applied Sciences",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "diversity",
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Internationally recognized for student success and specialized departments in Schulich School of Education & Lake Nipissing Campus",
-      "Direct application review considering SAT scores for international applicants",
-      "Dynamic campus community in North Bay with rich extracurricular and student life"
-    ],
-    "description": "Nipissing University is an accredited university located in North Bay, Canada, offering rigorous international curriculum and high career employability.",
-    "website": "https://nipissing-u.ac.uk",
-    "founded": 1950
-  },
-  {
-    "id": "laurentian-u",
-    "name": "Laurentian University",
-    "shortName": "Laurentian",
-    "slug": "laurentian-u",
-    "city": "Sudbury",
-    "state": "ON",
-    "country": "Canada",
-    "region": "international",
-    "setting": "college-town",
-    "type": "public",
-    "undergradEnrollment": 6500,
-    "sizeTier": "medium",
-    "tuition": {
-      "inState": 7600,
-      "outOfState": 27000,
-      "avgNetPrice": 5700
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 76,
-      "sat25": 1110,
-      "sat75": 1290,
-      "act25": 22,
-      "act75": 27,
-      "avgGpa": 3.35
-    },
-    "popularMajors": [
-      {
-        "name": "Bharti School of Engineering & Sudbury Mining Basin",
-        "category": "engineering",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business Management & Commerce",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer & Data Science",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Health & Applied Sciences",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "career",
-      "research",
-      "value"
-    ],
-    "highlights": [
-      "Internationally recognized for student success and specialized departments in Bharti School of Engineering & Sudbury Mining Basin",
-      "Direct application review considering SAT scores for international applicants",
-      "Dynamic campus community in Sudbury with rich extracurricular and student life"
-    ],
-    "description": "Laurentian University is an accredited university located in Sudbury, Canada, offering rigorous international curriculum and high career employability.",
-    "website": "https://laurentian-u.ac.uk",
-    "founded": 1950
-  },
-  {
-    "id": "bishops-u",
-    "name": "Bishop's University",
-    "shortName": "Bishop's",
-    "slug": "bishops-u",
-    "city": "Sherbrooke",
-    "state": "QC",
-    "country": "Canada",
-    "region": "international",
-    "setting": "college-town",
-    "type": "public",
-    "undergradEnrollment": 2800,
-    "sizeTier": "small",
-    "tuition": {
-      "inState": 4800,
-      "outOfState": 25000,
-      "avgNetPrice": 3600
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 70,
-      "sat25": 1160,
-      "sat75": 1340,
-      "act25": 23,
-      "act75": 28,
-      "avgGpa": 3.5
-    },
-    "popularMajors": [
-      {
-        "name": "Historic English-Language Campus in Quebec Eastern Townships",
-        "category": "humanities",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business Management & Commerce",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer & Data Science",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Health & Applied Sciences",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "diversity",
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Internationally recognized for student success and specialized departments in Historic English-Language Campus in Quebec Eastern Townships",
-      "Direct application review considering SAT scores for international applicants",
-      "Dynamic campus community in Sherbrooke with rich extracurricular and student life"
-    ],
-    "description": "Bishop's University is an accredited university located in Sherbrooke, Canada, offering rigorous international curriculum and high career employability.",
-    "website": "https://bishops-u.ac.uk",
-    "founded": 1950
-  },
-  {
-    "id": "smu-halifax",
-    "name": "Saint Mary's University",
-    "shortName": "SMU Halifax",
-    "slug": "smu-halifax",
-    "city": "Halifax",
-    "state": "NS",
-    "country": "Canada",
-    "region": "international",
-    "setting": "urban",
-    "type": "public",
-    "undergradEnrollment": 5500,
-    "sizeTier": "medium",
-    "tuition": {
-      "inState": 8900,
-      "outOfState": 21500,
-      "avgNetPrice": 6675
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 74,
-      "sat25": 1120,
-      "sat75": 1300,
-      "act25": 22,
-      "act75": 27,
-      "avgGpa": 3.4
-    },
-    "popularMajors": [
-      {
-        "name": "Sobey School of Business (Leading Maritime Commerce)",
-        "category": "business",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business Management & Commerce",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer & Data Science",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Health & Applied Sciences",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Internationally recognized for student success and specialized departments in Sobey School of Business (Leading Maritime Commerce)",
-      "Direct application review considering SAT scores for international applicants",
-      "Dynamic campus community in Halifax with rich extracurricular and student life"
-    ],
-    "description": "Saint Mary's University is an accredited university located in Halifax, Canada, offering rigorous international curriculum and high career employability.",
-    "website": "https://smu-halifax.ac.uk",
-    "founded": 1950
-  },
-  {
-    "id": "acadia-u",
-    "name": "Acadia University",
-    "shortName": "Acadia",
-    "slug": "acadia-u",
-    "city": "Wolfville",
-    "state": "NS",
-    "country": "Canada",
-    "region": "international",
-    "setting": "college-town",
-    "type": "public",
-    "undergradEnrollment": 3600,
-    "sizeTier": "small",
-    "tuition": {
-      "inState": 9400,
-      "outOfState": 20500,
-      "avgNetPrice": 7050
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 68,
-      "sat25": 1150,
-      "sat75": 1330,
-      "act25": 23,
-      "act75": 28,
-      "avgGpa": 3.5
-    },
-    "popularMajors": [
-      {
-        "name": "Annapolis Valley Setting & K.C. Irving Center",
-        "category": "natural-sciences",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business Management & Commerce",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer & Data Science",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Health & Applied Sciences",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "research",
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Internationally recognized for student success and specialized departments in Annapolis Valley Setting & K.C. Irving Center",
-      "Direct application review considering SAT scores for international applicants",
-      "Dynamic campus community in Wolfville with rich extracurricular and student life"
-    ],
-    "description": "Acadia University is an accredited university located in Wolfville, Canada, offering rigorous international curriculum and high career employability.",
-    "website": "https://acadia-u.ac.uk",
-    "founded": 1950
-  },
-  {
-    "id": "unbc-canada",
-    "name": "University of Northern British Columbia",
-    "shortName": "UNBC",
-    "slug": "unbc-canada",
-    "city": "Prince George",
-    "state": "BC",
-    "country": "Canada",
-    "region": "international",
-    "setting": "college-town",
-    "type": "public",
-    "undergradEnrollment": 3200,
-    "sizeTier": "small",
-    "tuition": {
-      "inState": 6200,
-      "outOfState": 22500,
-      "avgNetPrice": 4650
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 72,
-      "sat25": 1140,
-      "sat75": 1320,
-      "act25": 22,
-      "act75": 28,
-      "avgGpa": 3.45
-    },
-    "popularMajors": [
-      {
-        "name": "Canada's Green University & Natural Resources Research",
-        "category": "natural-sciences",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business Management & Commerce",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer & Data Science",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Health & Applied Sciences",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "research",
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Internationally recognized for student success and specialized departments in Canada's Green University & Natural Resources Research",
-      "Direct application review considering SAT scores for international applicants",
-      "Dynamic campus community in Prince George with rich extracurricular and student life"
-    ],
-    "description": "University of Northern British Columbia is an accredited university located in Prince George, Canada, offering rigorous international curriculum and high career employability.",
-    "website": "https://unbc-canada.ac.uk",
-    "founded": 1950
-  },
-  {
-    "id": "kpu-bc",
-    "name": "Kwantlen Polytechnic University",
-    "shortName": "KPU",
-    "slug": "kpu-bc",
-    "city": "Surrey",
-    "state": "BC",
-    "country": "Canada",
-    "region": "international",
-    "setting": "suburban",
-    "type": "public",
-    "undergradEnrollment": 14000,
-    "sizeTier": "medium",
-    "tuition": {
-      "inState": 5200,
-      "outOfState": 20500,
-      "avgNetPrice": 3900
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 76,
-      "sat25": 1100,
-      "sat75": 1280,
-      "act25": 21,
-      "act75": 27,
-      "avgGpa": 3.3
-    },
-    "popularMajors": [
-      {
-        "name": "Wilson School of Design & Brewing Science Laboratory",
-        "category": "arts",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business Management & Commerce",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer & Data Science",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Health & Applied Sciences",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "diversity",
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Internationally recognized for student success and specialized departments in Wilson School of Design & Brewing Science Laboratory",
-      "Direct application review considering SAT scores for international applicants",
-      "Dynamic campus community in Surrey with rich extracurricular and student life"
-    ],
-    "description": "Kwantlen Polytechnic University is an accredited university located in Surrey, Canada, offering rigorous international curriculum and high career employability.",
-    "website": "https://kpu.ac.uk",
-    "founded": 1950
-  },
-  {
-    "id": "capilano-u",
-    "name": "Capilano University",
-    "shortName": "CapU",
-    "slug": "capilano-u",
-    "city": "North Vancouver",
-    "state": "BC",
-    "country": "Canada",
-    "region": "international",
-    "setting": "suburban",
-    "type": "public",
-    "undergradEnrollment": 8500,
-    "sizeTier": "medium",
-    "tuition": {
-      "inState": 5400,
-      "outOfState": 21000,
-      "avgNetPrice": 4050
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 74,
-      "sat25": 1110,
-      "sat75": 1290,
-      "act25": 22,
-      "act75": 27,
-      "avgGpa": 3.35
-    },
-    "popularMajors": [
-      {
-        "name": "Bosa Centre for Film and Animation & Performing Arts",
-        "category": "arts",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business Management & Commerce",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer & Data Science",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Health & Applied Sciences",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "diversity",
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Internationally recognized for student success and specialized departments in Bosa Centre for Film and Animation & Performing Arts",
-      "Direct application review considering SAT scores for international applicants",
-      "Dynamic campus community in North Vancouver with rich extracurricular and student life"
-    ],
-    "description": "Capilano University is an accredited university located in North Vancouver, Canada, offering rigorous international curriculum and high career employability.",
-    "website": "https://capilano-u.ac.uk",
-    "founded": 1950
-  },
-  {
-    "id": "viu-bc",
-    "name": "Vancouver Island University",
-    "shortName": "VIU",
-    "slug": "viu-bc",
-    "city": "Nanaimo",
-    "state": "BC",
-    "country": "Canada",
-    "region": "international",
-    "setting": "college-town",
-    "type": "public",
-    "undergradEnrollment": 9000,
-    "sizeTier": "medium",
-    "tuition": {
-      "inState": 5600,
-      "outOfState": 21500,
-      "avgNetPrice": 4200
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 75,
-      "sat25": 1100,
-      "sat75": 1280,
-      "act25": 21,
-      "act75": 27,
-      "avgGpa": 3.3
-    },
-    "popularMajors": [
-      {
-        "name": "Deep Bay Marine Field Station & Coastal Forestry",
-        "category": "natural-sciences",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business Management & Commerce",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer & Data Science",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Health & Applied Sciences",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "research",
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Internationally recognized for student success and specialized departments in Deep Bay Marine Field Station & Coastal Forestry",
-      "Direct application review considering SAT scores for international applicants",
-      "Dynamic campus community in Nanaimo with rich extracurricular and student life"
-    ],
-    "description": "Vancouver Island University is an accredited university located in Nanaimo, Canada, offering rigorous international curriculum and high career employability.",
-    "website": "https://viu.ac.uk",
     "founded": 1950
   },
   {
@@ -45193,7 +39475,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Bayes Business School & Combined Medical Science",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Management & Commerce",
@@ -45222,73 +39504,6 @@ export const COLLEGES: College[] = [
     ],
     "description": "City, St George's, University of London is an accredited university located in London, United Kingdom, offering rigorous international curriculum and high career employability.",
     "website": "https://city-st-georges.ac.uk",
-    "founded": 1950
-  },
-  {
-    "id": "brunel-london",
-    "name": "Brunel University London",
-    "shortName": "Brunel",
-    "slug": "brunel-london",
-    "city": "Uxbridge",
-    "state": "Greater London",
-    "country": "United Kingdom",
-    "region": "international",
-    "setting": "suburban",
-    "type": "public",
-    "undergradEnrollment": 13000,
-    "sizeTier": "medium",
-    "tuition": {
-      "inState": 11500,
-      "outOfState": 23500,
-      "avgNetPrice": 8625
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 62,
-      "sat25": 1180,
-      "sat75": 1360,
-      "act25": 24,
-      "act75": 29,
-      "avgGpa": 3.5
-    },
-    "popularMajors": [
-      {
-        "name": "Isambard Kingdom Brunel Engineering Heritage & Design",
-        "category": "engineering",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business Management & Commerce",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer & Data Science",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Health & Applied Sciences",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "career",
-      "research",
-      "value"
-    ],
-    "highlights": [
-      "Internationally recognized for student success and specialized departments in Isambard Kingdom Brunel Engineering Heritage & Design",
-      "Direct application review considering SAT scores for international applicants",
-      "Dynamic campus community in Uxbridge with rich extracurricular and student life"
-    ],
-    "description": "Brunel University London is an accredited university located in Uxbridge, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://brunel-london.ac.uk",
     "founded": 1950
   },
   {
@@ -45393,7 +39608,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Hendon Campus Innovation & Robotic Interaction Lab",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Management & Commerce",
@@ -45460,7 +39675,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Old Royal Naval College UNESCO World Heritage Campus",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Management & Commerce",
@@ -45660,7 +39875,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Elephant and Castle Engineering & Allied Health Hub",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Management & Commerce",
@@ -45690,73 +39905,6 @@ export const COLLEGES: College[] = [
     ],
     "description": "London South Bank University is an accredited university located in London, United Kingdom, offering rigorous international curriculum and high career employability.",
     "website": "https://lsbu-london.ac.uk",
-    "founded": 1950
-  },
-  {
-    "id": "uea-norwich",
-    "name": "University of East Anglia",
-    "shortName": "UEA",
-    "slug": "uea-norwich",
-    "city": "Norwich",
-    "state": "Norfolk",
-    "country": "United Kingdom",
-    "region": "international",
-    "setting": "college-town",
-    "type": "public",
-    "undergradEnrollment": 13500,
-    "sizeTier": "medium",
-    "tuition": {
-      "inState": 11500,
-      "outOfState": 25000,
-      "avgNetPrice": 8625
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 42,
-      "sat25": 1280,
-      "sat75": 1450,
-      "act25": 27,
-      "act75": 32,
-      "avgGpa": 3.75
-    },
-    "popularMajors": [
-      {
-        "name": "Sainsbury Centre for Visual Arts & Creative Writing (Booker Hub)",
-        "category": "arts",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Business Management & Commerce",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer & Data Science",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Health & Applied Sciences",
-        "category": "pre-med",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "diversity",
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Internationally recognized for student success and specialized departments in Sainsbury Centre for Visual Arts & Creative Writing (Booker Hub)",
-      "Direct application review considering SAT scores for international applicants",
-      "Dynamic campus community in Norwich with rich extracurricular and student life"
-    ],
-    "description": "University of East Anglia is an accredited university located in Norwich, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://uea-norwich.ac.uk",
     "founded": 1950
   },
   {
@@ -45928,7 +40076,7 @@ export const COLLEGES: College[] = [
       {
         "name": "World Famous Formula 1 Motorsport Engineering Pathway",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Management & Commerce",
@@ -46062,7 +40210,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Institute of Cosmology and Gravitation & Naval Tech",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Management & Commerce",
@@ -46263,7 +40411,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Brayford Pool Marina Campus & Siemens Engineering Hub",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Management & Commerce",
@@ -46397,7 +40545,7 @@ export const COLLEGES: College[] = [
       {
         "name": "3M Buckley Innovation Centre & Precision Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Management & Commerce",
@@ -46464,7 +40612,7 @@ export const COLLEGES: College[] = [
       {
         "name": "School of Pharmacy & Department of Peace Studies",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Management & Commerce",
@@ -46531,7 +40679,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Advanced Wellbeing Research Centre & Olympic Legacy Park",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Management & Commerce",
@@ -46865,7 +41013,7 @@ export const COLLEGES: College[] = [
       {
         "name": "University for the Common Good & Vision Sciences",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Management & Commerce",
@@ -46932,7 +41080,7 @@ export const COLLEGES: College[] = [
       {
         "name": "School of Life Sciences (World Top 20 for Pharmacy) & Comics Studies",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Management & Commerce",
@@ -47133,7 +41281,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science & Software",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "English Literature & Drama",
@@ -47143,12 +41291,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Business & Finance (Trinity Business School)",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Immunology & Biomedical Science",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Law & European Politics",
@@ -47205,22 +41353,22 @@ export const COLLEGES: College[] = [
       {
         "name": "International Economics & Finance (BIEF)",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Economics and Management for Arts, Culture and Communication",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "International Management & Business (BIEM)",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Data Science & Mathematical Economics",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "European Law & Governance",
@@ -47276,22 +41424,22 @@ export const COLLEGES: College[] = [
       {
         "name": "Biomedicine & Pre-Med",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Commerce & Economics",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science & Software",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Environmental & Civil Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Arts & Cultural Studies",
@@ -47348,12 +41496,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Medicine & Health Sciences",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Business & International Finance",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Law & Jurisprudence",
@@ -47363,7 +41511,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science & Data Science",
         "category": "cs",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Veterinary Science",
@@ -47421,12 +41569,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Automotive & Mechanical Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Informatics & Artificial Intelligence",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Physics & Quantum Engineering",
@@ -47485,7 +41633,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Medicine & Neurosciences",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Philosophy & History",
@@ -47548,7 +41696,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Medicine & Molecular Biology",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Physics & Chemistry",
@@ -47610,12 +41758,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Mechanical & Production Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Electrical & Computer Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Materials Science & Metallurgy",
@@ -47673,12 +41821,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science & Informatics",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Energy Systems & Mobility",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Nanotechnology",
@@ -47810,7 +41958,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Charité Medical School Partnership",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -47868,12 +42016,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Artificial Intelligence & Logic",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Amsterdam Business School",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Sociology & Political Science",
@@ -47930,22 +42078,22 @@ export const COLLEGES: College[] = [
       {
         "name": "Architecture & Built Environment",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Civil & Structural Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Aerospace Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Quantum Computing (QuTech)",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -47997,7 +42145,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Veterinary Medicine",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Geosciences & Climate Change",
@@ -48120,17 +42268,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Rotterdam School of Management (RSM)",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Erasmus School of Economics",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Erasmus MC (Medical Center)",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -48243,12 +42391,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science & Machine Learning",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Mechanical & Electrical Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Physics & Mathematics (Albert Einstein)",
@@ -48305,17 +42453,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science & AI",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Bioengineering & Microengineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Materials Science",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -48367,12 +42515,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Medicine & Immunology",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Banking and Finance",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Life Sciences & Evolutionary Biology",
@@ -48429,12 +42577,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Strategy & International Management (SIM)",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Banking, Finance & Economics",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "International Affairs & Governance",
@@ -48497,7 +42645,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Mines ParisTech & Chimie Paris",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Philosophy & Art History",
@@ -48556,17 +42704,17 @@ export const COLLEGES: College[] = [
       {
         "name": "École Polytechnique (l'X)",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Artificial Intelligence & Data Science",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Télécom Paris & ENSTA",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -48681,17 +42829,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Smurfit & Quinn School of Business",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Veterinary Medicine & Human Health",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Biopharmaceutical & Chemical Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "English Literature & Creative Writing",
@@ -48748,7 +42896,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Biomedical Engineering & Medical Devices",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Marine Science & Coastal Ecology",
@@ -48815,17 +42963,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Architecture & Built Environment",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Mechanical & Aerospace Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science & Engineering",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -48882,7 +43030,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Medicine & Surgery (English MD)",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Agricultural & Food Sciences",
@@ -48944,22 +43092,22 @@ export const COLLEGES: College[] = [
       {
         "name": "Photovoltaic & Solar Energy",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Mining & Mineral Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "UNSW Business School (Finance & Accounting)",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science & Quantum Computing",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -49083,17 +43231,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Gardasil HPV Vaccine Research & Pharmacy",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Mining & Metallurgy",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Sports Science",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -49145,22 +43293,22 @@ export const COLLEGES: College[] = [
       {
         "name": "Pharmacy & Pharmacology",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Chemical & Materials Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Monash Business School",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Nursing & Medical Sciences",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -49217,12 +43365,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Medicine & Helicobacter Discovery (Nobel)",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "UWA Business School",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -49278,12 +43426,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Mining & Petroleum Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Dental Surgery & Health Sciences",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -49334,12 +43482,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Artificial Intelligence & Data Science",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Nursing & Midwifery",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Design, Architecture and Building",
@@ -49401,17 +43549,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Civil & Structural Engineering",
         "category": "engineering",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       },
       {
         "name": "Faculty of Medical and Health Sciences",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "University of Auckland Business School",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -49463,12 +43611,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Otago Medical School & Dentistry",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Physiotherapy & Pharmacy",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Marine Science & Geology",
@@ -49525,17 +43673,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Information and Communication Technology",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Electrical & Electronic Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Architecture",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -49592,12 +43740,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Biomedicine & Medicine",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Lund University School of Economics and Management",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -49654,7 +43802,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Novo Nordisk Foundation Health Sciences",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Veterinary Science & Food Technology",
@@ -49711,7 +43859,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Wind Energy & Renewable Systems",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Biotechnology & Fermentation",
@@ -49721,7 +43869,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Environmental Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -49838,7 +43986,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science (Linux Birthplace)",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Atmospheric & Forest Sciences (SMEAR)",
@@ -49907,12 +44055,12 @@ export const COLLEGES: College[] = [
       {
         "name": "School of Business (Economics)",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science & Quantum Tech",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -49965,7 +44113,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Microelectronics & Nanoelectronics (imec)",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Theology & Religious Studies",
@@ -49975,7 +44123,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Biomedical Sciences & University Hospitals",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -50089,12 +44237,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Medicine (General Medicine in English)",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Mathematics & Computer Science",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Humanities & Central European History",
@@ -50161,7 +44309,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Blockchain & Enterprise Systems",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -50218,7 +44366,7 @@ export const COLLEGES: College[] = [
       {
         "name": "School of Nursing",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Creative Industries & Animation",
@@ -50275,7 +44423,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Western Australian School of Mines (WASM)",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Space Science & Planetary Science",
@@ -50285,7 +44433,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Curtin Business School",
         "category": "business",
-        "rankTier": "top-15"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -50337,7 +44485,7 @@ export const COLLEGES: College[] = [
       {
         "name": "School of Exercise and Nutrition Sciences",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Education & Teaching",
@@ -50347,7 +44495,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Nursing",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -50399,17 +44547,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Materials Engineering (Intelligent Polymer)",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science & Cryptography",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Mining & Civil Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -50597,7 +44745,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Cyber Valley Artificial Intelligence Hub & Medicine",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -50733,7 +44881,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Automotive, Aerospace & Production Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -50801,7 +44949,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Microelectronics & Silicon Saxony Tech Cluster",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -50870,7 +45018,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Cybersecurity (ATHENE Institute) & Mechanical",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -50939,7 +45087,7 @@ export const COLLEGES: College[] = [
       {
         "name": "House of Finance & European Central Bank Ties",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -51007,7 +45155,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Faculty of Management, Economics and Social Sciences",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -51075,7 +45223,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Battery Research (MEET) & Protestant Theology",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -51212,7 +45360,7 @@ export const COLLEGES: College[] = [
       {
         "name": "#1 Business School in Germany (Mannheim Palace)",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -51345,7 +45493,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Brainport Tech Region & ASML Semiconductor Core",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -51546,7 +45694,7 @@ export const COLLEGES: College[] = [
       {
         "name": "MESA+ Institute for Nanotechnology & High Tech",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -51613,7 +45761,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Zuidas Financial Business District Location",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -51813,7 +45961,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Biozentrum & Global Novartis/Roche Pharma Hub",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -51880,7 +46028,7 @@ export const COLLEGES: College[] = [
       {
         "name": "HEC Lausanne & Dorigny Lakeshore Campus",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -52151,7 +46299,7 @@ export const COLLEGES: College[] = [
       {
         "name": "France's Most Prestigious Grande École for STEM",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -52218,7 +46366,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Elite Engineering Grande École (Paris-Saclay)",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -52285,7 +46433,7 @@ export const COLLEGES: College[] = [
       {
         "name": "#1 European Business School (Financial Times)",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -52489,7 +46637,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Tyndall National Institute & World #1 Green Flag",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -52556,7 +46704,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Insight Centre for Data Analytics & Aviation",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -52623,7 +46771,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Bernal Institute & National 50-Meter Pool",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -52824,7 +46972,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Automotive Engineering (Fiat Chrysler & Ferrari)",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -52958,7 +47106,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Hospital Clínic & #1 University in Spain (ARWU)",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -53025,7 +47173,7 @@ export const COLLEGES: College[] = [
       {
         "name": "ALBA Synchrotron Light Facility & Veterinary",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -53159,7 +47307,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Department of Economics and Business & Ciutadella Quad",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -53225,7 +47373,7 @@ export const COLLEGES: College[] = [
       {
         "name": "IE Tower Fifth Tallest Tower in Madrid & Startups",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -53291,7 +47439,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Clínica Universidad de Navarra & IESE Business",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -53358,7 +47506,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Bilingual Engineering & Economics Faculty",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -53559,7 +47707,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Graphene Flagship & Volvo Group Tech Core",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -53627,7 +47775,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Kavli Institute (Moser Nobelists) & Oil/Gas Tech",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -53695,7 +47843,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Triple-Crown Business Leader in Nordic Capital",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -53895,7 +48043,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Louvain-la-Neuve Science Park & Medicine",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -53905,7 +48053,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Economics & Global Commerce",
         "category": "business",
-        "rankTier": "strong"
+        "rankTier": "top-10"
       },
       {
         "name": "Science & Mathematics",
@@ -53962,7 +48110,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Karlsplatz Engineering & Photonics Institute",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -54029,7 +48177,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Nicolaus Copernicus & Karol Wojtyła (Pope John Paul II)",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -54096,7 +48244,7 @@ export const COLLEGES: College[] = [
       {
         "name": "World Top ICPC Collegiate Programming Team",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -54163,7 +48311,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Hunter Medical Research Institute & Energy Science",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -54297,7 +48445,7 @@ export const COLLEGES: College[] = [
       {
         "name": "AgriBio Institute & Physiotherapy",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -54364,7 +48512,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Flinders Medical Centre & Tonsley Innovation Hub",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -54498,7 +48646,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Ehrenberg-Bass Institute for Marketing Science",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -54899,7 +49047,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Alma Mater of Ernest Rutherford & Earthquake Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -55133,73 +49281,6 @@ export const COLLEGES: College[] = [
     "founded": 1900
   },
   {
-    "id": "kit-germany",
-    "name": "Karlsruhe Institute of Technology",
-    "shortName": "KIT",
-    "slug": "kit-germany",
-    "city": "Karlsruhe",
-    "state": "Baden-Württemberg",
-    "country": "Germany",
-    "region": "international",
-    "setting": "urban",
-    "type": "public",
-    "undergradEnrollment": 23000,
-    "sizeTier": "large",
-    "tuition": {
-      "inState": 3000,
-      "outOfState": 3000,
-      "avgNetPrice": 2400
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": true,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 18,
-      "sat25": 1380,
-      "sat75": 1530,
-      "act25": 30,
-      "act75": 34,
-      "avgGpa": 3.9
-    },
-    "popularMajors": [
-      {
-        "name": "German National Research Center in the Helmholtz Association",
-        "category": "engineering",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Engineering & Technical Systems",
-        "category": "engineering",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Economics & Global Commerce",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Science & Mathematics",
-        "category": "natural-sciences",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "career",
-      "research",
-      "value"
-    ],
-    "highlights": [
-      "Preeminent European or Asia-Pacific research leadership in German National Research Center in the Helmholtz Association",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
-      "Thriving university campus located in Karlsruhe, Germany"
-    ],
-    "description": "Karlsruhe Institute of Technology is an internationally distinguished university situated in Karlsruhe, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://kit-germany.edu",
-    "founded": 1900
-  },
-  {
     "id": "tu-berlin",
     "name": "TU Berlin",
     "shortName": "TUB",
@@ -55235,7 +49316,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Center of Excellence in AI & Berlin Tech Ecosystem",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -55304,7 +49385,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Medical Valley & Inventions with Siemens Healthineers",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -55787,7 +49868,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Center of Applied Space Technology and Microgravity (Drop Tower)",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -55856,7 +49937,7 @@ export const COLLEGES: College[] = [
       {
         "name": "University Medical Center Regensburg & Danube River Hub",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -56028,139 +50109,6 @@ export const COLLEGES: College[] = [
     "founded": 1900
   },
   {
-    "id": "wageningen-u",
-    "name": "Wageningen University & Research",
-    "shortName": "WUR",
-    "slug": "wageningen-u",
-    "city": "Wageningen",
-    "state": "Gelderland",
-    "country": "Netherlands",
-    "region": "international",
-    "setting": "college-town",
-    "type": "public",
-    "undergradEnrollment": 13000,
-    "sizeTier": "medium",
-    "tuition": {
-      "inState": 2500,
-      "outOfState": 18500,
-      "avgNetPrice": 2000
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": true,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 15,
-      "sat25": 1390,
-      "sat75": 1530,
-      "act25": 30,
-      "act75": 34,
-      "avgGpa": 3.9
-    },
-    "popularMajors": [
-      {
-        "name": "#1 in the World for Agriculture and Forestry (QS World Rankings)",
-        "category": "natural-sciences",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Engineering & Technical Systems",
-        "category": "engineering",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Economics & Global Commerce",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Science & Mathematics",
-        "category": "natural-sciences",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "research",
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Preeminent European or Asia-Pacific research leadership in #1 in the World for Agriculture and Forestry (QS World Rankings)",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
-      "Thriving university campus located in Wageningen, Netherlands"
-    ],
-    "description": "Wageningen University & Research is an internationally distinguished university situated in Wageningen, Netherlands, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://wageningen-u.edu",
-    "founded": 1900
-  },
-  {
-    "id": "unisg-switzerland",
-    "name": "University of St. Gallen",
-    "shortName": "HSG",
-    "slug": "unisg-switzerland",
-    "city": "St. Gallen",
-    "state": "St. Gallen",
-    "country": "Switzerland",
-    "region": "international",
-    "setting": "urban",
-    "type": "public",
-    "undergradEnrollment": 9500,
-    "sizeTier": "medium",
-    "tuition": {
-      "inState": 3200,
-      "outOfState": 3200,
-      "avgNetPrice": 2560
-    },
-    "financialAid": {
-      "meetsFullNeed": true,
-      "needBlind": true,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 14,
-      "sat25": 1410,
-      "sat75": 1540,
-      "act25": 31,
-      "act75": 35,
-      "avgGpa": 3.9
-    },
-    "popularMajors": [
-      {
-        "name": "#1 Master in Management in the World for 12 Consecutive Years",
-        "category": "business",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Engineering & Technical Systems",
-        "category": "engineering",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Economics & Global Commerce",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Science & Mathematics",
-        "category": "natural-sciences",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Preeminent European or Asia-Pacific research leadership in #1 Master in Management in the World for 12 Consecutive Years",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
-      "Thriving university campus located in St. Gallen, Switzerland"
-    ],
-    "description": "University of St. Gallen is an internationally distinguished university situated in St. Gallen, Switzerland, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://unisg-switzerland.edu",
-    "founded": 1900
-  },
-  {
     "id": "u-fribourg",
     "name": "University of Fribourg",
     "shortName": "UniFR",
@@ -56329,7 +50277,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Faculty of Informatics & Academy of Architecture (Mendrisio)",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -56397,7 +50345,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Former NATO HQ Campus & Preeminent French Finance Faculty",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -56465,7 +50413,7 @@ export const COLLEGES: College[] = [
       {
         "name": "#1 Post-Baccalaureate Engineering Grande École in France",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -56672,7 +50620,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Hospices Civils de Lyon Hospital Network & Bio-Health Cluster",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -56810,7 +50758,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Toulouse School of Economics (TSE - Nobelist Jean Tirole)",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -56878,7 +50826,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Cité Scientifique European Innovation Campus & Pasteur Institute",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -56947,7 +50895,7 @@ export const COLLEGES: College[] = [
       {
         "name": "IRISA Computer Science Research & European Cybersecurity Hub",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -56978,72 +50926,6 @@ export const COLLEGES: College[] = [
     ],
     "description": "University of Rennes is an internationally distinguished university situated in Rennes, France, acclaimed for cutting-edge research, teaching, and career mobility.",
     "website": "https://u-rennes.edu",
-    "founded": 1900
-  },
-  {
-    "id": "bocconi-u",
-    "name": "Bocconi University",
-    "shortName": "Bocconi",
-    "slug": "bocconi-u",
-    "city": "Milan",
-    "state": "Lombardy",
-    "country": "Italy",
-    "region": "international",
-    "setting": "urban",
-    "type": "private",
-    "undergradEnrollment": 14000,
-    "sizeTier": "medium",
-    "tuition": {
-      "inState": 15000,
-      "outOfState": 15000,
-      "avgNetPrice": 12000
-    },
-    "financialAid": {
-      "meetsFullNeed": true,
-      "needBlind": true,
-      "pctReceivingAid": 75
-    },
-    "academics": {
-      "acceptanceRate": 14,
-      "sat25": 1410,
-      "sat75": 1540,
-      "act25": 31,
-      "act75": 35,
-      "avgGpa": 3.9
-    },
-    "popularMajors": [
-      {
-        "name": "World Top 5 for Business, Economics & Finance (SDA Bocconi)",
-        "category": "business",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Engineering & Technical Systems",
-        "category": "engineering",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Economics & Global Commerce",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Science & Mathematics",
-        "category": "natural-sciences",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Preeminent European or Asia-Pacific research leadership in World Top 5 for Business, Economics & Finance (SDA Bocconi)",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
-      "Thriving university campus located in Milan, Italy"
-    ],
-    "description": "Bocconi University is an internationally distinguished university situated in Milan, Italy, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://bocconi-u.edu",
     "founded": 1900
   },
   {
@@ -57081,7 +50963,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Ca' Granda Renaissance Palace & Milan Biomedical Research",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -57282,7 +51164,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Built Italy's First Electronic Computer & Galileo's Alma Mater",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -57416,7 +51298,7 @@ export const COLLEGES: College[] = [
       {
         "name": "BioRobotics Institute & Advanced Applied Microengineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -57483,7 +51365,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Oldest Public Secular University in the World (Founded 1224)",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -57550,7 +51432,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Naval Architecture & Italian Institute of Technology (IIT)",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -57684,7 +51566,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Wine Economics & Top Quality of Life University in Italy",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -57884,7 +51766,7 @@ export const COLLEGES: College[] = [
       {
         "name": "#1 Technical University in Spain (ARWU) & Hyperloop Design",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -57951,7 +51833,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Royal Tobacco Factory Historic Campus & Aerospace Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -58018,7 +51900,7 @@ export const COLLEGES: College[] = [
       {
         "name": "#1 in Spain for Computer Science & Artificial Intelligence",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -58085,7 +51967,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Donostia International Physics Center & Guggenheim Tech Link",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -58152,7 +52034,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Barcelona Supercomputing Center (MareNostrum) & Telecom",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -58353,7 +52235,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Vienna General Hospital (AKH) - Largest Hospital in Europe",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -58420,7 +52302,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Antwerp Management School & Port Logistics Leadership",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -58486,7 +52368,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Artificial Intelligence Laboratory (Oldest AI Lab in Continental Europe)",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -58553,7 +52435,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Space Center Liège (CSL) & TRAPPIST Exoplanet Telescopes",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -58724,75 +52606,6 @@ export const COLLEGES: College[] = [
     "founded": 1900
   },
   {
-    "id": "aalto-u",
-    "name": "Aalto University",
-    "shortName": "Aalto",
-    "slug": "aalto-u",
-    "city": "Espoo",
-    "state": "Uusimaa",
-    "country": "Finland",
-    "region": "international",
-    "setting": "suburban",
-    "type": "public",
-    "undergradEnrollment": 19000,
-    "sizeTier": "large",
-    "tuition": {
-      "inState": 2500,
-      "outOfState": 18000,
-      "avgNetPrice": 15000
-    },
-    "tuitionNote": "Tuition is €0 for EU/EEA citizens only. Non-EU international tuition is €12,000–€15,000/yr.",
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": true,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 15,
-      "sat25": 1410,
-      "sat75": 1540,
-      "act25": 31,
-      "act75": 35,
-      "avgGpa": 3.9
-    },
-    "popularMajors": [
-      {
-        "name": "Otaniemi High-Tech Campus & Aalto Design Factory",
-        "category": "engineering",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Engineering & Technical Systems",
-        "category": "engineering",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Economics & Global Commerce",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Science & Mathematics",
-        "category": "natural-sciences",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "career",
-      "research",
-      "value"
-    ],
-    "highlights": [
-      "Tuition is €0 only for EU/EEA citizens; non-EU international tuition is €12,000–€15,000/yr",
-      "Preeminent European or Asia-Pacific research leadership in Otaniemi High-Tech Campus & Aalto Design Factory",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
-      "Thriving university campus located in Espoo, Finland"
-    ],
-    "description": "Aalto University is an internationally distinguished university situated in Espoo, Finland, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://aalto-u.edu",
-    "founded": 1900
-  },
-  {
     "id": "u-turku",
     "name": "University of Turku",
     "shortName": "UTU",
@@ -58828,7 +52641,7 @@ export const COLLEGES: College[] = [
       {
         "name": "BioCity Turku Molecular Medicine & Tuorla Observatory",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -58896,7 +52709,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Sahlgrenska Academy & Swedish Gothenburg Symphony Partnership",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -58963,7 +52776,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Saab Aeronautics Alliance & Visual Information Center (Visualization)",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -58993,140 +52806,6 @@ export const COLLEGES: College[] = [
     ],
     "description": "Linköping University is an internationally distinguished university situated in Linköping, Sweden, acclaimed for cutting-edge research, teaching, and career mobility.",
     "website": "https://linkoping-u.edu",
-    "founded": 1900
-  },
-  {
-    "id": "kth-sweden",
-    "name": "KTH Royal Institute of Technology",
-    "shortName": "KTH",
-    "slug": "kth-sweden",
-    "city": "Stockholm",
-    "state": "Stockholm",
-    "country": "Sweden",
-    "region": "international",
-    "setting": "urban",
-    "type": "public",
-    "undergradEnrollment": 13500,
-    "sizeTier": "medium",
-    "tuition": {
-      "inState": 3500,
-      "outOfState": 28000,
-      "avgNetPrice": 2800
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": true,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 15,
-      "sat25": 1420,
-      "sat75": 1550,
-      "act25": 31,
-      "act75": 35,
-      "avgGpa": 3.95
-    },
-    "popularMajors": [
-      {
-        "name": "#1 Technical University in Sweden & Electrum Kista ICT Center",
-        "category": "engineering",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Engineering & Technical Systems",
-        "category": "engineering",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Economics & Global Commerce",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Science & Mathematics",
-        "category": "natural-sciences",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "career",
-      "research",
-      "value"
-    ],
-    "highlights": [
-      "Preeminent European or Asia-Pacific research leadership in #1 Technical University in Sweden & Electrum Kista ICT Center",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
-      "Thriving university campus located in Stockholm, Sweden"
-    ],
-    "description": "KTH Royal Institute of Technology is an internationally distinguished university situated in Stockholm, Sweden, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://kth-sweden.edu",
-    "founded": 1900
-  },
-  {
-    "id": "charles-u-prague",
-    "name": "Charles University",
-    "shortName": "Charles Univ",
-    "slug": "charles-u-prague",
-    "city": "Prague",
-    "state": "Prague",
-    "country": "Czechia",
-    "region": "international",
-    "setting": "urban",
-    "type": "public",
-    "undergradEnrollment": 50000,
-    "sizeTier": "large",
-    "tuition": {
-      "inState": 2000,
-      "outOfState": 6500,
-      "avgNetPrice": 1600
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": true,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 20,
-      "sat25": 1350,
-      "sat75": 1500,
-      "act25": 29,
-      "act75": 33,
-      "avgGpa": 3.8
-    },
-    "popularMajors": [
-      {
-        "name": "Founded 1348 by Holy Roman Emperor Charles IV & Medicine",
-        "category": "humanities",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Engineering & Technical Systems",
-        "category": "engineering",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Economics & Global Commerce",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Science & Mathematics",
-        "category": "natural-sciences",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "diversity",
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Preeminent European or Asia-Pacific research leadership in Founded 1348 by Holy Roman Emperor Charles IV & Medicine",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
-      "Thriving university campus located in Prague, Czechia"
-    ],
-    "description": "Charles University is an internationally distinguished university situated in Prague, Czechia, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://charles-u-prague.edu",
     "founded": 1900
   },
   {
@@ -59164,7 +52843,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Czech Institute of Informatics, Robotics and Cybernetics (CIIRC)",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -59231,7 +52910,7 @@ export const COLLEGES: College[] = [
       {
         "name": "CEITEC Central European Institute of Technology & Cybernetics",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -59365,7 +53044,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Danube Riverfront Neoclassical Campus & Elite Economics Faculty",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -59431,7 +53110,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Oldest Institute of Technology in the World with University Rank (1782)",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -59565,7 +53244,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Grangegorman Modern City Campus & Industrial Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -59632,7 +53311,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Western Australian Academy of Performing Arts (WAAPA) & Cyber",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -59833,7 +53512,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Railway Engineering Center & Dual-Sector Applied Learning",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -60067,73 +53746,6 @@ export const COLLEGES: College[] = [
     "founded": 1900
   },
   {
-    "id": "u-innsbruck-at",
-    "name": "University of Innsbruck (Campus)",
-    "shortName": "Innsbruck Univ",
-    "slug": "u-innsbruck-at",
-    "city": "Innsbruck",
-    "state": "Tyrol",
-    "country": "Austria",
-    "region": "international",
-    "setting": "urban",
-    "type": "public",
-    "undergradEnrollment": 27000,
-    "sizeTier": "large",
-    "tuition": {
-      "inState": 1500,
-      "outOfState": 3500,
-      "avgNetPrice": 1200
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": true,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 24,
-      "sat25": 1330,
-      "sat75": 1480,
-      "act25": 28,
-      "act75": 33,
-      "avgGpa": 3.75
-    },
-    "popularMajors": [
-      {
-        "name": "Center for Quantum Physics & Alpine Geography Institute",
-        "category": "natural-sciences",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Engineering & Technical Systems",
-        "category": "engineering",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Economics & Global Commerce",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Science & Mathematics",
-        "category": "natural-sciences",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "research",
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Preeminent European or Asia-Pacific research leadership in Center for Quantum Physics & Alpine Geography Institute",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
-      "Thriving university campus located in Innsbruck, Austria"
-    ],
-    "description": "University of Innsbruck (Campus) is an internationally distinguished university situated in Innsbruck, Austria, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-innsbruck.edu",
-    "founded": 1900
-  },
-  {
     "id": "tu-graz",
     "name": "Graz University of Technology",
     "shortName": "TU Graz",
@@ -60168,7 +53780,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Automotive Cluster Styria & Nikola Tesla Alma Mater",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -60235,7 +53847,7 @@ export const COLLEGES: College[] = [
       {
         "name": "LIT AI Lab (Sepp Hochreiter, LSTM Co-Inventor) & Mechatronics",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -60369,7 +53981,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Biomedical Research Institute (BIOMED) & Data Science Hub",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Technical Systems",
@@ -60436,22 +54048,22 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science & AI",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Civil & Chemical Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Finance",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Biomedical Engineering & Medicine",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Economics & Statistics",
@@ -60508,17 +54120,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Materials Science & Nanotechnology",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Artificial Intelligence & Robotics",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Nanyang Business School",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -60570,17 +54182,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Lee Kong Chian School of Business",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "School of Accountancy",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "School of Computing and Information Systems",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -60632,12 +54244,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Li Ka Shing Faculty of Medicine & Dentistry",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "HKU Business School (Finance)",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Law & International Dispute Resolution",
@@ -60694,17 +54306,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science & AI (Big Data)",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "HKUST Business School (Kellogg Dual MBA)",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Electronic & Mechanical Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -60761,12 +54373,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Medicine & Non-Invasive Prenatal Testing",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "CUHK Business School",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -60823,7 +54435,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Robotics & Precision Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Law & Economics (PEAK English Program)",
@@ -60890,7 +54502,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Civil & Chemical Engineering (i-BA Program)",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -60946,12 +54558,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Fundamental Science and Engineering",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Commerce & Global Management",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -61003,17 +54615,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Faculty of Economics (PEARL English Program)",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "School of Medicine",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Faculty of Environment and Information Studies (SFC)",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -61065,17 +54677,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Semiconductor & Materials Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science & AI",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "College of Medicine",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -61127,17 +54739,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Semiconductor Engineering & Nano",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "School of Computing & AI",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Mechanical & Aerospace Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -61194,12 +54806,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Severance Hospital & Medicine",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "School of Business",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -61256,7 +54868,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science & Artificial Intelligence",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Trivedi School of Biosciences",
@@ -61313,17 +54925,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Robotics & Cyber-Physical Systems",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Data Science & Artificial Intelligence",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Biological Systems Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -61380,7 +54992,7 @@ export const COLLEGES: College[] = [
       {
         "name": "IFMR Graduate School of Business",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Environmental & Computational Science",
@@ -61441,12 +55053,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Civil & Mechanical Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Computer Science & Robotics",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "top-15"
       },
       {
         "name": "Visual Arts & Film",
@@ -61503,17 +55115,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Petroleum & Nuclear Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Aerospace & Clean Energy (Masdar)",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Artificial Intelligence & Cyber Defense",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -61565,7 +55177,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Petroleum & Chemical Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Geophysics & Earth Sciences",
@@ -61575,7 +55187,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Artificial Intelligence & Industrial Robotics",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -61627,12 +55239,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science & Cybersecurity",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Electrical & Aerospace Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Chemistry (3 Nobel Laureates)",
@@ -61689,17 +55301,17 @@ export const COLLEGES: College[] = [
       {
         "name": "EGADE Business School & Entrepreneurship",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Robotics, Mechatronics & Industrial",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Software Engineering & Cyber Systems",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -61751,12 +55363,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Civil & Industrial Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "School of Management (Triple Crown)",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Economics & Government",
@@ -61813,7 +55425,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Groote Schuur Hospital (First Heart Transplant)",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "African Climate & Oceanography",
@@ -61875,17 +55487,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Veterinary Medicine & Life Sciences (Cornell Dual)",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Data Science & AI",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "College of Business",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -61937,12 +55549,12 @@ export const COLLEGES: College[] = [
       {
         "name": "School of Hotel and Tourism Management (SHTM)",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Civil & Structural Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Design (Jockey Club Innovation Tower)",
@@ -61999,12 +55611,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Immunology & Medical Research (IFReC)",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Robotics & Humanoids (Hiroshi Ishiguro)",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Applied Physics & Chemistry",
@@ -62061,7 +55673,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Materials Science & Metallurgy (IMR)",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Spintronics & Semiconductor Physics",
@@ -62123,12 +55735,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Korea University Business School (KUBS)",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Cyber Defense & Information Security",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "College of Law & Public Affairs",
@@ -62185,12 +55797,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Semiconductor Systems Engineering (Samsung)",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "SKK Graduate School of Business",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Global Economics & Public Policy",
@@ -62247,7 +55859,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Electrical Engineering & Computer Science (EECS)",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Semiconductor Technology & Physics",
@@ -62257,7 +55869,7 @@ export const COLLEGES: College[] = [
       {
         "name": "College of Medicine",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -62314,12 +55926,12 @@ export const COLLEGES: College[] = [
       {
         "name": "College of Semiconductor Research",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Materials Science and Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -62371,7 +55983,7 @@ export const COLLEGES: College[] = [
       {
         "name": "School of Business Administration",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "College of Architecture, Art and Design (CAAD)",
@@ -62381,7 +55993,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Civil & Chemical Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -62433,17 +56045,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Faculty of Medicine & AUBMC Hospital",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Maroun Semaan Faculty of Engineering and Architecture",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Suliman S. Olayan School of Business",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -62500,7 +56112,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science & Computer Vision (Mobileye)",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Faculty of Law & Political Science",
@@ -62563,12 +56175,12 @@ export const COLLEGES: College[] = [
       {
         "name": "Faculty of Medicine",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Engineering & Geophysics",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -62621,7 +56233,7 @@ export const COLLEGES: College[] = [
       {
         "name": "School of Engineering & Tech Transfer",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Faculty of Biological Sciences",
@@ -62631,7 +56243,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Economics & Business Administration",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -62683,17 +56295,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Escola Politécnica (Polytechnic Engineering)",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Faculty of Medicine (FMUSP)",
         "category": "pre-med",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "FEA (Economics, Business and Accounting)",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -62750,12 +56362,12 @@ export const COLLEGES: College[] = [
       {
         "name": "School of Business",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "School of Sciences and Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -62807,17 +56419,17 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science & Artificial Intelligence",
         "category": "cs",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Electrical & Mechanical Engineering",
         "category": "engineering",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       },
       {
         "name": "Business Administration & Ethics",
         "category": "business",
-        "rankTier": "top-5"
+        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -62869,7 +56481,7 @@ export const COLLEGES: College[] = [
       {
         "name": "MIT Established Design-Centric Curriculum",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Global Management & Business",
@@ -62936,7 +56548,7 @@ export const COLLEGES: College[] = [
       {
         "name": "University of Applied Learning & Co-Op",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Global Management & Business",
@@ -63204,7 +56816,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Hydrogen Energy & Ito Sustainable Campus",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Global Management & Business",
@@ -63472,7 +57084,7 @@ export const COLLEGES: College[] = [
       {
         "name": "50% International Students from 100+ Countries",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Global Management & Business",
@@ -63673,7 +57285,7 @@ export const COLLEGES: College[] = [
       {
         "name": "The 'Engine of Korea' & Top Startup Incubator",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Global Management & Business",
@@ -63740,7 +57352,7 @@ export const COLLEGES: College[] = [
       {
         "name": "College of Korean Medicine & Peace Studies",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Global Management & Business",
@@ -63874,7 +57486,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Battery Tech, Graphene & 100% English Classes",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Global Management & Business",
@@ -63941,7 +57553,7 @@ export const COLLEGES: College[] = [
       {
         "name": "POSCO Founded Elite Caltech of South Korea",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Global Management & Business",
@@ -64008,7 +57620,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Bio-ICT, Semiconductor Electronics & Medicine",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Global Management & Business",
@@ -64075,7 +57687,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Southern Taiwan Science Park Tech Engine",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Global Management & Business",
@@ -64142,7 +57754,7 @@ export const COLLEGES: College[] = [
       {
         "name": "#1 Applied Technical University in Taiwan",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Global Management & Business",
@@ -64209,7 +57821,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Liberal Education & Financial Markets Lab",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Global Management & Business",
@@ -64276,7 +57888,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Times Group Backed & AI/Media Programs",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Global Management & Business",
@@ -64343,7 +57955,7 @@ export const COLLEGES: College[] = [
       {
         "name": "HCL Philanthropy Funded Research University",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Global Management & Business",
@@ -64544,7 +58156,7 @@ export const COLLEGES: College[] = [
       {
         "name": "École Centrale Paris Collaboration in Tech",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Global Management & Business",
@@ -64611,7 +58223,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Tri-City BBA (Singapore, Dubai, Sydney)",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Global Management & Business",
@@ -64678,7 +58290,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Kasturba Medical College & International Campus",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Global Management & Business",
@@ -64745,7 +58357,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Practice School Industry Internship Model",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Global Management & Business",
@@ -64812,7 +58424,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Qatar Foundation Funded Full Degree Campus of CMU",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "top-5"
       },
       {
         "name": "Global Management & Business",
@@ -64822,7 +58434,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science & Information",
         "category": "cs",
-        "rankTier": "strong"
+        "rankTier": "top-5"
       },
       {
         "name": "Applied Sciences & Health",
@@ -64884,7 +58496,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Global Management & Business",
         "category": "business",
-        "rankTier": "strong"
+        "rankTier": "top-10"
       },
       {
         "name": "Computer Science & Information",
@@ -64946,7 +58558,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Chemical & Petroleum Engineering in Doha",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Global Management & Business",
@@ -65023,7 +58635,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Computer Science & Information",
         "category": "cs",
-        "rankTier": "strong"
+        "rankTier": "top-15"
       },
       {
         "name": "Applied Sciences & Health",
@@ -65080,7 +58692,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Saudi Arabia's Oldest Modern University & Medicine",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Global Management & Business",
@@ -65147,7 +58759,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Silicon Wadi Unicorn Founder Feeder School",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Global Management & Business",
@@ -65482,7 +59094,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Mexico's Top Feeder to Central Bank & Finance",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Global Management & Business",
@@ -65549,7 +59161,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Hospital Universitario San Ignacio & Architecture",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Global Management & Business",
@@ -65683,7 +59295,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Responsible for 15% of Brazilian Patent Filings",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Global Management & Business",
@@ -65817,7 +59429,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Argentina's Premier Modern Business & Econ Faculty",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Global Management & Business",
@@ -65884,7 +59496,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Ranked #1 University in Peru (San Miguel Campus)",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Global Management & Business",
@@ -65951,7 +59563,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Historic Rokko Hillside Campus & Preeminent Economics Faculty",
         "category": "business",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Global Management & Business",
@@ -66051,274 +59663,6 @@ export const COLLEGES: College[] = [
     "founded": 1920
   },
   {
-    "id": "skku-korea",
-    "name": "Sungkyunkwan University",
-    "shortName": "SKKU",
-    "slug": "skku-korea",
-    "city": "Seoul",
-    "state": "Jongno",
-    "country": "South Korea",
-    "region": "international",
-    "setting": "urban",
-    "type": "private",
-    "undergradEnrollment": 19000,
-    "sizeTier": "large",
-    "tuition": {
-      "inState": 8500,
-      "outOfState": 11000,
-      "avgNetPrice": 6800
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": true,
-      "pctReceivingAid": 75
-    },
-    "academics": {
-      "acceptanceRate": 16,
-      "sat25": 1400,
-      "sat75": 1530,
-      "act25": 30,
-      "act75": 34,
-      "avgGpa": 3.9
-    },
-    "popularMajors": [
-      {
-        "name": "Founded 1398 (Oldest in East Asia) & Samsung Tech Partnership",
-        "category": "engineering",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Global Management & Business",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Science & Information",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Applied Sciences & Health",
-        "category": "natural-sciences",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "career",
-      "research",
-      "value"
-    ],
-    "highlights": [
-      "Global standing and world-class faculty research in Founded 1398 (Oldest in East Asia) & Samsung Tech Partnership",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Seoul, South Korea"
-    ],
-    "description": "Sungkyunkwan University is an internationally acclaimed institution situated in Seoul, South Korea, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://skku-korea.edu",
-    "founded": 1920
-  },
-  {
-    "id": "krea-u",
-    "name": "Krea University",
-    "shortName": "Krea",
-    "slug": "krea-u",
-    "city": "Sri City",
-    "state": "Andhra Pradesh",
-    "country": "India",
-    "region": "international",
-    "setting": "suburban",
-    "type": "private",
-    "undergradEnrollment": 1200,
-    "sizeTier": "small",
-    "tuition": {
-      "inState": 10000,
-      "outOfState": 10000,
-      "avgNetPrice": 8000
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": true,
-      "pctReceivingAid": 75
-    },
-    "academics": {
-      "acceptanceRate": 22,
-      "sat25": 1310,
-      "sat75": 1470,
-      "act25": 28,
-      "act75": 32,
-      "avgGpa": 3.75
-    },
-    "popularMajors": [
-      {
-        "name": "Interwoven Learning Model & IFMR Graduate School of Business",
-        "category": "social-sciences",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Global Management & Business",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Science & Information",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Applied Sciences & Health",
-        "category": "natural-sciences",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "diversity",
-      "career",
-      "research"
-    ],
-    "highlights": [
-      "Global standing and world-class faculty research in Interwoven Learning Model & IFMR Graduate School of Business",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Sri City, India"
-    ],
-    "description": "Krea University is an internationally acclaimed institution situated in Sri City, India, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://krea-u.edu",
-    "founded": 1920
-  },
-  {
-    "id": "aus-uae",
-    "name": "American University of Sharjah",
-    "shortName": "AUS",
-    "slug": "aus-uae",
-    "city": "Sharjah",
-    "state": "University City",
-    "country": "United Arab Emirates",
-    "region": "international",
-    "setting": "suburban",
-    "type": "private",
-    "undergradEnrollment": 4800,
-    "sizeTier": "small",
-    "tuition": {
-      "inState": 26000,
-      "outOfState": 26000,
-      "avgNetPrice": 20800
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 75
-    },
-    "academics": {
-      "acceptanceRate": 30,
-      "sat25": 1270,
-      "sat75": 1440,
-      "act25": 26,
-      "act75": 32,
-      "avgGpa": 3.7
-    },
-    "popularMajors": [
-      {
-        "name": "College of Engineering & Islamic Heritage Campus Architecture",
-        "category": "engineering",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Global Management & Business",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Science & Information",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Applied Sciences & Health",
-        "category": "natural-sciences",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "career",
-      "research",
-      "value"
-    ],
-    "highlights": [
-      "Global standing and world-class faculty research in College of Engineering & Islamic Heritage Campus Architecture",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Sharjah, United Arab Emirates"
-    ],
-    "description": "American University of Sharjah is an internationally acclaimed institution situated in Sharjah, United Arab Emirates, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://aus-uae.edu",
-    "founded": 1920
-  },
-  {
-    "id": "kfupm-saudi",
-    "name": "King Fahd University of Petroleum and Minerals",
-    "shortName": "KFUPM",
-    "slug": "kfupm-saudi",
-    "city": "Dhahran",
-    "state": "Eastern Province",
-    "country": "Saudi Arabia",
-    "region": "international",
-    "setting": "urban",
-    "type": "public",
-    "undergradEnrollment": 8000,
-    "sizeTier": "medium",
-    "tuition": {
-      "inState": 12500,
-      "outOfState": 36000,
-      "avgNetPrice": 8750
-    },
-    "financialAid": {
-      "meetsFullNeed": true,
-      "needBlind": true,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 10,
-      "sat25": 1450,
-      "sat75": 1570,
-      "act25": 32,
-      "act75": 35,
-      "avgGpa": 3.95
-    },
-    "popularMajors": [
-      {
-        "name": "#1 Ranked University in the Arab World (QS) & Saudi Aramco Hub",
-        "category": "engineering",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Global Management & Business",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Science & Information",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Applied Sciences & Health",
-        "category": "natural-sciences",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "career",
-      "research",
-      "value"
-    ],
-    "highlights": [
-      "Global standing and world-class faculty research in #1 Ranked University in the Arab World (QS) & Saudi Aramco Hub",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Dhahran, Saudi Arabia"
-    ],
-    "description": "King Fahd University of Petroleum and Minerals is an internationally acclaimed institution situated in Dhahran, Saudi Arabia, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://kfupm-saudi.edu",
-    "founded": 1920
-  },
-  {
     "id": "thapar-u",
     "name": "Thapar Institute of Engineering and Technology",
     "shortName": "Thapar",
@@ -66353,7 +59697,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Trinity College Dublin Academic Partnership & High Placement Rate",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Global Management & Business",
@@ -66420,7 +59764,7 @@ export const COLLEGES: College[] = [
       {
         "name": "SRM SAT Nano-Satellite Program & Kattankulathur High-Tech Campus",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Global Management & Business",
@@ -66487,7 +59831,7 @@ export const COLLEGES: College[] = [
       {
         "name": "#1 Private Engineering Institution in India (NIRF) & Technology Tower",
         "category": "cs",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Global Management & Business",
@@ -66584,140 +59928,6 @@ export const COLLEGES: College[] = [
     ],
     "description": "Manipal University Jaipur is an internationally acclaimed institution situated in Jaipur, India, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://manipal-jaipur.edu",
-    "founded": 1920
-  },
-  {
-    "id": "plaksha-u",
-    "name": "Plaksha University",
-    "shortName": "Plaksha",
-    "slug": "plaksha-u",
-    "city": "Mohali",
-    "state": "Punjab",
-    "country": "India",
-    "region": "international",
-    "setting": "suburban",
-    "type": "private",
-    "undergradEnrollment": 800,
-    "sizeTier": "small",
-    "tuition": {
-      "inState": 11000,
-      "outOfState": 11000,
-      "avgNetPrice": 8800
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": true,
-      "pctReceivingAid": 75
-    },
-    "academics": {
-      "acceptanceRate": 18,
-      "sat25": 1360,
-      "sat75": 1510,
-      "act25": 29,
-      "act75": 34,
-      "avgGpa": 3.85
-    },
-    "popularMajors": [
-      {
-        "name": "Reimagined Technology University Backed by 60+ Global Tech Founders",
-        "category": "cs",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Global Management & Business",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Science & Information",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Applied Sciences & Health",
-        "category": "natural-sciences",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "career",
-      "research",
-      "value"
-    ],
-    "highlights": [
-      "Global standing and world-class faculty research in Reimagined Technology University Backed by 60+ Global Tech Founders",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Mohali, India"
-    ],
-    "description": "Plaksha University is an internationally acclaimed institution situated in Mohali, India, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://plaksha-u.edu",
-    "founded": 1920
-  },
-  {
-    "id": "ashoka-u",
-    "name": "Ashoka University",
-    "shortName": "Ashoka",
-    "slug": "ashoka-u",
-    "city": "Sonipat",
-    "state": "Haryana",
-    "country": "India",
-    "region": "international",
-    "setting": "suburban",
-    "type": "private",
-    "undergradEnrollment": 2800,
-    "sizeTier": "small",
-    "tuition": {
-      "inState": 12000,
-      "outOfState": 12000,
-      "avgNetPrice": 9600
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": true,
-      "pctReceivingAid": 75
-    },
-    "academics": {
-      "acceptanceRate": 15,
-      "sat25": 1380,
-      "sat75": 1520,
-      "act25": 30,
-      "act75": 34,
-      "avgGpa": 3.9
-    },
-    "popularMajors": [
-      {
-        "name": "Pioneering Liberal Arts and Sciences with Trivedi Centre for Political Data",
-        "category": "social-sciences",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Global Management & Business",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Science & Information",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Applied Sciences & Health",
-        "category": "natural-sciences",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "diversity",
-      "career",
-      "research"
-    ],
-    "highlights": [
-      "Global standing and world-class faculty research in Pioneering Liberal Arts and Sciences with Trivedi Centre for Political Data",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Sonipat, India"
-    ],
-    "description": "Ashoka University is an internationally acclaimed institution situated in Sonipat, India, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://ashoka-u.edu",
     "founded": 1920
   },
   {
@@ -66822,7 +60032,7 @@ export const COLLEGES: College[] = [
       {
         "name": "College of Medicine & Health Sciences in Doha",
         "category": "pre-med",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Global Management & Business",
@@ -66852,73 +60062,6 @@ export const COLLEGES: College[] = [
     ],
     "description": "Qatar University is an internationally acclaimed institution situated in Doha, Qatar, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://qatar-u.edu",
-    "founded": 1920
-  },
-  {
-    "id": "tec-monterrey",
-    "name": "Tecnológico de Monterrey",
-    "shortName": "Tec de Monterrey",
-    "slug": "tec-monterrey",
-    "city": "Monterrey",
-    "state": "Nuevo León",
-    "country": "Mexico",
-    "region": "international",
-    "setting": "urban",
-    "type": "private",
-    "undergradEnrollment": 55000,
-    "sizeTier": "large",
-    "tuition": {
-      "inState": 14000,
-      "outOfState": 14000,
-      "avgNetPrice": 11200
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": true,
-      "pctReceivingAid": 75
-    },
-    "academics": {
-      "acceptanceRate": 20,
-      "sat25": 1350,
-      "sat75": 1500,
-      "act25": 29,
-      "act75": 33,
-      "avgGpa": 3.85
-    },
-    "popularMajors": [
-      {
-        "name": "Tec21 Challenge-Based Learning Model & Top Latin American University",
-        "category": "engineering",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "Global Management & Business",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Computer Science & Information",
-        "category": "cs",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Applied Sciences & Health",
-        "category": "natural-sciences",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "career",
-      "research",
-      "value"
-    ],
-    "highlights": [
-      "Global standing and world-class faculty research in Tec21 Challenge-Based Learning Model & Top Latin American University",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Monterrey, Mexico"
-    ],
-    "description": "Tecnológico de Monterrey is an internationally acclaimed institution situated in Monterrey, Mexico, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://tec-monterrey.edu",
     "founded": 1920
   },
   {
@@ -66956,7 +60099,7 @@ export const COLLEGES: College[] = [
       {
         "name": "Materials Science & Aerospace Engineering",
         "category": "engineering",
-        "rankTier": "top-10"
+        "rankTier": "strong"
       },
       {
         "name": "Business Management & Commerce",
