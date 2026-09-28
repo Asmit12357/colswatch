@@ -28,8 +28,12 @@ const {
 } = Astro.props;
 
 const siteUrl = "https://ezcollegefinder.com";
-const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
-const canonicalUrl = canonical || `${siteUrl}${pathname === '/' ? '' : pathname}`;
+const rawPath = Astro.url.pathname;
+const pathname = rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
+let canonicalUrl = canonical || `${siteUrl}${pathname}`;
+if (canonicalUrl && !canonicalUrl.endsWith('/')) {
+  canonicalUrl = `${canonicalUrl}/`;
+}
 const fullOgImage = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage.startsWith('/') ? '' : '/'}${ogImage}`;
 
 // Base Structured Data
@@ -39,13 +43,13 @@ const baseSchemas: Array<Record<string, any>> = [
     "@type": "WebSite",
     "name": "EZ College Finder",
     "alternateName": ["EZ College Match", "EZCollegeFinder"],
-    "url": siteUrl,
+    "url": `${siteUrl}/`,
     "description": description,
     "potentialAction": {
       "@type": "SearchAction",
       "target": {
         "@type": "EntryPoint",
-        "urlTemplate": `${siteUrl}/colleges?search={search_term_string}`
+        "urlTemplate": `${siteUrl}/colleges/?search={search_term_string}`
       },
       "query-input": "required name=search_term_string"
     }

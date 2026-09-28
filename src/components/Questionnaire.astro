@@ -939,13 +939,15 @@ const MAJOR_CODES: Record<string, string> = {
     const top5 = cardsToRender.slice(0, 5);
 
     list.innerHTML = top5.map((item, index) => {
-      const { college, overallScore, subscores, academicTier, reasons, regionFiltered } = item;
+      const { college, overallScore, subscores, academicTier, reasons, regionFiltered, isOverBudget, overBudgetAmount, isSizeMatch } = item;
       const rank = index + 1;
       const imageUrl = getCollegeImageUrl(college.id);
       const isTopMatch = rank === 1;
       const rankBadge = rank === 1 ? '🥇 #1 Best Fit' : rank === 2 ? '🥈 #2 Top Fit' : rank === 3 ? '🥉 #3 Great Fit' : `#${rank} Fit Match`;
       const locationText = `${college.city}, ${college.country && college.country !== 'United States' ? college.country : college.state}`;
       const outsideRegionBadge = regionFiltered ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-medium bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">Outside your region</span>' : '';
+      const overBudgetBadge = isOverBudget ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide bg-rose-600 text-white shadow-xs border border-rose-400/40">Over Budget</span>' : '';
+      const sizeMismatchBadge = isSizeMatch === false ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-medium bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">Size: ${college.sizeTier}</span>` : '';
 
       return `
         <div 
@@ -972,9 +974,12 @@ const MAJOR_CODES: Record<string, string> = {
                 ${rankBadge}
               </span>
 
-              <div class="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full font-mono text-[11px] sm:text-xs font-bold tracking-tight shadow-md backdrop-blur-md bg-ink/90 text-white border border-white/20 shrink-0">
-                <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span>${overallScore}% MATCH</span>
+              <div class="flex items-center gap-1.5">
+                ${overBudgetBadge}
+                <div class="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full font-mono text-[11px] sm:text-xs font-bold tracking-tight shadow-md backdrop-blur-md bg-ink/90 text-white border border-white/20 shrink-0">
+                  <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span>${overallScore}% MATCH</span>
+                </div>
               </div>
             </div>
 
@@ -991,6 +996,7 @@ const MAJOR_CODES: Record<string, string> = {
                 <span class="opacity-50">&bull;</span>
                 <span class="capitalize opacity-90 truncate max-w-[140px] sm:max-w-none">${college.setting} &middot; ${college.type}</span>
                 ${outsideRegionBadge}
+                ${sizeMismatchBadge}
                 <span class="opacity-50">&bull;</span>
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wide ${
                   academicTier === 'Safety' ? 'bg-emerald-500/90 text-white' :
@@ -1024,23 +1030,25 @@ const MAJOR_CODES: Record<string, string> = {
                   <div class="text-[10px] font-mono uppercase text-mute">SAT Middle 50%</div>
                   <div class="text-xs font-mono font-bold text-ink mt-0.5">${college.academics.sat25 === 0 ? (college.country && college.country !== 'United States' ? 'SAT Not Published' : 'Test-Optional') : `${college.academics.sat25}–${college.academics.sat75}`}</div>
                 </div>
-                <div class="p-1 relative group/tip">
+                <div class="p-1 relative group/tip ${isOverBudget ? 'bg-rose-50/70 dark:bg-rose-950/30 rounded-lg border border-rose-200/60 dark:border-rose-900/60' : ''}">
                   <div class="text-[10px] font-mono uppercase text-mute flex items-center justify-center gap-0.5">
                     <span>Avg. Net Price</span>
                     <svg class="w-3 h-3 text-mute/60 cursor-help" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                     </svg>
                   </div>
-                  <div class="text-xs font-mono font-bold text-link mt-0.5">$${college.tuition.avgNetPrice.toLocaleString()}/yr</div>
+                  <div class="text-xs font-mono font-bold ${isOverBudget ? 'text-rose-600 dark:text-rose-400' : 'text-link'} mt-0.5">$${college.tuition.avgNetPrice.toLocaleString()}/yr</div>
+                  ${isOverBudget ? `<div class="text-[9px] font-bold text-rose-600 dark:text-rose-400 leading-tight mt-0.5">Over budget (+$${(overBudgetAmount || 0).toLocaleString()})</div>` : ''}
                   <div class="text-[9px] text-mute mt-0.5 leading-snug">${college.tuition.tuitionNote || (college.type === 'public' ? 'Avg. for aided in-state students. Out-of-state / intl. students pay more.' : 'Avg. for aided students (IPEDS). Actual cost varies by family income.')}</div>
                 </div>
                 <div class="p-1">
                   <div class="text-[10px] font-mono uppercase text-mute">Admit Rate</div>
                   <div class="text-xs font-mono font-bold text-ink mt-0.5">${college.academics.acceptanceRate}%</div>
                 </div>
-                <div class="p-1">
+                <div class="p-1 ${isSizeMatch === false ? 'bg-amber-50/70 dark:bg-amber-950/30 rounded-lg border border-amber-200/60 dark:border-amber-900/60' : ''}">
                   <div class="text-[10px] font-mono uppercase text-mute">Undergrads</div>
                   <div class="text-xs font-mono font-bold text-ink mt-0.5">${college.undergradEnrollment.toLocaleString()}</div>
+                  ${isSizeMatch === false ? `<div class="text-[9px] font-medium text-amber-700 dark:text-amber-300 leading-tight mt-0.5">Size mismatch</div>` : ''}
                 </div>
               </div>
 

@@ -27,47 +27,62 @@ const totalCollegesCount = COLLEGES.length;
 
       <!-- Search & Filters Toolbar -->
       <div class="bg-canvas-elevated border border-hairline rounded-xl p-4 sm:p-5 mb-8 whisper-shadow space-y-4">
-        <!-- Row 1: Search bar, Sort & Reset -->
-        <div class="flex flex-col md:flex-row items-stretch md:items-center gap-3">
+        <!-- Row 1: Search by College Name & Sort Controls -->
+        <div class="flex flex-col md:flex-row items-stretch md:items-end gap-3">
           <div class="relative flex-1">
-            <svg class="w-4 h-4 text-mute absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-            </svg>
-            <input 
-              type="text" 
-              id="dir-search" 
-              placeholder="Search by university name, acronym (e.g. MIT, UCLA, NYU), city, state, or country..."
-              class="w-full pl-10 pr-9 py-2 text-sm bg-canvas border border-hairline rounded-md text-ink focus:outline-none focus:border-ink transition-all font-sans"
-            />
-            <button 
-              id="dir-search-clear" 
-              class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-mute hover:text-ink text-sm p-1 rounded-full cursor-pointer"
-              title="Clear search"
-              aria-label="Clear search"
-            >
-              &times;
-            </button>
+            <label for="dir-search" class="block font-mono text-xs font-semibold uppercase text-ink mb-1.5 flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-link" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+              </svg>
+              <span>Search by College Name</span>
+            </label>
+            <div class="relative">
+              <svg class="w-4 h-4 text-mute absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+              </svg>
+              <input 
+                type="text" 
+                id="dir-search" 
+                name="college-search"
+                aria-label="Search by college name"
+                placeholder="Type a college name (e.g. Yeshiva, Barnard, Binghamton, MIT, Harvard)..."
+                class="w-full pl-10 pr-9 py-2.5 text-sm bg-canvas border border-hairline rounded-md text-ink placeholder:text-mute focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink transition-all font-sans"
+              />
+              <button 
+                id="dir-search-clear" 
+                class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-mute hover:text-ink text-sm p-1 rounded-full cursor-pointer hover:bg-hairline-soft"
+                title="Clear college name search"
+                aria-label="Clear college name search"
+              >
+                &times;
+              </button>
+            </div>
           </div>
 
           <div class="flex items-center gap-2">
-            <select 
-              id="dir-sort" 
-              class="flex-1 sm:flex-initial bg-canvas border border-hairline text-ink text-xs rounded-md px-3 py-2 font-mono cursor-pointer focus:outline-none focus:border-ink"
-            >
-              <option value="name-asc">Alphabetical (A–Z)</option>
-              <option value="acceptance-asc">Acceptance Rate (Low &rarr; High)</option>
-              <option value="acceptance-desc">Acceptance Rate (High &rarr; Low)</option>
-              <option value="netprice-asc">Net Price (Low &rarr; High)</option>
-              <option value="sat-desc">SAT 75th (High &rarr; Low)</option>
-              <option value="size-desc">Enrollment (Largest)</option>
-            </select>
+            <div>
+              <label for="dir-sort" class="block font-mono text-[10px] text-mute uppercase mb-1">Sort By</label>
+              <select 
+                id="dir-sort" 
+                class="bg-canvas border border-hairline text-ink text-xs rounded-md px-3 py-2 font-mono cursor-pointer focus:outline-none focus:border-ink"
+              >
+                <option value="name-asc">Alphabetical (A–Z)</option>
+                <option value="acceptance-asc">Acceptance Rate (Low &rarr; High)</option>
+                <option value="acceptance-desc">Acceptance Rate (High &rarr; Low)</option>
+                <option value="netprice-asc">Net Price (Low &rarr; High)</option>
+                <option value="sat-desc">SAT 75th (High &rarr; Low)</option>
+                <option value="size-desc">Enrollment (Largest)</option>
+              </select>
+            </div>
 
-            <button 
-              id="reset-filters-btn"
-              class="text-xs text-mute hover:text-ink border border-hairline hover:bg-hairline-soft px-3 py-2 rounded-md font-mono transition-colors cursor-pointer shrink-0"
-            >
-              Reset All
-            </button>
+            <div class="self-end">
+              <button 
+                id="reset-filters-btn"
+                class="text-xs text-mute hover:text-ink border border-hairline hover:bg-hairline-soft px-3 py-2 rounded-md font-mono transition-colors cursor-pointer shrink-0"
+              >
+                Reset All
+              </button>
+            </div>
           </div>
         </div>
 
@@ -303,7 +318,7 @@ const totalCollegesCount = COLLEGES.length;
         </div>
 
         <!-- Active Filter Tags Row -->
-        <div id="active-filters-row" class="hidden pt-2 border-t border-hairline flex-wrap items-center gap-1.5 text-xs">
+        <div id="active-filters-row" class="hidden pt-2 border-t border-hairline flex-wrap items-center gap-1.5 text-xs" style="display: none;">
           <span class="text-[11px] font-mono text-mute mr-1">Active filters:</span>
           <div id="active-tags-container" class="flex flex-wrap items-center gap-1.5"></div>
           <button 
@@ -468,6 +483,7 @@ const totalCollegesCount = COLLEGES.length;
   filteredColleges = [...allColleges];
   renderedCount = allColleges.length;
   updateLoadMoreUI();
+  renderActiveFilterTags();
 
   // Read URL query parameters on load (e.g. ?q=purdue, ?search=purdue, ?sat=1400)
   if (typeof window !== 'undefined') {
@@ -1070,6 +1086,7 @@ const totalCollegesCount = COLLEGES.length;
     if (tags.length > 0) {
       activeFiltersRow.classList.remove('hidden');
       activeFiltersRow.classList.add('flex');
+      activeFiltersRow.style.display = 'flex';
       activeTagsContainer.innerHTML = '';
       tags.forEach(t => {
         const span = document.createElement('span');
@@ -1081,6 +1098,7 @@ const totalCollegesCount = COLLEGES.length;
     } else {
       activeFiltersRow.classList.add('hidden');
       activeFiltersRow.classList.remove('flex');
+      activeFiltersRow.style.display = 'none';
       activeTagsContainer.innerHTML = '';
     }
   }

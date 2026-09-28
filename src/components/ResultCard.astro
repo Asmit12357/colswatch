@@ -9,7 +9,7 @@ interface Props {
 }
 
 const { match, rank } = Astro.props;
-const { college, overallScore, subscores, academicTier, reasons } = match;
+const { college, overallScore, subscores, academicTier, reasons, isOverBudget, overBudgetAmount, isSizeMatch } = match;
 const imageUrl = getCollegeImageUrl(college.id);
 
 // Score color styling
@@ -55,9 +55,16 @@ if (overallScore >= 90) {
           #{rank} Fit Match
         </span>
       )}
-      <span class="text-[11px] px-2.5 py-0.5 rounded-full font-mono font-medium capitalize bg-black/60 text-white backdrop-blur-md border border-white/20 shadow-xs">
-        {academicTier} Profile
-      </span>
+      <div class="flex items-center gap-1.5">
+        {isOverBudget && (
+          <span class="text-[11px] px-2.5 py-0.5 rounded-full font-mono font-bold bg-rose-600 text-white backdrop-blur-md border border-rose-400/30 shadow-xs">
+            Over Budget
+          </span>
+        )}
+        <span class="text-[11px] px-2.5 py-0.5 rounded-full font-mono font-medium capitalize bg-black/60 text-white backdrop-blur-md border border-white/20 shadow-xs">
+          {academicTier} Profile
+        </span>
+      </div>
     </div>
 
     <!-- Bottom Overlay on Image: College Name & Location -->
@@ -157,14 +164,24 @@ if (overallScore >= 90) {
       </div>
       <div>
         <span class="text-mute">Avg. Net Price*:</span>
-        <strong class="text-link ml-1 font-mono font-semibold">
+        <strong class={`${isOverBudget ? 'text-rose-600 dark:text-rose-400 font-bold' : 'text-link'} ml-1 font-mono font-semibold`}>
           {college.tuition.avgNetPrice === 0 ? '$0/yr (Free Tuition)' : `$${college.tuition.avgNetPrice.toLocaleString()}`}
         </strong>
+        {isOverBudget && (
+          <span class="text-[10px] font-mono font-bold text-rose-600 dark:text-rose-400 ml-1">
+            (Over budget by ${overBudgetAmount?.toLocaleString()})
+          </span>
+        )}
         <span class="text-mute ml-1">(aided {college.type === 'public' ? 'in-state' : ''} students)</span>
       </div>
       <div>
         <span class="text-mute">Enrollment:</span>
         <strong class="text-ink ml-1 font-mono">{college.undergradEnrollment.toLocaleString()}</strong>
+        {isSizeMatch === false && (
+          <span class="text-[10px] font-mono font-medium text-amber-700 dark:text-amber-300 ml-1">
+            (Size mismatch: {college.sizeTier})
+          </span>
+        )}
       </div>
     </div>
 

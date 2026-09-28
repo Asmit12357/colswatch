@@ -1,4 +1,4 @@
-import { COLLEGES, type College } from './colleges';
+import { COLLEGES, type College } from './colleges.ts';
 
 export interface StudentPreferences {
   sat: number | null; // null = test-optional
@@ -30,6 +30,9 @@ export interface CollegeMatchResult {
   academicTier: 'Reach' | 'Target' | 'Safety';
   reasons: string[];
   regionFiltered?: boolean; // true if this college was outside the user's region preference
+  isOverBudget?: boolean; // true if this college exceeds the student's max budget
+  overBudgetAmount?: number; // dollar amount over budget
+  isSizeMatch?: boolean; // false if user specified size preferences and this college does not match
 }
 
 /** Result metadata returned alongside the ranked list */
@@ -170,18 +173,27 @@ export function calculateCollegeMatch(college: College, prefs: StudentPreference
   // ── 3. Budget & Financial Aid (Weight: 15%) ─────────────────────────────
   let budgetScore = 60;
   const targetCost = college.tuition.avgNetPrice;
+  const isBudgetConstrained = prefs.maxBudget < 95000;
+  const isOverBudget = isBudgetConstrained && targetCost > prefs.maxBudget;
+  const overBudgetAmount = isOverBudget ? targetCost - prefs.maxBudget : 0;
   const ratio = targetCost / Math.max(prefs.maxBudget, 1);
 
-  if (ratio <= 1.0) {
-    budgetScore = Math.round(96 - ratio * 10); // 86–96% for all within-budget schools
-    reasons.push(`Within budget: Est. net price ($${targetCost.toLocaleString()}/yr for aided students). Out-of-state or international cost may differ.`);
-  } else if (college.financialAid.meetsFullNeed) {
-    const overagePct = (targetCost - prefs.maxBudget) / prefs.maxBudget;
-    budgetScore = Math.max(65, Math.round(85 - overagePct * 25));
-    reasons.push('Exceeds direct budget, but meets 100% of demonstrated financial need with institutional grants.');
+  if (!isBudgetConstrained) {
+    budgetScore = 95;
+    reasons.push(`Net price: Est. $${targetCost.toLocaleString()}/yr.`);
+  } else if (!isOverBudget) {
+    budgetScore = Math.round(98 - ratio * 12); // 86–98% for all within-budget schools
+    reasons.push(`Within budget: Est. net price ($${targetCost.toLocaleString()}/yr for aided students).`);
   } else {
-    const overagePct = (targetCost - prefs.maxBudget) / prefs.maxBudget;
-    budgetScore = Math.max(30, Math.round(60 - overagePct * 45));
+    // Over budget: substantial budget score penalty
+    const overagePct = overBudgetAmount / prefs.maxBudget;
+    if (college.financialAid.meetsFullNeed) {
+      budgetScore = Math.max(15, Math.round(50 - overagePct * 35));
+      reasons.push(`Over budget: Est. net price ($${targetCost.toLocaleString()}/yr) exceeds your $${prefs.maxBudget.toLocaleString()}/yr budget by $${overBudgetAmount.toLocaleString()}/yr (meets 100% of demonstrated need with institutional aid).`);
+    } else {
+      budgetScore = Math.max(5, Math.round(35 - overagePct * 45));
+      reasons.push(`Over budget: Est. net price ($${targetCost.toLocaleString()}/yr) exceeds your $${prefs.maxBudget.toLocaleString()}/yr budget by $${overBudgetAmount.toLocaleString()}/yr.`);
+    }
   }
 
   // ── 4. Environment & Setting (Weight: 15%) ──────────────────────────────
@@ -215,12 +227,27 @@ export function calculateCollegeMatch(college: College, prefs: StudentPreference
   }
 
   // Size
-  if (prefs.sizeTiers.length === 0) {
+  const hasSizePref = prefs.sizeTiers && prefs.sizeTiers.length > 0;
+  const isSizeMatch = !hasSizePref || prefs.sizeTiers.includes(college.sizeTier);
+
+  if (!hasSizePref) {
     sizePts = 60;
-  } else if (prefs.sizeTiers.includes(college.sizeTier)) {
+  } else if (isSizeMatch) {
     sizePts = 100;
+    const sizeLabels: Record<string, string> = {
+      small: 'Small (<5,000)',
+      medium: 'Medium (5,000–15,000)',
+      large: 'Large (15,000+)',
+    };
+    reasons.push(`Campus size fit: ${sizeLabels[college.sizeTier] || college.sizeTier} campus with ${college.undergradEnrollment.toLocaleString()} undergraduates.`);
   } else {
-    sizePts = 20;
+    const tierOrder: Record<string, number> = { small: 1, medium: 2, large: 3 };
+    const collegeTierNum = tierOrder[college.sizeTier] || 2;
+    const distances = prefs.sizeTiers.map(t => Math.abs(collegeTierNum - (tierOrder[t] || 2)));
+    const minDistance = Math.min(...distances);
+    // Severe drop in size points for mismatch
+    sizePts = minDistance === 1 ? 10 : 0;
+    reasons.push(`Campus size note: ${college.undergradEnrollment.toLocaleString()} undergraduates (${college.sizeTier} campus) differs from your preferred ${prefs.sizeTiers.join('/')} size.`);
   }
 
   const envScore = Math.round(regionPts * 0.40 + settingPts * 0.30 + sizePts * 0.30);
@@ -240,13 +267,25 @@ export function calculateCollegeMatch(college: College, prefs: StudentPreference
   }
 
   // ── Overall Weighted Score ──────────────────────────────────────────────
-  const rawScore = (academicScore * 0.35) +
-                   (majorScore * 0.25) +
-                   (budgetScore * 0.15) +
-                   (envScore * 0.15) +
-                   (priorityScore * 0.10);
+  let rawScore = (academicScore * 0.35) +
+                 (majorScore * 0.25) +
+                 (budgetScore * 0.15) +
+                 (envScore * 0.15) +
+                 (priorityScore * 0.10);
 
-  const overallScore = Math.round(Math.min(99, Math.max(30, rawScore)));
+  // Direct score deductions for explicit student constraint violations:
+  if (isOverBudget) {
+    const overagePct = overBudgetAmount / prefs.maxBudget;
+    const penalty = Math.min(25, Math.round(10 + overagePct * 15));
+    rawScore -= penalty;
+  }
+
+  if (hasSizePref && !isSizeMatch) {
+    const sizePenalty = sizePts === 0 ? 18 : 12;
+    rawScore -= sizePenalty;
+  }
+
+  const overallScore = Math.round(Math.min(99, Math.max(25, rawScore)));
   const topReasons = reasons.slice(0, 4);
 
   return {
@@ -261,6 +300,9 @@ export function calculateCollegeMatch(college: College, prefs: StudentPreference
     },
     academicTier,
     reasons: topReasons,
+    isOverBudget,
+    overBudgetAmount,
+    isSizeMatch,
   };
 }
 
@@ -281,15 +323,24 @@ function assembleBalancedTop5(pool: CollegeMatchResult[], prefs: StudentPreferen
   const selected: CollegeMatchResult[] = [];
   const selectedIds = new Set<string>();
 
+  // Add candidates prioritizing within-budget and size-matched colleges first
   const addFrom = (list: CollegeMatchResult[], count: number) => {
     let added = 0;
-    for (const item of list) {
-      if (added >= count) break;
+    const tryAdd = (item: CollegeMatchResult) => {
+      if (added >= count) return false;
       if (!selectedIds.has(item.college.id)) {
         selected.push(item);
         selectedIds.add(item.college.id);
         added++;
+        return true;
       }
+      return false;
+    };
+
+    // Pass 1: Matches both budget and size preferences
+    for (const item of list) {
+      if (added >= count) break;
+      if (!item.isOverBudget && item.isSizeMatch !== false) tryAdd(item);
     }
   };
 
@@ -309,7 +360,40 @@ function assembleBalancedTop5(pool: CollegeMatchResult[], prefs: StudentPreferen
     addFrom(safeties, 1);
   }
 
-  // Backfill if any tier lacked enough candidates
+  // Backfill priority 1: Candidates from pool matching BOTH budget and size preferences
+  if (selected.length < 5) {
+    for (const item of pool) {
+      if (!selectedIds.has(item.college.id) && !item.isOverBudget && item.isSizeMatch !== false) {
+        selected.push(item);
+        selectedIds.add(item.college.id);
+        if (selected.length === 5) break;
+      }
+    }
+  }
+
+  // Backfill priority 2: Candidates from pool matching budget preference
+  if (selected.length < 5) {
+    for (const item of pool) {
+      if (!selectedIds.has(item.college.id) && !item.isOverBudget) {
+        selected.push(item);
+        selectedIds.add(item.college.id);
+        if (selected.length === 5) break;
+      }
+    }
+  }
+
+  // Backfill priority 3: Candidates from pool matching size preference
+  if (selected.length < 5) {
+    for (const item of pool) {
+      if (!selectedIds.has(item.college.id) && item.isSizeMatch !== false) {
+        selected.push(item);
+        selectedIds.add(item.college.id);
+        if (selected.length === 5) break;
+      }
+    }
+  }
+
+  // Backfill priority 4: Remaining candidates in ranked order
   if (selected.length < 5) {
     for (const item of pool) {
       if (!selectedIds.has(item.college.id)) {
