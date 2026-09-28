@@ -3,6 +3,10 @@
 import Layout from '../../layouts/Layout.astro';
 import CollegeCard from '../../components/CollegeCard.astro';
 import { COLLEGES, REGIONS, SETTINGS, SIZE_TIERS, MAJOR_CATEGORIES } from '../../data/colleges';
+
+const INITIAL_BATCH_SIZE = 24;
+const initialColleges = COLLEGES.slice(0, INITIAL_BATCH_SIZE);
+const totalCollegesCount = COLLEGES.length;
 ---
 
 <Layout 
@@ -181,10 +185,15 @@ import { COLLEGES, REGIONS, SETTINGS, SIZE_TIERS, MAJOR_CATEGORIES } from '../..
 
         <!-- Row 3: SAT Score Range, Acceptance Rate & "Where Do I Stand?" (2B) -->
         <div class="pt-3 border-t border-hairline flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 text-xs">
-          <!-- SAT Range dropdowns -->
+          <!-- SAT Range dropdowns with accessible labels and clean spacing -->
           <div class="flex items-center gap-2 flex-wrap">
-            <span class="font-mono text-[10px] text-mute uppercase shrink-0">SAT Range:</span>
-            <select id="filter-sat-min" class="bg-canvas border border-hairline rounded-md px-2.5 py-1.5 text-ink cursor-pointer font-mono text-xs">
+            <span class="font-mono text-[10px] text-mute uppercase shrink-0" id="sat-range-label">SAT Range:</span>
+            <label for="filter-sat-min" class="sr-only">Minimum SAT score</label>
+            <select 
+              id="filter-sat-min" 
+              aria-label="Minimum SAT score"
+              class="bg-canvas border border-hairline rounded-md px-2.5 py-1.5 text-ink cursor-pointer font-mono text-xs"
+            >
               <option value="0">Min SAT (Any)</option>
               <option value="1000">1000+</option>
               <option value="1100">1100+</option>
@@ -193,8 +202,13 @@ import { COLLEGES, REGIONS, SETTINGS, SIZE_TIERS, MAJOR_CATEGORIES } from '../..
               <option value="1400">1400+</option>
               <option value="1500">1500+</option>
             </select>
-            <span class="text-mute font-mono">to</span>
-            <select id="filter-sat-max" class="bg-canvas border border-hairline rounded-md px-2.5 py-1.5 text-ink cursor-pointer font-mono text-xs">
+            <span class="text-mute font-mono px-1.5 shrink-0" aria-hidden="true">to</span>
+            <label for="filter-sat-max" class="sr-only">Maximum SAT score</label>
+            <select 
+              id="filter-sat-max" 
+              aria-label="Maximum SAT score"
+              class="bg-canvas border border-hairline rounded-md px-2.5 py-1.5 text-ink cursor-pointer font-mono text-xs"
+            >
               <option value="1600">Max SAT (1600)</option>
               <option value="1500">Up to 1500</option>
               <option value="1400">Up to 1400</option>
@@ -205,8 +219,8 @@ import { COLLEGES, REGIONS, SETTINGS, SIZE_TIERS, MAJOR_CATEGORIES } from '../..
 
           <!-- Acceptance Rate filter -->
           <div class="flex items-center gap-2">
-            <span class="font-mono text-[10px] text-mute uppercase shrink-0">Acceptance Rate:</span>
-            <select id="filter-acceptance" class="bg-canvas border border-hairline rounded-md px-2.5 py-1.5 text-ink cursor-pointer text-xs">
+            <label for="filter-acceptance" class="font-mono text-[10px] text-mute uppercase shrink-0">Acceptance Rate:</label>
+            <select id="filter-acceptance" aria-label="Acceptance Rate selectivity" class="bg-canvas border border-hairline rounded-md px-2.5 py-1.5 text-ink cursor-pointer text-xs">
               <option value="all">All Selectivity</option>
               <option value="under-15">Under 15% (Highly Selective)</option>
               <option value="15-40">15% – 40% (Selective)</option>
@@ -217,7 +231,7 @@ import { COLLEGES, REGIONS, SETTINGS, SIZE_TIERS, MAJOR_CATEGORIES } from '../..
 
           <!-- "Where Do I Stand?" Interactive Tool (Bonus 2B) -->
           <div class="flex items-center gap-2 p-1.5 rounded-lg bg-canvas border border-hairline">
-            <span class="font-mono text-[10px] text-mute uppercase font-semibold shrink-0">Your SAT:</span>
+            <label for="user-sat-input" class="font-mono text-[10px] text-mute uppercase font-semibold shrink-0">Your SAT:</label>
             <input 
               type="number" 
               id="user-sat-input" 
@@ -225,6 +239,7 @@ import { COLLEGES, REGIONS, SETTINGS, SIZE_TIERS, MAJOR_CATEGORIES } from '../..
               min="800" 
               max="1600" 
               step="10"
+              aria-label="Enter your SAT score to check admissions tier"
               class="w-20 px-2 py-1 bg-canvas-elevated border border-hairline rounded font-mono text-xs text-ink focus:outline-none focus:border-ink"
             />
             <div id="standing-filter-group" class="hidden flex items-center gap-1">
@@ -301,22 +316,34 @@ import { COLLEGES, REGIONS, SETTINGS, SIZE_TIERS, MAJOR_CATEGORIES } from '../..
         </div>
       </div>
 
-      <!-- Result Counter & Quick Tips -->
+      <!-- Result Counter & Quick Tips: Single consolidated line -->
       <div class="flex items-center justify-between text-xs font-mono text-mute mb-6">
         <div id="results-count-wrapper">
-          <span id="unfiltered-count-text">Showing <span class="font-bold text-ink">1,000+</span> curated colleges</span>
-          <span id="filtered-count-text" class="hidden">Showing <span id="results-count" class="font-bold text-ink"></span> matching colleges of 1,000+</span>
+          <span id="results-count-text">Showing <span class="font-bold text-ink">1,000+</span> curated colleges</span>
         </div>
         <div class="hidden sm:block">
           Official Site links navigate directly to university admissions
         </div>
       </div>
 
-      <!-- College Cards Grid -->
-      <div id="directory-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {COLLEGES.map(college => (
+      <!-- College Cards Grid (Pre-renders initial 24 cards for instantaneous FCP and SEO) -->
+      <div id="directory-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-total={totalCollegesCount}>
+        {initialColleges.map(college => (
           <CollegeCard college={college} />
         ))}
+      </div>
+
+      <!-- Progressive Loading Sentinel & Button -->
+      <div id="load-more-container" class="mt-10 text-center">
+        <button 
+          id="load-more-btn"
+          type="button"
+          class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-canvas-elevated hover:bg-canvas border border-hairline hover:border-ink text-ink font-mono text-xs transition-colors shadow-xs cursor-pointer"
+        >
+          <span>Load More Colleges</span>
+          <span id="load-more-count" class="text-mute"></span>
+        </button>
+        <div id="scroll-sentinel" class="h-8 w-full" aria-hidden="true"></div>
       </div>
 
       <!-- Empty state -->
@@ -338,6 +365,30 @@ import { COLLEGES, REGIONS, SETTINGS, SIZE_TIERS, MAJOR_CATEGORIES } from '../..
 </Layout>
 
 <script>
+  interface CollegeDirectoryItem {
+    id: string;
+    name: string;
+    shortName: string;
+    city: string;
+    state: string;
+    country: string;
+    region: string;
+    setting: string;
+    type: string;
+    sizeTier: string;
+    sat25: number;
+    sat75: number;
+    avgGpa: number;
+    acceptanceRate: number;
+    netPrice: number;
+    majors: string[];
+    description: string;
+    highlights: string[];
+    tuitionNote: string;
+    website: string;
+    imageUrl: string;
+  }
+
   // State
   let selectedRegions: string[] = [];
   let selectedTypes: string[] = [];
@@ -345,28 +396,104 @@ import { COLLEGES, REGIONS, SETTINGS, SIZE_TIERS, MAJOR_CATEGORIES } from '../..
   let selectedSizes: string[] = [];
   let selectedStanding: string = 'all';
 
-  const cards = Array.from(document.querySelectorAll('[data-college-card]')) as HTMLElement[];
-  const totalCollegesCount = cards.length;
+  let allColleges: CollegeDirectoryItem[] = [];
+  let filteredColleges: CollegeDirectoryItem[] = [];
+  let renderedCount = 0;
+  const BATCH_SIZE = 24;
+  let isDataLoaded = false;
 
   // Elements
-  const searchInput = document.getElementById('dir-search') as HTMLInputElement;
+  const searchInput = document.getElementById('dir-search') as HTMLInputElement | null;
   const searchClearBtn = document.getElementById('dir-search-clear');
-  const sortSelect = document.getElementById('dir-sort') as HTMLSelectElement;
-  const majorSelect = document.getElementById('filter-major') as HTMLSelectElement;
-  const priceSelect = document.getElementById('filter-price') as HTMLSelectElement;
-  const satMinSelect = document.getElementById('filter-sat-min') as HTMLSelectElement;
-  const satMaxSelect = document.getElementById('filter-sat-max') as HTMLSelectElement;
-  const acceptanceSelect = document.getElementById('filter-acceptance') as HTMLSelectElement;
-  const userSatInput = document.getElementById('user-sat-input') as HTMLInputElement;
+  const sortSelect = document.getElementById('dir-sort') as HTMLSelectElement | null;
+  const majorSelect = document.getElementById('filter-major') as HTMLSelectElement | null;
+  const priceSelect = document.getElementById('filter-price') as HTMLSelectElement | null;
+  const satMinSelect = document.getElementById('filter-sat-min') as HTMLSelectElement | null;
+  const satMaxSelect = document.getElementById('filter-sat-max') as HTMLSelectElement | null;
+  const acceptanceSelect = document.getElementById('filter-acceptance') as HTMLSelectElement | null;
+  const userSatInput = document.getElementById('user-sat-input') as HTMLInputElement | null;
   const standingFilterGroup = document.getElementById('standing-filter-group');
-  const resultsCountEl = document.getElementById('results-count');
+  const resultsCountText = document.getElementById('results-count-text');
   const emptyState = document.getElementById('no-results-view');
   const grid = document.getElementById('directory-grid');
+  const loadMoreContainer = document.getElementById('load-more-container');
+  const loadMoreBtn = document.getElementById('load-more-btn');
+  const loadMoreCount = document.getElementById('load-more-count');
+  const scrollSentinel = document.getElementById('scroll-sentinel');
   const activeFiltersRow = document.getElementById('active-filters-row');
   const activeTagsContainer = document.getElementById('active-tags-container');
 
+  const totalCount = parseInt(grid?.dataset.total || '1021', 10);
+
+  // Parse initial 24 cards from server HTML into memory so instant filtering works even before JSON fetches
+  function parseInitialCards(): CollegeDirectoryItem[] {
+    const initialElements = Array.from(document.querySelectorAll<HTMLElement>('[data-college-card]'));
+    return initialElements.map(el => {
+      const name = el.dataset.name || '';
+      const img = el.querySelector('img') as HTMLImageElement | null;
+      const desc = el.querySelector('p')?.textContent?.trim() || '';
+      const h3A = el.querySelector('h3 a') as HTMLAnchorElement | null;
+      const website = h3A ? h3A.href : '';
+      const highlights = Array.from(el.querySelectorAll('.p-5 .space-y-1\\.5 span.truncate')).map(s => s.textContent?.trim() || '');
+      const tuitionNoteEl = el.querySelector('.p-5 .mt-3 .line-clamp-2');
+
+      return {
+        id: el.dataset.id || '',
+        name,
+        shortName: el.dataset.shortname || '',
+        city: el.dataset.city || '',
+        state: el.dataset.state || '',
+        country: el.dataset.country || 'United States',
+        region: el.dataset.region || '',
+        setting: el.dataset.setting || '',
+        type: el.dataset.type || '',
+        sizeTier: el.dataset.size || '',
+        sat25: parseInt(el.dataset.sat25 || '0', 10),
+        sat75: parseInt(el.dataset.sat75 || '0', 10),
+        avgGpa: parseFloat(el.dataset.gpa || '0'),
+        acceptanceRate: parseFloat(el.dataset.acceptance || '0'),
+        netPrice: parseFloat(el.dataset.netprice || '0'),
+        majors: (el.dataset.majors || '').split(',').filter(Boolean),
+        description: desc,
+        highlights,
+        tuitionNote: tuitionNoteEl ? tuitionNoteEl.textContent?.trim() || '' : '',
+        website,
+        imageUrl: img ? img.src : ''
+      };
+    });
+  }
+
+  // Pre-seed with initial cards
+  allColleges = parseInitialCards();
+  filteredColleges = [...allColleges];
+  renderedCount = allColleges.length;
+  updateLoadMoreUI();
+
+  // Asynchronously fetch complete directory dataset (/data/colleges.json)
+  fetch('/data/colleges.json')
+    .then(res => res.json())
+    .then((data: CollegeDirectoryItem[]) => {
+      allColleges = data;
+      isDataLoaded = true;
+      filterAndSortColleges();
+    })
+    .catch(err => {
+      console.warn('Failed to load colleges.json, using fallback data:', err);
+    });
+
+  // Safe HTML string escape
+  function escapeHtml(str: string): string {
+    if (!str) return '';
+    return str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
   // Multi-select dropdown popover toggles
-  function setupMultiSelect(containerId: string, buttonId: string, popoverId: string, labelId: string, cbName: string, defaultLabel: string, onUpdate: (values: string[]) => void) {
+  function setupMultiSelect(buttonId: string, popoverId: string, labelId: string, cbName: string, defaultLabel: string, onUpdate: (values: string[]) => void) {
     const btn = document.getElementById(buttonId);
     const popover = document.getElementById(popoverId);
     const label = document.getElementById(labelId);
@@ -374,7 +501,6 @@ import { COLLEGES, REGIONS, SETTINGS, SIZE_TIERS, MAJOR_CATEGORIES } from '../..
 
     btn?.addEventListener('click', (e) => {
       e.stopPropagation();
-      // Close other popovers
       document.querySelectorAll('[id^="popover-multi-"]').forEach(p => {
         if (p.id !== popoverId) p.classList.add('hidden');
       });
@@ -398,10 +524,10 @@ import { COLLEGES, REGIONS, SETTINGS, SIZE_TIERS, MAJOR_CATEGORIES } from '../..
     });
   }
 
-  setupMultiSelect('container-region', 'btn-multi-region', 'popover-multi-region', 'label-multi-region', 'filter-region-cb', 'All Regions', (vals) => { selectedRegions = vals; });
-  setupMultiSelect('container-type', 'btn-multi-type', 'popover-multi-type', 'label-multi-type', 'filter-type-cb', 'Public & Private', (vals) => { selectedTypes = vals; });
-  setupMultiSelect('container-setting', 'btn-multi-setting', 'popover-multi-setting', 'label-multi-setting', 'filter-setting-cb', 'All Settings', (vals) => { selectedSettings = vals; });
-  setupMultiSelect('container-size', 'btn-multi-size', 'popover-multi-size', 'label-multi-size', 'filter-size-cb', 'All Sizes', (vals) => { selectedSizes = vals; });
+  setupMultiSelect('btn-multi-region', 'popover-multi-region', 'label-multi-region', 'filter-region-cb', 'All Regions', (vals) => { selectedRegions = vals; });
+  setupMultiSelect('btn-multi-type', 'popover-multi-type', 'label-multi-type', 'filter-type-cb', 'Public & Private', (vals) => { selectedTypes = vals; });
+  setupMultiSelect('btn-multi-setting', 'popover-multi-setting', 'label-multi-setting', 'filter-setting-cb', 'All Settings', (vals) => { selectedSettings = vals; });
+  setupMultiSelect('btn-multi-size', 'popover-multi-size', 'label-multi-size', 'filter-size-cb', 'All Sizes', (vals) => { selectedSizes = vals; });
 
   // Close popovers on outer click
   document.addEventListener('click', (e) => {
@@ -410,7 +536,7 @@ import { COLLEGES, REGIONS, SETTINGS, SIZE_TIERS, MAJOR_CATEGORIES } from '../..
     }
   });
 
-  // Search Clear button visibility
+  // Search input events
   searchInput?.addEventListener('input', () => {
     if (searchInput.value.trim().length > 0) {
       searchClearBtn?.classList.remove('hidden');
@@ -421,7 +547,7 @@ import { COLLEGES, REGIONS, SETTINGS, SIZE_TIERS, MAJOR_CATEGORIES } from '../..
   });
 
   searchClearBtn?.addEventListener('click', () => {
-    searchInput.value = '';
+    if (searchInput) searchInput.value = '';
     searchClearBtn.classList.add('hidden');
     filterAndSortColleges();
   });
@@ -468,6 +594,224 @@ import { COLLEGES, REGIONS, SETTINGS, SIZE_TIERS, MAJOR_CATEGORIES } from '../..
     }
   });
 
+  // Calculate Standing Tier
+  function calculateStandingTier(c: CollegeDirectoryItem, userSat: number): string {
+    if (!userSat || isNaN(userSat) || userSat < 800 || userSat > 1600) return '';
+    const sat25 = c.sat25 || 0;
+    const sat75 = c.sat75 || 0;
+    const acceptance = c.acceptanceRate;
+
+    if (sat25 === 0 || sat75 === 0) {
+      return acceptance < 25 ? 'Reach' : 'Target';
+    } else if (acceptance < 25) {
+      return 'Reach'; // Under 25% acceptance is always a Reach
+    } else if (acceptance < 50) {
+      if (userSat < sat25) {
+        return 'Reach';
+      } else if (acceptance >= 40 && userSat >= sat75 + 60) {
+        return 'Safety';
+      } else {
+        return 'Target';
+      }
+    } else if (acceptance < 75) {
+      if (userSat >= sat75) {
+        return 'Safety';
+      } else if (userSat >= sat25) {
+        return 'Target';
+      } else {
+        return 'Reach';
+      }
+    } else {
+      return userSat < sat25 - 80 ? 'Target' : 'Safety';
+    }
+  }
+
+  // Generate Card HTML
+  function renderCard(c: CollegeDirectoryItem, standingTier: string = ''): string {
+    const satDisplay = (!c.sat25 || c.sat25 === 0) ? 'Test-Optional' : `${c.sat25}–${c.sat75}`;
+    const priceDisplay = c.netPrice === 0 ? '$0/yr' : c.netPrice < 1000 ? `$${c.netPrice}/yr` : `$${(c.netPrice / 1000).toFixed(0)}k/yr`;
+    const locationDisplay = escapeHtml(`${c.city}, ${c.country && c.country !== 'United States' ? c.country : c.state}`);
+
+    let standingBadgeHtml = '';
+    if (standingTier === 'Reach') {
+      standingBadgeHtml = `<span class="standing-badge text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full shadow-xs shrink-0 text-amber-400 bg-amber-950/80 border-amber-500/30 border">Reach</span>`;
+    } else if (standingTier === 'Target') {
+      standingBadgeHtml = `<span class="standing-badge text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full shadow-xs shrink-0 text-blue-400 bg-blue-950/80 border-blue-500/30 border">Target</span>`;
+    } else if (standingTier === 'Safety') {
+      standingBadgeHtml = `<span class="standing-badge text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full shadow-xs shrink-0 text-emerald-400 bg-emerald-950/80 border-emerald-500/30 border">Safety</span>`;
+    } else {
+      standingBadgeHtml = `<span class="standing-badge hidden text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full shadow-xs shrink-0"></span>`;
+    }
+
+    const highlightsHtml = (c.highlights || []).slice(0, 2).map(h => `
+      <div class="flex items-center gap-2 text-xs text-body">
+        <span class="text-link">&bull;</span>
+        <span class="truncate">${escapeHtml(h)}</span>
+      </div>
+    `).join('');
+
+    const tuitionNoteHtml = c.tuitionNote ? `
+      <div class="mt-3 p-2 rounded-md bg-canvas border border-hairline text-[11px] text-body leading-snug flex items-start gap-1.5">
+        <span class="font-mono text-[9px] font-semibold uppercase text-link shrink-0 px-1 py-0.5 rounded bg-link/10">Tuition Note</span>
+        <span class="text-mute line-clamp-2">${escapeHtml(c.tuitionNote)}</span>
+      </div>
+    ` : '';
+
+    return `
+<div 
+  class="bg-canvas-elevated border border-hairline hover:border-ink rounded-xl overflow-hidden transition-all duration-200 whisper-shadow hover:floating-shadow flex flex-col justify-between group"
+  data-college-card
+  data-id="${escapeHtml(c.id)}"
+  data-name="${escapeHtml(c.name)}"
+  data-shortname="${escapeHtml(c.shortName || '')}"
+  data-city="${escapeHtml(c.city)}"
+  data-state="${escapeHtml(c.state)}"
+  data-country="${escapeHtml(c.country || 'United States')}"
+  data-region="${escapeHtml(c.region)}"
+  data-setting="${escapeHtml(c.setting)}"
+  data-type="${escapeHtml(c.type)}"
+  data-size="${escapeHtml(c.sizeTier)}"
+  data-sat25="${c.sat25}"
+  data-sat75="${c.sat75}"
+  data-gpa="${c.avgGpa}"
+  data-netprice="${c.netPrice}"
+  data-acceptance="${c.acceptanceRate}"
+  data-majors="${escapeHtml((c.majors || []).join(','))}"
+>
+  <div>
+    <div class="relative h-44 sm:h-48 w-full overflow-hidden bg-hairline-soft">
+      <img 
+        src="${escapeHtml(c.imageUrl)}" 
+        alt="${escapeHtml(c.name)} campus" 
+        class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+        loading="lazy"
+        referrerpolicy="no-referrer"
+        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=960&q=80'"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
+      
+      <div class="absolute top-3 left-3 right-3 flex items-center justify-between z-10 gap-1.5">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="text-[10px] font-mono font-medium px-2.5 py-0.5 rounded-full capitalize bg-black/60 backdrop-blur-md border border-white/20 text-white shadow-xs">
+            ${escapeHtml(c.type)}
+          </span>
+          <span class="text-[10px] font-mono font-medium px-2.5 py-0.5 rounded-full capitalize bg-black/60 backdrop-blur-md border border-white/20 text-white shadow-xs">
+            ${escapeHtml(c.setting)}
+          </span>
+        </div>
+        ${standingBadgeHtml}
+      </div>
+
+      <div class="absolute bottom-2.5 left-3 right-3 z-10 text-white flex items-center justify-between text-xs font-mono">
+        <span class="truncate text-white/95 font-medium drop-shadow-sm flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-white/80 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          <span class="truncate">${locationDisplay}</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="p-5">
+      <h3 class="text-lg font-semibold text-ink tracking-tight hover:text-link transition-colors mb-2">
+        <a href="${escapeHtml(c.website)}" target="_blank" rel="noopener noreferrer">${escapeHtml(c.name)}</a>
+      </h3>
+
+      <p class="text-xs text-mute line-clamp-2 leading-relaxed mb-4">
+        ${escapeHtml(c.description)}
+      </p>
+
+      <div class="space-y-1.5 mb-2">
+        ${highlightsHtml}
+      </div>
+
+      ${tuitionNoteHtml}
+    </div>
+  </div>
+
+  <div class="px-5 pb-5">
+    <div class="grid grid-cols-3 gap-2 py-3 border-y border-hairline text-center mb-3">
+      <div class="p-1.5 rounded-sm bg-canvas">
+        <div class="text-[10px] font-mono text-mute uppercase">Acceptance</div>
+        <div class="text-xs font-mono font-bold text-ink mt-0.5">${c.acceptanceRate}%</div>
+      </div>
+      <div class="p-1.5 rounded-sm bg-canvas">
+        <div class="text-[10px] font-mono text-mute uppercase">SAT Range</div>
+        <div class="text-xs font-mono font-bold text-ink mt-0.5">${satDisplay}</div>
+      </div>
+      <div class="p-1.5 rounded-sm bg-canvas">
+        <div class="text-[10px] font-mono text-mute uppercase">Net Price*</div>
+        <div class="text-xs font-mono font-bold text-link mt-0.5">${priceDisplay}</div>
+        <div class="text-[8px] text-mute mt-0.5 leading-tight">Avg. aided students</div>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between pt-1">
+      <span class="text-[11px] font-mono text-mute">
+        ${escapeHtml(c.city)}, ${escapeHtml(c.state)}
+      </span>
+
+      <a 
+        href="${escapeHtml(c.website)}" 
+        target="_blank" 
+        rel="noopener noreferrer" 
+        class="inline-flex items-center gap-1 text-xs font-medium text-ink hover:text-link py-1 transition-colors"
+      >
+        <span>Official Site</span>
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</div>`;
+  }
+
+  // Update "Load More" button and sentinel state
+  function updateLoadMoreUI() {
+    if (!loadMoreContainer || !loadMoreBtn || !loadMoreCount) return;
+    const remaining = filteredColleges.length - renderedCount;
+    if (remaining > 0) {
+      loadMoreContainer.classList.remove('hidden');
+      loadMoreCount.textContent = `(${remaining.toLocaleString()} remaining)`;
+    } else {
+      loadMoreContainer.classList.add('hidden');
+    }
+  }
+
+  // Append next batch of cards
+  function appendNextBatch() {
+    if (!grid || renderedCount >= filteredColleges.length) return;
+    const userSat = parseInt(userSatInput?.value || '0', 10);
+    const nextBatch = filteredColleges.slice(renderedCount, renderedCount + BATCH_SIZE);
+    
+    const htmlChunks = nextBatch.map(c => {
+      const standing = calculateStandingTier(c, userSat);
+      return renderCard(c, standing);
+    }).join('');
+
+    grid.insertAdjacentHTML('beforeend', htmlChunks);
+    renderedCount += nextBatch.length;
+    updateLoadMoreUI();
+  }
+
+  // Infinite Scroll IntersectionObserver
+  if ('IntersectionObserver' in window && scrollSentinel) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && renderedCount < filteredColleges.length) {
+          appendNextBatch();
+        }
+      });
+    }, { rootMargin: '300px' });
+    observer.observe(scrollSentinel);
+  }
+
+  loadMoreBtn?.addEventListener('click', () => {
+    appendNextBatch();
+  });
+
   // Core Filter & Sort Function
   function filterAndSortColleges() {
     const query = searchInput?.value.toLowerCase().trim() || '';
@@ -480,175 +824,129 @@ import { COLLEGES, REGIONS, SETTINGS, SIZE_TIERS, MAJOR_CATEGORIES } from '../..
     const userSat = parseInt(userSatInput?.value || '0', 10);
     const hasUserSat = !isNaN(userSat) && userSat >= 800 && userSat <= 1600;
 
-    let visibleCount = 0;
+    const isFiltered = query !== '' || 
+      major !== 'all' || 
+      priceBand !== 'all' || 
+      minSat > 0 || 
+      maxSat < 1600 || 
+      acceptanceTier !== 'all' || 
+      hasUserSat || 
+      selectedRegions.length > 0 || 
+      selectedTypes.length > 0 || 
+      selectedSettings.length > 0 || 
+      selectedSizes.length > 0 || 
+      selectedStanding !== 'all';
 
-    cards.forEach(card => {
-      const name = card.dataset.name?.toLowerCase() || '';
-      const shortName = card.dataset.shortname?.toLowerCase() || '';
-      const state = card.dataset.state?.toLowerCase() || '';
-      const city = card.dataset.city?.toLowerCase() || '';
-      const country = card.dataset.country?.toLowerCase() || '';
-      const cardRegion = card.dataset.region || '';
-      const cardType = card.dataset.type || '';
-      const cardSetting = card.dataset.setting || '';
-      const cardSize = card.dataset.size || '';
-      const cardMajors = (card.dataset.majors || '').split(',');
-      const sat25 = parseInt(card.dataset.sat25 || '0', 10);
-      const sat75 = parseInt(card.dataset.sat75 || '0', 10);
-      const acceptance = parseFloat(card.dataset.acceptance || '0');
-      const netPrice = parseFloat(card.dataset.netprice || '0');
+    filteredColleges = allColleges.filter(c => {
+      const name = c.name.toLowerCase();
+      const shortName = (c.shortName || '').toLowerCase();
+      const state = c.state.toLowerCase();
+      const city = c.city.toLowerCase();
+      const country = (c.country || '').toLowerCase();
 
-      // 1. Text Search (matches name, shortName acronym, city, state, country)
+      // 1. Text Search
       const matchesSearch = !query || 
         name.includes(query) || 
         shortName.includes(query) || 
         state.includes(query) || 
         city.includes(query) || 
         country.includes(query);
+      if (!matchesSearch) return false;
 
       // 2. Multi-select Region
-      const matchesRegion = selectedRegions.length === 0 || selectedRegions.includes(cardRegion);
+      if (selectedRegions.length > 0 && !selectedRegions.includes(c.region)) return false;
 
       // 3. Multi-select Type
-      const matchesType = selectedTypes.length === 0 || selectedTypes.includes(cardType);
+      if (selectedTypes.length > 0 && !selectedTypes.includes(c.type)) return false;
 
       // 4. Multi-select Setting
-      const matchesSetting = selectedSettings.length === 0 || selectedSettings.includes(cardSetting);
+      if (selectedSettings.length > 0 && !selectedSettings.includes(c.setting)) return false;
 
       // 5. Multi-select Size
-      const matchesSize = selectedSizes.length === 0 || selectedSizes.includes(cardSize);
+      if (selectedSizes.length > 0 && !selectedSizes.includes(c.sizeTier)) return false;
 
       // 6. Major Filter
-      const matchesMajor = major === 'all' || cardMajors.includes(major);
+      if (major !== 'all' && (!c.majors || !c.majors.includes(major))) return false;
 
       // 7. Net Price Band Filter
-      let matchesPrice = true;
-      if (priceBand === 'under-15k') matchesPrice = netPrice <= 15000;
-      else if (priceBand === '15k-30k') matchesPrice = netPrice > 15000 && netPrice <= 30000;
-      else if (priceBand === '30k-50k') matchesPrice = netPrice > 30000 && netPrice <= 50000;
-      else if (priceBand === '50k-plus') matchesPrice = netPrice > 50000;
+      if (priceBand === 'under-15k' && c.netPrice > 15000) return false;
+      if (priceBand === '15k-30k' && (c.netPrice <= 15000 || c.netPrice > 30000)) return false;
+      if (priceBand === '30k-50k' && (c.netPrice <= 30000 || c.netPrice > 50000)) return false;
+      if (priceBand === '50k-plus' && c.netPrice <= 50000) return false;
 
       // 8. SAT Range Filter
-      let matchesSatRange = true;
-      if (sat25 > 0 && sat75 > 0) {
-        if (minSat > 0 && sat75 < minSat) matchesSatRange = false;
-        if (maxSat < 1600 && sat25 > maxSat) matchesSatRange = false;
+      if (c.sat25 > 0 && c.sat75 > 0) {
+        if (minSat > 0 && c.sat75 < minSat) return false;
+        if (maxSat < 1600 && c.sat25 > maxSat) return false;
       }
 
       // 9. Acceptance Rate Selectivity Filter
-      let matchesAcceptance = true;
-      if (acceptanceTier === 'under-15') matchesAcceptance = acceptance < 15;
-      else if (acceptanceTier === '15-40') matchesAcceptance = acceptance >= 15 && acceptance <= 40;
-      else if (acceptanceTier === '40-70') matchesAcceptance = acceptance > 40 && acceptance <= 70;
-      else if (acceptanceTier === '70-plus') matchesAcceptance = acceptance > 70;
+      if (acceptanceTier === 'under-15' && c.acceptanceRate >= 15) return false;
+      if (acceptanceTier === '15-40' && (c.acceptanceRate < 15 || c.acceptanceRate > 40)) return false;
+      if (acceptanceTier === '40-70' && (c.acceptanceRate <= 40 || c.acceptanceRate > 70)) return false;
+      if (acceptanceTier === '70-plus' && c.acceptanceRate <= 70) return false;
 
       // 10. "Where do I stand?" mode (Reach / Target / Safety)
-      let standingTier = '';
       if (hasUserSat) {
-        if (sat25 === 0 || sat75 === 0) {
-          standingTier = acceptance < 25 ? 'Reach' : 'Target';
-        } else if (acceptance < 25) {
-          standingTier = 'Reach'; // Any school under 25% is always a Reach
-        } else if (acceptance < 50) {
-          if (userSat < sat25) {
-            standingTier = 'Reach';
-          } else if (acceptance >= 40 && userSat >= sat75 + 60) {
-            standingTier = 'Safety';
-          } else {
-            standingTier = 'Target';
-          }
-        } else if (acceptance < 75) {
-          if (userSat >= sat75) {
-            standingTier = 'Safety';
-          } else if (userSat >= sat25) {
-            standingTier = 'Target';
-          } else {
-            standingTier = 'Reach';
-          }
-        } else {
-          standingTier = userSat < sat25 - 80 ? 'Target' : 'Safety';
-        }
-
-        // Apply visual badge
-        const badge = card.querySelector('.standing-badge') as HTMLElement;
-        if (badge) {
-          badge.classList.remove('hidden', 'text-amber-400', 'bg-amber-950/80', 'border-amber-500/30', 'text-blue-400', 'bg-blue-950/80', 'border-blue-500/30', 'text-emerald-400', 'bg-emerald-950/80', 'border-emerald-500/30');
-          if (standingTier === 'Reach') {
-            badge.textContent = 'Reach';
-            badge.classList.add('text-amber-400', 'bg-amber-950/80', 'border-amber-500/30', 'border');
-          } else if (standingTier === 'Target') {
-            badge.textContent = 'Target';
-            badge.classList.add('text-blue-400', 'bg-blue-950/80', 'border-blue-500/30', 'border');
-          } else if (standingTier === 'Safety') {
-            badge.textContent = 'Safety';
-            badge.classList.add('text-emerald-400', 'bg-emerald-950/80', 'border-emerald-500/30', 'border');
-          }
-        }
-      } else {
-        const badge = card.querySelector('.standing-badge');
-        badge?.classList.add('hidden');
+        const standing = calculateStandingTier(c, userSat);
+        if (selectedStanding !== 'all' && standing !== selectedStanding) return false;
       }
 
-      const matchesStanding = !hasUserSat || selectedStanding === 'all' || standingTier === selectedStanding;
-
-      if (matchesSearch && matchesRegion && matchesType && matchesSetting && matchesSize && matchesMajor && matchesPrice && matchesSatRange && matchesAcceptance && matchesStanding) {
-        card.style.display = '';
-        visibleCount++;
-      } else {
-        card.style.display = 'none';
-      }
+      return true;
     });
 
-    // Update Counter (Hide exact total when viewing without any filters)
-    const isFiltered = query !== '' || major !== 'all' || priceBand !== 'all' || minSat > 0 || maxSat < 1600 || acceptanceTier !== 'all' || hasUserSat || selectedRegions.length > 0 || selectedTypes.length > 0 || selectedSettings.length > 0 || selectedSizes.length > 0 || selectedStanding !== 'all';
+    // Sorting
+    filteredColleges.sort((a, b) => {
+      if (sort === 'name-asc') {
+        return a.name.localeCompare(b.name);
+      } else if (sort === 'acceptance-asc') {
+        return a.acceptanceRate - b.acceptanceRate;
+      } else if (sort === 'acceptance-desc') {
+        return b.acceptanceRate - a.acceptanceRate;
+      } else if (sort === 'netprice-asc') {
+        return a.netPrice - b.netPrice;
+      } else if (sort === 'sat-desc') {
+        return b.sat75 - a.sat75;
+      } else if (sort === 'size-desc') {
+        const sizeOrder: Record<string, number> = { large: 3, medium: 2, small: 1 };
+        return (sizeOrder[b.sizeTier] || 0) - (sizeOrder[a.sizeTier] || 0);
+      }
+      return 0;
+    });
 
-    const unfilteredText = document.getElementById('unfiltered-count-text');
-    const filteredText = document.getElementById('filtered-count-text');
-    if (unfilteredText && filteredText) {
+    // Update Single Result Count Text
+    const datasetTotal = isDataLoaded ? allColleges.length : totalCount;
+    if (resultsCountText) {
       if (isFiltered) {
-        unfilteredText.classList.add('hidden');
-        filteredText.classList.remove('hidden');
-        if (resultsCountEl) resultsCountEl.textContent = visibleCount.toLocaleString();
+        resultsCountText.innerHTML = `Showing <span class="font-bold text-ink">${filteredColleges.length.toLocaleString()}</span> of ${datasetTotal.toLocaleString()} colleges`;
       } else {
-        unfilteredText.classList.remove('hidden');
-        filteredText.classList.add('hidden');
+        resultsCountText.innerHTML = `Showing <span class="font-bold text-ink">1,000+</span> curated colleges`;
       }
     }
 
-    // Show/hide empty state
+    // Toggle Empty State vs Grid
     if (emptyState && grid) {
-      if (visibleCount === 0) {
+      if (filteredColleges.length === 0) {
         emptyState.classList.remove('hidden');
         grid.classList.add('hidden');
+        loadMoreContainer?.classList.add('hidden');
       } else {
         emptyState.classList.add('hidden');
         grid.classList.remove('hidden');
       }
     }
 
-    // Sort visible cards with DocumentFragment for max speed
-    if (grid && visibleCount > 0) {
-      const fragment = document.createDocumentFragment();
-      cards.sort((a, b) => {
-        if (sort === 'name-asc') {
-          return (a.dataset.name || '').localeCompare(b.dataset.name || '');
-        } else if (sort === 'acceptance-asc') {
-          return parseFloat(a.dataset.acceptance || '0') - parseFloat(b.dataset.acceptance || '0');
-        } else if (sort === 'acceptance-desc') {
-          return parseFloat(b.dataset.acceptance || '0') - parseFloat(a.dataset.acceptance || '0');
-        } else if (sort === 'netprice-asc') {
-          return parseFloat(a.dataset.netprice || '0') - parseFloat(b.dataset.netprice || '0');
-        } else if (sort === 'sat-desc') {
-          return parseFloat(b.dataset.sat75 || '0') - parseFloat(a.dataset.sat75 || '0');
-        } else if (sort === 'size-desc') {
-          return (b.dataset.size === 'large' ? 3 : b.dataset.size === 'medium' ? 2 : 1) -
-                 (a.dataset.size === 'large' ? 3 : a.dataset.size === 'medium' ? 2 : 1);
-        }
-        return 0;
-      });
+    // Render First Batch into Grid
+    if (grid && filteredColleges.length > 0) {
+      const initialSlice = filteredColleges.slice(0, BATCH_SIZE);
+      const cardsHtml = initialSlice.map(c => {
+        const standing = calculateStandingTier(c, userSat);
+        return renderCard(c, standing);
+      }).join('');
 
-      cards.forEach(card => fragment.appendChild(card));
-      grid.appendChild(fragment);
+      grid.innerHTML = cardsHtml;
+      renderedCount = initialSlice.length;
+      updateLoadMoreUI();
     }
 
     renderActiveFilterTags();
@@ -668,7 +966,7 @@ import { COLLEGES, REGIONS, SETTINGS, SIZE_TIERS, MAJOR_CATEGORIES } from '../..
         const cb = document.querySelector<HTMLInputElement>(`input[name="filter-region-cb"][value="${r}"]`);
         if (cb) cb.checked = false;
         selectedRegions = selectedRegions.filter(x => x !== r);
-        updateDropdownLabel('btn-multi-region', 'label-multi-region', selectedRegions, 'All Regions');
+        updateDropdownLabel('label-multi-region', selectedRegions, 'All Regions');
         filterAndSortColleges();
       }});
     });
@@ -678,7 +976,7 @@ import { COLLEGES, REGIONS, SETTINGS, SIZE_TIERS, MAJOR_CATEGORIES } from '../..
         const cb = document.querySelector<HTMLInputElement>(`input[name="filter-type-cb"][value="${t}"]`);
         if (cb) cb.checked = false;
         selectedTypes = selectedTypes.filter(x => x !== t);
-        updateDropdownLabel('btn-multi-type', 'label-multi-type', selectedTypes, 'Public & Private');
+        updateDropdownLabel('label-multi-type', selectedTypes, 'Public & Private');
         filterAndSortColleges();
       }});
     });
@@ -688,7 +986,7 @@ import { COLLEGES, REGIONS, SETTINGS, SIZE_TIERS, MAJOR_CATEGORIES } from '../..
         const cb = document.querySelector<HTMLInputElement>(`input[name="filter-setting-cb"][value="${s}"]`);
         if (cb) cb.checked = false;
         selectedSettings = selectedSettings.filter(x => x !== s);
-        updateDropdownLabel('btn-multi-setting', 'label-multi-setting', selectedSettings, 'All Settings');
+        updateDropdownLabel('label-multi-setting', selectedSettings, 'All Settings');
         filterAndSortColleges();
       }});
     });
@@ -698,7 +996,7 @@ import { COLLEGES, REGIONS, SETTINGS, SIZE_TIERS, MAJOR_CATEGORIES } from '../..
         const cb = document.querySelector<HTMLInputElement>(`input[name="filter-size-cb"][value="${s}"]`);
         if (cb) cb.checked = false;
         selectedSizes = selectedSizes.filter(x => x !== s);
-        updateDropdownLabel('btn-multi-size', 'label-multi-size', selectedSizes, 'All Sizes');
+        updateDropdownLabel('label-multi-size', selectedSizes, 'All Sizes');
         filterAndSortColleges();
       }});
     });
@@ -747,7 +1045,7 @@ import { COLLEGES, REGIONS, SETTINGS, SIZE_TIERS, MAJOR_CATEGORIES } from '../..
       tags.forEach(t => {
         const span = document.createElement('span');
         span.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-canvas border border-hairline font-mono text-[11px] text-ink';
-        span.innerHTML = `<span>${t.label}</span><button class="hover:text-red-500 font-bold ml-0.5 cursor-pointer">&times;</button>`;
+        span.innerHTML = `<span>${t.label}</span><button type="button" class="hover:text-red-500 font-bold ml-0.5 cursor-pointer" aria-label="Remove filter">&times;</button>`;
         span.querySelector('button')?.addEventListener('click', t.onRemove);
         activeTagsContainer.appendChild(span);
       });
@@ -757,7 +1055,7 @@ import { COLLEGES, REGIONS, SETTINGS, SIZE_TIERS, MAJOR_CATEGORIES } from '../..
     }
   }
 
-  function updateDropdownLabel(btnId: string, labelId: string, vals: string[], defaultText: string) {
+  function updateDropdownLabel(labelId: string, vals: string[], defaultText: string) {
     const label = document.getElementById(labelId);
     if (!label) return;
     if (vals.length === 0) label.textContent = defaultText;
@@ -769,16 +1067,15 @@ import { COLLEGES, REGIONS, SETTINGS, SIZE_TIERS, MAJOR_CATEGORIES } from '../..
     if (searchInput) searchInput.value = '';
     searchClearBtn?.classList.add('hidden');
 
-    // Uncheck all multi-selects
     document.querySelectorAll<HTMLInputElement>('input[type="checkbox"][name$="-cb"]').forEach(cb => cb.checked = false);
     selectedRegions = [];
     selectedTypes = [];
     selectedSettings = [];
     selectedSizes = [];
-    updateDropdownLabel('btn-multi-region', 'label-multi-region', [], 'All Regions');
-    updateDropdownLabel('btn-multi-type', 'label-multi-type', [], 'Public & Private');
-    updateDropdownLabel('btn-multi-setting', 'label-multi-setting', [], 'All Settings');
-    updateDropdownLabel('btn-multi-size', 'label-multi-size', [], 'All Sizes');
+    updateDropdownLabel('label-multi-region', [], 'All Regions');
+    updateDropdownLabel('label-multi-type', [], 'Public & Private');
+    updateDropdownLabel('label-multi-setting', [], 'All Settings');
+    updateDropdownLabel('label-multi-size', [], 'All Sizes');
 
     if (majorSelect) majorSelect.value = 'all';
     if (priceSelect) priceSelect.value = 'all';

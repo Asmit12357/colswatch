@@ -11444,72 +11444,6 @@ export const COLLEGES: College[] = [
     "founded": 1829
   },
   {
-    "id": "u-buffalo",
-    "name": "University at Buffalo",
-    "shortName": "UB",
-    "slug": "u-buffalo",
-    "city": "Buffalo",
-    "state": "NY",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "suburban",
-    "type": "public",
-    "undergradEnrollment": 21500,
-    "sizeTier": "large",
-    "tuition": {
-      "inState": 10500,
-      "outOfState": 30500,
-      "avgNetPrice": 7875
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": false,
-      "pctReceivingAid": 65
-    },
-    "academics": {
-      "acceptanceRate": 68,
-      "sat25": 1220,
-      "sat75": 1410,
-      "act25": 25,
-      "act75": 31,
-      "avgGpa": 3.75
-    },
-    "popularMajors": [
-      {
-        "name": "School of Engineering & Applied Sciences",
-        "category": "engineering",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Jacobs School of Medicine & Pharmacy",
-        "category": "pre-med",
-        "rankTier": "strong"
-      },
-      {
-        "name": "School of Management",
-        "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Architecture & Urban Planning",
-        "category": "arts",
-        "rankTier": "top-10"
-      }
-    ],
-    "strengths": [
-      "research",
-      "value"
-    ],
-    "highlights": [
-      "Flagship university of the SUNY system and largest public university in the state of New York",
-      "Member of the elite Association of American Universities (AAU) with $400M+ annual research funding",
-      "World leader in bioinformatics, earthquake engineering shake tables, and computational materials"
-    ],
-    "description": "New York's premier public research university recognized for engineering, medicine, and architecture.",
-    "website": "https://buffalo.edu",
-    "founded": 1846
-  },
-  {
     "id": "clarkson",
     "name": "Clarkson University",
     "shortName": "Clarkson",
@@ -16499,7 +16433,7 @@ export const COLLEGES: College[] = [
       "Waterfront campus with varsity national-champion sailing"
     ],
     "description": "Maryland public honors college on the St. Marys River, celebrated for waterfront environmental science, sailing, and rigorous honors academics.",
-    "website": "https://st-marys.edu",
+    "website": "https://smcm.edu",
     "founded": 1910
   },
   {
@@ -20573,9 +20507,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Chemical & Solar Energy Engineering",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Toledo, OH with dedicated career pathways"
+      "Nationally accredited academic coursework and experiential learning projects in Chemical & Solar Energy Engineering",
+      "Robust professional mentorship matching students directly with regional corporate leaders and alumni",
+      "Strong industry connections and experiential internships throughout Toledo, OH and surrounding metro hubs"
     ],
     "description": "University of Toledo is an esteemed institution situated in Toledo, OH, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://u-toledo.edu",
@@ -20640,9 +20574,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Aviation Flight & Digital Arts",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Bowling Green, OH with dedicated career pathways"
+      "Top-tier laboratory resources and faculty-led research investigations in Aviation Flight & Digital Arts",
+      "Pioneering innovation labs and student entrepreneurship incubators supporting early-stage ventures",
+      "Engaged student body in Bowling Green, OH with deep collegiate traditions, leadership programs, and service learning"
     ],
     "description": "Bowling Green State University is an esteemed institution situated in Bowling Green, OH, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://bowling-green.edu",
@@ -20707,9 +20641,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Fashion Design & Liquid Crystal Institute",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Kent, OH with dedicated career pathways"
+      "Rigorous curriculum and hands-on laboratory experiences in Fashion Design & Liquid Crystal Institute",
+      "Extensive academic advising, peer tutoring networks, and dedicated honors study tracks",
+      "Prime location in Kent, OH offering easy access to cultural attractions, dining, and outdoor recreation"
     ],
     "description": "Kent State University is an esteemed institution situated in Kent, OH, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://kent-state.edu",
@@ -20774,9 +20708,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in School of Polymer Science & Polymer Engineering",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Akron, OH with dedicated career pathways"
+      "Distinguished faculty mentorship and undergraduate research opportunities in School of Polymer Science & Polymer Engineering",
+      "Competitive merit scholarships and generous institutional financial aid awarded to incoming undergraduates",
+      "Close-knit collegiate atmosphere in Akron, OH fostering lifelong alumni relationships and community pride"
     ],
     "description": "University of Akron is an esteemed institution situated in Akron, OH, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://u-akron.edu",
@@ -20841,9 +20775,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Washkewicz College of Engineering",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Cleveland, OH with dedicated career pathways"
+      "Comprehensive degree programs with modern facilities and industry-aligned training in Washkewicz College of Engineering",
+      "Dedicated career development center providing comprehensive internship placement and alumni mentorship",
+      "Vibrant student life in Cleveland, OH featuring over 100+ active student clubs, campus arts, and recreation"
     ],
     "description": "Cleveland State University is an esteemed institution situated in Cleveland, OH, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://cleveland-state.edu",
@@ -20908,9 +20842,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Aerospace & Wright-Patterson AFB Partnerships",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Dayton, OH with dedicated career pathways"
+      "Nationally accredited academic coursework and experiential learning projects in Aerospace & Wright-Patterson AFB Partnerships",
+      "Undergraduate research initiatives offering direct lab stipends and faculty-supervised projects",
+      "Scenic campus setting in Dayton, OH with modern collaborative study spaces and residence halls"
     ],
     "description": "Wright State University is an esteemed institution situated in Dayton, OH, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://wright-state.edu",
@@ -20975,9 +20909,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Global Commerce & Data Analytics",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Granville, OH with dedicated career pathways"
+      "Top-tier laboratory resources and faculty-led research investigations in Global Commerce & Data Analytics",
+      "Intimate seminar classes and collaborative academic learning communities across all majors",
+      "Strong industry connections and experiential internships throughout Granville, OH and surrounding metro hubs"
     ],
     "description": "Denison University is an esteemed institution situated in Granville, OH, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://denison-u.edu",
@@ -21042,9 +20976,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Oberlin Conservatory of Music (Founded 1833)",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Oberlin, OH with dedicated career pathways"
+      "Rigorous curriculum and hands-on laboratory experiences in Oberlin Conservatory of Music (Founded 1833)",
+      "Active experiential learning programs including industry co-ops, field clinics, and corporate partnerships",
+      "Engaged student body in Oberlin, OH with deep collegiate traditions, leadership programs, and service learning"
     ],
     "description": "Oberlin College is an esteemed institution situated in Oberlin, OH, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://oberlin-college.edu",
@@ -21109,9 +21043,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Senior Independent Study (I.S.) Research Model",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Wooster, OH with dedicated career pathways"
+      "Distinguished faculty mentorship and undergraduate research opportunities in Senior Independent Study (I.S.) Research Model",
+      "Robust professional mentorship matching students directly with regional corporate leaders and alumni",
+      "Prime location in Wooster, OH offering easy access to cultural attractions, dining, and outdoor recreation"
     ],
     "description": "The College of Wooster is an esteemed institution situated in Wooster, OH, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://college-of-wooster.edu",
@@ -21176,9 +21110,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in College of Medicine & Logistics Management",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Mount Pleasant, MI with dedicated career pathways"
+      "Comprehensive degree programs with modern facilities and industry-aligned training in College of Medicine & Logistics Management",
+      "Pioneering innovation labs and student entrepreneurship incubators supporting early-stage ventures",
+      "Close-knit collegiate atmosphere in Mount Pleasant, MI fostering lifelong alumni relationships and community pride"
     ],
     "description": "Central Michigan University is an esteemed institution situated in Mount Pleasant, MI, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://central-michigan.edu",
@@ -21243,9 +21177,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in College of Education & Historic Water Tower",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Ypsilanti, MI with dedicated career pathways"
+      "Nationally accredited academic coursework and experiential learning projects in College of Education & Historic Water Tower",
+      "Extensive academic advising, peer tutoring networks, and dedicated honors study tracks",
+      "Vibrant student life in Ypsilanti, MI featuring over 100+ active student clubs, campus arts, and recreation"
     ],
     "description": "Eastern Michigan University is an esteemed institution situated in Ypsilanti, MI, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://eastern-michigan.edu",
@@ -21310,9 +21244,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Automotive Engineering & Meadow Brook Hall",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Rochester, MI with dedicated career pathways"
+      "Top-tier laboratory resources and faculty-led research investigations in Automotive Engineering & Meadow Brook Hall",
+      "Competitive merit scholarships and generous institutional financial aid awarded to incoming undergraduates",
+      "Scenic campus setting in Rochester, MI with modern collaborative study spaces and residence halls"
     ],
     "description": "Oakland University is an esteemed institution situated in Rochester, MI, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://oakland-u.edu",
@@ -21377,9 +21311,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Michigan College of Optometry & Pharmacy",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Big Rapids, MI with dedicated career pathways"
+      "Rigorous curriculum and hands-on laboratory experiences in Michigan College of Optometry & Pharmacy",
+      "Dedicated career development center providing comprehensive internship placement and alumni mentorship",
+      "Strong industry connections and experiential internships throughout Big Rapids, MI and surrounding metro hubs"
     ],
     "description": "Ferris State University is an esteemed institution situated in Big Rapids, MI, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://ferris-state.edu",
@@ -21444,9 +21378,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Lake Superior Environmental Science & Skiing",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Marquette, MI with dedicated career pathways"
+      "Distinguished faculty mentorship and undergraduate research opportunities in Lake Superior Environmental Science & Skiing",
+      "Undergraduate research initiatives offering direct lab stipends and faculty-supervised projects",
+      "Engaged student body in Marquette, MI with deep collegiate traditions, leadership programs, and service learning"
     ],
     "description": "Northern Michigan University is an esteemed institution situated in Marquette, MI, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://northern-michigan.edu",
@@ -21511,9 +21445,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Gerald R. Ford Institute for Public Policy",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Albion, MI with dedicated career pathways"
+      "Comprehensive degree programs with modern facilities and industry-aligned training in Gerald R. Ford Institute for Public Policy",
+      "Intimate seminar classes and collaborative academic learning communities across all majors",
+      "Prime location in Albion, MI offering easy access to cultural attractions, dining, and outdoor recreation"
     ],
     "description": "Albion College is an esteemed institution situated in Albion, MI, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://albion-college.edu",
@@ -21578,9 +21512,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Reformed Christian Academics & Engineering",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Grand Rapids, MI with dedicated career pathways"
+      "Nationally accredited academic coursework and experiential learning projects in Reformed Christian Academics & Engineering",
+      "Active experiential learning programs including industry co-ops, field clinics, and corporate partnerships",
+      "Close-knit collegiate atmosphere in Grand Rapids, MI fostering lifelong alumni relationships and community pride"
     ],
     "description": "Calvin University is an esteemed institution situated in Grand Rapids, MI, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://calvin-u.edu",
@@ -21645,9 +21579,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in School of Dentistry & Architecture",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Detroit, MI with dedicated career pathways"
+      "Top-tier laboratory resources and faculty-led research investigations in School of Dentistry & Architecture",
+      "Robust professional mentorship matching students directly with regional corporate leaders and alumni",
+      "Vibrant student life in Detroit, MI featuring over 100+ active student clubs, campus arts, and recreation"
     ],
     "description": "University of Detroit Mercy is an esteemed institution situated in Detroit, MI, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://u-detroit-mercy.edu",
@@ -21712,9 +21646,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in College of Architecture and Planning & Telecommunications",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Muncie, IN with dedicated career pathways"
+      "Rigorous curriculum and hands-on laboratory experiences in College of Architecture and Planning & Telecommunications",
+      "Pioneering innovation labs and student entrepreneurship incubators supporting early-stage ventures",
+      "Scenic campus setting in Muncie, IN with modern collaborative study spaces and residence halls"
     ],
     "description": "Ball State University is an esteemed institution situated in Muncie, IN, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://ball-state.edu",
@@ -21779,9 +21713,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Aviation Flight Technology & Packaging Engineering",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Terre Haute, IN with dedicated career pathways"
+      "Distinguished faculty mentorship and undergraduate research opportunities in Aviation Flight Technology & Packaging Engineering",
+      "Extensive academic advising, peer tutoring networks, and dedicated honors study tracks",
+      "Strong industry connections and experiential internships throughout Terre Haute, IN and surrounding metro hubs"
     ],
     "description": "Indiana State University is an esteemed institution situated in Terre Haute, IN, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://indiana-state.edu",
@@ -21846,9 +21780,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Harlaxton College Manor Study Abroad in England",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Evansville, IN with dedicated career pathways"
+      "Comprehensive degree programs with modern facilities and industry-aligned training in Harlaxton College Manor Study Abroad in England",
+      "Competitive merit scholarships and generous institutional financial aid awarded to incoming undergraduates",
+      "Engaged student body in Evansville, IN with deep collegiate traditions, leadership programs, and service learning"
     ],
     "description": "University of Evansville is an esteemed institution situated in Evansville, IN, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://u-evansville.edu",
@@ -21913,9 +21847,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Quaker Peace & Global Studies",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Richmond, IN with dedicated career pathways"
+      "Nationally accredited academic coursework and experiential learning projects in Quaker Peace & Global Studies",
+      "Dedicated career development center providing comprehensive internship placement and alumni mentorship",
+      "Prime location in Richmond, IN offering easy access to cultural attractions, dining, and outdoor recreation"
     ],
     "description": "Earlham College is an esteemed institution situated in Richmond, IN, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://earlham-college.edu",
@@ -21980,9 +21914,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in #1 Regional College in the Midwest for Decades",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Upland, IN with dedicated career pathways"
+      "Top-tier laboratory resources and faculty-led research investigations in #1 Regional College in the Midwest for Decades",
+      "Undergraduate research initiatives offering direct lab stipends and faculty-supervised projects",
+      "Close-knit collegiate atmosphere in Upland, IN fostering lifelong alumni relationships and community pride"
     ],
     "description": "Taylor University is an esteemed institution situated in Upland, IN, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://taylor-u.edu",
@@ -22047,9 +21981,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in College of Business & Barsema Hall",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in DeKalb, IL with dedicated career pathways"
+      "Rigorous curriculum and hands-on laboratory experiences in College of Business & Barsema Hall",
+      "Intimate seminar classes and collaborative academic learning communities across all majors",
+      "Vibrant student life in DeKalb, IL featuring over 100+ active student clubs, campus arts, and recreation"
     ],
     "description": "Northern Illinois University is an esteemed institution situated in DeKalb, IL, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://northern-illinois.edu",
@@ -22114,9 +22048,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Aviation Technologies & Saluki Athletics",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Carbondale, IL with dedicated career pathways"
+      "Distinguished faculty mentorship and undergraduate research opportunities in Aviation Technologies & Saluki Athletics",
+      "Active experiential learning programs including industry co-ops, field clinics, and corporate partnerships",
+      "Scenic campus setting in Carbondale, IL with modern collaborative study spaces and residence halls"
     ],
     "description": "Southern Illinois University Carbondale is an esteemed institution situated in Carbondale, IL, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://southern-illinois.edu",
@@ -22181,9 +22115,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in School of Law Enforcement & Justice Administration",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Macomb, IL with dedicated career pathways"
+      "Comprehensive degree programs with modern facilities and industry-aligned training in School of Law Enforcement & Justice Administration",
+      "Robust professional mentorship matching students directly with regional corporate leaders and alumni",
+      "Strong industry connections and experiential internships throughout Macomb, IL and surrounding metro hubs"
     ],
     "description": "Western Illinois University is an esteemed institution situated in Macomb, IL, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://western-illinois.edu",
@@ -22248,9 +22182,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in School of Nursing & Action Research Center",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Bloomington, IL with dedicated career pathways"
+      "Nationally accredited academic coursework and experiential learning projects in School of Nursing & Action Research Center",
+      "Pioneering innovation labs and student entrepreneurship incubators supporting early-stage ventures",
+      "Engaged student body in Bloomington, IL with deep collegiate traditions, leadership programs, and service learning"
     ],
     "description": "Illinois Wesleyan University is an esteemed institution situated in Bloomington, IL, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://illinois-wesleyan.edu",
@@ -22315,9 +22249,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Speech-Language Pathology & Nursing",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Elmhurst, IL with dedicated career pathways"
+      "Top-tier laboratory resources and faculty-led research investigations in Speech-Language Pathology & Nursing",
+      "Extensive academic advising, peer tutoring networks, and dedicated honors study tracks",
+      "Prime location in Elmhurst, IL offering easy access to cultural attractions, dining, and outdoor recreation"
     ],
     "description": "Elmhurst University is an esteemed institution situated in Elmhurst, IL, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://elmhurst-u.edu",
@@ -22382,9 +22316,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Track & Field Dynasty & Downtown Naperville",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Naperville, IL with dedicated career pathways"
+      "Rigorous curriculum and hands-on laboratory experiences in Track & Field Dynasty & Downtown Naperville",
+      "Competitive merit scholarships and generous institutional financial aid awarded to incoming undergraduates",
+      "Close-knit collegiate atmosphere in Naperville, IL fostering lifelong alumni relationships and community pride"
     ],
     "description": "North Central College is an esteemed institution situated in Naperville, IL, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://north-central.edu",
@@ -22449,9 +22383,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in College of Nursing & EAA AirVenture Hub",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Oshkosh, WI with dedicated career pathways"
+      "Distinguished faculty mentorship and undergraduate research opportunities in College of Nursing & EAA AirVenture Hub",
+      "Dedicated career development center providing comprehensive internship placement and alumni mentorship",
+      "Vibrant student life in Oshkosh, WI featuring over 100+ active student clubs, campus arts, and recreation"
     ],
     "description": "University of Wisconsin-Oshkosh is an esteemed institution situated in Oshkosh, WI, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://uw-oshkosh.edu",
@@ -22516,9 +22450,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in College of Natural Resources & Forestry",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Stevens Point, WI with dedicated career pathways"
+      "Comprehensive degree programs with modern facilities and industry-aligned training in College of Natural Resources & Forestry",
+      "Undergraduate research initiatives offering direct lab stipends and faculty-supervised projects",
+      "Scenic campus setting in Stevens Point, WI with modern collaborative study spaces and residence halls"
     ],
     "description": "University of Wisconsin-Stevens Point is an esteemed institution situated in Stevens Point, WI, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://uw-stevens-point.edu",
@@ -22583,9 +22517,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in College of Business and Economics & Wheelchair Basketball",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Whitewater, WI with dedicated career pathways"
+      "Nationally accredited academic coursework and experiential learning projects in College of Business and Economics & Wheelchair Basketball",
+      "Intimate seminar classes and collaborative academic learning communities across all majors",
+      "Strong industry connections and experiential internships throughout Whitewater, WI and surrounding metro hubs"
     ],
     "description": "University of Wisconsin-Whitewater is an esteemed institution situated in Whitewater, WI, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://uw-whitewater.edu",
@@ -22650,9 +22584,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Schneider School of Business & Fox River Campus",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in De Pere, WI with dedicated career pathways"
+      "Top-tier laboratory resources and faculty-led research investigations in Schneider School of Business & Fox River Campus",
+      "Active experiential learning programs including industry co-ops, field clinics, and corporate partnerships",
+      "Engaged student body in De Pere, WI with deep collegiate traditions, leadership programs, and service learning"
     ],
     "description": "St. Norbert College is an esteemed institution situated in De Pere, WI, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://st-norbert.edu",
@@ -22717,9 +22651,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Lake Michigan Shoreline Campus & NASA Space Grants",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Kenosha, WI with dedicated career pathways"
+      "Rigorous curriculum and hands-on laboratory experiences in Lake Michigan Shoreline Campus & NASA Space Grants",
+      "Robust professional mentorship matching students directly with regional corporate leaders and alumni",
+      "Prime location in Kenosha, WI offering easy access to cultural attractions, dining, and outdoor recreation"
     ],
     "description": "Carthage College is an esteemed institution situated in Kenosha, WI, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://carthage-college.edu",
@@ -22784,9 +22718,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Large Lakes Observatory on Lake Superior & Hockey",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Duluth, MN with dedicated career pathways"
+      "Distinguished faculty mentorship and undergraduate research opportunities in Large Lakes Observatory on Lake Superior & Hockey",
+      "Pioneering innovation labs and student entrepreneurship incubators supporting early-stage ventures",
+      "Close-knit collegiate atmosphere in Duluth, MN fostering lifelong alumni relationships and community pride"
     ],
     "description": "University of Minnesota Duluth is an esteemed institution situated in Duluth, MN, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://umn-duluth.edu",
@@ -22851,9 +22785,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Automotive Engineering Technology & Aviation",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Mankato, MN with dedicated career pathways"
+      "Comprehensive degree programs with modern facilities and industry-aligned training in Automotive Engineering Technology & Aviation",
+      "Extensive academic advising, peer tutoring networks, and dedicated honors study tracks",
+      "Vibrant student life in Mankato, MN featuring over 100+ active student clubs, campus arts, and recreation"
     ],
     "description": "Minnesota State University, Mankato is an esteemed institution situated in Mankato, MN, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://minnesota-st-mankato.edu",
@@ -22918,9 +22852,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Lake Valentine Campus & Nursing Leadership",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in St. Paul, MN with dedicated career pathways"
+      "Nationally accredited academic coursework and experiential learning projects in Lake Valentine Campus & Nursing Leadership",
+      "Competitive merit scholarships and generous institutional financial aid awarded to incoming undergraduates",
+      "Scenic campus setting in St. Paul, MN with modern collaborative study spaces and residence halls"
     ],
     "description": "Bethel University is an esteemed institution situated in St. Paul, MN, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://bethel.edu",
@@ -22985,9 +22919,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Minnesota's First University (Founded 1854) & Law",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in St. Paul, MN with dedicated career pathways"
+      "Top-tier laboratory resources and faculty-led research investigations in Minnesota's First University (Founded 1854) & Law",
+      "Dedicated career development center providing comprehensive internship placement and alumni mentorship",
+      "Strong industry connections and experiential internships throughout St. Paul, MN and surrounding metro hubs"
     ],
     "description": "Hamline University is an esteemed institution situated in St. Paul, MN, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://hamline-u.edu",
@@ -23052,9 +22986,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Wilson College of Business (Top CPA Pass Rate)",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Cedar Falls, IA with dedicated career pathways"
+      "Rigorous curriculum and hands-on laboratory experiences in Wilson College of Business (Top CPA Pass Rate)",
+      "Undergraduate research initiatives offering direct lab stipends and faculty-supervised projects",
+      "Engaged student body in Cedar Falls, IA with deep collegiate traditions, leadership programs, and service learning"
     ],
     "description": "University of Northern Iowa is an esteemed institution situated in Cedar Falls, IA, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://uni-iowa.edu",
@@ -23119,9 +23053,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Direct Medical & Writing Center Partnerships",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Cedar Rapids, IA with dedicated career pathways"
+      "Distinguished faculty mentorship and undergraduate research opportunities in Direct Medical & Writing Center Partnerships",
+      "Intimate seminar classes and collaborative academic learning communities across all majors",
+      "Prime location in Cedar Rapids, IA offering easy access to cultural attractions, dining, and outdoor recreation"
     ],
     "description": "Coe College is an esteemed institution situated in Cedar Rapids, IA, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://coe-college.edu",
@@ -23186,9 +23120,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in One Course At A Time (Block Plan) & Hilltop Quad",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Mount Vernon, IA with dedicated career pathways"
+      "Comprehensive degree programs with modern facilities and industry-aligned training in One Course At A Time (Block Plan) & Hilltop Quad",
+      "Active experiential learning programs including industry co-ops, field clinics, and corporate partnerships",
+      "Close-knit collegiate atmosphere in Mount Vernon, IA fostering lifelong alumni relationships and community pride"
     ],
     "description": "Cornell College is an esteemed institution situated in Mount Vernon, IA, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://cornell-college.edu",
@@ -23253,9 +23187,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Nordic Choir & Driftless Area Environmental Science",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Decorah, IA with dedicated career pathways"
+      "Nationally accredited academic coursework and experiential learning projects in Nordic Choir & Driftless Area Environmental Science",
+      "Robust professional mentorship matching students directly with regional corporate leaders and alumni",
+      "Vibrant student life in Decorah, IA featuring over 100+ active student clubs, campus arts, and recreation"
     ],
     "description": "Luther College is an esteemed institution situated in Decorah, IA, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://luther-college.edu",
@@ -23320,9 +23254,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Missouri's Only Statewide Public Liberal Arts University",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Kirksville, MO with dedicated career pathways"
+      "Top-tier laboratory resources and faculty-led research investigations in Missouri's Only Statewide Public Liberal Arts University",
+      "Pioneering innovation labs and student entrepreneurship incubators supporting early-stage ventures",
+      "Scenic campus setting in Kirksville, MO with modern collaborative study spaces and residence halls"
     ],
     "description": "Truman State University is an esteemed institution situated in Kirksville, MO, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://truman-state.edu",
@@ -23387,9 +23321,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Public Affairs Mission & College of Business",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Springfield, MO with dedicated career pathways"
+      "Rigorous curriculum and hands-on laboratory experiences in Public Affairs Mission & College of Business",
+      "Extensive academic advising, peer tutoring networks, and dedicated honors study tracks",
+      "Strong industry connections and experiential internships throughout Springfield, MO and surrounding metro hubs"
     ],
     "description": "Missouri State University is an esteemed institution situated in Springfield, MO, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://missouri-state.edu",
@@ -23454,9 +23388,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Conservatory of Music and Dance & School of Medicine",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Kansas City, MO with dedicated career pathways"
+      "Distinguished faculty mentorship and undergraduate research opportunities in Conservatory of Music and Dance & School of Medicine",
+      "Competitive merit scholarships and generous institutional financial aid awarded to incoming undergraduates",
+      "Engaged student body in Kansas City, MO with deep collegiate traditions, leadership programs, and service learning"
     ],
     "description": "University of Missouri-Kansas City is an esteemed institution situated in Kansas City, MO, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://umkc.edu",
@@ -23521,9 +23455,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Hammons School of Architecture & Your Drury Fusion",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Springfield, MO with dedicated career pathways"
+      "Comprehensive degree programs with modern facilities and industry-aligned training in Hammons School of Architecture & Your Drury Fusion",
+      "Dedicated career development center providing comprehensive internship placement and alumni mentorship",
+      "Prime location in Springfield, MO offering easy access to cultural attractions, dining, and outdoor recreation"
     ],
     "description": "Drury University is an esteemed institution situated in Springfield, MO, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://drury-u.edu",
@@ -23588,9 +23522,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in National Institute for Aviation Research (NIAR)",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Wichita, KS with dedicated career pathways"
+      "Nationally accredited academic coursework and experiential learning projects in National Institute for Aviation Research (NIAR)",
+      "Undergraduate research initiatives offering direct lab stipends and faculty-supervised projects",
+      "Close-knit collegiate atmosphere in Wichita, KS fostering lifelong alumni relationships and community pride"
     ],
     "description": "Wichita State University is an esteemed institution situated in Wichita, KS, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://wichita-state.edu",
@@ -23655,9 +23589,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Peter Kiewit Institute of Information Science & Tech",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Omaha, NE with dedicated career pathways"
+      "Top-tier laboratory resources and faculty-led research investigations in Peter Kiewit Institute of Information Science & Tech",
+      "Intimate seminar classes and collaborative academic learning communities across all majors",
+      "Vibrant student life in Omaha, NE featuring over 100+ active student clubs, campus arts, and recreation"
     ],
     "description": "University of Nebraska at Omaha is an esteemed institution situated in Omaha, NE, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://uno-nebraska.edu",
@@ -23722,9 +23656,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Petroleum Engineering & Cyber Corps Center",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Tulsa, OK with dedicated career pathways"
+      "Rigorous curriculum and hands-on laboratory experiences in Petroleum Engineering & Cyber Corps Center",
+      "Active experiential learning programs including industry co-ops, field clinics, and corporate partnerships",
+      "Scenic campus setting in Tulsa, OK with modern collaborative study spaces and residence halls"
     ],
     "description": "University of Tulsa is an esteemed institution situated in Tulsa, OK, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://u-tulsa.edu",
@@ -23789,9 +23723,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in College of Veterinary Medicine & Aviation",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Stillwater, OK with dedicated career pathways"
+      "Distinguished faculty mentorship and undergraduate research opportunities in College of Veterinary Medicine & Aviation",
+      "Robust professional mentorship matching students directly with regional corporate leaders and alumni",
+      "Strong industry connections and experiential internships throughout Stillwater, OK and surrounding metro hubs"
     ],
     "description": "Oklahoma State University is an esteemed institution situated in Stillwater, OK, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://oklahoma-state.edu",
@@ -23856,9 +23790,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Precision Agriculture & Dairy Manufacturing",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Brookings, SD with dedicated career pathways"
+      "Comprehensive degree programs with modern facilities and industry-aligned training in Precision Agriculture & Dairy Manufacturing",
+      "Pioneering innovation labs and student entrepreneurship incubators supporting early-stage ventures",
+      "Engaged student body in Brookings, SD with deep collegiate traditions, leadership programs, and service learning"
     ],
     "description": "South Dakota State University is an esteemed institution situated in Brookings, SD, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://south-dakota.edu",
@@ -23923,9 +23857,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Coatings & Polymeric Materials & Bison Athletics",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Fargo, ND with dedicated career pathways"
+      "Nationally accredited academic coursework and experiential learning projects in Coatings & Polymeric Materials & Bison Athletics",
+      "Extensive academic advising, peer tutoring networks, and dedicated honors study tracks",
+      "Prime location in Fargo, ND offering easy access to cultural attractions, dining, and outdoor recreation"
     ],
     "description": "North Dakota State University is an esteemed institution situated in Fargo, ND, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://north-dakota.edu",
@@ -23990,9 +23924,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Space Dynamics Laboratory & College of Agriculture",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Logan, UT with dedicated career pathways"
+      "Top-tier laboratory resources and faculty-led research investigations in Space Dynamics Laboratory & College of Agriculture",
+      "Competitive merit scholarships and generous institutional financial aid awarded to incoming undergraduates",
+      "Close-knit collegiate atmosphere in Logan, UT fostering lifelong alumni relationships and community pride"
     ],
     "description": "Utah State University is an esteemed institution situated in Logan, UT, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://utah-state.edu",
@@ -24057,9 +23991,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Dumke College of Health Professions & Hill AFB",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Ogden, UT with dedicated career pathways"
+      "Rigorous curriculum and hands-on laboratory experiences in Dumke College of Health Professions & Hill AFB",
+      "Dedicated career development center providing comprehensive internship placement and alumni mentorship",
+      "Vibrant student life in Ogden, UT featuring over 100+ active student clubs, campus arts, and recreation"
     ],
     "description": "Weber State University is an esteemed institution situated in Ogden, UT, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://weber-state.edu",
@@ -24124,9 +24058,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Utah Shakespeare Festival & National Parks Campus",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Cedar City, UT with dedicated career pathways"
+      "Distinguished faculty mentorship and undergraduate research opportunities in Utah Shakespeare Festival & National Parks Campus",
+      "Undergraduate research initiatives offering direct lab stipends and faculty-supervised projects",
+      "Scenic campus setting in Cedar City, UT with modern collaborative study spaces and residence halls"
     ],
     "description": "Southern Utah University is an esteemed institution situated in Cedar City, UT, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://southern-utah.edu",
@@ -24191,9 +24125,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Meadows Center for Water & River Springs",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in San Marcos, TX with dedicated career pathways"
+      "Comprehensive degree programs with modern facilities and industry-aligned training in Meadows Center for Water & River Springs",
+      "Intimate seminar classes and collaborative academic learning communities across all majors",
+      "Strong industry connections and experiential internships throughout San Marcos, TX and surrounding metro hubs"
     ],
     "description": "Texas State University is an esteemed institution situated in San Marcos, TX, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://texas-state.edu",
@@ -24258,9 +24192,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in College of Criminal Justice (Historic #1 in US)",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Huntsville, TX with dedicated career pathways"
+      "Nationally accredited academic coursework and experiential learning projects in College of Criminal Justice (Historic #1 in US)",
+      "Active experiential learning programs including industry co-ops, field clinics, and corporate partnerships",
+      "Engaged student body in Huntsville, TX with deep collegiate traditions, leadership programs, and service learning"
     ],
     "description": "Sam Houston State University is an esteemed institution situated in Huntsville, TX, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://sam-houston.edu",
@@ -24325,9 +24259,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in National Security Collaboration Center & Cybersecurity",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in San Antonio, TX with dedicated career pathways"
+      "Top-tier laboratory resources and faculty-led research investigations in National Security Collaboration Center & Cybersecurity",
+      "Robust professional mentorship matching students directly with regional corporate leaders and alumni",
+      "Prime location in San Antonio, TX offering easy access to cultural attractions, dining, and outdoor recreation"
     ],
     "description": "University of Texas at San Antonio is an esteemed institution situated in San Antonio, TX, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://utsa.edu",
@@ -24392,9 +24326,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Bhutanese Architecture Campus & W.M. Keck 3D Lab",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in El Paso, TX with dedicated career pathways"
+      "Rigorous curriculum and hands-on laboratory experiences in Bhutanese Architecture Campus & W.M. Keck 3D Lab",
+      "Pioneering innovation labs and student entrepreneurship incubators supporting early-stage ventures",
+      "Close-knit collegiate atmosphere in El Paso, TX fostering lifelong alumni relationships and community pride"
     ],
     "description": "University of Texas at El Paso is an esteemed institution situated in El Paso, TX, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://utep.edu",
@@ -24459,9 +24393,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in College of Music (One O'Clock Lab Band) & Aviation",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Denton, TX with dedicated career pathways"
+      "Distinguished faculty mentorship and undergraduate research opportunities in College of Music (One O'Clock Lab Band) & Aviation",
+      "Extensive academic advising, peer tutoring networks, and dedicated honors study tracks",
+      "Vibrant student life in Denton, TX featuring over 100+ active student clubs, campus arts, and recreation"
     ],
     "description": "University of North Texas is an esteemed institution situated in Denton, TX, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://u-north-texas.edu",
@@ -24526,9 +24460,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Texas' First Chartered University (Founded 1840)",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Georgetown, TX with dedicated career pathways"
+      "Comprehensive degree programs with modern facilities and industry-aligned training in Texas' First Chartered University (Founded 1840)",
+      "Competitive merit scholarships and generous institutional financial aid awarded to incoming undergraduates",
+      "Scenic campus setting in Georgetown, TX with modern collaborative study spaces and residence halls"
     ],
     "description": "Southwestern University is an esteemed institution situated in Georgetown, TX, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://southwestern-u.edu",
@@ -24593,9 +24527,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Holy Cross Tradition Overlooking Downtown Austin",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Austin, TX with dedicated career pathways"
+      "Nationally accredited academic coursework and experiential learning projects in Holy Cross Tradition Overlooking Downtown Austin",
+      "Dedicated career development center providing comprehensive internship placement and alumni mentorship",
+      "Strong industry connections and experiential internships throughout Austin, TX and surrounding metro hubs"
     ],
     "description": "St. Edward's University is an esteemed institution situated in Austin, TX, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://st-edwards.edu",
@@ -24660,9 +24594,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Institute for Micromanufacturing & Cyber Center",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Ruston, LA with dedicated career pathways"
+      "Top-tier laboratory resources and faculty-led research investigations in Institute for Micromanufacturing & Cyber Center",
+      "Undergraduate research initiatives offering direct lab stipends and faculty-supervised projects",
+      "Engaged student body in Ruston, LA with deep collegiate traditions, leadership programs, and service learning"
     ],
     "description": "Louisiana Tech University is an esteemed institution situated in Ruston, LA, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://louisiana-tech.edu",
@@ -24727,9 +24661,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Ecology & Cajun Cultural Studies (Swamp on Campus)",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Lafayette, LA with dedicated career pathways"
+      "Rigorous curriculum and hands-on laboratory experiences in Ecology & Cajun Cultural Studies (Swamp on Campus)",
+      "Intimate seminar classes and collaborative academic learning communities across all majors",
+      "Prime location in Lafayette, LA offering easy access to cultural attractions, dining, and outdoor recreation"
     ],
     "description": "University of Louisiana at Lafayette is an esteemed institution situated in Lafayette, LA, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://ul-lafayette.edu",
@@ -24794,9 +24728,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Your Hendrix Odyssey Hands-On Learning Program",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Conway, AR with dedicated career pathways"
+      "Distinguished faculty mentorship and undergraduate research opportunities in Your Hendrix Odyssey Hands-On Learning Program",
+      "Active experiential learning programs including industry co-ops, field clinics, and corporate partnerships",
+      "Close-knit collegiate atmosphere in Conway, AR fostering lifelong alumni relationships and community pride"
     ],
     "description": "Hendrix College is an esteemed institution situated in Conway, AR, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://hendrix-college.edu",
@@ -24861,9 +24795,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in NYIT College of Osteopathic Medicine Campus",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Jonesboro, AR with dedicated career pathways"
+      "Comprehensive degree programs with modern facilities and industry-aligned training in NYIT College of Osteopathic Medicine Campus",
+      "Robust professional mentorship matching students directly with regional corporate leaders and alumni",
+      "Vibrant student life in Jonesboro, AR featuring over 100+ active student clubs, campus arts, and recreation"
     ],
     "description": "Arkansas State University is an esteemed institution situated in Jonesboro, AR, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://arkansas-state.edu",
@@ -24928,9 +24862,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Alabama's International University & World Campus",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Troy, AL with dedicated career pathways"
+      "Nationally accredited academic coursework and experiential learning projects in Alabama's International University & World Campus",
+      "Pioneering innovation labs and student entrepreneurship incubators supporting early-stage ventures",
+      "Scenic campus setting in Troy, AL with modern collaborative study spaces and residence halls"
     ],
     "description": "Troy University is an esteemed institution situated in Troy, AL, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://troy-u.edu",
@@ -24995,9 +24929,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in USA Health & Gulf Coast Medical Center",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Mobile, AL with dedicated career pathways"
+      "Top-tier laboratory resources and faculty-led research investigations in USA Health & Gulf Coast Medical Center",
+      "Extensive academic advising, peer tutoring networks, and dedicated honors study tracks",
+      "Strong industry connections and experiential internships throughout Mobile, AL and surrounding metro hubs"
     ],
     "description": "University of South Alabama is an esteemed institution situated in Mobile, AL, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://south-alabama.edu",
@@ -25062,9 +24996,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in NASA Marshall Space Flight Center & Cummings Research Park",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Huntsville, AL with dedicated career pathways"
+      "Rigorous curriculum and hands-on laboratory experiences in NASA Marshall Space Flight Center & Cummings Research Park",
+      "Competitive merit scholarships and generous institutional financial aid awarded to incoming undergraduates",
+      "Engaged student body in Huntsville, AL with deep collegiate traditions, leadership programs, and service learning"
     ],
     "description": "University of Alabama in Huntsville is an esteemed institution situated in Huntsville, AL, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://uah.edu",
@@ -25129,9 +25063,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Cinema & College of Ethnic Studies",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in San Francisco, CA with dedicated career pathways"
+      "Distinguished faculty mentorship and undergraduate research opportunities in Cinema & College of Ethnic Studies",
+      "Dedicated career development center providing comprehensive internship placement and alumni mentorship",
+      "Prime location in San Francisco, CA offering easy access to cultural attractions, dining, and outdoor recreation"
     ],
     "description": "Vibrant urban university in San Francisco acclaimed for the College of Ethnic Studies, cinema, creative writing, and social justice activism.",
     "website": "https://sfsu.edu",
@@ -25196,9 +25130,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Cinema and Television Arts & Deaf Studies",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Northridge, CA with dedicated career pathways"
+      "Comprehensive degree programs with modern facilities and industry-aligned training in Cinema and Television Arts & Deaf Studies",
+      "Undergraduate research initiatives offering direct lab stipends and faculty-supervised projects",
+      "Close-knit collegiate atmosphere in Northridge, CA fostering lifelong alumni relationships and community pride"
     ],
     "description": "Major Los Angeles public university in the San Fernando Valley celebrated for media arts, film production, Deaf studies, and business.",
     "website": "https://csun.edu",
@@ -25263,9 +25197,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in School of Nursing & Biotechnology",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in San Marcos, CA with dedicated career pathways"
+      "Nationally accredited academic coursework and experiential learning projects in School of Nursing & Biotechnology",
+      "Intimate seminar classes and collaborative academic learning communities across all majors",
+      "Vibrant student life in San Marcos, CA featuring over 100+ active student clubs, campus arts, and recreation"
     ],
     "description": "Modern Southern California state university in northern San Diego County acclaimed for nursing, biotechnology, and veterans services.",
     "website": "https://csusm.edu",
@@ -25330,9 +25264,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in School of Nursing and Health Professions",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in San Francisco, CA with dedicated career pathways"
+      "Top-tier laboratory resources and faculty-led research investigations in School of Nursing and Health Professions",
+      "Active experiential learning programs including industry co-ops, field clinics, and corporate partnerships",
+      "Scenic campus setting in San Francisco, CA with modern collaborative study spaces and residence halls"
     ],
     "description": "University of San Francisco is an esteemed institution situated in San Francisco, CA, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://u-san-francisco.edu",
@@ -25397,13 +25331,13 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Collegiate Seminar Great Books & Business",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Moraga, CA with dedicated career pathways"
+      "Rigorous curriculum and hands-on laboratory experiences in Collegiate Seminar Great Books & Business",
+      "Robust professional mentorship matching students directly with regional corporate leaders and alumni",
+      "Strong industry connections and experiential internships throughout Moraga, CA and surrounding metro hubs"
     ],
     "description": "Lasallian Catholic liberal arts college in the Moraga hills, renowned for its Collegiate Seminar Great Books curriculum and business programs.",
-    "website": "https://st-marys.edu",
-    "founded": 1910
+    "website": "https://stmarys-ca.edu",
+    "founded": 1863
   },
   {
     "id": "whittier-college",
@@ -25464,9 +25398,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Whittier Scholars Program & Richard Nixon Alma Mater",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Whittier, CA with dedicated career pathways"
+      "Distinguished faculty mentorship and undergraduate research opportunities in Whittier Scholars Program & Richard Nixon Alma Mater",
+      "Pioneering innovation labs and student entrepreneurship incubators supporting early-stage ventures",
+      "Engaged student body in Whittier, CA with deep collegiate traditions, leadership programs, and service learning"
     ],
     "description": "Whittier College is an esteemed institution situated in Whittier, CA, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://whittier-college.edu",
@@ -25531,9 +25465,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Huxley College of the Environment & Bellingham Bay",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Bellingham, WA with dedicated career pathways"
+      "Comprehensive degree programs with modern facilities and industry-aligned training in Huxley College of the Environment & Bellingham Bay",
+      "Extensive academic advising, peer tutoring networks, and dedicated honors study tracks",
+      "Prime location in Bellingham, WA offering easy access to cultural attractions, dining, and outdoor recreation"
     ],
     "description": "Bellingham public university overlooking Puget Sound, recognized for environmental sciences at Huxley College, industrial design, and education.",
     "website": "https://wwu.edu",
@@ -25598,9 +25532,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Mechanical Engineering & Eastern Eagles Red Turf",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Cheney, WA with dedicated career pathways"
+      "Nationally accredited academic coursework and experiential learning projects in Mechanical Engineering & Eastern Eagles Red Turf",
+      "Competitive merit scholarships and generous institutional financial aid awarded to incoming undergraduates",
+      "Close-knit collegiate atmosphere in Cheney, WA fostering lifelong alumni relationships and community pride"
     ],
     "description": "Eastern Washington University is an esteemed institution situated in Cheney, WA, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://ewu.edu",
@@ -25665,9 +25599,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Aviation Flight Technology & Supply Chain Management",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Ellensburg, WA with dedicated career pathways"
+      "Top-tier laboratory resources and faculty-led research investigations in Aviation Flight Technology & Supply Chain Management",
+      "Dedicated career development center providing comprehensive internship placement and alumni mentorship",
+      "Vibrant student life in Ellensburg, WA featuring over 100+ active student clubs, campus arts, and recreation"
     ],
     "description": "Central Washington University is an esteemed institution situated in Ellensburg, WA, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://cwu.edu",
@@ -25732,9 +25666,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Pacific Rim Study Program & Sound Ecology",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Tacoma, WA with dedicated career pathways"
+      "Rigorous curriculum and hands-on laboratory experiences in Pacific Rim Study Program & Sound Ecology",
+      "Undergraduate research initiatives offering direct lab stipends and faculty-supervised projects",
+      "Scenic campus setting in Tacoma, WA with modern collaborative study spaces and residence halls"
     ],
     "description": "University of Puget Sound is an esteemed institution situated in Tacoma, WA, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://puget-sound.edu",
@@ -25799,9 +25733,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in School of Nursing & Scandinavian Studies",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Tacoma, WA with dedicated career pathways"
+      "Distinguished faculty mentorship and undergraduate research opportunities in School of Nursing & Scandinavian Studies",
+      "Intimate seminar classes and collaborative academic learning communities across all majors",
+      "Strong industry connections and experiential internships throughout Tacoma, WA and surrounding metro hubs"
     ],
     "description": "Pacific Lutheran University is an esteemed institution situated in Tacoma, WA, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://pacific-lutheran.edu",
@@ -25866,9 +25800,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in School of Education & Pine-Canopied Campus",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Spokane, WA with dedicated career pathways"
+      "Comprehensive degree programs with modern facilities and industry-aligned training in School of Education & Pine-Canopied Campus",
+      "Active experiential learning programs including industry co-ops, field clinics, and corporate partnerships",
+      "Engaged student body in Spokane, WA with deep collegiate traditions, leadership programs, and service learning"
     ],
     "description": "Whitworth University is an esteemed institution situated in Spokane, WA, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://whitworth-u.edu",
@@ -25933,9 +25867,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Renewable Energy Engineering & Medical Imaging",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Klamath Falls, OR with dedicated career pathways"
+      "Nationally accredited academic coursework and experiential learning projects in Renewable Energy Engineering & Medical Imaging",
+      "Robust professional mentorship matching students directly with regional corporate leaders and alumni",
+      "Prime location in Klamath Falls, OR offering easy access to cultural attractions, dining, and outdoor recreation"
     ],
     "description": "Oregon Institute of Technology is an esteemed institution situated in Klamath Falls, OR, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://oregon-tech.edu",
@@ -26000,9 +25934,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Oregon Shakespeare Festival Academic Partnership",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Ashland, OR with dedicated career pathways"
+      "Top-tier laboratory resources and faculty-led research investigations in Oregon Shakespeare Festival Academic Partnership",
+      "Pioneering innovation labs and student entrepreneurship incubators supporting early-stage ventures",
+      "Close-knit collegiate atmosphere in Ashland, OR fostering lifelong alumni relationships and community pride"
     ],
     "description": "Southern Oregon University is an esteemed institution situated in Ashland, OR, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://sou-oregon.edu",
@@ -26067,9 +26001,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Kasiska Division of Health Sciences & Nuclear Engineering",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Pocatello, ID with dedicated career pathways"
+      "Rigorous curriculum and hands-on laboratory experiences in Kasiska Division of Health Sciences & Nuclear Engineering",
+      "Extensive academic advising, peer tutoring networks, and dedicated honors study tracks",
+      "Vibrant student life in Pocatello, ID featuring over 100+ active student clubs, campus arts, and recreation"
     ],
     "description": "Idaho State University is an esteemed institution situated in Pocatello, ID, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://idaho-state.edu",
@@ -26134,9 +26068,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Mackay School of Earth Sciences and Engineering",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Reno, NV with dedicated career pathways"
+      "Distinguished faculty mentorship and undergraduate research opportunities in Mackay School of Earth Sciences and Engineering",
+      "Competitive merit scholarships and generous institutional financial aid awarded to incoming undergraduates",
+      "Scenic campus setting in Reno, NV with modern collaborative study spaces and residence halls"
     ],
     "description": "Nevada historic land-grant research university at the foot of the Sierra Nevada, famed for earthquake engineering, journalism, and mining.",
     "website": "https://unr-reno.edu",
@@ -26201,9 +26135,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in William F. Harrah College of Hospitality (World #1)",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Las Vegas, NV with dedicated career pathways"
+      "Comprehensive degree programs with modern facilities and industry-aligned training in William F. Harrah College of Hospitality (World #1)",
+      "Dedicated career development center providing comprehensive internship placement and alumni mentorship",
+      "Strong industry connections and experiential internships throughout Las Vegas, NV and surrounding metro hubs"
     ],
     "description": "Top-tier urban research university in Las Vegas, home to the world #1 William F. Harrah College of Hospitality, law, and gaming innovation.",
     "website": "https://unlv-nevada.edu",
@@ -26268,9 +26202,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in School of Forestry & Astronomy with Lowell Observatory",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Flagstaff, AZ with dedicated career pathways"
+      "Nationally accredited academic coursework and experiential learning projects in School of Forestry & Astronomy with Lowell Observatory",
+      "Undergraduate research initiatives offering direct lab stipends and faculty-supervised projects",
+      "Engaged student body in Flagstaff, AZ with deep collegiate traditions, leadership programs, and service learning"
     ],
     "description": "High-altitude public research university in Flagstaff acclaimed for forestry, astronomy, hotel and restaurant management, and physical therapy.",
     "website": "https://nau-arizona.edu",
@@ -26335,9 +26269,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Aerospace Engineering & NASA White Sands Liaison",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Las Cruces, NM with dedicated career pathways"
+      "Top-tier laboratory resources and faculty-led research investigations in Aerospace Engineering & NASA White Sands Liaison",
+      "Intimate seminar classes and collaborative academic learning communities across all majors",
+      "Prime location in Las Cruces, NM offering easy access to cultural attractions, dining, and outdoor recreation"
     ],
     "description": "New Mexico State University is an esteemed institution situated in Las Cruces, NM, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://nmsu-las-cruces.edu",
@@ -26402,9 +26336,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Teacher Education & Musical Theatre",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Greeley, CO with dedicated career pathways"
+      "Rigorous curriculum and hands-on laboratory experiences in Teacher Education & Musical Theatre",
+      "Active experiential learning programs including industry co-ops, field clinics, and corporate partnerships",
+      "Close-knit collegiate atmosphere in Greeley, CO fostering lifelong alumni relationships and community pride"
     ],
     "description": "University of Northern Colorado is an esteemed institution situated in Greeley, CO, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://unco-greeley.edu",
@@ -26469,9 +26403,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Health Sciences, Nursing & Western Slope Geology",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Grand Junction, CO with dedicated career pathways"
+      "Distinguished faculty mentorship and undergraduate research opportunities in Health Sciences, Nursing & Western Slope Geology",
+      "Robust professional mentorship matching students directly with regional corporate leaders and alumni",
+      "Vibrant student life in Grand Junction, CO featuring over 100+ active student clubs, campus arts, and recreation"
     ],
     "description": "Colorado Mesa University is an esteemed institution situated in Grand Junction, CO, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://colorado-mesa.edu",
@@ -26536,9 +26470,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in High-Altitude Outdoor Industry & Mountain Ecology",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Gunnison, CO with dedicated career pathways"
+      "Comprehensive degree programs with modern facilities and industry-aligned training in High-Altitude Outdoor Industry & Mountain Ecology",
+      "Pioneering innovation labs and student entrepreneurship incubators supporting early-stage ventures",
+      "Scenic campus setting in Gunnison, CO with modern collaborative study spaces and residence halls"
     ],
     "description": "Western Colorado University is an esteemed institution situated in Gunnison, CO, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://western-colorado.edu",
@@ -26603,9 +26537,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Indigenous Studies & San Juan Mountain Sciences",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Durango, CO with dedicated career pathways"
+      "Nationally accredited academic coursework and experiential learning projects in Indigenous Studies & San Juan Mountain Sciences",
+      "Extensive academic advising, peer tutoring networks, and dedicated honors study tracks",
+      "Strong industry connections and experiential internships throughout Durango, CO and surrounding metro hubs"
     ],
     "description": "Fort Lewis College is an esteemed institution situated in Durango, CO, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://fort-lewis.edu",
@@ -26670,9 +26604,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Rueckert-Hartman College for Health Professions",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Denver, CO with dedicated career pathways"
+      "Top-tier laboratory resources and faculty-led research investigations in Rueckert-Hartman College for Health Professions",
+      "Competitive merit scholarships and generous institutional financial aid awarded to incoming undergraduates",
+      "Engaged student body in Denver, CO with deep collegiate traditions, leadership programs, and service learning"
     ],
     "description": "Regis University is an esteemed institution situated in Denver, CO, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://regis-u.edu",
@@ -26737,9 +26671,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Jarvis College of Computing and Digital Media",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Chicago, IL with dedicated career pathways"
+      "Rigorous curriculum and hands-on laboratory experiences in Jarvis College of Computing and Digital Media",
+      "Dedicated career development center providing comprehensive internship placement and alumni mentorship",
+      "Prime location in Chicago, IL offering easy access to cultural attractions, dining, and outdoor recreation"
     ],
     "description": "DePaul University is an esteemed institution situated in Chicago, IL, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://depaul-u.edu",
@@ -26804,9 +26738,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Marcella Niehoff School of Nursing & Lake Shore Campus",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Chicago, IL with dedicated career pathways"
+      "Distinguished faculty mentorship and undergraduate research opportunities in Marcella Niehoff School of Nursing & Lake Shore Campus",
+      "Undergraduate research initiatives offering direct lab stipends and faculty-supervised projects",
+      "Close-knit collegiate atmosphere in Chicago, IL fostering lifelong alumni relationships and community pride"
     ],
     "description": "Loyola University Chicago is an esteemed institution situated in Chicago, IL, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://loyola-chicago.edu",
@@ -26871,9 +26805,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Solar Research Reactor & College of Nursing",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Valparaiso, IN with dedicated career pathways"
+      "Comprehensive degree programs with modern facilities and industry-aligned training in Solar Research Reactor & College of Nursing",
+      "Intimate seminar classes and collaborative academic learning communities across all majors",
+      "Vibrant student life in Valparaiso, IN featuring over 100+ active student clubs, campus arts, and recreation"
     ],
     "description": "Valparaiso University is an esteemed institution situated in Valparaiso, IN, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://valpo-u.edu",
@@ -26938,9 +26872,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in College of Pharmacy and Health Sciences & Hinkle Fieldhouse",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Indianapolis, IN with dedicated career pathways"
+      "Nationally accredited academic coursework and experiential learning projects in College of Pharmacy and Health Sciences & Hinkle Fieldhouse",
+      "Active experiential learning programs including industry co-ops, field clinics, and corporate partnerships",
+      "Scenic campus setting in Indianapolis, IN with modern collaborative study spaces and residence halls"
     ],
     "description": "Butler University is an esteemed institution situated in Indianapolis, IN, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://butler-u.edu",
@@ -27005,9 +26939,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Williams College of Business & Health Administration",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Cincinnati, OH with dedicated career pathways"
+      "Top-tier laboratory resources and faculty-led research investigations in Williams College of Business & Health Administration",
+      "Robust professional mentorship matching students directly with regional corporate leaders and alumni",
+      "Strong industry connections and experiential internships throughout Cincinnati, OH and surrounding metro hubs"
     ],
     "description": "Xavier University is an esteemed institution situated in Cincinnati, OH, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://xavier-ohio.edu",
@@ -27072,9 +27006,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in University of Dayton Research Institute (UDRI)",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Dayton, OH with dedicated career pathways"
+      "Rigorous curriculum and hands-on laboratory experiences in University of Dayton Research Institute (UDRI)",
+      "Pioneering innovation labs and student entrepreneurship incubators supporting early-stage ventures",
+      "Engaged student body in Dayton, OH with deep collegiate traditions, leadership programs, and service learning"
     ],
     "description": "University of Dayton is an esteemed institution situated in Dayton, OH, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://u-dayton.edu",
@@ -27139,9 +27073,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Boler College of Business & Jesuit Traditions",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in University Heights, OH with dedicated career pathways"
+      "Distinguished faculty mentorship and undergraduate research opportunities in Boler College of Business & Jesuit Traditions",
+      "Extensive academic advising, peer tutoring networks, and dedicated honors study tracks",
+      "Prime location in University Heights, OH offering easy access to cultural attractions, dining, and outdoor recreation"
     ],
     "description": "John Carroll University is an esteemed institution situated in University Heights, OH, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://john-carroll.edu",
@@ -27206,9 +27140,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Kirkhof College of Nursing & Grand Rapids Medical Mile",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Allendale, MI with dedicated career pathways"
+      "Comprehensive degree programs with modern facilities and industry-aligned training in Kirkhof College of Nursing & Grand Rapids Medical Mile",
+      "Competitive merit scholarships and generous institutional financial aid awarded to incoming undergraduates",
+      "Close-knit collegiate atmosphere in Allendale, MI fostering lifelong alumni relationships and community pride"
     ],
     "description": "Comprehensive public university in Allendale and Grand Rapids known for health professions, engineering, education, and high undergraduate engagement.",
     "website": "https://gvsu-michigan.edu",
@@ -27273,9 +27207,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in College of Aviation (Top 3 in US) & Paper Engineering",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Kalamazoo, MI with dedicated career pathways"
+      "Nationally accredited academic coursework and experiential learning projects in College of Aviation (Top 3 in US) & Paper Engineering",
+      "Dedicated career development center providing comprehensive internship placement and alumni mentorship",
+      "Vibrant student life in Kalamazoo, MI featuring over 100+ active student clubs, campus arts, and recreation"
     ],
     "description": "Major public research university in Kalamazoo recognized for the College of Aviation, paper engineering, music performance, and the Haworth College of Business.",
     "website": "https://wmu-michigan.edu",
@@ -27340,9 +27274,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in School of Dentistry & Biomedical Engineering",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Milwaukee, WI with dedicated career pathways"
+      "Top-tier laboratory resources and faculty-led research investigations in School of Dentistry & Biomedical Engineering",
+      "Undergraduate research initiatives offering direct lab stipends and faculty-supervised projects",
+      "Scenic campus setting in Milwaukee, WI with modern collaborative study spaces and residence halls"
     ],
     "description": "Marquette University is an esteemed institution situated in Milwaukee, WI, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://marquette-u.edu",
@@ -27407,9 +27341,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Dwight and Dian Diercks Supercomputer Artificial Intelligence Center",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Milwaukee, WI with dedicated career pathways"
+      "Rigorous curriculum and hands-on laboratory experiences in Dwight and Dian Diercks Supercomputer Artificial Intelligence Center",
+      "Intimate seminar classes and collaborative academic learning communities across all majors",
+      "Strong industry connections and experiential internships throughout Milwaukee, WI and surrounding metro hubs"
     ],
     "description": "Milwaukee School of Engineering is an esteemed institution situated in Milwaukee, WI, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://msoe-milwaukee.edu",
@@ -27474,9 +27408,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Opus College of Business & Schulze School of Entrepreneurship",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in St. Paul, MN with dedicated career pathways"
+      "Distinguished faculty mentorship and undergraduate research opportunities in Opus College of Business & Schulze School of Entrepreneurship",
+      "Active experiential learning programs including industry co-ops, field clinics, and corporate partnerships",
+      "Engaged student body in St. Paul, MN with deep collegiate traditions, leadership programs, and service learning"
     ],
     "description": "University of St. Thomas is an esteemed institution situated in St. Paul, MN, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://u-st-thomas.edu",
@@ -27541,9 +27475,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in St. Olaf Choir & Mathematics/Science Programs",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Northfield, MN with dedicated career pathways"
+      "Comprehensive degree programs with modern facilities and industry-aligned training in St. Olaf Choir & Mathematics/Science Programs",
+      "Robust professional mentorship matching students directly with regional corporate leaders and alumni",
+      "Prime location in Northfield, MN offering easy access to cultural attractions, dining, and outdoor recreation"
     ],
     "description": "St. Olaf College is an esteemed institution situated in Northfield, MN, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://st-olaf-college.edu",
@@ -27608,9 +27542,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in International Studies (Kofi Annan Alma Mater)",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in St. Paul, MN with dedicated career pathways"
+      "Nationally accredited academic coursework and experiential learning projects in International Studies (Kofi Annan Alma Mater)",
+      "Pioneering innovation labs and student entrepreneurship incubators supporting early-stage ventures",
+      "Close-knit collegiate atmosphere in St. Paul, MN fostering lifelong alumni relationships and community pride"
     ],
     "description": "Macalester College is an esteemed institution situated in St. Paul, MN, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://macalester.edu",
@@ -27675,9 +27609,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in College of Pharmacy & Drake Relays",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Des Moines, IA with dedicated career pathways"
+      "Top-tier laboratory resources and faculty-led research investigations in College of Pharmacy & Drake Relays",
+      "Extensive academic advising, peer tutoring networks, and dedicated honors study tracks",
+      "Vibrant student life in Des Moines, IA featuring over 100+ active student clubs, campus arts, and recreation"
     ],
     "description": "Drake University is an esteemed institution situated in Des Moines, IA, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://drake-u.edu",
@@ -27742,9 +27676,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Individually Advised Curriculum & $2.5B Endowment",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Grinnell, IA with dedicated career pathways"
+      "Rigorous curriculum and hands-on laboratory experiences in Individually Advised Curriculum & $2.5B Endowment",
+      "Competitive merit scholarships and generous institutional financial aid awarded to incoming undergraduates",
+      "Scenic campus setting in Grinnell, IA with modern collaborative study spaces and residence halls"
     ],
     "description": "Grinnell College is an esteemed institution situated in Grinnell, IA, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://grinnell-college.edu",
@@ -27809,9 +27743,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in School of Medicine & Health Sciences Campuses",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Omaha, NE with dedicated career pathways"
+      "Distinguished faculty mentorship and undergraduate research opportunities in School of Medicine & Health Sciences Campuses",
+      "Dedicated career development center providing comprehensive internship placement and alumni mentorship",
+      "Strong industry connections and experiential internships throughout Omaha, NE and surrounding metro hubs"
     ],
     "description": "Creighton University is an esteemed institution situated in Omaha, NE, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://creighton-u.edu",
@@ -27876,9 +27810,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Parks College of Engineering, Aviation and Technology",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in St. Louis, MO with dedicated career pathways"
+      "Comprehensive degree programs with modern facilities and industry-aligned training in Parks College of Engineering, Aviation and Technology",
+      "Undergraduate research initiatives offering direct lab stipends and faculty-supervised projects",
+      "Engaged student body in St. Louis, MO with deep collegiate traditions, leadership programs, and service learning"
     ],
     "description": "Saint Louis University is an esteemed institution situated in St. Louis, MO, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://slu.edu",
@@ -27943,9 +27877,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Saint Luke's College of Nursing and Health Sciences",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Kansas City, MO with dedicated career pathways"
+      "Nationally accredited academic coursework and experiential learning projects in Saint Luke's College of Nursing and Health Sciences",
+      "Intimate seminar classes and collaborative academic learning communities across all majors",
+      "Prime location in Kansas City, MO offering easy access to cultural attractions, dining, and outdoor recreation"
     ],
     "description": "Rockhurst University is an esteemed institution situated in Kansas City, MO, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://rockhurst-u.edu",
@@ -28010,9 +27944,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Mike Curb College of Entertainment and Music Business",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Nashville, TN with dedicated career pathways"
+      "Top-tier laboratory resources and faculty-led research investigations in Mike Curb College of Entertainment and Music Business",
+      "Active experiential learning programs including industry co-ops, field clinics, and corporate partnerships",
+      "Close-knit collegiate atmosphere in Nashville, TN fostering lifelong alumni relationships and community pride"
     ],
     "description": "Belmont University is an esteemed institution situated in Nashville, TN, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://belmont-u.edu",
@@ -28077,9 +28011,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in College of Pharmacy & Health Sciences",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Nashville, TN with dedicated career pathways"
+      "Rigorous curriculum and hands-on laboratory experiences in College of Pharmacy & Health Sciences",
+      "Robust professional mentorship matching students directly with regional corporate leaders and alumni",
+      "Vibrant student life in Nashville, TN featuring over 100+ active student clubs, campus arts, and recreation"
     ],
     "description": "Lipscomb University is an esteemed institution situated in Nashville, TN, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://lipscomb-u.edu",
@@ -28144,9 +28078,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in 13,000-Acre Campus Domain & Sewanee Review",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Sewanee, TN with dedicated career pathways"
+      "Distinguished faculty mentorship and undergraduate research opportunities in 13,000-Acre Campus Domain & Sewanee Review",
+      "Pioneering innovation labs and student entrepreneurship incubators supporting early-stage ventures",
+      "Scenic campus setting in Sewanee, TN with modern collaborative study spaces and residence halls"
     ],
     "description": "Sewanee: The University of the South is an esteemed institution situated in Sewanee, TN, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://sewanee-u.edu",
@@ -28211,9 +28145,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in St. Jude Children's Research Hospital Partnership",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Memphis, TN with dedicated career pathways"
+      "Comprehensive degree programs with modern facilities and industry-aligned training in St. Jude Children's Research Hospital Partnership",
+      "Extensive academic advising, peer tutoring networks, and dedicated honors study tracks",
+      "Strong industry connections and experiential internships throughout Memphis, TN and surrounding metro hubs"
     ],
     "description": "Rhodes College is an esteemed institution situated in Memphis, TN, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://rhodes-college.edu",
@@ -28278,9 +28212,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in World's Largest Contiguous College Campus (27,000 Acres)",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Mount Berry, GA with dedicated career pathways"
+      "Nationally accredited academic coursework and experiential learning projects in World's Largest Contiguous College Campus (27,000 Acres)",
+      "Competitive merit scholarships and generous institutional financial aid awarded to incoming undergraduates",
+      "Engaged student body in Mount Berry, GA with deep collegiate traditions, leadership programs, and service learning"
     ],
     "description": "Berry College is an esteemed institution situated in Mount Berry, GA, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://berry-college.edu",
@@ -28345,9 +28279,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in McWhorter School of Pharmacy & Cumberland School of Law",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Birmingham, AL with dedicated career pathways"
+      "Top-tier laboratory resources and faculty-led research investigations in McWhorter School of Pharmacy & Cumberland School of Law",
+      "Dedicated career development center providing comprehensive internship placement and alumni mentorship",
+      "Prime location in Birmingham, AL offering easy access to cultural attractions, dining, and outdoor recreation"
     ],
     "description": "Samford University is an esteemed institution situated in Birmingham, AL, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://samford-u.edu",
@@ -28412,9 +28346,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Crummer Graduate School of Business & Lake Virginia",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Winter Park, FL with dedicated career pathways"
+      "Rigorous curriculum and hands-on laboratory experiences in Crummer Graduate School of Business & Lake Virginia",
+      "Undergraduate research initiatives offering direct lab stipends and faculty-supervised projects",
+      "Close-knit collegiate atmosphere in Winter Park, FL fostering lifelong alumni relationships and community pride"
     ],
     "description": "Premier liberal arts college on Lake Virginia in Winter Park, celebrated for Crummer Graduate School of Business, international relations, and close faculty mentorship.",
     "website": "https://rollins-college.edu",
@@ -28479,9 +28413,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Roland George Investments Program & Historic Campus",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in DeLand, FL with dedicated career pathways"
+      "Distinguished faculty mentorship and undergraduate research opportunities in Roland George Investments Program & Historic Campus",
+      "Intimate seminar classes and collaborative academic learning communities across all majors",
+      "Vibrant student life in DeLand, FL featuring over 100+ active student clubs, campus arts, and recreation"
     ],
     "description": "Stetson University is an esteemed institution situated in DeLand, FL, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://stetson-u.edu",
@@ -28546,9 +28480,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Water School & Estuary Marine Research",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Fort Myers, FL with dedicated career pathways"
+      "Comprehensive degree programs with modern facilities and industry-aligned training in Water School & Estuary Marine Research",
+      "Active experiential learning programs including industry co-ops, field clinics, and corporate partnerships",
+      "Scenic campus setting in Fort Myers, FL with modern collaborative study spaces and residence halls"
     ],
     "description": "Florida Gulf Coast University is an esteemed institution situated in Fort Myers, FL, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://fgcu-florida.edu",
@@ -28613,9 +28547,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Coggin College of Business & Coastal Biology",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Jacksonville, FL with dedicated career pathways"
+      "Nationally accredited academic coursework and experiential learning projects in Coggin College of Business & Coastal Biology",
+      "Robust professional mentorship matching students directly with regional corporate leaders and alumni",
+      "Strong industry connections and experiential internships throughout Jacksonville, FL and surrounding metro hubs"
     ],
     "description": "Public university in Jacksonville nestled in a 1,300-acre nature preserve, known for coastal biology, transportation and logistics, and nursing.",
     "website": "https://unf-florida.edu",
@@ -28680,9 +28614,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Charles E. Schmidt College of Medicine & Harbor Branch",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Boca Raton, FL with dedicated career pathways"
+      "Top-tier laboratory resources and faculty-led research investigations in Charles E. Schmidt College of Medicine & Harbor Branch",
+      "Pioneering innovation labs and student entrepreneurship incubators supporting early-stage ventures",
+      "Engaged student body in Boca Raton, FL with deep collegiate traditions, leadership programs, and service learning"
     ],
     "description": "Rapidly rising public research institution in Boca Raton, recognized for ocean engineering, neuroscience partnerships with Max Planck, and business.",
     "website": "https://fau-florida.edu",
@@ -28747,9 +28681,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Blue Ridge Mountains & Sustainable Technology",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Boone, NC with dedicated career pathways"
+      "Rigorous curriculum and hands-on laboratory experiences in Blue Ridge Mountains & Sustainable Technology",
+      "Extensive academic advising, peer tutoring networks, and dedicated honors study tracks",
+      "Prime location in Boone, NC offering easy access to cultural attractions, dining, and outdoor recreation"
     ],
     "description": "Blue Ridge Mountain public university in Boone celebrated for sustainable development, building sciences, teacher education, and outdoor recreation.",
     "website": "https://app-state.edu",
@@ -28814,9 +28748,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Center for Marine Science & Coastal Oceanography",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Wilmington, NC with dedicated career pathways"
+      "Distinguished faculty mentorship and undergraduate research opportunities in Center for Marine Science & Coastal Oceanography",
+      "Competitive merit scholarships and generous institutional financial aid awarded to incoming undergraduates",
+      "Close-knit collegiate atmosphere in Wilmington, NC fostering lifelong alumni relationships and community pride"
     ],
     "description": "Coastal North Carolina research university acclaimed for marine biology, coastal engineering, nursing, and creative writing near Wrightsville Beach.",
     "website": "https://uncw-wilmington.edu",
@@ -28881,9 +28815,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Brody School of Medicine & Pirate Athletics",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Greenville, NC with dedicated career pathways"
+      "Comprehensive degree programs with modern facilities and industry-aligned training in Brody School of Medicine & Pirate Athletics",
+      "Dedicated career development center providing comprehensive internship placement and alumni mentorship",
+      "Vibrant student life in Greenville, NC featuring over 100+ active student clubs, campus arts, and recreation"
     ],
     "description": "Public research university in Greenville recognized as North Carolina top producer of healthcare workers and educators, with renowned programs in nursing and medicine.",
     "website": "https://ecu-carolina.edu",
@@ -28948,9 +28882,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Interim Term Study Abroad & Pre-Law Pathways",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Spartanburg, SC with dedicated career pathways"
+      "Nationally accredited academic coursework and experiential learning projects in Interim Term Study Abroad & Pre-Law Pathways",
+      "Undergraduate research initiatives offering direct lab stipends and faculty-supervised projects",
+      "Scenic campus setting in Spartanburg, SC with modern collaborative study spaces and residence halls"
     ],
     "description": "Historic Spartanburg liberal arts college known for pre-law, pre-med, business economics, and its distinctive January Interim term.",
     "website": "https://wofford-college.edu",
@@ -29015,9 +28949,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Historic Downtown Charleston Campus (Founded 1770)",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Charleston, SC with dedicated career pathways"
+      "Top-tier laboratory resources and faculty-led research investigations in Historic Downtown Charleston Campus (Founded 1770)",
+      "Intimate seminar classes and collaborative academic learning communities across all majors",
+      "Strong industry connections and experiential internships throughout Charleston, SC and surrounding metro hubs"
     ],
     "description": "Public liberal arts and sciences university in historic Charleston, SC, known for marine biology, historic preservation, international business, and Southern charm.",
     "website": "https://cofc-charleston.edu",
@@ -29082,9 +29016,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in New Jersey Pine Barrens Marine Field Station & Hospitality",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Galloway, NJ with dedicated career pathways"
+      "Rigorous curriculum and hands-on laboratory experiences in New Jersey Pine Barrens Marine Field Station & Hospitality",
+      "Active experiential learning programs including industry co-ops, field clinics, and corporate partnerships",
+      "Engaged student body in Galloway, NJ with deep collegiate traditions, leadership programs, and service learning"
     ],
     "description": "Public university in southern New Jersey adjacent to the Pinelands National Reserve, known for marine science, environmental studies, and health sciences.",
     "website": "https://stockton.edu",
@@ -29149,9 +29083,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Hands-On Co-Op Program in Architecture, Engineering & Construction",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Boston, MA with dedicated career pathways"
+      "Distinguished faculty mentorship and undergraduate research opportunities in Hands-On Co-Op Program in Architecture, Engineering & Construction",
+      "Robust professional mentorship matching students directly with regional corporate leaders and alumni",
+      "Prime location in Boston, MA offering easy access to cultural attractions, dining, and outdoor recreation"
     ],
     "description": "Wentworth Institute of Technology is an esteemed institution situated in Boston, MA, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://wentworth-tech.edu",
@@ -29216,9 +29150,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Rhetoric Program & Historic 1775 Virginia All-Men Heritage",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Hampden Sydney, VA with dedicated career pathways"
+      "Comprehensive degree programs with modern facilities and industry-aligned training in Rhetoric Program & Historic 1775 Virginia All-Men Heritage",
+      "Pioneering innovation labs and student entrepreneurship incubators supporting early-stage ventures",
+      "Close-knit collegiate atmosphere in Hampden Sydney, VA fostering lifelong alumni relationships and community pride"
     ],
     "description": "Historic Virginia men liberal arts college dedicated to forming good men and good citizens, acclaimed for rhetoric, economics, and leadership development.",
     "website": "https://hampden-sydney.edu",
@@ -29283,9 +29217,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Pre-Health & Magellan Project Research Fellowships",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Washington, PA with dedicated career pathways"
+      "Nationally accredited academic coursework and experiential learning projects in Pre-Health & Magellan Project Research Fellowships",
+      "Extensive academic advising, peer tutoring networks, and dedicated honors study tracks",
+      "Vibrant student life in Washington, PA featuring over 100+ active student clubs, campus arts, and recreation"
     ],
     "description": "Washington & Jefferson College is an esteemed institution situated in Washington, PA, offering comprehensive degree pathways and strong career readiness.",
     "website": "https://wash-jefferson.edu",
@@ -29350,9 +29284,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Program of Emphasis (POE) Individualized Curriculum",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Huntingdon, PA with dedicated career pathways"
+      "Top-tier laboratory resources and faculty-led research investigations in Program of Emphasis (POE) Individualized Curriculum",
+      "Competitive merit scholarships and generous institutional financial aid awarded to incoming undergraduates",
+      "Scenic campus setting in Huntingdon, PA with modern collaborative study spaces and residence halls"
     ],
     "description": "Distinctive Pennsylvania liberal arts college renowned for its student-designed Programs of Emphasis (POE), Peace Studies institute, and standout pre-health outcomes.",
     "website": "https://juniata-college.edu",
@@ -29417,9 +29351,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Acclaimed regional academic programs and faculty research in Sigmund Weis School of Business & GO Study Abroad Program",
-      "Holistic admissions with merit scholarship awards evaluated directly from SAT percentiles",
-      "Thriving campus culture in Selinsgrove, PA with dedicated career pathways"
+      "Rigorous curriculum and hands-on laboratory experiences in Sigmund Weis School of Business & GO Study Abroad Program",
+      "Dedicated career development center providing comprehensive internship placement and alumni mentorship",
+      "Strong industry connections and experiential internships throughout Selinsgrove, PA and surrounding metro hubs"
     ],
     "description": "Central Pennsylvania university recognized for the Sigmund Weis School of Business, creative writing, and the GO program requiring cross-cultural study for all students.",
     "website": "https://susquehanna-univ.edu",
@@ -35623,7 +35557,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Eckhardt-Gramatté Conservatory of Music",
-      "Direct application review considering SAT scores for international applicants",
+      "Collaborative degree tracks and dual-diploma options with partner universities worldwide",
       "Dynamic campus community in Brandon with rich extracurricular and student life"
     ],
     "description": "Brandon University is an accredited university located in Brandon, Canada, offering rigorous international curriculum and high career employability.",
@@ -35690,7 +35624,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Human Rights, Journalism & Social Work",
-      "Direct application review considering SAT scores for international applicants",
+      "Global campus environment bringing together students and scholars from over 60+ countries",
       "Dynamic campus community in Fredericton with rich extracurricular and student life"
     ],
     "description": "St. Thomas University is an accredited liberal arts university located in Fredericton, NB, Canada, renowned for human rights, journalism, and personal mentorship.",
@@ -35757,7 +35691,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Largest French-Language University Outside Quebec",
-      "Direct application review considering SAT scores for international applicants",
+      "Comprehensive orientation programs and dedicated international student advising from arrival to graduation",
       "Dynamic campus community in Moncton with rich extracurricular and student life"
     ],
     "description": "Université de Moncton is an accredited university located in Moncton, Canada, offering rigorous international curriculum and high career employability.",
@@ -35824,7 +35758,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Applied Human Nutrition & Women's Studies",
-      "Direct application review considering SAT scores for international applicants",
+      "Global exchange partnerships offering tuition-matched study abroad opportunities across 40+ countries",
       "Dynamic campus community in Halifax with rich extracurricular and student life"
     ],
     "description": "Mount Saint Vincent University is an accredited university located in Halifax, Canada, offering rigorous international curriculum and high career employability.",
@@ -35890,7 +35824,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Shannon School of Business (Community Econ)",
-      "Direct application review considering SAT scores for international applicants",
+      "Robust campus recruitment fairs connecting students directly with regional and multinational employers",
       "Dynamic campus community in Sydney with rich extracurricular and student life"
     ],
     "description": "Cape Breton University is an accredited university located in Sydney, Canada, offering rigorous international curriculum and high career employability.",
@@ -35957,7 +35891,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Foundation Year Programme (FYP) & Journalism",
-      "Direct application review considering SAT scores for international applicants",
+      "Modern academic computing centers and state-of-the-art laboratory facilities supporting undergraduate research",
       "Dynamic campus community in Halifax with rich extracurricular and student life"
     ],
     "description": "University of King's College is an accredited university located in Halifax, Canada, offering rigorous international curriculum and high career employability.",
@@ -36024,7 +35958,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Atlantic Veterinary College (AVC)",
-      "Direct application review considering SAT scores for international applicants",
+      "Collaborative degree tracks and dual-diploma options with partner universities worldwide",
       "Dynamic campus community in Charlottetown with rich extracurricular and student life"
     ],
     "description": "University of Prince Edward Island is an accredited university located in Charlottetown, Canada, offering rigorous international curriculum and high career employability.",
@@ -36091,7 +36025,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Hydrogen Research Institute (IRH)",
-      "Direct application review considering SAT scores for international applicants",
+      "Dedicated career coaching, resume workshops, and direct access to regional corporate recruiting events",
       "Dynamic campus community in Trois-Rivières with rich extracurricular and student life"
     ],
     "description": "Université du Québec à Trois-Rivières is an accredited university located in Trois-Rivières, Canada, offering rigorous international curriculum and high career employability.",
@@ -36158,7 +36092,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in NAD School of 3D Animation and Design",
-      "Direct application review considering SAT scores for international applicants",
+      "Comprehensive orientation programs and dedicated international student advising from arrival to graduation",
       "Dynamic campus community in Saguenay with rich extracurricular and student life"
     ],
     "description": "Université du Québec à Chicoutimi is an accredited university located in Saguenay, Canada, offering rigorous international curriculum and high career employability.",
@@ -36225,7 +36159,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in National Capital Region Public Administration",
-      "Direct application review considering SAT scores for international applicants",
+      "Global exchange partnerships offering tuition-matched study abroad opportunities across 40+ countries",
       "Dynamic campus community in Gatineau with rich extracurricular and student life"
     ],
     "description": "Université du Québec en Outaouais is an accredited university located in Gatineau, Canada, offering rigorous international curriculum and high career employability.",
@@ -36292,7 +36226,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Information Technology & Biotechnology",
-      "Direct application review considering SAT scores for international applicants",
+      "Robust campus recruitment fairs connecting students directly with regional and multinational employers",
       "Dynamic campus community in Edmonton with rich extracurricular and student life"
     ],
     "description": "Concordia University of Edmonton is an accredited university located in Edmonton, Canada, offering rigorous international curriculum and high career employability.",
@@ -36359,7 +36293,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Catholic Liberal Arts & Teacher Education",
-      "Direct application review considering SAT scores for international applicants",
+      "Modern academic computing centers and state-of-the-art laboratory facilities supporting undergraduate research",
       "Dynamic campus community in Calgary with rich extracurricular and student life"
     ],
     "description": "St. Mary's University is an accredited university located in Calgary, Canada, offering rigorous international curriculum and high career employability.",
@@ -36426,7 +36360,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Theology, Music & Business",
-      "Direct application review considering SAT scores for international applicants",
+      "Collaborative degree tracks and dual-diploma options with partner universities worldwide",
       "Dynamic campus community in Calgary with rich extracurricular and student life"
     ],
     "description": "Ambrose University is an accredited university located in Calgary, Canada, offering rigorous international curriculum and high career employability.",
@@ -36493,7 +36427,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Christian Liberal Arts & Health Sciences",
-      "Direct application review considering SAT scores for international applicants",
+      "Extensive university library collections, high-tech collaborative classrooms, and innovation incubators",
       "Dynamic campus community in Ancaster with rich extracurricular and student life"
     ],
     "description": "Redeemer University is an accredited university located in Ancaster, Canada, offering rigorous international curriculum and high career employability.",
@@ -36559,8 +36493,8 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Liberal Arts & Ivey HBA Pathway",
-      "Direct application review considering SAT scores for international applicants",
-      "Dynamic campus community in London with rich extracurricular and student life"
+      "Comprehensive orientation programs and dedicated international student advising from arrival to graduation",
+      "Rich extracurricular calendar in London featuring 120+ student societies, performing arts, and sports teams"
     ],
     "description": "Huron University College is an accredited university located in London, Canada, offering rigorous international curriculum and high career employability.",
     "website": "https://huron-college.ac.uk",
@@ -36626,8 +36560,8 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in School of Social Work & Childhood Studies",
-      "Direct application review considering SAT scores for international applicants",
-      "Dynamic campus community in London with rich extracurricular and student life"
+      "Global exchange partnerships offering tuition-matched study abroad opportunities across 40+ countries",
+      "Vibrant central London campus with world-class museums, libraries, and historic landmarks just minutes away"
     ],
     "description": "King's University College at Western is an accredited university located in London, Canada, offering rigorous international curriculum and high career employability.",
     "website": "https://kings-uwo.ac.uk",
@@ -36693,7 +36627,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Medieval Studies & Waterloo Joint Faculty",
-      "Direct application review considering SAT scores for international applicants",
+      "Robust campus recruitment fairs connecting students directly with regional and multinational employers",
       "Dynamic campus community in Waterloo with rich extracurricular and student life"
     ],
     "description": "St. Jerome's University is an accredited university located in Waterloo, Canada, offering rigorous international curriculum and high career employability.",
@@ -36760,7 +36694,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Computer Science & Shingwauk Residential Schools Archive",
-      "Direct application review considering SAT scores for international applicants",
+      "Modern academic computing centers and state-of-the-art laboratory facilities supporting undergraduate research",
       "Dynamic campus community in Sault Ste. Marie with rich extracurricular and student life"
     ],
     "description": "Algoma University is an accredited university located in Sault Ste. Marie, Canada, offering rigorous international curriculum and high career employability.",
@@ -36827,7 +36761,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Aeronautical Engineering & Military Strategy",
-      "Direct application review considering SAT scores for international applicants",
+      "Collaborative degree tracks and dual-diploma options with partner universities worldwide",
       "Dynamic campus community in Kingston with rich extracurricular and student life"
     ],
     "description": "Royal Military College of Canada is an accredited university located in Kingston, Canada, offering rigorous international curriculum and high career employability.",
@@ -36893,7 +36827,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in UBC and SFU University Transfer Program",
-      "Direct application review considering SAT scores for international applicants",
+      "Rich extracurricular life featuring 80+ student organizations, competitive athletics, and community service",
       "Dynamic campus community in Vancouver with rich extracurricular and student life"
     ],
     "description": "Langara College is an accredited university located in Vancouver, Canada, offering rigorous international curriculum and high career employability.",
@@ -36960,7 +36894,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Culinary Arts & Hospitality Management",
-      "Direct application review considering SAT scores for international applicants",
+      "Comprehensive orientation programs and dedicated international student advising from arrival to graduation",
       "Dynamic campus community in Vancouver with rich extracurricular and student life"
     ],
     "description": "Vancouver Community College is an accredited university located in Vancouver, Canada, offering rigorous international curriculum and high career employability.",
@@ -37027,7 +36961,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in School of Medicine & Forensic Science",
-      "Direct application review considering SAT scores for international applicants",
+      "Global exchange partnerships offering tuition-matched study abroad opportunities across 40+ countries",
       "Dynamic campus community in Keele with rich extracurricular and student life"
     ],
     "description": "Keele University is an accredited university located in Keele, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -37094,7 +37028,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Teacher Training & Beautiful Campus Award",
-      "Direct application review considering SAT scores for international applicants",
+      "Robust campus recruitment fairs connecting students directly with regional and multinational employers",
       "Dynamic campus community in Ormskirk with rich extracurricular and student life"
     ],
     "description": "Edge Hill University is an accredited university located in Ormskirk, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -37161,7 +37095,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Musical Theatre & Fine Art Conservatoire",
-      "Direct application review considering SAT scores for international applicants",
+      "Modern academic computing centers and state-of-the-art laboratory facilities supporting undergraduate research",
       "Dynamic campus community in Chichester with rich extracurricular and student life"
     ],
     "description": "University of Chichester is an accredited university located in Chichester, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -37228,7 +37162,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Nursing & Historic Roman Walled City Campus",
-      "Direct application review considering SAT scores for international applicants",
+      "Collaborative degree tracks and dual-diploma options with partner universities worldwide",
       "Dynamic campus community in Chester with rich extracurricular and student life"
     ],
     "description": "University of Chester is an accredited university located in Chester, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -37295,7 +37229,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Creative Writing, History & Ancient Capital",
-      "Direct application review considering SAT scores for international applicants",
+      "Seamless admissions process evaluating international transcripts and SAT scores for global applicants",
       "Dynamic campus community in Winchester with rich extracurricular and student life"
     ],
     "description": "University of Winchester is an accredited university located in Winchester, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -37362,7 +37296,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in The Hive Library & Inclusive Sports Science",
-      "Direct application review considering SAT scores for international applicants",
+      "Comprehensive orientation programs and dedicated international student advising from arrival to graduation",
       "Dynamic campus community in Worcester with rich extracurricular and student life"
     ],
     "description": "University of Worcester is an accredited university located in Worcester, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -37429,7 +37363,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Motorsport Engineering with Rolls-Royce & Toyota",
-      "Direct application review considering SAT scores for international applicants",
+      "Global exchange partnerships offering tuition-matched study abroad opportunities across 40+ countries",
       "Dynamic campus community in Derby with rich extracurricular and student life"
     ],
     "description": "University of Derby is an accredited university located in Derby, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -37496,7 +37430,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in School of Medicine & Nissan Automotive Cluster",
-      "Direct application review considering SAT scores for international applicants",
+      "Robust campus recruitment fairs connecting students directly with regional and multinational employers",
       "Dynamic campus community in Sunderland with rich extracurricular and student life"
     ],
     "description": "University of Sunderland is an accredited university located in Sunderland, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -37563,7 +37497,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Animex International Festival of Animation & Games",
-      "Direct application review considering SAT scores for international applicants",
+      "Modern academic computing centers and state-of-the-art laboratory facilities supporting undergraduate research",
       "Dynamic campus community in Middlesbrough with rich extracurricular and student life"
     ],
     "description": "Teesside University is an accredited university located in Middlesbrough, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -37630,7 +37564,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in School of Dentistry & Forensic Anthropology",
-      "Direct application review considering SAT scores for international applicants",
+      "Collaborative degree tracks and dual-diploma options with partner universities worldwide",
       "Dynamic campus community in Preston with rich extracurricular and student life"
     ],
     "description": "University of Central Lancashire is an accredited university located in Preston, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -37696,7 +37630,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Carnegie School of Sport & Athletic Training",
-      "Direct application review considering SAT scores for international applicants",
+      "Global campus environment bringing together students and scholars from over 60+ countries",
       "Dynamic campus community in Leeds with rich extracurricular and student life"
     ],
     "description": "Leeds Beckett University is an accredited university located in Leeds, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -37763,7 +37697,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Royal Birmingham Conservatoire & School of Jewellery",
-      "Direct application review considering SAT scores for international applicants",
+      "Comprehensive orientation programs and dedicated international student advising from arrival to graduation",
       "Dynamic campus community in Birmingham with rich extracurricular and student life"
     ],
     "description": "Birmingham City University is an accredited university located in Birmingham, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -37830,7 +37764,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Esports & Next-Gen Video Game Design Hub",
-      "Direct application review considering SAT scores for international applicants",
+      "Global exchange partnerships offering tuition-matched study abroad opportunities across 40+ countries",
       "Dynamic campus community in Stoke-on-Trent with rich extracurricular and student life"
     ],
     "description": "Staffordshire University is an accredited university located in Stoke-on-Trent, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -37897,7 +37831,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Telford Innovation Campus & Aerospace Engineering",
-      "Direct application review considering SAT scores for international applicants",
+      "Robust campus recruitment fairs connecting students directly with regional and multinational employers",
       "Dynamic campus community in Wolverhampton with rich extracurricular and student life"
     ],
     "description": "University of Wolverhampton is an accredited university located in Wolverhampton, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -37964,7 +37898,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in School of Medicine & Police Education Hub",
-      "Direct application review considering SAT scores for international applicants",
+      "Modern academic computing centers and state-of-the-art laboratory facilities supporting undergraduate research",
       "Dynamic campus community in Cambridge with rich extracurricular and student life"
     ],
     "description": "Anglia Ruskin University is an accredited university located in Cambridge, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -38030,7 +37964,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Business School & Broadcast Television Studios",
-      "Direct application review considering SAT scores for international applicants",
+      "Collaborative degree tracks and dual-diploma options with partner universities worldwide",
       "Dynamic campus community in Luton with rich extracurricular and student life"
     ],
     "description": "University of Bedfordshire is an accredited university located in Luton, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -38097,7 +38031,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Institute for Creative Leather Technologies",
-      "Direct application review considering SAT scores for international applicants",
+      "Dedicated career coaching, resume workshops, and direct access to regional corporate recruiting events",
       "Dynamic campus community in Northampton with rich extracurricular and student life"
     ],
     "description": "University of Northampton is an accredited university located in Northampton, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -38164,8 +38098,8 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in London College of Music & Aviation Management",
-      "Direct application review considering SAT scores for international applicants",
-      "Dynamic campus community in London with rich extracurricular and student life"
+      "Comprehensive orientation programs and dedicated international student advising from arrival to graduation",
+      "Rich extracurricular calendar in London featuring 120+ student societies, performing arts, and sports teams"
     ],
     "description": "University of West London is an accredited university located in London, United Kingdom, offering rigorous international curriculum and high career employability.",
     "website": "https://west-london.ac.uk",
@@ -38230,8 +38164,8 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in SportsDock Olympic Training Center & Architecture",
-      "Direct application review considering SAT scores for international applicants",
-      "Dynamic campus community in London with rich extracurricular and student life"
+      "Global exchange partnerships offering tuition-matched study abroad opportunities across 40+ countries",
+      "Vibrant central London campus with world-class museums, libraries, and historic landmarks just minutes away"
     ],
     "description": "University of East London is an accredited university located in London, United Kingdom, offering rigorous international curriculum and high career employability.",
     "website": "https://east-london.ac.uk",
@@ -38297,8 +38231,8 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Dance & Choreography (Ranked #1 in UK)",
-      "Direct application review considering SAT scores for international applicants",
-      "Dynamic campus community in London with rich extracurricular and student life"
+      "Robust campus recruitment fairs connecting students directly with regional and multinational employers",
+      "Thriving international student community in London with access to premier global internships and finance hubs"
     ],
     "description": "University of Roehampton is an accredited university located in London, United Kingdom, offering rigorous international curriculum and high career employability.",
     "website": "https://roehampton.ac.uk",
@@ -38363,8 +38297,8 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Endurance Running & Sir Mo Farah Training Track",
-      "Direct application review considering SAT scores for international applicants",
-      "Dynamic campus community in London with rich extracurricular and student life"
+      "Modern academic computing centers and state-of-the-art laboratory facilities supporting undergraduate research",
+      "Rich extracurricular calendar in London featuring 120+ student societies, performing arts, and sports teams"
     ],
     "description": "St Mary's University, Twickenham is an accredited university located in London, United Kingdom, offering rigorous international curriculum and high career employability.",
     "website": "https://st-marys-twickenham.ac.uk",
@@ -38430,7 +38364,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Kent and Medway Medical School (KMMS)",
-      "Direct application review considering SAT scores for international applicants",
+      "Collaborative degree tracks and dual-diploma options with partner universities worldwide",
       "Dynamic campus community in Canterbury with rich extracurricular and student life"
     ],
     "description": "Canterbury Christ Church University is an accredited university located in Canterbury, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -38497,7 +38431,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Historic City Walls Campus Facing York Minster",
-      "Direct application review considering SAT scores for international applicants",
+      "Extensive university library collections, high-tech collaborative classrooms, and innovation incubators",
       "Dynamic campus community in York with rich extracurricular and student life"
     ],
     "description": "York St John University is an accredited university located in York, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -38564,7 +38498,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Composite Materials with Airbus Broughton",
-      "Direct application review considering SAT scores for international applicants",
+      "Comprehensive orientation programs and dedicated international student advising from arrival to graduation",
       "Dynamic campus community in Wrexham with rich extracurricular and student life"
     ],
     "description": "Wrexham University is an accredited university located in Wrexham, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -38631,7 +38565,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in National Cyber Security Academy of Wales",
-      "Direct application review considering SAT scores for international applicants",
+      "Global exchange partnerships offering tuition-matched study abroad opportunities across 40+ countries",
       "Dynamic campus community in Cardiff with rich extracurricular and student life"
     ],
     "description": "University of South Wales is an accredited university located in Cardiff, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -38697,7 +38631,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Cardiff School of Sport and Health Sciences",
-      "Direct application review considering SAT scores for international applicants",
+      "Robust campus recruitment fairs connecting students directly with regional and multinational employers",
       "Dynamic campus community in Cardiff with rich extracurricular and student life"
     ],
     "description": "Cardiff Metropolitan University is an accredited university located in Cardiff, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -38764,7 +38698,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Ultrasonic Engineering & Micro-Scale Manufacturing",
-      "Direct application review considering SAT scores for international applicants",
+      "Modern academic computing centers and state-of-the-art laboratory facilities supporting undergraduate research",
       "Dynamic campus community in Paisley with rich extracurricular and student life"
     ],
     "description": "University of the West of Scotland is an accredited university located in Paisley, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -38831,7 +38765,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Speech and Language Therapy & Food Sciences",
-      "Direct application review considering SAT scores for international applicants",
+      "Collaborative degree tracks and dual-diploma options with partner universities worldwide",
       "Dynamic campus community in Edinburgh with rich extracurricular and student life"
     ],
     "description": "Queen Margaret University is an accredited university located in Edinburgh, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -38898,7 +38832,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in World's First Video Game Degree (Birthplace of GTA)",
-      "Direct application review considering SAT scores for international applicants",
+      "Rich extracurricular life featuring 80+ student organizations, competitive athletics, and community service",
       "Dynamic campus community in Dundee with rich extracurricular and student life"
     ],
     "description": "Abertay University is an accredited university located in Dundee, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -38965,7 +38899,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Newton Park Country Estate Campus & Creative Writing",
-      "Direct application review considering SAT scores for international applicants",
+      "Comprehensive orientation programs and dedicated international student advising from arrival to graduation",
       "Dynamic campus community in Bath with rich extracurricular and student life"
     ],
     "description": "Bath Spa University is an accredited university located in Bath, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -39032,7 +38966,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in First Independent University in UK (Two-Year Degrees)",
-      "Direct application review considering SAT scores for international applicants",
+      "Global exchange partnerships offering tuition-matched study abroad opportunities across 40+ countries",
       "Dynamic campus community in Buckingham with rich extracurricular and student life"
     ],
     "description": "University of Buckingham is an accredited university located in Buckingham, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -39099,7 +39033,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in #1 in UK for Agriculture & Autonomous Robotic Farming",
-      "Direct application review considering SAT scores for international applicants",
+      "Robust campus recruitment fairs connecting students directly with regional and multinational employers",
       "Dynamic campus community in Newport with rich extracurricular and student life"
     ],
     "description": "Harper Adams University is an accredited university located in Newport, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -39166,7 +39100,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Warsash Maritime Academy (Superyacht Training)",
-      "Direct application review considering SAT scores for international applicants",
+      "Modern academic computing centers and state-of-the-art laboratory facilities supporting undergraduate research",
       "Dynamic campus community in Southampton with rich extracurricular and student life"
     ],
     "description": "Solent University is an accredited university located in Southampton, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -39232,7 +39166,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Equine Performance, Veterinary Nursing & Elite Rugby",
-      "Direct application review considering SAT scores for international applicants",
+      "Collaborative degree tracks and dual-diploma options with partner universities worldwide",
       "Dynamic campus community in Gloucester with rich extracurricular and student life"
     ],
     "description": "Hartpury University is an accredited university located in Gloucester, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -39299,8 +39233,8 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Turner Prize Alumni & Avant-Garde Media Culture",
-      "Direct application review considering SAT scores for international applicants",
-      "Dynamic campus community in London with rich extracurricular and student life"
+      "Seamless admissions process evaluating international transcripts and SAT scores for global applicants",
+      "Thriving international student community in London with access to premier global internships and finance hubs"
     ],
     "description": "Goldsmiths, University of London is an accredited university located in London, United Kingdom, offering rigorous international curriculum and high career employability.",
     "website": "https://goldsmiths-london.ac.uk",
@@ -39366,8 +39300,8 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Bloomsbury Evening Degree Model & Elite Humanities",
-      "Direct application review considering SAT scores for international applicants",
-      "Dynamic campus community in London with rich extracurricular and student life"
+      "Comprehensive orientation programs and dedicated international student advising from arrival to graduation",
+      "Rich extracurricular calendar in London featuring 120+ student societies, performing arts, and sports teams"
     ],
     "description": "Birkbeck, University of London is an accredited university located in London, United Kingdom, offering rigorous international curriculum and high career employability.",
     "website": "https://birkbeck-london.ac.uk",
@@ -39433,8 +39367,8 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in World Leading Focus on Asia, Africa and the Middle East",
-      "Direct application review considering SAT scores for international applicants",
-      "Dynamic campus community in London with rich extracurricular and student life"
+      "Global exchange partnerships offering tuition-matched study abroad opportunities across 40+ countries",
+      "Vibrant central London campus with world-class museums, libraries, and historic landmarks just minutes away"
     ],
     "description": "SOAS University of London is an accredited university located in London, United Kingdom, offering rigorous international curriculum and high career employability.",
     "website": "https://soas-london.ac.uk",
@@ -39499,8 +39433,8 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Bayes Business School & Combined Medical Science",
-      "Direct application review considering SAT scores for international applicants",
-      "Dynamic campus community in London with rich extracurricular and student life"
+      "Robust campus recruitment fairs connecting students directly with regional and multinational employers",
+      "Thriving international student community in London with access to premier global internships and finance hubs"
     ],
     "description": "City, St George's, University of London is an accredited university located in London, United Kingdom, offering rigorous international curriculum and high career employability.",
     "website": "https://city-st-georges.ac.uk",
@@ -39566,7 +39500,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Kingston School of Art & River Thames Location",
-      "Direct application review considering SAT scores for international applicants",
+      "Modern academic computing centers and state-of-the-art laboratory facilities supporting undergraduate research",
       "Dynamic campus community in Kingston upon Thames with rich extracurricular and student life"
     ],
     "description": "Kingston University London is an accredited university located in Kingston upon Thames, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -39633,8 +39567,8 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Hendon Campus Innovation & Robotic Interaction Lab",
-      "Direct application review considering SAT scores for international applicants",
-      "Dynamic campus community in London with rich extracurricular and student life"
+      "Collaborative degree tracks and dual-diploma options with partner universities worldwide",
+      "Vibrant central London campus with world-class museums, libraries, and historic landmarks just minutes away"
     ],
     "description": "Middlesex University London is an accredited university located in London, United Kingdom, offering rigorous international curriculum and high career employability.",
     "website": "https://middlesex-london.ac.uk",
@@ -39699,8 +39633,8 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Old Royal Naval College UNESCO World Heritage Campus",
-      "Direct application review considering SAT scores for international applicants",
-      "Dynamic campus community in London with rich extracurricular and student life"
+      "Global campus environment bringing together students and scholars from over 60+ countries",
+      "Thriving international student community in London with access to premier global internships and finance hubs"
     ],
     "description": "University of Greenwich is an accredited university located in London, United Kingdom, offering rigorous international curriculum and high career employability.",
     "website": "https://greenwich-london.ac.uk",
@@ -39766,8 +39700,8 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Regent Street Cinema Birthplace of British Cinema",
-      "Direct application review considering SAT scores for international applicants",
-      "Dynamic campus community in London with rich extracurricular and student life"
+      "Comprehensive orientation programs and dedicated international student advising from arrival to graduation",
+      "Rich extracurricular calendar in London featuring 120+ student societies, performing arts, and sports teams"
     ],
     "description": "University of Westminster is an accredited university located in London, United Kingdom, offering rigorous international curriculum and high career employability.",
     "website": "https://westminster-london.ac.uk",
@@ -39833,8 +39767,8 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in School of Art, Architecture and Design (The Cass)",
-      "Direct application review considering SAT scores for international applicants",
-      "Dynamic campus community in London with rich extracurricular and student life"
+      "Global exchange partnerships offering tuition-matched study abroad opportunities across 40+ countries",
+      "Vibrant central London campus with world-class museums, libraries, and historic landmarks just minutes away"
     ],
     "description": "London Metropolitan University is an accredited university located in London, United Kingdom, offering rigorous international curriculum and high career employability.",
     "website": "https://london-met.ac.uk",
@@ -39900,8 +39834,8 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Elephant and Castle Engineering & Allied Health Hub",
-      "Direct application review considering SAT scores for international applicants",
-      "Dynamic campus community in London with rich extracurricular and student life"
+      "Robust campus recruitment fairs connecting students directly with regional and multinational employers",
+      "Thriving international student community in London with access to premier global internships and finance hubs"
     ],
     "description": "London South Bank University is an accredited university located in London, United Kingdom, offering rigorous international curriculum and high career employability.",
     "website": "https://lsbu-london.ac.uk",
@@ -39967,7 +39901,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in #1 in the UK for Human Rights Law & Political Science",
-      "Direct application review considering SAT scores for international applicants",
+      "Modern academic computing centers and state-of-the-art laboratory facilities supporting undergraduate research",
       "Dynamic campus community in Colchester with rich extracurricular and student life"
     ],
     "description": "University of Essex is an accredited university located in Colchester, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -40034,7 +39968,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in The UK's European University Overlooking Canterbury Cathedral",
-      "Direct application review considering SAT scores for international applicants",
+      "Collaborative degree tracks and dual-diploma options with partner universities worldwide",
       "Dynamic campus community in Canterbury with rich extracurricular and student life"
     ],
     "description": "University of Kent is an accredited university located in Canterbury, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -40101,7 +40035,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in World Famous Formula 1 Motorsport Engineering Pathway",
-      "Direct application review considering SAT scores for international applicants",
+      "Dedicated career coaching, resume workshops, and direct access to regional corporate recruiting events",
       "Dynamic campus community in Oxford with rich extracurricular and student life"
     ],
     "description": "Oxford Brookes University is an accredited university located in Oxford, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -40168,7 +40102,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Marine Institute with Wave Basin & Ocean Exploration",
-      "Direct application review considering SAT scores for international applicants",
+      "Comprehensive orientation programs and dedicated international student advising from arrival to graduation",
       "Dynamic campus community in Plymouth with rich extracurricular and student life"
     ],
     "description": "University of Plymouth is an accredited university located in Plymouth, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -40235,7 +40169,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Institute of Cosmology and Gravitation & Naval Tech",
-      "Direct application review considering SAT scores for international applicants",
+      "Global exchange partnerships offering tuition-matched study abroad opportunities across 40+ countries",
       "Dynamic campus community in Portsmouth with rich extracurricular and student life"
     ],
     "description": "University of Portsmouth is an accredited university located in Portsmouth, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -40302,7 +40236,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in National Centre for Computer Animation (NCCA Oscar Winners)",
-      "Direct application review considering SAT scores for international applicants",
+      "Robust campus recruitment fairs connecting students directly with regional and multinational employers",
       "Dynamic campus community in Bournemouth with rich extracurricular and student life"
     ],
     "description": "Bournemouth University is an accredited university located in Bournemouth, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -40369,7 +40303,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Brighton School of Art & Coastal Engineering",
-      "Direct application review considering SAT scores for international applicants",
+      "Modern academic computing centers and state-of-the-art laboratory facilities supporting undergraduate research",
       "Dynamic campus community in Brighton with rich extracurricular and student life"
     ],
     "description": "University of Brighton is an accredited university located in Brighton, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -40436,7 +40370,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Brayford Pool Marina Campus & Siemens Engineering Hub",
-      "Direct application review considering SAT scores for international applicants",
+      "Collaborative degree tracks and dual-diploma options with partner universities worldwide",
       "Dynamic campus community in Lincoln with rich extracurricular and student life"
     ],
     "description": "University of Lincoln is an accredited university located in Lincoln, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -40503,7 +40437,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Invention of Liquid Crystal Displays (LCD) & Maritime History",
-      "Direct application review considering SAT scores for international applicants",
+      "Extensive university library collections, high-tech collaborative classrooms, and innovation incubators",
       "Dynamic campus community in Hull with rich extracurricular and student life"
     ],
     "description": "University of Hull is an accredited university located in Hull, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -40570,7 +40504,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in 3M Buckley Innovation Centre & Precision Engineering",
-      "Direct application review considering SAT scores for international applicants",
+      "Comprehensive orientation programs and dedicated international student advising from arrival to graduation",
       "Dynamic campus community in Huddersfield with rich extracurricular and student life"
     ],
     "description": "University of Huddersfield is an accredited university located in Huddersfield, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -40637,7 +40571,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in School of Pharmacy & Department of Peace Studies",
-      "Direct application review considering SAT scores for international applicants",
+      "Global exchange partnerships offering tuition-matched study abroad opportunities across 40+ countries",
       "Dynamic campus community in Bradford with rich extracurricular and student life"
     ],
     "description": "University of Bradford is an accredited university located in Bradford, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -40703,7 +40637,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Advanced Wellbeing Research Centre & Olympic Legacy Park",
-      "Direct application review considering SAT scores for international applicants",
+      "Robust campus recruitment fairs connecting students directly with regional and multinational employers",
       "Dynamic campus community in Sheffield with rich extracurricular and student life"
     ],
     "description": "Sheffield Hallam University is an accredited university located in Sheffield, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -40770,7 +40704,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Astrophysics Research Institute & Robotic Telescope",
-      "Direct application review considering SAT scores for international applicants",
+      "Modern academic computing centers and state-of-the-art laboratory facilities supporting undergraduate research",
       "Dynamic campus community in Liverpool with rich extracurricular and student life"
     ],
     "description": "Liverpool John Moores University is an accredited university located in Liverpool, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -40837,7 +40771,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Manchester School of Art & Business School",
-      "Direct application review considering SAT scores for international applicants",
+      "Collaborative degree tracks and dual-diploma options with partner universities worldwide",
       "Dynamic campus community in Manchester with rich extracurricular and student life"
     ],
     "description": "Manchester Metropolitan University is an accredited university located in Manchester, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -40904,7 +40838,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in MediaCityUK Campus Neighboring BBC and ITV",
-      "Direct application review considering SAT scores for international applicants",
+      "Rich extracurricular life featuring 80+ student organizations, competitive athletics, and community service",
       "Dynamic campus community in Salford with rich extracurricular and student life"
     ],
     "description": "University of Salford is an accredited university located in Salford, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -40971,7 +40905,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in Times Higher Education University of the Year & Sir Jony Ive Design",
-      "Direct application review considering SAT scores for international applicants",
+      "Comprehensive orientation programs and dedicated international student advising from arrival to graduation",
       "Dynamic campus community in Newcastle upon Tyne with rich extracurricular and student life"
     ],
     "description": "Northumbria University is an accredited university located in Newcastle upon Tyne, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -41038,7 +40972,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in University for the Common Good & Vision Sciences",
-      "Direct application review considering SAT scores for international applicants",
+      "Global exchange partnerships offering tuition-matched study abroad opportunities across 40+ countries",
       "Dynamic campus community in Glasgow with rich extracurricular and student life"
     ],
     "description": "Glasgow Caledonian University is an accredited university located in Glasgow, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -41105,7 +41039,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in School of Life Sciences (World Top 20 for Pharmacy) & Comics Studies",
-      "Direct application review considering SAT scores for international applicants",
+      "Robust campus recruitment fairs connecting students directly with regional and multinational employers",
       "Dynamic campus community in Dundee with rich extracurricular and student life"
     ],
     "description": "University of Dundee is an accredited university located in Dundee, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -41172,7 +41106,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in World's First Department of International Politics (1919)",
-      "Direct application review considering SAT scores for international applicants",
+      "Modern academic computing centers and state-of-the-art laboratory facilities supporting undergraduate research",
       "Dynamic campus community in Aberystwyth with rich extracurricular and student life"
     ],
     "description": "Aberystwyth University is an accredited university located in Aberystwyth, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -41239,7 +41173,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Internationally recognized for student success and specialized departments in School of Ocean Sciences with Prince Madog Research Vessel",
-      "Direct application review considering SAT scores for international applicants",
+      "Collaborative degree tracks and dual-diploma options with partner universities worldwide",
       "Dynamic campus community in Bangor with rich extracurricular and student life"
     ],
     "description": "Bangor University is an accredited university located in Bangor, United Kingdom, offering rigorous international curriculum and high career employability.",
@@ -41652,7 +41586,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
+      "€0 tuition for all students (domestic & international); nominal semester fee (~€300/yr) includes regional public transit",
       "Founded in 1472, historic university associated with 43 Nobel Prize winners",
       "World-renowned medical campus and Max Planck Institute affiliations",
       "Historic campus in Munich's vibrant Schwabing student quarter"
@@ -41777,7 +41711,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
+      "€0 tuition for all students (domestic & international); nominal semester fee (~€300/yr) includes regional public transit",
       "Educated 1 in 5 members of managing boards of German industrial conglomerates",
       "Largest technical university in Germany, operating huge campus research clusters",
       "Close proximity to the borders of Belgium and the Netherlands, creating a tri-border innovation hub"
@@ -41903,7 +41837,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
+      "€0 tuition for all students (domestic & international); nominal semester fee (~€300/yr) includes regional public transit",
       "Pioneered the 'Humboldtian model of higher education' integrating research directly into teaching",
       "Educated Albert Einstein, Max Planck, Karl Marx, and 57 Nobel laureates",
       "Iconic Unter den Linden boulevard campus right in the historic centre of Berlin"
@@ -41967,7 +41901,7 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
+      "€0 tuition for all students (domestic & international); nominal semester fee (~€300/yr) includes regional public transit",
       "Founded in 1948 during the Cold War with American backing as a bastion of free thought",
       "Co-operates Charité - Universitätsmedizin Berlin, one of Europe's largest university hospitals",
       "Beautiful leafy Dahlem campus known as the 'German Oxford'"
@@ -44634,9 +44568,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
+      "€0 tuition for all students (domestic & international); nominal semester fee (~€300/yr) includes regional public transit",
       "Preeminent European or Asia-Pacific research leadership in Mathematics (Hausdorff Center) & Economics",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Dedicated International Student Office providing visa assistance, cultural integration, and peer mentoring",
       "Thriving university campus located in Bonn, Germany"
     ],
     "description": "University of Bonn is an internationally distinguished university situated in Bonn, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -44703,7 +44637,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Solar Energy, Forestry & Philosophy",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Active international student associations hosting annual cultural galas, global symposiums, and festivals",
       "Thriving university campus located in Freiburg, Germany"
     ],
     "description": "University of Freiburg is an internationally distinguished university situated in Freiburg, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -44770,7 +44704,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Cyber Valley Artificial Intelligence Hub & Medicine",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Streamlined international credential evaluation accepting worldwide secondary school diplomas",
       "Thriving university campus located in Tübingen, Germany"
     ],
     "description": "University of Tübingen is an internationally distinguished university situated in Tübingen, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -44837,9 +44771,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
+      "€0 tuition for all students (domestic & international); nominal semester fee (~€300/yr) includes regional public transit",
       "Preeminent European or Asia-Pacific research leadership in Climate, Earth Systems Science & Physics",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Active international student associations hosting annual cultural galas, global symposiums, and festivals",
       "Thriving university campus located in Hamburg, Germany"
     ],
     "description": "University of Hamburg is an internationally distinguished university situated in Hamburg, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -44906,7 +44840,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Automotive, Aerospace & Production Engineering",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Welcoming international student admissions evaluating SAT scores alongside global secondary credentials",
       "Thriving university campus located in Stuttgart, Germany"
     ],
     "description": "University of Stuttgart is an internationally distinguished university situated in Stuttgart, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -44973,9 +44907,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
+      "€0 tuition for all students (domestic & international); nominal semester fee (~€300/yr) includes regional public transit",
       "Preeminent European or Asia-Pacific research leadership in Microelectronics & Silicon Saxony Tech Cluster",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Multicultural campus environment with student representation from over 65+ countries",
       "Thriving university campus located in Dresden, Germany"
     ],
     "description": "TU Dresden is an internationally distinguished university situated in Dresden, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -45042,9 +44976,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
+      "€0 tuition for all students (domestic & international); nominal semester fee (~€300/yr) includes regional public transit",
       "Preeminent European or Asia-Pacific research leadership in Cybersecurity (ATHENE Institute) & Mechanical",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Welcoming international student admissions evaluating SAT scores alongside global secondary credentials",
       "Thriving university campus located in Darmstadt, Germany"
     ],
     "description": "TU Darmstadt is an internationally distinguished university situated in Darmstadt, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -45110,9 +45044,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
+      "€0 tuition for all students (domestic & international); nominal semester fee (~€300/yr) includes regional public transit",
       "Preeminent European or Asia-Pacific research leadership in House of Finance & European Central Bank Ties",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Dedicated International Student Office providing visa assistance, cultural integration, and peer mentoring",
       "Thriving university campus located in Frankfurt, Germany"
     ],
     "description": "Goethe University Frankfurt is an internationally distinguished university situated in Frankfurt, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -45178,9 +45112,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
+      "€0 tuition for all students (domestic & international); nominal semester fee (~€300/yr) includes regional public transit",
       "Preeminent European or Asia-Pacific research leadership in Faculty of Management, Economics and Social Sciences",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "English-taught degree options with international transcript evaluation and English proficiency waivers",
       "Thriving university campus located in Cologne, Germany"
     ],
     "description": "University of Cologne is an internationally distinguished university situated in Cologne, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -45247,9 +45181,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
+      "€0 tuition for all students (domestic & international); nominal semester fee (~€300/yr) includes regional public transit",
       "Preeminent European or Asia-Pacific research leadership in Battery Research (MEET) & Protestant Theology",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Global alumni community spanning multinational corporations, research foundations, and public service",
       "Thriving university campus located in Münster, Germany"
     ],
     "description": "University of Münster is an internationally distinguished university situated in Münster, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -45316,9 +45250,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
+      "€0 tuition for all students (domestic & international); nominal semester fee (~€300/yr) includes regional public transit",
       "Preeminent European or Asia-Pacific research leadership in Historical Home of Gauss, Hilbert & 44 Nobelists",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Active international student associations hosting annual cultural galas, global symposiums, and festivals",
       "Thriving university campus located in Göttingen, Germany"
     ],
     "description": "University of Göttingen is an internationally distinguished university situated in Göttingen, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -45384,7 +45318,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in #1 Business School in Germany (Mannheim Palace)",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Welcoming international student admissions evaluating SAT scores alongside global secondary credentials",
       "Thriving university campus located in Mannheim, Germany"
     ],
     "description": "University of Mannheim is an internationally distinguished university situated in Mannheim, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -45451,7 +45385,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Nobel Chemist Ben Feringa & Molecular Motors",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Dedicated International Student Office providing visa assistance, cultural integration, and peer mentoring",
       "Thriving university campus located in Groningen, Netherlands"
     ],
     "description": "University of Groningen is an internationally distinguished university situated in Groningen, Netherlands, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -45518,7 +45452,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Brainport Tech Region & ASML Semiconductor Core",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "English-taught degree options with international transcript evaluation and English proficiency waivers",
       "Thriving university campus located in Eindhoven, Netherlands"
     ],
     "description": "Eindhoven University of Technology is an internationally distinguished university situated in Eindhoven, Netherlands, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -45585,7 +45519,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Problem-Based Learning (PBL) & European Law",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Global alumni community spanning multinational corporations, research foundations, and public service",
       "Thriving university campus located in Maastricht, Netherlands"
     ],
     "description": "Maastricht University is an internationally distinguished university situated in Maastricht, Netherlands, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -45652,7 +45586,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Graphene Discovery Center & Donders Brain Institute",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Active international student associations hosting annual cultural galas, global symposiums, and festivals",
       "Thriving university campus located in Nijmegen, Netherlands"
     ],
     "description": "Radboud University is an internationally distinguished university situated in Nijmegen, Netherlands, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -45719,7 +45653,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in MESA+ Institute for Nanotechnology & High Tech",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Streamlined international credential evaluation accepting worldwide secondary school diplomas",
       "Thriving university campus located in Enschede, Netherlands"
     ],
     "description": "University of Twente is an internationally distinguished university situated in Enschede, Netherlands, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -45785,7 +45719,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Zuidas Financial Business District Location",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Multicultural campus environment with student representation from over 65+ countries",
       "Thriving university campus located in Amsterdam, Netherlands"
     ],
     "description": "Vrije Universiteit Amsterdam is an internationally distinguished university situated in Amsterdam, Netherlands, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -45852,7 +45786,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Top 20 Worldwide for Economics, Finance & Law",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Welcoming international student admissions evaluating SAT scores alongside global secondary credentials",
       "Thriving university campus located in Tilburg, Netherlands"
     ],
     "description": "Tilburg University is an internationally distinguished university situated in Tilburg, Netherlands, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -45919,7 +45853,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in CERN Physics Alliance & Exoplanet Discovery",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Dedicated International Student Office providing visa assistance, cultural integration, and peer mentoring",
       "Thriving university campus located in Geneva, Switzerland"
     ],
     "description": "University of Geneva is an internationally distinguished university situated in Geneva, Switzerland, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -45986,7 +45920,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Biozentrum & Global Novartis/Roche Pharma Hub",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "English-taught degree options with international transcript evaluation and English proficiency waivers",
       "Thriving university campus located in Basel, Switzerland"
     ],
     "description": "University of Basel is an internationally distinguished university situated in Basel, Switzerland, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -46052,7 +45986,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in HEC Lausanne & Dorigny Lakeshore Campus",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Global alumni community spanning multinational corporations, research foundations, and public service",
       "Thriving university campus located in Lausanne, Switzerland"
     ],
     "description": "University of Lausanne is an internationally distinguished university situated in Lausanne, Switzerland, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -46119,7 +46053,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Space Research & Swiss Federal Capital Center",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Active international student associations hosting annual cultural galas, global symposiums, and festivals",
       "Thriving university campus located in Bern, Switzerland"
     ],
     "description": "University of Bern is an internationally distinguished university situated in Bern, Switzerland, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -46188,7 +46122,7 @@ export const COLLEGES: College[] = [
     "highlights": [
       "Subsidized tuition for EU citizens; non-EU international tuition is €2,770–€3,770/yr",
       "Preeminent European or Asia-Pacific research leadership in Historic Latin Quarter & Pierre and Marie Curie Sciences",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Global alumni community spanning multinational corporations, research foundations, and public service",
       "Thriving university campus located in Paris, France"
     ],
     "description": "Sorbonne University is an internationally distinguished university situated in Paris, France, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -46257,7 +46191,7 @@ export const COLLEGES: College[] = [
     "highlights": [
       "Subsidized tuition for EU citizens; non-EU international tuition is €2,770–€3,770/yr",
       "Preeminent European or Asia-Pacific research leadership in #1 in the World for Mathematics (Shanghai ARWU)",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Active international student associations hosting annual cultural galas, global symposiums, and festivals",
       "Thriving university campus located in Orsay, France"
     ],
     "description": "Paris-Saclay University is an internationally distinguished university situated in Orsay, France, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -46324,7 +46258,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in France's Most Prestigious Grande École for STEM",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Welcoming international student admissions evaluating SAT scores alongside global secondary credentials",
       "Thriving university campus located in Palaiseau, France"
     ],
     "description": "École Polytechnique is an internationally distinguished university situated in Palaiseau, France, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -46391,7 +46325,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Elite Engineering Grande École (Paris-Saclay)",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Dedicated International Student Office providing visa assistance, cultural integration, and peer mentoring",
       "Thriving university campus located in Gif-sur-Yvette, France"
     ],
     "description": "CentraleSupélec is an internationally distinguished university situated in Gif-sur-Yvette, France, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -46457,7 +46391,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in #1 European Business School (Financial Times)",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "English-taught degree options with international transcript evaluation and English proficiency waivers",
       "Thriving university campus located in Jouy-en-Josas, France"
     ],
     "description": "HEC Paris is an internationally distinguished university situated in Jouy-en-Josas, France, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -46526,7 +46460,7 @@ export const COLLEGES: College[] = [
     "highlights": [
       "Subsidized tuition for EU citizens; non-EU international tuition is €2,770–€3,770/yr",
       "Preeminent European or Asia-Pacific research leadership in ISIS Supramolecular Chemistry & 4 Nobel Laureates",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Dedicated International Student Office providing visa assistance, cultural integration, and peer mentoring",
       "Thriving university campus located in Strasbourg, France"
     ],
     "description": "University of Strasbourg is an internationally distinguished university situated in Strasbourg, France, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -46595,7 +46529,7 @@ export const COLLEGES: College[] = [
     "highlights": [
       "Subsidized tuition for EU citizens; non-EU international tuition is €2,770–€3,770/yr",
       "Preeminent European or Asia-Pacific research leadership in Institute of Vine & Wine Science & Neuroscience",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "English-taught degree options with international transcript evaluation and English proficiency waivers",
       "Thriving university campus located in Bordeaux, France"
     ],
     "description": "University of Bordeaux is an internationally distinguished university situated in Bordeaux, France, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -46662,7 +46596,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Tyndall National Institute & World #1 Green Flag",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Streamlined international credential evaluation accepting worldwide secondary school diplomas",
       "Thriving university campus located in Cork, Ireland"
     ],
     "description": "University College Cork is an internationally distinguished university situated in Cork, Ireland, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -46729,7 +46663,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Insight Centre for Data Analytics & Aviation",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Multicultural campus environment with student representation from over 65+ countries",
       "Thriving university campus located in Dublin, Ireland"
     ],
     "description": "Dublin City University is an internationally distinguished university situated in Dublin, Ireland, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -46796,7 +46730,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Bernal Institute & National 50-Meter Pool",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Welcoming international student admissions evaluating SAT scores alongside global secondary credentials",
       "Thriving university campus located in Limerick, Ireland"
     ],
     "description": "University of Limerick is an internationally distinguished university situated in Limerick, Ireland, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -46863,7 +46797,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in #1 in the World for Classics and Ancient History",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Dedicated International Student Office providing visa assistance, cultural integration, and peer mentoring",
       "Thriving university campus located in Rome, Italy"
     ],
     "description": "Sapienza University of Rome is an internationally distinguished university situated in Rome, Italy, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -46930,7 +46864,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Galileo Galilei's Historic Chair of Mathematics",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "English-taught degree options with international transcript evaluation and English proficiency waivers",
       "Thriving university campus located in Padua, Italy"
     ],
     "description": "University of Padua is an internationally distinguished university situated in Padua, Italy, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -46997,7 +46931,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Automotive Engineering (Fiat Chrysler & Ferrari)",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Global alumni community spanning multinational corporations, research foundations, and public service",
       "Thriving university campus located in Turin, Italy"
     ],
     "description": "Politecnico di Torino is an internationally distinguished university situated in Turin, Italy, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -47064,7 +46998,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in School of Government & Confindustria Industry Link",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Active international student associations hosting annual cultural galas, global symposiums, and festivals",
       "Thriving university campus located in Rome, Italy"
     ],
     "description": "Luiss University is an internationally distinguished university situated in Rome, Italy, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -47131,7 +47065,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Hospital Clínic & #1 University in Spain (ARWU)",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Streamlined international credential evaluation accepting worldwide secondary school diplomas",
       "Thriving university campus located in Barcelona, Spain"
     ],
     "description": "University of Barcelona is an internationally distinguished university situated in Barcelona, Spain, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -47198,7 +47132,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in ALBA Synchrotron Light Facility & Veterinary",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Multicultural campus environment with student representation from over 65+ countries",
       "Thriving university campus located in Cerdanyola del Vallès, Spain"
     ],
     "description": "Autonomous University of Barcelona is an internationally distinguished university situated in Cerdanyola del Vallès, Spain, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -47265,7 +47199,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Historical Royal University & 7 Nobel Laureates",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Welcoming international student admissions evaluating SAT scores alongside global secondary credentials",
       "Thriving university campus located in Madrid, Spain"
     ],
     "description": "Complutense University of Madrid is an internationally distinguished university situated in Madrid, Spain, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -47331,7 +47265,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Department of Economics and Business & Ciutadella Quad",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Dedicated International Student Office providing visa assistance, cultural integration, and peer mentoring",
       "Thriving university campus located in Barcelona, Spain"
     ],
     "description": "Pompeu Fabra University is an internationally distinguished university situated in Barcelona, Spain, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -47397,7 +47331,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in IE Tower Fifth Tallest Tower in Madrid & Startups",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "English-taught degree options with international transcript evaluation and English proficiency waivers",
       "Thriving university campus located in Madrid, Spain"
     ],
     "description": "IE University is an internationally distinguished university situated in Madrid, Spain, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -47464,7 +47398,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Clínica Universidad de Navarra & IESE Business",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Global alumni community spanning multinational corporations, research foundations, and public service",
       "Thriving university campus located in Pamplona, Spain"
     ],
     "description": "University of Navarra is an internationally distinguished university situated in Pamplona, Spain, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -47531,7 +47465,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Bilingual Engineering & Economics Faculty",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Active international student associations hosting annual cultural galas, global symposiums, and festivals",
       "Thriving university campus located in Getafe, Spain"
     ],
     "description": "Charles III University of Madrid is an internationally distinguished university situated in Getafe, Spain, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -47598,7 +47532,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Oldest University in Sweden (1477) & Celsius Heritage",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Streamlined international credential evaluation accepting worldwide secondary school diplomas",
       "Thriving university campus located in Uppsala, Sweden"
     ],
     "description": "Uppsala University is an internationally distinguished university situated in Uppsala, Sweden, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -47665,7 +47599,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Stockholm Resilience Centre & Nobel Laureates",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Multicultural campus environment with student representation from over 65+ countries",
       "Thriving university campus located in Stockholm, Sweden"
     ],
     "description": "Stockholm University is an internationally distinguished university situated in Stockholm, Sweden, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -47732,7 +47666,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Graphene Flagship & Volvo Group Tech Core",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Welcoming international student admissions evaluating SAT scores alongside global secondary credentials",
       "Thriving university campus located in Gothenburg, Sweden"
     ],
     "description": "Chalmers University of Technology is an internationally distinguished university situated in Gothenburg, Sweden, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -47801,7 +47735,7 @@ export const COLLEGES: College[] = [
     "highlights": [
       "Tuition is free only for Norwegian & EU/EEA students; non-EU international students pay approx. $15,000–$19,000/yr",
       "Preeminent European or Asia-Pacific research leadership in Kavli Institute (Moser Nobelists) & Oil/Gas Tech",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Multicultural campus environment with student representation from over 65+ countries",
       "Thriving university campus located in Trondheim, Norway"
     ],
     "description": "Norwegian University of Science and Technology is an internationally distinguished university situated in Trondheim, Norway, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -47867,7 +47801,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Triple-Crown Business Leader in Nordic Capital",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "English-taught degree options with international transcript evaluation and English proficiency waivers",
       "Thriving university campus located in Frederiksberg, Denmark"
     ],
     "description": "Copenhagen Business School is an internationally distinguished university situated in Frederiksberg, Denmark, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -47934,7 +47868,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Yellow-Brick University Park & Nobelist Jens Skou",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Global alumni community spanning multinational corporations, research foundations, and public service",
       "Thriving university campus located in Aarhus, Denmark"
     ],
     "description": "Aarhus University is an internationally distinguished university situated in Aarhus, Denmark, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -48001,7 +47935,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in VIB Center for Plant Systems Biology & Biotech",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Active international student associations hosting annual cultural galas, global symposiums, and festivals",
       "Thriving university campus located in Ghent, Belgium"
     ],
     "description": "Ghent University is an internationally distinguished university situated in Ghent, Belgium, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -48068,7 +48002,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Louvain-la-Neuve Science Park & Medicine",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Streamlined international credential evaluation accepting worldwide secondary school diplomas",
       "Thriving university campus located in Louvain-la-Neuve, Belgium"
     ],
     "description": "Université Catholique de Louvain is an internationally distinguished university situated in Louvain-la-Neuve, Belgium, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -48135,7 +48069,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Karlsplatz Engineering & Photonics Institute",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Multicultural campus environment with student representation from over 65+ countries",
       "Thriving university campus located in Vienna, Austria"
     ],
     "description": "TU Wien is an internationally distinguished university situated in Vienna, Austria, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -48202,7 +48136,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Nicolaus Copernicus & Karol Wojtyła (Pope John Paul II)",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Welcoming international student admissions evaluating SAT scores alongside global secondary credentials",
       "Thriving university campus located in Krakow, Poland"
     ],
     "description": "Jagiellonian University is an internationally distinguished university situated in Krakow, Poland, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -48269,7 +48203,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in World Top ICPC Collegiate Programming Team",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Dedicated International Student Office providing visa assistance, cultural integration, and peer mentoring",
       "Thriving university campus located in Warsaw, Poland"
     ],
     "description": "University of Warsaw is an internationally distinguished university situated in Warsaw, Poland, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -48336,7 +48270,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Hunter Medical Research Institute & Energy Science",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "English-taught degree options with international transcript evaluation and English proficiency waivers",
       "Thriving university campus located in Newcastle, Australia"
     ],
     "description": "University of Newcastle is an internationally distinguished university situated in Newcastle, Australia, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -48403,7 +48337,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Queensland Conservatorium & Griffith Film School",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Global alumni community spanning multinational corporations, research foundations, and public service",
       "Thriving university campus located in Gold Coast, Australia"
     ],
     "description": "Griffith University is an internationally distinguished university situated in Gold Coast, Australia, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -48470,7 +48404,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in AgriBio Institute & Physiotherapy",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Active international student associations hosting annual cultural galas, global symposiums, and festivals",
       "Thriving university campus located in Melbourne, Australia"
     ],
     "description": "La Trobe University is an internationally distinguished university situated in Melbourne, Australia, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -48537,7 +48471,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Flinders Medical Centre & Tonsley Innovation Hub",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Streamlined international credential evaluation accepting worldwide secondary school diplomas",
       "Thriving university campus located in Adelaide, Australia"
     ],
     "description": "Flinders University is an internationally distinguished university situated in Adelaide, Australia, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -48604,7 +48538,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in #1 in the World for Marine Biology & Coral Reefs",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Multicultural campus environment with student representation from over 65+ countries",
       "Thriving university campus located in Townsville, Australia"
     ],
     "description": "James Cook University is an internationally distinguished university situated in Townsville, Australia, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -48670,7 +48604,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Ehrenberg-Bass Institute for Marketing Science",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Welcoming international student admissions evaluating SAT scores alongside global secondary credentials",
       "Thriving university campus located in Adelaide, Australia"
     ],
     "description": "University of South Australia is an internationally distinguished university situated in Adelaide, Australia, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -48737,7 +48671,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Center for Astrophysics and Supercomputing",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Dedicated International Student Office providing visa assistance, cultural integration, and peer mentoring",
       "Thriving university campus located in Melbourne, Australia"
     ],
     "description": "Swinburne University of Technology is an internationally distinguished university situated in Melbourne, Australia, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -48804,7 +48738,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Ranked #1 in the World for UN Sustainable Development",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "English-taught degree options with international transcript evaluation and English proficiency waivers",
       "Thriving university campus located in Sydney, Australia"
     ],
     "description": "Western Sydney University is an internationally distinguished university situated in Sydney, Australia, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -48871,7 +48805,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Institute for Marine and Antarctic Studies (IMAS)",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Global alumni community spanning multinational corporations, research foundations, and public service",
       "Thriving university campus located in Hobart, Australia"
     ],
     "description": "University of Tasmania is an internationally distinguished university situated in Hobart, Australia, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -48938,7 +48872,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Australia's First Private Non-Profit University",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Active international student associations hosting annual cultural galas, global symposiums, and festivals",
       "Thriving university campus located in Gold Coast, Australia"
     ],
     "description": "Bond University is an internationally distinguished university situated in Gold Coast, Australia, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -49005,7 +48939,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in National Capital Law & Government Partnerships",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Streamlined international credential evaluation accepting worldwide secondary school diplomas",
       "Thriving university campus located in Wellington, New Zealand"
     ],
     "description": "Victoria University of Wellington is an internationally distinguished university situated in Wellington, New Zealand, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -49072,7 +49006,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Alma Mater of Ernest Rutherford & Earthquake Engineering",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Multicultural campus environment with student representation from over 65+ countries",
       "Thriving university campus located in Christchurch, New Zealand"
     ],
     "description": "University of Canterbury is an internationally distinguished university situated in Christchurch, New Zealand, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -49139,7 +49073,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in New Zealand's Only Veterinary Teaching Hospital",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Welcoming international student admissions evaluating SAT scores alongside global secondary credentials",
       "Thriving university campus located in Palmerston North, New Zealand"
     ],
     "description": "Massey University is an internationally distinguished university situated in Palmerston North, New Zealand, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -49206,7 +49140,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Waikato Management School & Cyber Security",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Dedicated International Student Office providing visa assistance, cultural integration, and peer mentoring",
       "Thriving university campus located in Hamilton, New Zealand"
     ],
     "description": "University of Waikato is an internationally distinguished university situated in Hamilton, New Zealand, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -49273,7 +49207,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Colab Creative Technologies & Millenium Sports Institute",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "English-taught degree options with international transcript evaluation and English proficiency waivers",
       "Thriving university campus located in Auckland, New Zealand"
     ],
     "description": "Auckland University of Technology is an internationally distinguished university situated in Auckland, New Zealand, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -49340,9 +49274,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
+      "€0 tuition for all students (domestic & international); nominal semester fee (~€300/yr) includes regional public transit",
       "Preeminent European or Asia-Pacific research leadership in Center of Excellence in AI & Berlin Tech Ecosystem",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Dedicated International Student Office providing visa assistance, cultural integration, and peer mentoring",
       "Thriving university campus located in Berlin, Germany"
     ],
     "description": "TU Berlin is an internationally distinguished university situated in Berlin, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -49409,9 +49343,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
+      "€0 tuition for all students (domestic & international); nominal semester fee (~€300/yr) includes regional public transit",
       "Preeminent European or Asia-Pacific research leadership in Medical Valley & Inventions with Siemens Healthineers",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "English-taught degree options with international transcript evaluation and English proficiency waivers",
       "Thriving university campus located in Erlangen, Germany"
     ],
     "description": "Friedrich-Alexander-Universität is an internationally distinguished university situated in Erlangen, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -49478,9 +49412,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
+      "€0 tuition for all students (domestic & international); nominal semester fee (~€300/yr) includes regional public transit",
       "Preeminent European or Asia-Pacific research leadership in Discovery of X-Rays by Röntgen & 14 Nobel Laureates",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Global alumni community spanning multinational corporations, research foundations, and public service",
       "Thriving university campus located in Würzburg, Germany"
     ],
     "description": "University of Würzburg is an internationally distinguished university situated in Würzburg, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -49547,9 +49481,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
+      "€0 tuition for all students (domestic & international); nominal semester fee (~€300/yr) includes regional public transit",
       "Preeminent European or Asia-Pacific research leadership in Optical Valley, Zeiss & Abbe Optics Precision Science",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Active international student associations hosting annual cultural galas, global symposiums, and festivals",
       "Thriving university campus located in Jena, Germany"
     ],
     "description": "University of Jena is an internationally distinguished university situated in Jena, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -49616,9 +49550,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
+      "€0 tuition for all students (domestic & international); nominal semester fee (~€300/yr) includes regional public transit",
       "Preeminent European or Asia-Pacific research leadership in Founded 1409 (Alma Mater of Goethe, Leibniz & Angela Merkel)",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Streamlined international credential evaluation accepting worldwide secondary school diplomas",
       "Thriving university campus located in Leipzig, Germany"
     ],
     "description": "Leipzig University is an internationally distinguished university situated in Leipzig, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -49685,9 +49619,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
+      "€0 tuition for all students (domestic & international); nominal semester fee (~€300/yr) includes regional public transit",
       "Preeminent European or Asia-Pacific research leadership in GEOMAR Helmholtz Centre for Ocean Research Kiel",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Multicultural campus environment with student representation from over 65+ countries",
       "Thriving university campus located in Kiel, Germany"
     ],
     "description": "Kiel University is an internationally distinguished university situated in Kiel, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -49754,9 +49688,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
+      "€0 tuition for all students (domestic & international); nominal semester fee (~€300/yr) includes regional public transit",
       "Preeminent European or Asia-Pacific research leadership in PRISMA+ Cluster of Excellence in Particle Physics & BioNTech",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Welcoming international student admissions evaluating SAT scores alongside global secondary credentials",
       "Thriving university campus located in Mainz, Germany"
     ],
     "description": "Johannes Gutenberg University Mainz is an internationally distinguished university situated in Mainz, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -49823,9 +49757,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
+      "€0 tuition for all students (domestic & international); nominal semester fee (~€300/yr) includes regional public transit",
       "Preeminent European or Asia-Pacific research leadership in Bavarian Research Institute of Experimental Geochemistry",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Dedicated International Student Office providing visa assistance, cultural integration, and peer mentoring",
       "Thriving university campus located in Bayreuth, Germany"
     ],
     "description": "University of Bayreuth is an internationally distinguished university situated in Bayreuth, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -49892,9 +49826,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
+      "€0 tuition for all students (domestic & international); nominal semester fee (~€300/yr) includes regional public transit",
       "Preeminent European or Asia-Pacific research leadership in Center of Applied Space Technology and Microgravity (Drop Tower)",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "English-taught degree options with international transcript evaluation and English proficiency waivers",
       "Thriving university campus located in Bremen, Germany"
     ],
     "description": "University of Bremen is an internationally distinguished university situated in Bremen, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -49961,9 +49895,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
+      "€0 tuition for all students (domestic & international); nominal semester fee (~€300/yr) includes regional public transit",
       "Preeminent European or Asia-Pacific research leadership in University Medical Center Regensburg & Danube River Hub",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Global alumni community spanning multinational corporations, research foundations, and public service",
       "Thriving university campus located in Regensburg, Germany"
     ],
     "description": "University of Regensburg is an internationally distinguished university situated in Regensburg, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -50030,9 +49964,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
+      "€0 tuition for all students (domestic & international); nominal semester fee (~€300/yr) includes regional public transit",
       "Preeminent European or Asia-Pacific research leadership in Three-Rivers City Campus & International Law / Digital Humanities",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Active international student associations hosting annual cultural galas, global symposiums, and festivals",
       "Thriving university campus located in Passau, Germany"
     ],
     "description": "University of Passau is an internationally distinguished university situated in Passau, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -50099,9 +50033,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Genuinely €0 tuition for all students regardless of nationality; minor semester fee (~€300/yr) covers public transit",
+      "€0 tuition for all students (domestic & international); nominal semester fee (~€300/yr) includes regional public transit",
       "Preeminent European or Asia-Pacific research leadership in Albert Einstein Science Park & Hasso Plattner Institute for IT",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Streamlined international credential evaluation accepting worldwide secondary school diplomas",
       "Thriving university campus located in Potsdam, Germany"
     ],
     "description": "University of Potsdam is an internationally distinguished university situated in Potsdam, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -50168,7 +50102,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Switzerland's Only Bilingual (French & German) University",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Dedicated International Student Office providing visa assistance, cultural integration, and peer mentoring",
       "Thriving university campus located in Fribourg, Switzerland"
     ],
     "description": "University of Fribourg is an internationally distinguished university situated in Fribourg, Switzerland, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -50235,7 +50169,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Watchmaking & Microtechnology Cluster on Lake Neuchâtel",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "English-taught degree options with international transcript evaluation and English proficiency waivers",
       "Thriving university campus located in Neuchâtel, Switzerland"
     ],
     "description": "University of Neuchâtel is an internationally distinguished university situated in Neuchâtel, Switzerland, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -50302,7 +50236,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Faculty of Informatics & Academy of Architecture (Mendrisio)",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Global alumni community spanning multinational corporations, research foundations, and public service",
       "Thriving university campus located in Lugano, Switzerland"
     ],
     "description": "Università della Svizzera italiana is an internationally distinguished university situated in Lugano, Switzerland, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -50370,7 +50304,7 @@ export const COLLEGES: College[] = [
     "highlights": [
       "Subsidized tuition for EU citizens; non-EU international tuition is approx. €3,000–€4,500/yr",
       "Preeminent European or Asia-Pacific research leadership in Former NATO HQ Campus & Preeminent French Finance Faculty",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "English-taught degree options with international transcript evaluation and English proficiency waivers",
       "Thriving university campus located in Paris, France"
     ],
     "description": "Paris Dauphine University is an internationally distinguished university situated in Paris, France, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -50439,7 +50373,7 @@ export const COLLEGES: College[] = [
     "highlights": [
       "Subsidized tuition for EU citizens; non-EU international engineering tuition is approx. €5,000/yr",
       "Preeminent European or Asia-Pacific research leadership in #1 Post-Baccalaureate Engineering Grande École in France",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Global alumni community spanning multinational corporations, research foundations, and public service",
       "Thriving university campus located in Villeurbanne, France"
     ],
     "description": "INSA Lyon is an internationally distinguished university situated in Villeurbanne, France, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -50508,7 +50442,7 @@ export const COLLEGES: College[] = [
     "highlights": [
       "Subsidized tuition for EU citizens; non-EU international tuition is €2,770–€3,770/yr",
       "Preeminent European or Asia-Pacific research leadership in European Synchrotron (ESRF) & GIANT Innovation Campus",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Active international student associations hosting annual cultural galas, global symposiums, and festivals",
       "Thriving university campus located in Grenoble, France"
     ],
     "description": "Université Grenoble Alpes is an internationally distinguished university situated in Grenoble, France, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -50577,7 +50511,7 @@ export const COLLEGES: College[] = [
     "highlights": [
       "Subsidized tuition for EU citizens; non-EU international tuition is €2,770–€3,770/yr",
       "Preeminent European or Asia-Pacific research leadership in Largest University in the Francophone World & ITER Nuclear Fusion",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Streamlined international credential evaluation accepting worldwide secondary school diplomas",
       "Thriving university campus located in Marseille, France"
     ],
     "description": "Aix-Marseille University is an internationally distinguished university situated in Marseille, France, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -50646,7 +50580,7 @@ export const COLLEGES: College[] = [
     "highlights": [
       "Subsidized tuition for EU citizens; non-EU international tuition is €2,770–€3,770/yr",
       "Preeminent European or Asia-Pacific research leadership in Hospices Civils de Lyon Hospital Network & Bio-Health Cluster",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Multicultural campus environment with student representation from over 65+ countries",
       "Thriving university campus located in Villeurbanne, France"
     ],
     "description": "Claude Bernard University Lyon 1 is an internationally distinguished university situated in Villeurbanne, France, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -50715,7 +50649,7 @@ export const COLLEGES: College[] = [
     "highlights": [
       "Subsidized tuition for EU citizens; non-EU international tuition is €2,770–€3,770/yr",
       "Preeminent European or Asia-Pacific research leadership in World #1 in Ecology (Shanghai ARWU) & Oldest Medical Faculty",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Welcoming international student admissions evaluating SAT scores alongside global secondary credentials",
       "Thriving university campus located in Montpellier, France"
     ],
     "description": "University of Montpellier is an internationally distinguished university situated in Montpellier, France, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -50783,7 +50717,7 @@ export const COLLEGES: College[] = [
     "highlights": [
       "Subsidized tuition for EU citizens; non-EU international tuition is €2,770–€3,770/yr",
       "Preeminent European or Asia-Pacific research leadership in Toulouse School of Economics (TSE - Nobelist Jean Tirole)",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Dedicated International Student Office providing visa assistance, cultural integration, and peer mentoring",
       "Thriving university campus located in Toulouse, France"
     ],
     "description": "Toulouse 1 Capitole University is an internationally distinguished university situated in Toulouse, France, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -50852,7 +50786,7 @@ export const COLLEGES: College[] = [
     "highlights": [
       "Subsidized tuition for EU citizens; non-EU international tuition is €2,770–€3,770/yr",
       "Preeminent European or Asia-Pacific research leadership in Cité Scientifique European Innovation Campus & Pasteur Institute",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "English-taught degree options with international transcript evaluation and English proficiency waivers",
       "Thriving university campus located in Lille, France"
     ],
     "description": "University of Lille is an internationally distinguished university situated in Lille, France, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -50921,7 +50855,7 @@ export const COLLEGES: College[] = [
     "highlights": [
       "Subsidized tuition for EU citizens; non-EU international tuition is €2,770–€3,770/yr",
       "Preeminent European or Asia-Pacific research leadership in IRISA Computer Science Research & European Cybersecurity Hub",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Global alumni community spanning multinational corporations, research foundations, and public service",
       "Thriving university campus located in Rennes, France"
     ],
     "description": "University of Rennes is an internationally distinguished university situated in Rennes, France, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -50988,7 +50922,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Ca' Granda Renaissance Palace & Milan Biomedical Research",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Multicultural campus environment with student representation from over 65+ countries",
       "Thriving university campus located in Milan, Italy"
     ],
     "description": "University of Milan is an internationally distinguished university situated in Milan, Italy, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -51055,7 +50989,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Materials Science, Marine Center in Maldives & San Gerardo Med",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Welcoming international student admissions evaluating SAT scores alongside global secondary credentials",
       "Thriving university campus located in Milan, Italy"
     ],
     "description": "University of Milan-Bicocca is an internationally distinguished university situated in Milan, Italy, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -51122,7 +51056,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Cradle of Renaissance Heritage & Careggi Hospital Complex",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Dedicated International Student Office providing visa assistance, cultural integration, and peer mentoring",
       "Thriving university campus located in Florence, Italy"
     ],
     "description": "University of Florence is an internationally distinguished university situated in Florence, Italy, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -51189,7 +51123,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Built Italy's First Electronic Computer & Galileo's Alma Mater",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "English-taught degree options with international transcript evaluation and English proficiency waivers",
       "Thriving university campus located in Pisa, Italy"
     ],
     "description": "University of Pisa is an internationally distinguished university situated in Pisa, Italy, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -51256,7 +51190,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Piazza dei Cavalieri & Free Merit Elite College (Nobelist Fermi)",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Global alumni community spanning multinational corporations, research foundations, and public service",
       "Thriving university campus located in Pisa, Italy"
     ],
     "description": "Scuola Normale Superiore di Pisa is an internationally distinguished university situated in Pisa, Italy, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -51323,7 +51257,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in BioRobotics Institute & Advanced Applied Microengineering",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Active international student associations hosting annual cultural galas, global symposiums, and festivals",
       "Thriving university campus located in Pisa, Italy"
     ],
     "description": "Scuola Superiore Sant'Anna is an internationally distinguished university situated in Pisa, Italy, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -51390,7 +51324,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Oldest Public Secular University in the World (Founded 1224)",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Streamlined international credential evaluation accepting worldwide secondary school diplomas",
       "Thriving university campus located in Naples, Italy"
     ],
     "description": "University of Naples Federico II is an internationally distinguished university situated in Naples, Italy, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -51457,7 +51391,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Naval Architecture & Italian Institute of Technology (IIT)",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Multicultural campus environment with student representation from over 65+ countries",
       "Thriving university campus located in Genoa, Italy"
     ],
     "description": "University of Genoa is an internationally distinguished university situated in Genoa, Italy, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -51524,7 +51458,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Produced Nobelists Dulbecco, Luria, Levi-Montalcini & Eco",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Welcoming international student admissions evaluating SAT scores alongside global secondary credentials",
       "Thriving university campus located in Turin, Italy"
     ],
     "description": "University of Turin is an internationally distinguished university situated in Turin, Italy, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -51590,7 +51524,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Wine Economics & Top Quality of Life University in Italy",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Dedicated International Student Office providing visa assistance, cultural integration, and peer mentoring",
       "Thriving university campus located in Verona, Italy"
     ],
     "description": "University of Verona is an internationally distinguished university situated in Verona, Italy, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -51657,7 +51591,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Severo Ochoa Molecular Biology Center & King Felipe VI Alma Mater",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "English-taught degree options with international transcript evaluation and English proficiency waivers",
       "Thriving university campus located in Madrid, Spain"
     ],
     "description": "Autonomous University of Madrid is an internationally distinguished university situated in Madrid, Spain, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -51724,7 +51658,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Astronomical Observatory & Institute of Corpuscular Physics",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Global alumni community spanning multinational corporations, research foundations, and public service",
       "Thriving university campus located in Valencia, Spain"
     ],
     "description": "University of Valencia is an internationally distinguished university situated in Valencia, Spain, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -51791,7 +51725,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in #1 Technical University in Spain (ARWU) & Hyperloop Design",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Active international student associations hosting annual cultural galas, global symposiums, and festivals",
       "Thriving university campus located in Valencia, Spain"
     ],
     "description": "Universitat Politècnica de València is an internationally distinguished university situated in Valencia, Spain, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -51858,7 +51792,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Royal Tobacco Factory Historic Campus & Aerospace Engineering",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Streamlined international credential evaluation accepting worldwide secondary school diplomas",
       "Thriving university campus located in Seville, Spain"
     ],
     "description": "University of Seville is an internationally distinguished university situated in Seville, Spain, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -51925,7 +51859,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in #1 in Spain for Computer Science & Artificial Intelligence",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Multicultural campus environment with student representation from over 65+ countries",
       "Thriving university campus located in Granada, Spain"
     ],
     "description": "University of Granada is an internationally distinguished university situated in Granada, Spain, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -51992,7 +51926,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Donostia International Physics Center & Guggenheim Tech Link",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Welcoming international student admissions evaluating SAT scores alongside global secondary credentials",
       "Thriving university campus located in Bilbao, Spain"
     ],
     "description": "University of the Basque Country is an internationally distinguished university situated in Bilbao, Spain, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -52059,7 +51993,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Barcelona Supercomputing Center (MareNostrum) & Telecom",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Dedicated International Student Office providing visa assistance, cultural integration, and peer mentoring",
       "Thriving university campus located in Barcelona, Spain"
     ],
     "description": "Universitat Politècnica de Catalunya is an internationally distinguished university situated in Barcelona, Spain, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -52126,7 +52060,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Quantum Information Institute (Rainer Blatt) & Alpine Ecology",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "English-taught degree options with international transcript evaluation and English proficiency waivers",
       "Thriving university campus located in Innsbruck, Austria"
     ],
     "description": "University of Innsbruck is an internationally distinguished university situated in Innsbruck, Austria, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -52193,7 +52127,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Historical Home of Ludwig Boltzmann, Erwin Schrödinger & Wegener",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Global alumni community spanning multinational corporations, research foundations, and public service",
       "Thriving university campus located in Graz, Austria"
     ],
     "description": "University of Graz is an internationally distinguished university situated in Graz, Austria, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -52260,7 +52194,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Vienna General Hospital (AKH) - Largest Hospital in Europe",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Active international student associations hosting annual cultural galas, global symposiums, and festivals",
       "Thriving university campus located in Vienna, Austria"
     ],
     "description": "Medical University of Vienna is an internationally distinguished university situated in Vienna, Austria, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -52326,7 +52260,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Antwerp Management School & Port Logistics Leadership",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Streamlined international credential evaluation accepting worldwide secondary school diplomas",
       "Thriving university campus located in Antwerp, Belgium"
     ],
     "description": "University of Antwerp is an internationally distinguished university situated in Antwerp, Belgium, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -52393,7 +52327,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Artificial Intelligence Laboratory (Oldest AI Lab in Continental Europe)",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Multicultural campus environment with student representation from over 65+ countries",
       "Thriving university campus located in Brussels, Belgium"
     ],
     "description": "Vrije Universiteit Brussel is an internationally distinguished university situated in Brussels, Belgium, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -52460,7 +52394,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Space Center Liège (CSL) & TRAPPIST Exoplanet Telescopes",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Welcoming international student admissions evaluating SAT scores alongside global secondary credentials",
       "Thriving university campus located in Liège, Belgium"
     ],
     "description": "University of Liège is an internationally distinguished university situated in Liège, Belgium, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -52529,7 +52463,7 @@ export const COLLEGES: College[] = [
     "highlights": [
       "Tuition is free only for Norwegian & EU/EEA students; non-EU international students pay approx. $14,000–$18,000/yr",
       "Preeminent European or Asia-Pacific research leadership in Bjerknes Centre for Climate Research & Marine Biology",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Multicultural campus environment with student representation from over 65+ countries",
       "Thriving university campus located in Bergen, Norway"
     ],
     "description": "University of Bergen is an internationally distinguished university situated in Bergen, Norway, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -52598,7 +52532,7 @@ export const COLLEGES: College[] = [
     "highlights": [
       "Tuition is free only for Norwegian & EU/EEA students; non-EU international students pay approx. $14,000–$17,500/yr",
       "Preeminent European or Asia-Pacific research leadership in World's Northernmost University & Northern Lights Observatory",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Welcoming international student admissions evaluating SAT scores alongside global secondary credentials",
       "Thriving university campus located in Tromsø, Norway"
     ],
     "description": "UiT The Arctic University of Norway is an internationally distinguished university situated in Tromsø, Norway, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -52667,7 +52601,7 @@ export const COLLEGES: College[] = [
     "highlights": [
       "Tuition is €0 only for EU/EEA citizens; non-EU international tuition is €10,000–€12,000/yr",
       "Preeminent European or Asia-Pacific research leadership in BioCity Turku Molecular Medicine & Tuorla Observatory",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Dedicated International Student Office providing visa assistance, cultural integration, and peer mentoring",
       "Thriving university campus located in Turku, Finland"
     ],
     "description": "University of Turku is an internationally distinguished university situated in Turku, Finland, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -52734,7 +52668,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Sahlgrenska Academy & Swedish Gothenburg Symphony Partnership",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Active international student associations hosting annual cultural galas, global symposiums, and festivals",
       "Thriving university campus located in Gothenburg, Sweden"
     ],
     "description": "University of Gothenburg is an internationally distinguished university situated in Gothenburg, Sweden, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -52801,7 +52735,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Saab Aeronautics Alliance & Visual Information Center (Visualization)",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Streamlined international credential evaluation accepting worldwide secondary school diplomas",
       "Thriving university campus located in Linköping, Sweden"
     ],
     "description": "Linköping University is an internationally distinguished university situated in Linköping, Sweden, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -52868,7 +52802,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Czech Institute of Informatics, Robotics and Cybernetics (CIIRC)",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Multicultural campus environment with student representation from over 65+ countries",
       "Thriving university campus located in Prague, Czechia"
     ],
     "description": "Czech Technical University in Prague is an internationally distinguished university situated in Prague, Czechia, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -52935,7 +52869,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in CEITEC Central European Institute of Technology & Cybernetics",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Welcoming international student admissions evaluating SAT scores alongside global secondary credentials",
       "Thriving university campus located in Brno, Czechia"
     ],
     "description": "Masaryk University is an internationally distinguished university situated in Brno, Czechia, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -53002,7 +52936,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Hungary's Top University & 5 Nobel Laureate Legacy",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Dedicated International Student Office providing visa assistance, cultural integration, and peer mentoring",
       "Thriving university campus located in Budapest, Hungary"
     ],
     "description": "Eötvös Loránd University is an internationally distinguished university situated in Budapest, Hungary, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -53068,7 +53002,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Danube Riverfront Neoclassical Campus & Elite Economics Faculty",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "English-taught degree options with international transcript evaluation and English proficiency waivers",
       "Thriving university campus located in Budapest, Hungary"
     ],
     "description": "Corvinus University of Budapest is an internationally distinguished university situated in Budapest, Hungary, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -53135,7 +53069,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Oldest Institute of Technology in the World with University Rank (1782)",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Global alumni community spanning multinational corporations, research foundations, and public service",
       "Thriving university campus located in Budapest, Hungary"
     ],
     "description": "Budapest University of Technology and Economics is an internationally distinguished university situated in Budapest, Hungary, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -53202,7 +53136,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Ireland's Only University Town & Hamilton Mathematics Institute",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Active international student associations hosting annual cultural galas, global symposiums, and festivals",
       "Thriving university campus located in Maynooth, Ireland"
     ],
     "description": "Maynooth University is an internationally distinguished university situated in Maynooth, Ireland, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -53269,7 +53203,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Grangegorman Modern City Campus & Industrial Engineering",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Streamlined international credential evaluation accepting worldwide secondary school diplomas",
       "Thriving university campus located in Dublin, Ireland"
     ],
     "description": "Technological University Dublin is an internationally distinguished university situated in Dublin, Ireland, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -53336,7 +53270,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Western Australian Academy of Performing Arts (WAAPA) & Cyber",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Multicultural campus environment with student representation from over 65+ countries",
       "Thriving university campus located in Perth, Australia"
     ],
     "description": "Edith Cowan University is an internationally distinguished university situated in Perth, Australia, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -53403,7 +53337,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Veterinary Hospital & Harry Butler Institute for Sustainable Ecology",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Welcoming international student admissions evaluating SAT scores alongside global secondary credentials",
       "Thriving university campus located in Perth, Australia"
     ],
     "description": "Murdoch University is an internationally distinguished university situated in Perth, Australia, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -53470,7 +53404,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Menzies School of Health Research & Tropical Indigenous Studies",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Dedicated International Student Office providing visa assistance, cultural integration, and peer mentoring",
       "Thriving university campus located in Darwin, Australia"
     ],
     "description": "Charles Darwin University is an internationally distinguished university situated in Darwin, Australia, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -53537,7 +53471,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Railway Engineering Center & Dual-Sector Applied Learning",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "English-taught degree options with international transcript evaluation and English proficiency waivers",
       "Thriving university campus located in Rockhampton, Australia"
     ],
     "description": "CQUniversity is an internationally distinguished university situated in Rockhampton, Australia, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -53604,7 +53538,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in National Marine Science Centre (Coffs Harbour) & Plant Genetics",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Global alumni community spanning multinational corporations, research foundations, and public service",
       "Thriving university campus located in Lismore, Australia"
     ],
     "description": "Southern Cross University is an internationally distinguished university situated in Lismore, Australia, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -53671,7 +53605,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Australia's First Regional University & Wool / Livestock Research",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Active international student associations hosting annual cultural galas, global symposiums, and festivals",
       "Thriving university campus located in Armidale, Australia"
     ],
     "description": "University of New England is an internationally distinguished university situated in Armidale, Australia, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -53738,7 +53672,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Southern Hemisphere's Oldest Agricultural College (1878)",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Streamlined international credential evaluation accepting worldwide secondary school diplomas",
       "Thriving university campus located in Lincoln, New Zealand"
     ],
     "description": "Lincoln University is an internationally distinguished university situated in Lincoln, New Zealand, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -53805,7 +53739,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Automotive Cluster Styria & Nikola Tesla Alma Mater",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Multicultural campus environment with student representation from over 65+ countries",
       "Thriving university campus located in Graz, Austria"
     ],
     "description": "Graz University of Technology is an internationally distinguished university situated in Graz, Austria, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -53872,7 +53806,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in LIT AI Lab (Sepp Hochreiter, LSTM Co-Inventor) & Mechatronics",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Welcoming international student admissions evaluating SAT scores alongside global secondary credentials",
       "Thriving university campus located in Linz, Austria"
     ],
     "description": "Johannes Kepler University Linz is an internationally distinguished university situated in Linz, Austria, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -53939,7 +53873,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Salzburg Festival Academic Synergy & Baroque Old Town Campus",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "Dedicated International Student Office providing visa assistance, cultural integration, and peer mentoring",
       "Thriving university campus located in Salzburg, Austria"
     ],
     "description": "University of Salzburg is an internationally distinguished university situated in Salzburg, Austria, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -54006,7 +53940,7 @@ export const COLLEGES: College[] = [
     ],
     "highlights": [
       "Preeminent European or Asia-Pacific research leadership in Biomedical Research Institute (BIOMED) & Data Science Hub",
-      "Standardized holistic admissions policies reviewing SAT test scores for international students",
+      "English-taught degree options with international transcript evaluation and English proficiency waivers",
       "Thriving university campus located in Hasselt, Belgium"
     ],
     "description": "Hasselt University is an internationally distinguished university situated in Hasselt, Belgium, acclaimed for cutting-edge research, teaching, and career mobility.",
@@ -56505,9 +56439,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in MIT Established Design-Centric Curriculum",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Singapore, Singapore"
+      "Prestigious undergraduate and graduate degree tracks celebrated for excellence in MIT Established Design-Centric Curriculum",
+      "Global campus environment bringing together students and scholars from over 60+ countries",
+      "Historic campus blending classic architecture with modern research facilities in Singapore, Singapore"
     ],
     "description": "Singapore University of Technology and Design is an internationally acclaimed institution situated in Singapore, Singapore, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://sutd-singapore.edu",
@@ -56572,9 +56506,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in University of Applied Learning & Co-Op",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Singapore, Singapore"
+      "Pioneering innovation hubs and collaborative research initiatives in University of Applied Learning & Co-Op",
+      "Dedicated career coaching, resume workshops, and direct access to regional corporate recruiting events",
+      "Located in the vibrant setting of Singapore, Singapore, offering rich cultural and career opportunities"
     ],
     "description": "Singapore Institute of Technology is an internationally acclaimed institution situated in Singapore, Singapore, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://sit-singapore.edu",
@@ -56639,9 +56573,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in Academy of Film (Only Film School in HK)",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Hong Kong, Hong Kong"
+      "Internationally recognized faculty scholarship and research centers in Academy of Film (Only Film School in HK)",
+      "Extensive university library collections, high-tech collaborative classrooms, and innovation incubators",
+      "Dynamic student community in Hong Kong, Hong Kong with active sports clubs, arts societies, and student festivals"
     ],
     "description": "Hong Kong Baptist University is an internationally acclaimed institution situated in Hong Kong, Hong Kong, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://hkbu.edu",
@@ -56706,9 +56640,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in Hong Kong's Only Public Liberal Arts University",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Hong Kong, Hong Kong"
+      "Cutting-edge academic inquiry and global scholar networks in Hong Kong's Only Public Liberal Arts University",
+      "Rich extracurricular life featuring 80+ student organizations, competitive athletics, and community service",
+      "Prime gateway to regional industry, entrepreneurship hubs, and professional networks in Hong Kong, Hong Kong"
     ],
     "description": "Lingnan University is an internationally acclaimed institution situated in Hong Kong, Hong Kong, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://lingnan.edu",
@@ -56773,9 +56707,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in Produced 6 Nobel Laureates in Physics & Chemistry",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Nagoya, Japan"
+      "Prestigious undergraduate and graduate degree tracks celebrated for excellence in Produced 6 Nobel Laureates in Physics & Chemistry",
+      "Seamless admissions process evaluating international transcripts and SAT scores for global applicants",
+      "Historic campus blending classic architecture with modern research facilities in Nagoya, Japan"
     ],
     "description": "Nagoya University is an internationally acclaimed institution situated in Nagoya, Japan, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://nagoya-u.edu",
@@ -56840,9 +56774,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in Hydrogen Energy & Ito Sustainable Campus",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Fukuoka, Japan"
+      "Pioneering innovation hubs and collaborative research initiatives in Hydrogen Energy & Ito Sustainable Campus",
+      "Global campus environment bringing together students and scholars from over 60+ countries",
+      "Located in the vibrant setting of Fukuoka, Japan, offering rich cultural and career opportunities"
     ],
     "description": "Kyushu University is an internationally acclaimed institution situated in Fukuoka, Japan, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://kyushu-u.edu",
@@ -56907,9 +56841,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in Environmental Science, Agriculture & Vet Med",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Sapporo, Japan"
+      "Internationally recognized faculty scholarship and research centers in Environmental Science, Agriculture & Vet Med",
+      "Dedicated career coaching, resume workshops, and direct access to regional corporate recruiting events",
+      "Dynamic student community in Sapporo, Japan with active sports clubs, arts societies, and student festivals"
     ],
     "description": "Hokkaido University is an internationally acclaimed institution situated in Sapporo, Japan, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://hokkaido-u.edu",
@@ -56974,9 +56908,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in Faculty of Liberal Arts (FLA) All-English Degree",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Tokyo, Japan"
+      "Cutting-edge academic inquiry and global scholar networks in Faculty of Liberal Arts (FLA) All-English Degree",
+      "Extensive university library collections, high-tech collaborative classrooms, and innovation incubators",
+      "Prime gateway to regional industry, entrepreneurship hubs, and professional networks in Tokyo, Japan"
     ],
     "description": "Sophia University is an internationally acclaimed institution situated in Tokyo, Japan, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://sophia-u.edu",
@@ -57041,9 +56975,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in Japan's Leading Bilingual Liberal Arts College",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Mitaka, Japan"
+      "Prestigious undergraduate and graduate degree tracks celebrated for excellence in Japan's Leading Bilingual Liberal Arts College",
+      "Rich extracurricular life featuring 80+ student organizations, competitive athletics, and community service",
+      "Historic campus blending classic architecture with modern research facilities in Mitaka, Japan"
     ],
     "description": "International Christian University is an internationally acclaimed institution situated in Mitaka, Japan, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://icu-tokyo.edu",
@@ -57108,9 +57042,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in 50% International Students from 100+ Countries",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Beppu, Japan"
+      "Pioneering innovation hubs and collaborative research initiatives in 50% International Students from 100+ Countries",
+      "Seamless admissions process evaluating international transcripts and SAT scores for global applicants",
+      "Located in the vibrant setting of Beppu, Japan, offering rich cultural and career opportunities"
     ],
     "description": "Ritsumeikan Asia Pacific University is an internationally acclaimed institution situated in Beppu, Japan, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://apu-japan.edu",
@@ -57175,9 +57109,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in Institute for the Liberal Arts (ILA English Track)",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Kyoto, Japan"
+      "Internationally recognized faculty scholarship and research centers in Institute for the Liberal Arts (ILA English Track)",
+      "Global campus environment bringing together students and scholars from over 60+ countries",
+      "Dynamic student community in Kyoto, Japan with active sports clubs, arts societies, and student festivals"
     ],
     "description": "Doshisha University is an internationally acclaimed institution situated in Kyoto, Japan, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://doshisha-u.edu",
@@ -57242,9 +57176,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in Tsukuba Science City & 3 Nobel Laureates",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Tsukuba, Japan"
+      "Cutting-edge academic inquiry and global scholar networks in Tsukuba Science City & 3 Nobel Laureates",
+      "Dedicated career coaching, resume workshops, and direct access to regional corporate recruiting events",
+      "Prime gateway to regional industry, entrepreneurship hubs, and professional networks in Tsukuba, Japan"
     ],
     "description": "University of Tsukuba is an internationally acclaimed institution situated in Tsukuba, Japan, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://tsukuba-u.edu",
@@ -57309,9 +57243,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in The 'Engine of Korea' & Top Startup Incubator",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Seoul, South Korea"
+      "Prestigious undergraduate and graduate degree tracks celebrated for excellence in The 'Engine of Korea' & Top Startup Incubator",
+      "Extensive university library collections, high-tech collaborative classrooms, and innovation incubators",
+      "Historic campus blending classic architecture with modern research facilities in Seoul, South Korea"
     ],
     "description": "Hanyang University is an internationally acclaimed institution situated in Seoul, South Korea, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://hanyang-u.edu",
@@ -57376,9 +57310,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in College of Korean Medicine & Peace Studies",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Seoul, South Korea"
+      "Pioneering innovation hubs and collaborative research initiatives in College of Korean Medicine & Peace Studies",
+      "Rich extracurricular life featuring 80+ student organizations, competitive athletics, and community service",
+      "Located in the vibrant setting of Seoul, South Korea, offering rich cultural and career opportunities"
     ],
     "description": "Kyung Hee University is an internationally acclaimed institution situated in Seoul, South Korea, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://kyung-hee.edu",
@@ -57443,9 +57377,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in World's Largest Female Educational Institute",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Seoul, South Korea"
+      "Internationally recognized faculty scholarship and research centers in World's Largest Female Educational Institute",
+      "Seamless admissions process evaluating international transcripts and SAT scores for global applicants",
+      "Dynamic student community in Seoul, South Korea with active sports clubs, arts societies, and student festivals"
     ],
     "description": "Ewha Womans University is an internationally acclaimed institution situated in Seoul, South Korea, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://ewha-womans.edu",
@@ -57510,9 +57444,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in Battery Tech, Graphene & 100% English Classes",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Ulsan, South Korea"
+      "Cutting-edge academic inquiry and global scholar networks in Battery Tech, Graphene & 100% English Classes",
+      "Global campus environment bringing together students and scholars from over 60+ countries",
+      "Prime gateway to regional industry, entrepreneurship hubs, and professional networks in Ulsan, South Korea"
     ],
     "description": "UNIST (Ulsan National Institute of Science and Technology) is an internationally acclaimed institution situated in Ulsan, South Korea, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://unist-korea.edu",
@@ -57577,9 +57511,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in POSCO Founded Elite Caltech of South Korea",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Pohang, South Korea"
+      "Prestigious undergraduate and graduate degree tracks celebrated for excellence in POSCO Founded Elite Caltech of South Korea",
+      "Dedicated career coaching, resume workshops, and direct access to regional corporate recruiting events",
+      "Historic campus blending classic architecture with modern research facilities in Pohang, South Korea"
     ],
     "description": "Pohang University of Science and Technology is an internationally acclaimed institution situated in Pohang, South Korea, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://postech.edu",
@@ -57644,9 +57578,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in Bio-ICT, Semiconductor Electronics & Medicine",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Hsinchu, Taiwan"
+      "Pioneering innovation hubs and collaborative research initiatives in Bio-ICT, Semiconductor Electronics & Medicine",
+      "Extensive university library collections, high-tech collaborative classrooms, and innovation incubators",
+      "Located in the vibrant setting of Hsinchu, Taiwan, offering rich cultural and career opportunities"
     ],
     "description": "National Yang Ming Chiao Tung University is an internationally acclaimed institution situated in Hsinchu, Taiwan, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://nycu-taiwan.edu",
@@ -57711,9 +57645,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in Southern Taiwan Science Park Tech Engine",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Tainan, Taiwan"
+      "Internationally recognized faculty scholarship and research centers in Southern Taiwan Science Park Tech Engine",
+      "Rich extracurricular life featuring 80+ student organizations, competitive athletics, and community service",
+      "Dynamic student community in Tainan, Taiwan with active sports clubs, arts societies, and student festivals"
     ],
     "description": "National Cheng Kung University is an internationally acclaimed institution situated in Tainan, Taiwan, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://ncku-taiwan.edu",
@@ -57778,9 +57712,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in #1 Applied Technical University in Taiwan",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Taipei, Taiwan"
+      "Cutting-edge academic inquiry and global scholar networks in #1 Applied Technical University in Taiwan",
+      "Seamless admissions process evaluating international transcripts and SAT scores for global applicants",
+      "Prime gateway to regional industry, entrepreneurship hubs, and professional networks in Taipei, Taiwan"
     ],
     "description": "National Taiwan University of Science and Technology is an internationally acclaimed institution situated in Taipei, Taiwan, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://taiwan-tech.edu",
@@ -57845,9 +57779,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in Liberal Education & Financial Markets Lab",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Pune, India"
+      "Prestigious undergraduate and graduate degree tracks celebrated for excellence in Liberal Education & Financial Markets Lab",
+      "Global campus environment bringing together students and scholars from over 60+ countries",
+      "Historic campus blending classic architecture with modern research facilities in Pune, India"
     ],
     "description": "FLAME University is an internationally acclaimed institution situated in Pune, India, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://flame-india.edu",
@@ -57912,9 +57846,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in Times Group Backed & AI/Media Programs",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Greater Noida, India"
+      "Pioneering innovation hubs and collaborative research initiatives in Times Group Backed & AI/Media Programs",
+      "Dedicated career coaching, resume workshops, and direct access to regional corporate recruiting events",
+      "Located in the vibrant setting of Greater Noida, India, offering rich cultural and career opportunities"
     ],
     "description": "Bennett University is an internationally acclaimed institution situated in Greater Noida, India, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://bennett-india.edu",
@@ -57979,9 +57913,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in HCL Philanthropy Funded Research University",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Greater Noida, India"
+      "Internationally recognized faculty scholarship and research centers in HCL Philanthropy Funded Research University",
+      "Extensive university library collections, high-tech collaborative classrooms, and innovation incubators",
+      "Dynamic student community in Greater Noida, India with active sports clubs, arts societies, and student festivals"
     ],
     "description": "Shiv Nadar University is an internationally acclaimed institution situated in Greater Noida, India, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://snu-delhi.edu",
@@ -58046,9 +57980,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in Jindal Global Law School (Ranked #1 in India)",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Sonipat, India"
+      "Cutting-edge academic inquiry and global scholar networks in Jindal Global Law School (Ranked #1 in India)",
+      "Rich extracurricular life featuring 80+ student organizations, competitive athletics, and community service",
+      "Prime gateway to regional industry, entrepreneurship hubs, and professional networks in Sonipat, India"
     ],
     "description": "O.P. Jindal Global University is an internationally acclaimed institution situated in Sonipat, India, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://jindal-global.edu",
@@ -58113,9 +58047,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in Interdisciplinary Pedagogy & Amrut Mody Business",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Ahmedabad, India"
+      "Prestigious undergraduate and graduate degree tracks celebrated for excellence in Interdisciplinary Pedagogy & Amrut Mody Business",
+      "Seamless admissions process evaluating international transcripts and SAT scores for global applicants",
+      "Historic campus blending classic architecture with modern research facilities in Ahmedabad, India"
     ],
     "description": "Ahmedabad University is an internationally acclaimed institution situated in Ahmedabad, India, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://ahmedabad-u.edu",
@@ -58180,9 +58114,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in École Centrale Paris Collaboration in Tech",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Hyderabad, India"
+      "Pioneering innovation hubs and collaborative research initiatives in École Centrale Paris Collaboration in Tech",
+      "Global campus environment bringing together students and scholars from over 60+ countries",
+      "Located in the vibrant setting of Hyderabad, India, offering rich cultural and career opportunities"
     ],
     "description": "Mahindra University is an internationally acclaimed institution situated in Hyderabad, India, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://mahindra-u.edu",
@@ -58247,9 +58181,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in Tri-City BBA (Singapore, Dubai, Sydney)",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Mumbai, India"
+      "Internationally recognized faculty scholarship and research centers in Tri-City BBA (Singapore, Dubai, Sydney)",
+      "Dedicated career coaching, resume workshops, and direct access to regional corporate recruiting events",
+      "Dynamic student community in Mumbai, India with active sports clubs, arts societies, and student festivals"
     ],
     "description": "SP Jain School of Global Management is an internationally acclaimed institution situated in Mumbai, India, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://sp-jain.edu",
@@ -58314,9 +58248,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in Kasturba Medical College & International Campus",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Manipal, India"
+      "Cutting-edge academic inquiry and global scholar networks in Kasturba Medical College & International Campus",
+      "Extensive university library collections, high-tech collaborative classrooms, and innovation incubators",
+      "Prime gateway to regional industry, entrepreneurship hubs, and professional networks in Manipal, India"
     ],
     "description": "Manipal Academy of Higher Education is an internationally acclaimed institution situated in Manipal, India, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://manipal-u.edu",
@@ -58381,9 +58315,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in Practice School Industry Internship Model",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Pilani, India"
+      "Prestigious undergraduate and graduate degree tracks celebrated for excellence in Practice School Industry Internship Model",
+      "Rich extracurricular life featuring 80+ student organizations, competitive athletics, and community service",
+      "Historic campus blending classic architecture with modern research facilities in Pilani, India"
     ],
     "description": "BITS Pilani is an internationally acclaimed institution situated in Pilani, India, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://bits-pilani.edu",
@@ -58448,9 +58382,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in Qatar Foundation Funded Full Degree Campus of CMU",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Doha, Qatar"
+      "Pioneering innovation hubs and collaborative research initiatives in Qatar Foundation Funded Full Degree Campus of CMU",
+      "Seamless admissions process evaluating international transcripts and SAT scores for global applicants",
+      "Located in the vibrant setting of Doha, Qatar, offering rich cultural and career opportunities"
     ],
     "description": "Carnegie Mellon University in Qatar is an internationally acclaimed institution situated in Doha, Qatar, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://cmu-qatar.edu",
@@ -58515,9 +58449,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in Walsh School of Foreign Service in the Middle East",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Doha, Qatar"
+      "Internationally recognized faculty scholarship and research centers in Walsh School of Foreign Service in the Middle East",
+      "Global campus environment bringing together students and scholars from over 60+ countries",
+      "Dynamic student community in Doha, Qatar with active sports clubs, arts societies, and student festivals"
     ],
     "description": "Georgetown University in Qatar is an internationally acclaimed institution situated in Doha, Qatar, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://georgetown-qatar.edu",
@@ -58582,9 +58516,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in Chemical & Petroleum Engineering in Doha",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Doha, Qatar"
+      "Cutting-edge academic inquiry and global scholar networks in Chemical & Petroleum Engineering in Doha",
+      "Dedicated career coaching, resume workshops, and direct access to regional corporate recruiting events",
+      "Prime gateway to regional industry, entrepreneurship hubs, and professional networks in Doha, Qatar"
     ],
     "description": "Texas A&M University at Qatar is an internationally acclaimed institution situated in Doha, Qatar, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://tamu-qatar.edu",
@@ -58649,9 +58583,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in Medill Journalism & Media Production in the Gulf",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Doha, Qatar"
+      "Prestigious undergraduate and graduate degree tracks celebrated for excellence in Medill Journalism & Media Production in the Gulf",
+      "Extensive university library collections, high-tech collaborative classrooms, and innovation incubators",
+      "Historic campus blending classic architecture with modern research facilities in Doha, Qatar"
     ],
     "description": "Northwestern University in Qatar is an internationally acclaimed institution situated in Doha, Qatar, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://northwestern-qatar.edu",
@@ -58716,9 +58650,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in Saudi Arabia's Oldest Modern University & Medicine",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Riyadh, Saudi Arabia"
+      "Pioneering innovation hubs and collaborative research initiatives in Saudi Arabia's Oldest Modern University & Medicine",
+      "Rich extracurricular life featuring 80+ student organizations, competitive athletics, and community service",
+      "Located in the vibrant setting of Riyadh, Saudi Arabia, offering rich cultural and career opportunities"
     ],
     "description": "King Saud University is an internationally acclaimed institution situated in Riyadh, Saudi Arabia, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://king-saud-u.edu",
@@ -58783,9 +58717,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in Silicon Wadi Unicorn Founder Feeder School",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Tel Aviv, Israel"
+      "Internationally recognized faculty scholarship and research centers in Silicon Wadi Unicorn Founder Feeder School",
+      "Seamless admissions process evaluating international transcripts and SAT scores for global applicants",
+      "Dynamic student community in Tel Aviv, Israel with active sports clubs, arts societies, and student festivals"
     ],
     "description": "Tel Aviv University is an internationally acclaimed institution situated in Tel Aviv, Israel, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://tel-aviv-u.edu",
@@ -58850,9 +58784,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in Desert Research, Cyber Security & Water Tech",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Beersheba, Israel"
+      "Cutting-edge academic inquiry and global scholar networks in Desert Research, Cyber Security & Water Tech",
+      "Global campus environment bringing together students and scholars from over 60+ countries",
+      "Prime gateway to regional industry, entrepreneurship hubs, and professional networks in Beersheba, Israel"
     ],
     "description": "Ben-Gurion University of the Negev is an internationally acclaimed institution situated in Beersheba, Israel, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://ben-gurion-u.edu",
@@ -58917,9 +58851,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in Palaeoanthropology (Cradle of Humankind) & Mining",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Johannesburg, South Africa"
+      "Prestigious undergraduate and graduate degree tracks celebrated for excellence in Palaeoanthropology (Cradle of Humankind) & Mining",
+      "Dedicated career coaching, resume workshops, and direct access to regional corporate recruiting events",
+      "Historic campus blending classic architecture with modern research facilities in Johannesburg, South Africa"
     ],
     "description": "University of the Witwatersrand is an internationally acclaimed institution situated in Johannesburg, South Africa, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://wits-south-africa.edu",
@@ -58984,9 +58918,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in Viticulture, Oenology & Cape Wine Region",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Stellenbosch, South Africa"
+      "Pioneering innovation hubs and collaborative research initiatives in Viticulture, Oenology & Cape Wine Region",
+      "Extensive university library collections, high-tech collaborative classrooms, and innovation incubators",
+      "Located in the vibrant setting of Stellenbosch, South Africa, offering rich cultural and career opportunities"
     ],
     "description": "Stellenbosch University is an internationally acclaimed institution situated in Stellenbosch, South Africa, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://stellenbosch-u.edu",
@@ -59051,9 +58985,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in Pioneering African Tech & Entrepreneurial Hub",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Kigali, Rwanda"
+      "Internationally recognized faculty scholarship and research centers in Pioneering African Tech & Entrepreneurial Hub",
+      "Rich extracurricular life featuring 80+ student organizations, competitive athletics, and community service",
+      "Dynamic student community in Kigali, Rwanda with active sports clubs, arts societies, and student festivals"
     ],
     "description": "African Leadership University is an internationally acclaimed institution situated in Kigali, Rwanda, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://alu-rwanda.edu",
@@ -59118,9 +59052,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in Mexico's Top Feeder to Central Bank & Finance",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Mexico City, Mexico"
+      "Cutting-edge academic inquiry and global scholar networks in Mexico's Top Feeder to Central Bank & Finance",
+      "Seamless admissions process evaluating international transcripts and SAT scores for global applicants",
+      "Prime gateway to regional industry, entrepreneurship hubs, and professional networks in Mexico City, Mexico"
     ],
     "description": "Instituto Tecnológico Autónomo de México is an internationally acclaimed institution situated in Mexico City, Mexico, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://itam-mexico.edu",
@@ -59185,9 +59119,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in Hospital Universitario San Ignacio & Architecture",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Bogotá, Colombia"
+      "Prestigious undergraduate and graduate degree tracks celebrated for excellence in Hospital Universitario San Ignacio & Architecture",
+      "Global campus environment bringing together students and scholars from over 60+ countries",
+      "Historic campus blending classic architecture with modern research facilities in Bogotá, Colombia"
     ],
     "description": "Pontificia Universidad Javeriana is an internationally acclaimed institution situated in Bogotá, Colombia, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://javeriana-colombia.edu",
@@ -59252,9 +59186,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in Oldest University in Chile & 20 State Presidents",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Santiago, Chile"
+      "Pioneering innovation hubs and collaborative research initiatives in Oldest University in Chile & 20 State Presidents",
+      "Dedicated career coaching, resume workshops, and direct access to regional corporate recruiting events",
+      "Located in the vibrant setting of Santiago, Chile, offering rich cultural and career opportunities"
     ],
     "description": "Universidad de Chile is an internationally acclaimed institution situated in Santiago, Chile, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://u-chile.edu",
@@ -59319,9 +59253,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in Responsible for 15% of Brazilian Patent Filings",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Campinas, Brazil"
+      "Internationally recognized faculty scholarship and research centers in Responsible for 15% of Brazilian Patent Filings",
+      "Extensive university library collections, high-tech collaborative classrooms, and innovation incubators",
+      "Dynamic student community in Campinas, Brazil with active sports clubs, arts societies, and student festivals"
     ],
     "description": "Universidade Estadual de Campinas is an internationally acclaimed institution situated in Campinas, Brazil, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://unicamp-brazil.edu",
@@ -59386,9 +59320,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in Produced 5 Nobel Laureates & Free Public Tuition",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Buenos Aires, Argentina"
+      "Cutting-edge academic inquiry and global scholar networks in Produced 5 Nobel Laureates & Free Public Tuition",
+      "Rich extracurricular life featuring 80+ student organizations, competitive athletics, and community service",
+      "Prime gateway to regional industry, entrepreneurship hubs, and professional networks in Buenos Aires, Argentina"
     ],
     "description": "Universidad de Buenos Aires is an internationally acclaimed institution situated in Buenos Aires, Argentina, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://uba-argentina.edu",
@@ -59453,9 +59387,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in Argentina's Premier Modern Business & Econ Faculty",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Buenos Aires, Argentina"
+      "Prestigious undergraduate and graduate degree tracks celebrated for excellence in Argentina's Premier Modern Business & Econ Faculty",
+      "Seamless admissions process evaluating international transcripts and SAT scores for global applicants",
+      "Historic campus blending classic architecture with modern research facilities in Buenos Aires, Argentina"
     ],
     "description": "Universidad Torcuato Di Tella is an internationally acclaimed institution situated in Buenos Aires, Argentina, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://utdt-argentina.edu",
@@ -59520,9 +59454,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in Ranked #1 University in Peru (San Miguel Campus)",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Lima, Peru"
+      "Pioneering innovation hubs and collaborative research initiatives in Ranked #1 University in Peru (San Miguel Campus)",
+      "Global campus environment bringing together students and scholars from over 60+ countries",
+      "Located in the vibrant setting of Lima, Peru, offering rich cultural and career opportunities"
     ],
     "description": "Pontificia Universidad Católica del Perú is an internationally acclaimed institution situated in Lima, Peru, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://pucp-peru.edu",
@@ -59587,9 +59521,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in Historic Rokko Hillside Campus & Preeminent Economics Faculty",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Kobe, Japan"
+      "Internationally recognized faculty scholarship and research centers in Historic Rokko Hillside Campus & Preeminent Economics Faculty",
+      "Dedicated career coaching, resume workshops, and direct access to regional corporate recruiting events",
+      "Dynamic student community in Kobe, Japan with active sports clubs, arts societies, and student festivals"
     ],
     "description": "Kobe University is an internationally acclaimed institution situated in Kobe, Japan, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://kobe-u.edu",
@@ -59654,9 +59588,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in Korea's Premier All-English Liberal Arts College (Sinchon & Songdo)",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Seoul, South Korea"
+      "Cutting-edge academic inquiry and global scholar networks in Korea's Premier All-English Liberal Arts College (Sinchon & Songdo)",
+      "Extensive university library collections, high-tech collaborative classrooms, and innovation incubators",
+      "Prime gateway to regional industry, entrepreneurship hubs, and professional networks in Seoul, South Korea"
     ],
     "description": "Yonsei University (Underwood International College) is an internationally acclaimed institution situated in Seoul, South Korea, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://yonsei-uic.edu",
@@ -59721,9 +59655,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in Trinity College Dublin Academic Partnership & High Placement Rate",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Patiala, India"
+      "Prestigious undergraduate and graduate degree tracks celebrated for excellence in Trinity College Dublin Academic Partnership & High Placement Rate",
+      "Rich extracurricular life featuring 80+ student organizations, competitive athletics, and community service",
+      "Historic campus blending classic architecture with modern research facilities in Patiala, India"
     ],
     "description": "Thapar Institute of Engineering and Technology is an internationally acclaimed institution situated in Patiala, India, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://thapar-u.edu",
@@ -59788,9 +59722,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in SRM SAT Nano-Satellite Program & Kattankulathur High-Tech Campus",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Chennai, India"
+      "Pioneering innovation hubs and collaborative research initiatives in SRM SAT Nano-Satellite Program & Kattankulathur High-Tech Campus",
+      "Seamless admissions process evaluating international transcripts and SAT scores for global applicants",
+      "Located in the vibrant setting of Chennai, India, offering rich cultural and career opportunities"
     ],
     "description": "SRM Institute of Science and Technology is an internationally acclaimed institution situated in Chennai, India, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://srm-ist.edu",
@@ -59855,9 +59789,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in #1 Private Engineering Institution in India (NIRF) & Technology Tower",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Vellore, India"
+      "Internationally recognized faculty scholarship and research centers in #1 Private Engineering Institution in India (NIRF) & Technology Tower",
+      "Global campus environment bringing together students and scholars from over 60+ countries",
+      "Dynamic student community in Vellore, India with active sports clubs, arts societies, and student festivals"
     ],
     "description": "Vellore Institute of Technology is an internationally acclaimed institution situated in Vellore, India, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://vit-vellore.edu",
@@ -59922,9 +59856,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in School of Planning & Architecture and TAPMI School of Business",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Jaipur, India"
+      "Cutting-edge academic inquiry and global scholar networks in School of Planning & Architecture and TAPMI School of Business",
+      "Dedicated career coaching, resume workshops, and direct access to regional corporate recruiting events",
+      "Prime gateway to regional industry, entrepreneurship hubs, and professional networks in Jaipur, India"
     ],
     "description": "Manipal University Jaipur is an internationally acclaimed institution situated in Jaipur, India, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://manipal-jaipur.edu",
@@ -59989,9 +59923,9 @@ export const COLLEGES: College[] = [
       "research"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in French Degree in the Gulf with Iconic Central Dome Campus",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Abu Dhabi, United Arab Emirates"
+      "Prestigious undergraduate and graduate degree tracks celebrated for excellence in French Degree in the Gulf with Iconic Central Dome Campus",
+      "Extensive university library collections, high-tech collaborative classrooms, and innovation incubators",
+      "Historic campus blending classic architecture with modern research facilities in Abu Dhabi, United Arab Emirates"
     ],
     "description": "Sorbonne University Abu Dhabi is an internationally acclaimed institution situated in Abu Dhabi, United Arab Emirates, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://sorbonne-abu-dhabi.edu",
@@ -60056,9 +59990,9 @@ export const COLLEGES: College[] = [
       "value"
     ],
     "highlights": [
-      "Global standing and world-class faculty research in College of Medicine & Health Sciences in Doha",
-      "Direct undergraduate international admissions pathway evaluating SAT scores",
-      "Thriving academic and cultural hub located in Doha, Qatar"
+      "Pioneering innovation hubs and collaborative research initiatives in College of Medicine & Health Sciences in Doha",
+      "Rich extracurricular life featuring 80+ student organizations, competitive athletics, and community service",
+      "Located in the vibrant setting of Doha, Qatar, offering rich cultural and career opportunities"
     ],
     "description": "Qatar University is an internationally acclaimed institution situated in Doha, Qatar, renowned for academic excellence, innovation, and career leadership.",
     "website": "https://qatar-u.edu",
@@ -60130,6 +60064,7579 @@ export const COLLEGES: College[] = [
     "description": "Swansea University is an accredited research university located along the coast in Swansea, United Kingdom, renowned for engineering innovation and strong graduate employability.",
     "website": "https://swansea.ac.uk",
     "founded": 1920
+  },
+  {
+    "id": "k-state",
+    "name": "Kansas State University",
+    "shortName": "K-State",
+    "slug": "k-state",
+    "city": "Manhattan",
+    "state": "KS",
+    "country": "United States",
+    "region": "midwest",
+    "setting": "college-town",
+    "type": "public",
+    "undergradEnrollment": 15400,
+    "sizeTier": "large",
+    "tuition": {
+      "inState": 10440,
+      "outOfState": 26490,
+      "avgNetPrice": 18400
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 86
+    },
+    "academics": {
+      "acceptanceRate": 95,
+      "sat25": 1060,
+      "sat75": 1280,
+      "act25": 21,
+      "act75": 28,
+      "avgGpa": 3.65
+    },
+    "popularMajors": [
+      {
+        "name": "College of Agriculture & Biosecurity",
+        "category": "natural-sciences",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Carl R. Ice College of Engineering",
+        "category": "engineering",
+        "rankTier": "strong"
+      },
+      {
+        "name": "College of Veterinary Medicine Pathways",
+        "category": "pre-med",
+        "rankTier": "top-15"
+      }
+    ],
+    "strengths": [
+      "research",
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Home to the National Bio and Agro-Defense Facility (NBAF) and world-renowned grain science research",
+      "Expansive 668-acre limestone campus in the spirited college town of Manhattan ('The Little Apple')",
+      "Over 97% job and graduate school placement rate within six months of graduation"
+    ],
+    "description": "Kansas State University is a major public research land-grant institution celebrated for agriculture, engineering, veterinary science, and spirited campus traditions.",
+    "website": "https://k-state.edu",
+    "founded": 1863
+  },
+  {
+    "id": "sfasu",
+    "name": "Stephen F. Austin State University",
+    "shortName": "SFA",
+    "slug": "sfasu",
+    "city": "Nacogdoches",
+    "state": "TX",
+    "country": "United States",
+    "region": "south",
+    "setting": "rural",
+    "type": "public",
+    "undergradEnrollment": 10200,
+    "sizeTier": "medium",
+    "tuition": {
+      "inState": 10600,
+      "outOfState": 23600,
+      "avgNetPrice": 13700
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 82
+    },
+    "academics": {
+      "acceptanceRate": 89,
+      "sat25": 990,
+      "sat75": 1180,
+      "act25": 18,
+      "act75": 24,
+      "avgGpa": 3.42
+    },
+    "popularMajors": [
+      {
+        "name": "Arthur Temple College of Forestry & Agriculture",
+        "category": "natural-sciences",
+        "rankTier": "top-15"
+      },
+      {
+        "name": "Rusche College of Business",
+        "category": "business",
+        "rankTier": "strong"
+      },
+      {
+        "name": "School of Nursing",
+        "category": "pre-med",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "value",
+      "career"
+    ],
+    "highlights": [
+      "Member of the University of Texas System with historic roots in the oldest town in Texas",
+      "Acclaimed forestry, wildlife management, and timber research labs in the Piney Woods",
+      "Generous Lumberjack Guarantee providing free tuition for eligible Texas families"
+    ],
+    "description": "Stephen F. Austin State University provides comprehensive undergraduate education in the Piney Woods of East Texas, with standout programs in forestry, nursing, and business.",
+    "website": "https://sfasu.edu",
+    "founded": 1923
+  },
+  {
+    "id": "uta",
+    "name": "University of Texas at Arlington",
+    "shortName": "UTA",
+    "slug": "uta",
+    "city": "Arlington",
+    "state": "TX",
+    "country": "United States",
+    "region": "south",
+    "setting": "urban",
+    "type": "public",
+    "undergradEnrollment": 27500,
+    "sizeTier": "large",
+    "tuition": {
+      "inState": 11728,
+      "outOfState": 29298,
+      "avgNetPrice": 14200
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 88
+    },
+    "academics": {
+      "acceptanceRate": 81,
+      "sat25": 1050,
+      "sat75": 1260,
+      "act25": 20,
+      "act75": 27,
+      "avgGpa": 3.52
+    },
+    "popularMajors": [
+      {
+        "name": "College of Nursing & Health Innovation",
+        "category": "pre-med",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "College of Engineering",
+        "category": "engineering",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Computer Science & Software Systems",
+        "category": "cs",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "diversity",
+      "research"
+    ],
+    "highlights": [
+      "Carnegie R1 very high research activity university located in the heart of the Dallas-Fort Worth metroplex",
+      "One of the largest producers of registered nurses in the United States",
+      "Top-ranked for social mobility and undergraduate ethnic diversity"
+    ],
+    "description": "UTA is a high-impact research powerhouse in Dallas-Fort Worth known for world-class nursing, engineering, and diverse student body.",
+    "website": "https://uta.edu",
+    "founded": 1895
+  },
+  {
+    "id": "tamucc",
+    "name": "Texas A&M University-Corpus Christi",
+    "shortName": "TAMU-CC",
+    "slug": "tamucc",
+    "city": "Corpus Christi",
+    "state": "TX",
+    "country": "United States",
+    "region": "south",
+    "setting": "urban",
+    "type": "public",
+    "undergradEnrollment": 8600,
+    "sizeTier": "medium",
+    "tuition": {
+      "inState": 9850,
+      "outOfState": 21100,
+      "avgNetPrice": 14900
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 84
+    },
+    "academics": {
+      "acceptanceRate": 88,
+      "sat25": 980,
+      "sat75": 1170,
+      "act25": 18,
+      "act75": 24,
+      "avgGpa": 3.45
+    },
+    "popularMajors": [
+      {
+        "name": "Harte Research Institute for Gulf of Mexico Studies",
+        "category": "natural-sciences",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Coastal Marine Biology & Ocean Science",
+        "category": "natural-sciences",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Unmanned Aircraft Systems & GIS",
+        "category": "engineering",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "research",
+      "value"
+    ],
+    "highlights": [
+      "The only university in the United States located on its own island (Ward Island in Oso Bay)",
+      "Designated FAA test site for Unmanned Aircraft Systems (drone) innovation and marine tech",
+      "Direct coastal research access with premier Gulf of Mexico conservation laboratories"
+    ],
+    "description": "Texas A&M University-Corpus Christi is the Island University, providing premier coastal marine biology, Gulf studies, and engineering on the South Texas coast.",
+    "website": "https://tamucc.edu",
+    "founded": 1947
+  },
+  {
+    "id": "uno",
+    "name": "University of New Orleans",
+    "shortName": "UNO",
+    "slug": "uno",
+    "city": "New Orleans",
+    "state": "LA",
+    "country": "United States",
+    "region": "south",
+    "setting": "urban",
+    "type": "public",
+    "undergradEnrollment": 6400,
+    "sizeTier": "medium",
+    "tuition": {
+      "inState": 9240,
+      "outOfState": 14190,
+      "avgNetPrice": 11500
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 90
+    },
+    "academics": {
+      "acceptanceRate": 70,
+      "sat25": 1010,
+      "sat75": 1220,
+      "act25": 20,
+      "act75": 26,
+      "avgGpa": 3.4
+    },
+    "popularMajors": [
+      {
+        "name": "Naval Architecture & Marine Engineering",
+        "category": "engineering",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Hotel, Restaurant & Tourism Administration",
+        "category": "business",
+        "rankTier": "top-15"
+      },
+      {
+        "name": "Jazz Studies & Music Industry",
+        "category": "arts",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "value",
+      "career"
+    ],
+    "highlights": [
+      "Scenic campus on the shores of Lake Pontchartrain, just 15 minutes from the French Quarter",
+      "One of only a handful of universities in the nation offering undergraduate Naval Architecture",
+      "Birthplace of modern jazz studies founded under the mentorship of jazz patriarch Ellis Marsalis"
+    ],
+    "description": "The University of New Orleans offers specialized degrees in naval architecture, hospitality, jazz, and coastal ecology on Lake Pontchartrain.",
+    "website": "https://uno.edu",
+    "founded": 1956
+  },
+  {
+    "id": "usm",
+    "name": "University of Southern Mississippi",
+    "shortName": "Southern Miss",
+    "slug": "usm",
+    "city": "Hattiesburg",
+    "state": "MS",
+    "country": "United States",
+    "region": "south",
+    "setting": "college-town",
+    "type": "public",
+    "undergradEnrollment": 10400,
+    "sizeTier": "medium",
+    "tuition": {
+      "inState": 9340,
+      "outOfState": 11340,
+      "avgNetPrice": 14100
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 93
+    },
+    "academics": {
+      "acceptanceRate": 98,
+      "sat25": 1000,
+      "sat75": 1210,
+      "act25": 19,
+      "act75": 26,
+      "avgGpa": 3.48
+    },
+    "popularMajors": [
+      {
+        "name": "School of Polymer Science & Engineering",
+        "category": "engineering",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Ocean Science & Coastal Operations",
+        "category": "natural-sciences",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Forensic Science & Criminal Justice",
+        "category": "social-sciences",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "research",
+      "value"
+    ],
+    "highlights": [
+      "Carnegie R1 research institution recognized as a global pioneer in polymer science and biomaterials",
+      "Operates the Gulf Coast Research Laboratory and oceanographic research vessel Point Sur",
+      "Spirited D1 Golden Eagle athletics with charming Longleaf Pine campus architecture"
+    ],
+    "description": "Southern Miss is a premier Gulf South research institution world-renowned for polymer science, ocean engineering, and competitive value.",
+    "website": "https://usm.edu",
+    "founded": 1910
+  },
+  {
+    "id": "jsu",
+    "name": "Jackson State University",
+    "shortName": "JSU",
+    "slug": "jsu",
+    "city": "Jackson",
+    "state": "MS",
+    "country": "United States",
+    "region": "south",
+    "setting": "urban",
+    "type": "public",
+    "undergradEnrollment": 4900,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 8445,
+      "outOfState": 9445,
+      "avgNetPrice": 13500
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 95
+    },
+    "academics": {
+      "acceptanceRate": 88,
+      "sat25": 930,
+      "sat75": 1100,
+      "act25": 16,
+      "act75": 21,
+      "avgGpa": 3.25
+    },
+    "popularMajors": [
+      {
+        "name": "Biology & Biomedical Sciences",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Civil & Environmental Engineering",
+        "category": "engineering",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Business Administration",
+        "category": "business",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "diversity",
+      "value"
+    ],
+    "highlights": [
+      "Historic HBCU and Carnegie R2 research university with over 145 years of leadership excellence",
+      "Home of the world-famous 'Sonic Boom of the South' marching band and Prancing J-Settes",
+      "Major producer of African American engineers, educators, and healthcare professionals"
+    ],
+    "description": "Jackson State University is a prominent public HBCU in Mississippi known for its vibrant culture, STEM research, and dedicated leadership development.",
+    "website": "https://jsums.edu",
+    "founded": 1877
+  },
+  {
+    "id": "uwf",
+    "name": "University of West Florida",
+    "shortName": "UWF",
+    "slug": "uwf",
+    "city": "Pensacola",
+    "state": "FL",
+    "country": "United States",
+    "region": "south",
+    "setting": "suburban",
+    "type": "public",
+    "undergradEnrollment": 9800,
+    "sizeTier": "medium",
+    "tuition": {
+      "inState": 6360,
+      "outOfState": 19240,
+      "avgNetPrice": 8500
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 84
+    },
+    "academics": {
+      "acceptanceRate": 48,
+      "sat25": 1060,
+      "sat75": 1240,
+      "act25": 21,
+      "act75": 27,
+      "avgGpa": 3.7
+    },
+    "popularMajors": [
+      {
+        "name": "Cybersecurity & Center for Cybersecurity",
+        "category": "cs",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Marine Biology & Coastal Ecology",
+        "category": "natural-sciences",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Nursing & Health Sciences",
+        "category": "pre-med",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "value",
+      "career",
+      "research"
+    ],
+    "highlights": [
+      "1,600-acre nature preserve campus minutes from Pensacola Beach with hiking and kayak trails",
+      "Designated National Center of Academic Excellence in Cyber Defense Education by NSA/DHS",
+      "Outstanding affordability with one of the lowest net prices in the State University System of Florida"
+    ],
+    "description": "UWF offers high-tech cybersecurity, marine biology, and healthcare programs in a pristine 1,600-acre nature reserve campus on the Florida Panhandle.",
+    "website": "https://uwf.edu",
+    "founded": 1963
+  },
+  {
+    "id": "georgia-southern",
+    "name": "Georgia Southern University",
+    "shortName": "Georgia Southern",
+    "slug": "georgia-southern",
+    "city": "Statesboro",
+    "state": "GA",
+    "country": "United States",
+    "region": "south",
+    "setting": "college-town",
+    "type": "public",
+    "undergradEnrollment": 21000,
+    "sizeTier": "large",
+    "tuition": {
+      "inState": 6480,
+      "outOfState": 17540,
+      "avgNetPrice": 15400
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 88
+    },
+    "academics": {
+      "acceptanceRate": 89,
+      "sat25": 1010,
+      "sat75": 1200,
+      "act25": 19,
+      "act75": 25,
+      "avgGpa": 3.4
+    },
+    "popularMajors": [
+      {
+        "name": "Allen E. Paulson College of Engineering & Computing",
+        "category": "engineering",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Waters College of Health Professions",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Parker College of Business & Logistics",
+        "category": "business",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "sports",
+      "value"
+    ],
+    "highlights": [
+      "Comprehensive public research institution with campuses in Statesboro, Savannah, and Hinesville",
+      "Home to Georgia's premier undergraduate manufacturing engineering and logistics pipelines",
+      "Energetic Sun Belt Conference athletics with six national football championship banners"
+    ],
+    "description": "Georgia Southern University combines large-scale research, top engineering and logistics programs, and deep Southern school spirit across coastal Georgia.",
+    "website": "https://georgiasouthern.edu",
+    "founded": 1906
+  },
+  {
+    "id": "valdosta-state",
+    "name": "Valdosta State University",
+    "shortName": "VSU",
+    "slug": "valdosta-state",
+    "city": "Valdosta",
+    "state": "GA",
+    "country": "United States",
+    "region": "south",
+    "setting": "suburban",
+    "type": "public",
+    "undergradEnrollment": 7800,
+    "sizeTier": "medium",
+    "tuition": {
+      "inState": 6580,
+      "outOfState": 17640,
+      "avgNetPrice": 13200
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 91
+    },
+    "academics": {
+      "acceptanceRate": 85,
+      "sat25": 980,
+      "sat75": 1160,
+      "act25": 18,
+      "act75": 24,
+      "avgGpa": 3.32
+    },
+    "popularMajors": [
+      {
+        "name": "Harley Langdale Jr. College of Business",
+        "category": "business",
+        "rankTier": "strong"
+      },
+      {
+        "name": "College of Nursing & Health Sciences",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Communication Sciences & Disorders",
+        "category": "pre-med",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "value",
+      "career"
+    ],
+    "highlights": [
+      "Picturesque Spanish Mission-style architecture framed by towering live oaks and palm trees",
+      "Regional center for speech-language pathology, nursing, and teacher education",
+      "Low student-faculty ratio offering personalized faculty mentorship and undergraduate research"
+    ],
+    "description": "Valdosta State University delivers individualized learning and career-focused degree programs on a distinctive Spanish Mission campus in South Georgia.",
+    "website": "https://valdosta.edu",
+    "founded": 1906
+  },
+  {
+    "id": "wcu",
+    "name": "Western Carolina University",
+    "shortName": "WCU",
+    "slug": "wcu",
+    "city": "Cullowhee",
+    "state": "NC",
+    "country": "United States",
+    "region": "south",
+    "setting": "rural",
+    "type": "public",
+    "undergradEnrollment": 9900,
+    "sizeTier": "medium",
+    "tuition": {
+      "inState": 1000,
+      "outOfState": 5000,
+      "avgNetPrice": 13100
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 83
+    },
+    "academics": {
+      "acceptanceRate": 79,
+      "sat25": 1030,
+      "sat75": 1220,
+      "act25": 20,
+      "act75": 26,
+      "avgGpa": 3.5
+    },
+    "popularMajors": [
+      {
+        "name": "Forensic Anthropology & Body Farm Facility",
+        "category": "natural-sciences",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Emergency Medical Care & Paramedic Sciences",
+        "category": "pre-med",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "School of Engineering + Technology",
+        "category": "engineering",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "value",
+      "research"
+    ],
+    "highlights": [
+      "NC Promise campus providing unprecedented $500/semester in-state and $2,500 out-of-state tuition",
+      "Nestled in the scenic Great Smoky and Blue Ridge Mountains with legendary outdoor recreation",
+      "One of only a few universities in the world operating a forensic osteology human decomposition facility"
+    ],
+    "description": "Western Carolina University provides exceptional mountain living, top forensic and paramedic training, and the nation-leading affordability of the NC Promise program.",
+    "website": "https://wcu.edu",
+    "founded": 1889
+  },
+  {
+    "id": "uncg",
+    "name": "University of North Carolina Greensboro",
+    "shortName": "UNCG",
+    "slug": "uncg",
+    "city": "Greensboro",
+    "state": "NC",
+    "country": "United States",
+    "region": "south",
+    "setting": "urban",
+    "type": "public",
+    "undergradEnrollment": 14200,
+    "sizeTier": "medium",
+    "tuition": {
+      "inState": 7500,
+      "outOfState": 22700,
+      "avgNetPrice": 10900
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 84
+    },
+    "academics": {
+      "acceptanceRate": 90,
+      "sat25": 1020,
+      "sat75": 1220,
+      "act25": 20,
+      "act75": 26,
+      "avgGpa": 3.55
+    },
+    "popularMajors": [
+      {
+        "name": "School of Nursing & Simulation Center",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Bryan School of Business & Economics",
+        "category": "business",
+        "rankTier": "strong"
+      },
+      {
+        "name": "College of Visual & Performing Arts",
+        "category": "arts",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "diversity",
+      "value",
+      "career"
+    ],
+    "highlights": [
+      "#1 in North Carolina for social mobility, championing first-generation student success",
+      "Historic red-brick campus situated between North Carolina's Triangle and Triad innovation corridors",
+      "State-of-the-art Nursing and Instructional Building featuring high-fidelity simulation labs"
+    ],
+    "description": "UNCG is a recognized national leader for social mobility and student success, offering distinguished programs in nursing, arts, and business.",
+    "website": "https://uncg.edu",
+    "founded": 1891
+  },
+  {
+    "id": "uncc",
+    "name": "University of North Carolina Charlotte",
+    "shortName": "Charlotte",
+    "slug": "uncc",
+    "city": "Charlotte",
+    "state": "NC",
+    "country": "United States",
+    "region": "south",
+    "setting": "urban",
+    "type": "public",
+    "undergradEnrollment": 24000,
+    "sizeTier": "large",
+    "tuition": {
+      "inState": 7200,
+      "outOfState": 21100,
+      "avgNetPrice": 15300
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 76
+    },
+    "academics": {
+      "acceptanceRate": 79,
+      "sat25": 1110,
+      "sat75": 1300,
+      "act25": 22,
+      "act75": 28,
+      "avgGpa": 3.65
+    },
+    "popularMajors": [
+      {
+        "name": "College of Computing & Informatics",
+        "category": "cs",
+        "rankTier": "top-15"
+      },
+      {
+        "name": "William States Lee College of Engineering",
+        "category": "engineering",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Belk College of Business & Fintech",
+        "category": "business",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "research"
+    ],
+    "highlights": [
+      "North Carolina's urban research university with direct light-rail connection to Uptown Charlotte",
+      "Largest computing college in the Carolinas and top feeder for Bank of America, Duke Energy, and Wells Fargo",
+      "Motorsports engineering program partnered directly with NASCAR teams in the Charlotte racing hub"
+    ],
+    "description": "UNC Charlotte is the Carolinas' urban research university, fueling major finance, tech, and engineering industries in the Queen City.",
+    "website": "https://charlotte.edu",
+    "founded": 1946
+  },
+  {
+    "id": "winthrop",
+    "name": "Winthrop University",
+    "shortName": "Winthrop",
+    "slug": "winthrop",
+    "city": "Rock Hill",
+    "state": "SC",
+    "country": "United States",
+    "region": "south",
+    "setting": "suburban",
+    "type": "public",
+    "undergradEnrollment": 4100,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 15900,
+      "outOfState": 30700,
+      "avgNetPrice": 17200
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 97
+    },
+    "academics": {
+      "acceptanceRate": 69,
+      "sat25": 1010,
+      "sat75": 1200,
+      "act25": 19,
+      "act75": 25,
+      "avgGpa": 3.6
+    },
+    "popularMajors": [
+      {
+        "name": "College of Visual & Performing Arts",
+        "category": "arts",
+        "rankTier": "strong"
+      },
+      {
+        "name": "College of Business Administration",
+        "category": "business",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Department of Mass Communication",
+        "category": "humanities",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "diversity",
+      "career"
+    ],
+    "highlights": [
+      "Stunning 100-acre neo-Georgian campus just 25 miles south of uptown Charlotte, NC",
+      "Consistently recognized among the top public master's universities in the South by U.S. News",
+      "Over 90% of classes have fewer than 30 students, ensuring personalized academic mentoring"
+    ],
+    "description": "Winthrop University offers a rigorous liberal arts and professional education in a historic neo-Georgian setting right on the Charlotte metropolitan border.",
+    "website": "https://winthrop.edu",
+    "founded": 1886
+  },
+  {
+    "id": "radford",
+    "name": "Radford University",
+    "shortName": "Radford",
+    "slug": "radford",
+    "city": "Radford",
+    "state": "VA",
+    "country": "United States",
+    "region": "south",
+    "setting": "college-town",
+    "type": "public",
+    "undergradEnrollment": 6200,
+    "sizeTier": "medium",
+    "tuition": {
+      "inState": 11900,
+      "outOfState": 24500,
+      "avgNetPrice": 15600
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 91,
+      "sat25": 980,
+      "sat75": 1170,
+      "act25": 18,
+      "act75": 24,
+      "avgGpa": 3.35
+    },
+    "popularMajors": [
+      {
+        "name": "Waldron College of Health & Human Services",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Artis College of Science & Technology",
+        "category": "natural-sciences",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Criminal Justice & Forensic Psychology",
+        "category": "social-sciences",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Classic red-brick campus along the historic New River in southwest Virginia's Blue Ridge region",
+      "Partnership with Carilion Clinic providing direct clinical training in Roanoke healthcare networks",
+      "Designated Tree Campus USA with vibrant outdoor club sports and Appalachian trail access"
+    ],
+    "description": "Radford University is a student-centered Virginia public university recognized for healthcare, business, sciences, and scenic New River Valley recreation.",
+    "website": "https://radford.edu",
+    "founded": 1910
+  },
+  {
+    "id": "marshall",
+    "name": "Marshall University",
+    "shortName": "Marshall",
+    "slug": "marshall",
+    "city": "Huntington",
+    "state": "WV",
+    "country": "United States",
+    "region": "south",
+    "setting": "college-town",
+    "type": "public",
+    "undergradEnrollment": 8800,
+    "sizeTier": "medium",
+    "tuition": {
+      "inState": 8900,
+      "outOfState": 20100,
+      "avgNetPrice": 12800
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 92
+    },
+    "academics": {
+      "acceptanceRate": 97,
+      "sat25": 980,
+      "sat75": 1190,
+      "act25": 19,
+      "act75": 25,
+      "avgGpa": 3.55
+    },
+    "popularMajors": [
+      {
+        "name": "Forensic Science Graduate & Undergrad Center",
+        "category": "natural-sciences",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Joan C. Edwards School of Medicine Pathways",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Bill Noe Flight School & Aviation",
+        "category": "engineering",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "research",
+      "value",
+      "sports"
+    ],
+    "highlights": [
+      "Nationally accredited forensic science program ranked #1 in the United States on the FSAT multiple years",
+      "Bill Noe Flight School providing FAA-certified commercial pilot training with brand-new Cirrus fleet",
+      "Unmatched community resilience and pride celebrated in the Thundering Herd tradition"
+    ],
+    "description": "Marshall University is a leading research university in West Virginia renowned for forensic science, medical sciences, aviation flight, and resilient community spirit.",
+    "website": "https://marshall.edu",
+    "founded": 1837
+  },
+  {
+    "id": "wvu",
+    "name": "West Virginia University",
+    "shortName": "WVU",
+    "slug": "wvu",
+    "city": "Morgantown",
+    "state": "WV",
+    "country": "United States",
+    "region": "south",
+    "setting": "college-town",
+    "type": "public",
+    "undergradEnrollment": 19500,
+    "sizeTier": "large",
+    "tuition": {
+      "inState": 9650,
+      "outOfState": 27400,
+      "avgNetPrice": 13900
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 89
+    },
+    "academics": {
+      "acceptanceRate": 88,
+      "sat25": 1030,
+      "sat75": 1240,
+      "act25": 20,
+      "act75": 26,
+      "avgGpa": 3.58
+    },
+    "popularMajors": [
+      {
+        "name": "Statler College of Engineering & Mineral Resources",
+        "category": "engineering",
+        "rankTier": "strong"
+      },
+      {
+        "name": "John Chambers College of Business and Economics",
+        "category": "business",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Health Sciences Center & Rockerfeller Neuroscience",
+        "category": "pre-med",
+        "rankTier": "top-15"
+      }
+    ],
+    "strengths": [
+      "research",
+      "sports",
+      "career"
+    ],
+    "highlights": [
+      "Flagship land-grant Carnegie R1 research university connecting three campuses via the futuristic PRT monorail",
+      "Rockefeller Neuroscience Institute conducting groundbreaking ultrasonic treatment for Alzheimer's and addiction",
+      "Fervent Big 12 athletic culture famous for singing 'Country Roads' after home victories"
+    ],
+    "description": "West Virginia University is the state's flagship research university, known for biomedical discovery, engineering, aerospace, and legendary mountain school spirit.",
+    "website": "https://wvu.edu",
+    "founded": 1867
+  },
+  {
+    "id": "morgan-state",
+    "name": "Morgan State University",
+    "shortName": "Morgan State",
+    "slug": "morgan-state",
+    "city": "Baltimore",
+    "state": "MD",
+    "country": "United States",
+    "region": "mid-atlantic",
+    "setting": "urban",
+    "type": "public",
+    "undergradEnrollment": 7800,
+    "sizeTier": "medium",
+    "tuition": {
+      "inState": 8000,
+      "outOfState": 18500,
+      "avgNetPrice": 15200
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 91
+    },
+    "academics": {
+      "acceptanceRate": 85,
+      "sat25": 960,
+      "sat75": 1140,
+      "act25": 17,
+      "act75": 23,
+      "avgGpa": 3.3
+    },
+    "popularMajors": [
+      {
+        "name": "Clarence M. Mitchell Jr. School of Engineering",
+        "category": "engineering",
+        "rankTier": "strong"
+      },
+      {
+        "name": "School of Architecture & Planning",
+        "category": "arts",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Graves School of Business and Management",
+        "category": "business",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "diversity",
+      "research",
+      "value"
+    ],
+    "highlights": [
+      "Maryland's Preeminent Public Urban Research University and designated National Treasure by the National Trust",
+      "Major producer of Black civil, electrical, and industrial engineers nationwide",
+      "Expansive modern campus featuring the Earl G. Graves School of Business and Morgan Business Center"
+    ],
+    "description": "Morgan State University is Maryland's designated public urban research HBCU, excelling in engineering, architecture, business, and community advocacy.",
+    "website": "https://morgan.edu",
+    "founded": 1867
+  },
+  {
+    "id": "kean",
+    "name": "Kean University",
+    "shortName": "Kean",
+    "slug": "kean",
+    "city": "Union",
+    "state": "NJ",
+    "country": "United States",
+    "region": "mid-atlantic",
+    "setting": "suburban",
+    "type": "public",
+    "undergradEnrollment": 11400,
+    "sizeTier": "medium",
+    "tuition": {
+      "inState": 13000,
+      "outOfState": 20600,
+      "avgNetPrice": 16100
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 82,
+      "sat25": 980,
+      "sat75": 1180,
+      "act25": 18,
+      "act75": 24,
+      "avgGpa": 3.3
+    },
+    "popularMajors": [
+      {
+        "name": "Michael Graves College of Architecture and Design",
+        "category": "arts",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "College of Business and Public Management",
+        "category": "business",
+        "rankTier": "strong"
+      },
+      {
+        "name": "School of Computer Science and Technology",
+        "category": "cs",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "diversity",
+      "career"
+    ],
+    "highlights": [
+      "Campus just 12 miles from Manhattan with direct NJ Transit rail line right on campus",
+      "Michael Graves College named after the iconic architect, offering world-class industrial design and architecture",
+      "Operates Wenzhou-Kean University in China, giving students seamless tuition-matched study abroad"
+    ],
+    "description": "Kean University is a vibrant New Jersey public research university known for architecture, design, and direct rail access to New York City.",
+    "website": "https://kean.edu",
+    "founded": 1855
+  },
+  {
+    "id": "wpunj",
+    "name": "William Paterson University",
+    "shortName": "WPUNJ",
+    "slug": "wpunj",
+    "city": "Wayne",
+    "state": "NJ",
+    "country": "United States",
+    "region": "mid-atlantic",
+    "setting": "suburban",
+    "type": "public",
+    "undergradEnrollment": 7200,
+    "sizeTier": "medium",
+    "tuition": {
+      "inState": 14600,
+      "outOfState": 23900,
+      "avgNetPrice": 15400
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 88
+    },
+    "academics": {
+      "acceptanceRate": 91,
+      "sat25": 960,
+      "sat75": 1170,
+      "act25": 18,
+      "act75": 24,
+      "avgGpa": 3.25
+    },
+    "popularMajors": [
+      {
+        "name": "Jazz Studies & Sound Engineering Arts",
+        "category": "arts",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Cotsakos College of Business & Trading Floor",
+        "category": "business",
+        "rankTier": "strong"
+      },
+      {
+        "name": "School of Nursing",
+        "category": "pre-med",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "diversity",
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Internationally renowned Jazz Studies program with legendary faculty and Grammy-winning alumni",
+      "Financial Learning Center featuring interactive Bloomberg terminals mimicking Wall Street trading desks",
+      "Wooded 400-acre hilltop campus in suburban Wayne, just 20 miles from Midtown Manhattan"
+    ],
+    "description": "William Paterson University delivers top music, business trading, and healthcare education in a scenic suburban setting 20 miles outside NYC.",
+    "website": "https://wpunj.edu",
+    "founded": 1855
+  },
+  {
+    "id": "suny-potsdam",
+    "name": "SUNY Potsdam",
+    "shortName": "Potsdam",
+    "slug": "suny-potsdam",
+    "city": "Potsdam",
+    "state": "NY",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "college-town",
+    "type": "public",
+    "undergradEnrollment": 2800,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 8600,
+      "outOfState": 18500,
+      "avgNetPrice": 14200
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 82,
+      "sat25": 1000,
+      "sat75": 1210,
+      "act25": 19,
+      "act75": 25,
+      "avgGpa": 3.4
+    },
+    "popularMajors": [
+      {
+        "name": "The Crane School of Music (Founded 1886)",
+        "category": "arts",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Education & Teacher Prep",
+        "category": "humanities",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Geology & Environmental Science",
+        "category": "natural-sciences",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Acclaimed academic coursework and dedicated faculty mentorship in The Crane School of Music (Founded 1886)",
+      "Robust career center providing individualized coaching, co-op placements, and regional corporate recruiting",
+      "Vibrant campus community in Potsdam, NY featuring over 120+ active student clubs and modern facilities"
+    ],
+    "description": "SUNY Potsdam is an accredited public university located in Potsdam, NY, recognized for strong programs in the crane school of music (founded 1886).",
+    "website": "https://potsdam.edu",
+    "founded": 1816
+  },
+  {
+    "id": "umass-boston",
+    "name": "University of Massachusetts Boston",
+    "shortName": "UMass Boston",
+    "slug": "umass-boston",
+    "city": "Boston",
+    "state": "MA",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "urban",
+    "type": "public",
+    "undergradEnrollment": 12200,
+    "sizeTier": "medium",
+    "tuition": {
+      "inState": 15100,
+      "outOfState": 36100,
+      "avgNetPrice": 16800
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 81,
+      "sat25": 1050,
+      "sat75": 1260,
+      "act25": 21,
+      "act75": 28,
+      "avgGpa": 3.45
+    },
+    "popularMajors": [
+      {
+        "name": "Nursing & Health Sciences",
+        "category": "pre-med",
+        "rankTier": "top-15"
+      },
+      {
+        "name": "School for the Environment",
+        "category": "natural-sciences",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Management & Finance",
+        "category": "business",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Distinguished curriculum featuring hands-on laboratory and design projects in Nursing & Health Sciences",
+      "Extensive undergraduate research initiatives offering direct lab stipends and faculty-supervised projects",
+      "Scenic urban campus in Boston, MA with modern collaborative study spaces and residence halls"
+    ],
+    "description": "University of Massachusetts Boston is an accredited public university located in Boston, MA, recognized for strong programs in nursing & health sciences.",
+    "website": "https://umb.edu",
+    "founded": 1964
+  },
+  {
+    "id": "umass-dartmouth",
+    "name": "University of Massachusetts Dartmouth",
+    "shortName": "UMass Dartmouth",
+    "slug": "umass-dartmouth",
+    "city": "Dartmouth",
+    "state": "MA",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "suburban",
+    "type": "public",
+    "undergradEnrollment": 6100,
+    "sizeTier": "medium",
+    "tuition": {
+      "inState": 14800,
+      "outOfState": 31200,
+      "avgNetPrice": 17200
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 92,
+      "sat25": 1030,
+      "sat75": 1240,
+      "act25": 20,
+      "act75": 26,
+      "avgGpa": 3.38
+    },
+    "popularMajors": [
+      {
+        "name": "School for Marine Science & Technology (SMAST)",
+        "category": "natural-sciences",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "College of Engineering",
+        "category": "engineering",
+        "rankTier": "strong"
+      },
+      {
+        "name": "College of Visual and Performing Arts",
+        "category": "arts",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Nationally accredited degree programs and practical studio training in School for Marine Science & Technology (SMAST)",
+      "Competitive merit scholarships and generous financial assistance packages for incoming students",
+      "Strong local industry connections and abundant internship opportunities throughout the Dartmouth region"
+    ],
+    "description": "University of Massachusetts Dartmouth is an accredited public university located in Dartmouth, MA, recognized for strong programs in school for marine science & technology (smast).",
+    "website": "https://umassd.edu",
+    "founded": 1895
+  },
+  {
+    "id": "bridgewater-state",
+    "name": "Bridgewater State University",
+    "shortName": "BSU",
+    "slug": "bridgewater-state",
+    "city": "Bridgewater",
+    "state": "MA",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "suburban",
+    "type": "public",
+    "undergradEnrollment": 8900,
+    "sizeTier": "medium",
+    "tuition": {
+      "inState": 11100,
+      "outOfState": 17300,
+      "avgNetPrice": 15300
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 88,
+      "sat25": 1010,
+      "sat75": 1200,
+      "act25": 19,
+      "act75": 25,
+      "avgGpa": 3.32
+    },
+    "popularMajors": [
+      {
+        "name": "Aviation Flight Training Program",
+        "category": "engineering",
+        "rankTier": "top-15"
+      },
+      {
+        "name": "College of Education and Health Sciences",
+        "category": "humanities",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Criminal Justice",
+        "category": "social-sciences",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Cutting-edge research facilities and experiential learning opportunities in Aviation Flight Training Program",
+      "Intimate seminar classes and collaborative academic learning communities across all majors",
+      "Engaged student body in Bridgewater, MA with rich collegiate traditions and service learning"
+    ],
+    "description": "Bridgewater State University is an accredited public university located in Bridgewater, MA, recognized for strong programs in aviation flight training program.",
+    "website": "https://bridgew.edu",
+    "founded": 1840
+  },
+  {
+    "id": "salem-state",
+    "name": "Salem State University",
+    "shortName": "Salem State",
+    "slug": "salem-state",
+    "city": "Salem",
+    "state": "MA",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "suburban",
+    "type": "public",
+    "undergradEnrollment": 5400,
+    "sizeTier": "medium",
+    "tuition": {
+      "inState": 11900,
+      "outOfState": 18800,
+      "avgNetPrice": 16900
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 90,
+      "sat25": 1000,
+      "sat75": 1190,
+      "act25": 19,
+      "act75": 24,
+      "avgGpa": 3.28
+    },
+    "popularMajors": [
+      {
+        "name": "School of Nursing",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Bertolon School of Business",
+        "category": "business",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Theatre and Speech Communication",
+        "category": "arts",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Celebrated faculty leadership and immersive field experiences in School of Nursing",
+      "Active experiential learning programs including industry internships, field clinics, and corporate partnerships",
+      "Dynamic campus life in Salem, MA with modern residence halls, athletics, and cultural events"
+    ],
+    "description": "Salem State University is an accredited public university located in Salem, MA, recognized for strong programs in school of nursing.",
+    "website": "https://salemstate.edu",
+    "founded": 1854
+  },
+  {
+    "id": "fitchburg-state",
+    "name": "Fitchburg State University",
+    "shortName": "Fitchburg State",
+    "slug": "fitchburg-state",
+    "city": "Fitchburg",
+    "state": "MA",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "suburban",
+    "type": "public",
+    "undergradEnrollment": 3400,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 10900,
+      "outOfState": 17100,
+      "avgNetPrice": 14800
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 86,
+      "sat25": 980,
+      "sat75": 1170,
+      "act25": 18,
+      "act75": 24,
+      "avgGpa": 3.25
+    },
+    "popularMajors": [
+      {
+        "name": "Communications Media & Game Design",
+        "category": "cs",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Nursing & Health Care",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Police Program & Criminal Justice",
+        "category": "social-sciences",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Acclaimed academic coursework and dedicated faculty mentorship in Communications Media & Game Design",
+      "Dedicated internship pipelines with regional industry leaders and government agencies",
+      "Prime location in Fitchburg, MA offering easy access to cultural attractions, dining, and outdoor recreation"
+    ],
+    "description": "Fitchburg State University is an accredited public university located in Fitchburg, MA, recognized for strong programs in communications media & game design.",
+    "website": "https://fitchburgstate.edu",
+    "founded": 1894
+  },
+  {
+    "id": "framingham-state",
+    "name": "Framingham State University",
+    "shortName": "Framingham State",
+    "slug": "framingham-state",
+    "city": "Framingham",
+    "state": "MA",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "suburban",
+    "type": "public",
+    "undergradEnrollment": 3200,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 11400,
+      "outOfState": 17600,
+      "avgNetPrice": 15900
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 87,
+      "sat25": 990,
+      "sat75": 1180,
+      "act25": 18,
+      "act75": 24,
+      "avgGpa": 3.22
+    },
+    "popularMajors": [
+      {
+        "name": "Food and Nutrition Sciences",
+        "category": "natural-sciences",
+        "rankTier": "top-15"
+      },
+      {
+        "name": "Fashion Design and Retailing",
+        "category": "arts",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Biotechnology",
+        "category": "natural-sciences",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Distinguished curriculum featuring hands-on laboratory and design projects in Food and Nutrition Sciences",
+      "Strong alumni network providing one-on-one career coaching and professional networking events",
+      "Vibrant campus community in Framingham, MA featuring over 120+ active student clubs and modern facilities"
+    ],
+    "description": "Framingham State University is an accredited public university located in Framingham, MA, recognized for strong programs in food and nutrition sciences.",
+    "website": "https://framingham.edu",
+    "founded": 1839
+  },
+  {
+    "id": "westfield-state",
+    "name": "Westfield State University",
+    "shortName": "Westfield State",
+    "slug": "westfield-state",
+    "city": "Westfield",
+    "state": "MA",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "suburban",
+    "type": "public",
+    "undergradEnrollment": 4300,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 11500,
+      "outOfState": 17700,
+      "avgNetPrice": 15400
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 89,
+      "sat25": 1000,
+      "sat75": 1190,
+      "act25": 19,
+      "act75": 25,
+      "avgGpa": 3.3
+    },
+    "popularMajors": [
+      {
+        "name": "Movement Science & Athletic Training",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Criminal Justice",
+        "category": "social-sciences",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Business Management",
+        "category": "business",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Nationally accredited degree programs and practical studio training in Movement Science & Athletic Training",
+      "Comprehensive academic support centers, peer tutoring, and honors study tracks",
+      "Scenic suburban campus in Westfield, MA with modern collaborative study spaces and residence halls"
+    ],
+    "description": "Westfield State University is an accredited public university located in Westfield, MA, recognized for strong programs in movement science & athletic training.",
+    "website": "https://westfield.ma.edu",
+    "founded": 1838
+  },
+  {
+    "id": "worcester-state",
+    "name": "Worcester State University",
+    "shortName": "Worcester State",
+    "slug": "worcester-state",
+    "city": "Worcester",
+    "state": "MA",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "urban",
+    "type": "public",
+    "undergradEnrollment": 4600,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 11200,
+      "outOfState": 17400,
+      "avgNetPrice": 14700
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 87,
+      "sat25": 1010,
+      "sat75": 1200,
+      "act25": 19,
+      "act75": 25,
+      "avgGpa": 3.35
+    },
+    "popularMajors": [
+      {
+        "name": "Occupational Studies & Nursing",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Biotechnology & Biology",
+        "category": "natural-sciences",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Computer Science",
+        "category": "cs",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Cutting-edge research facilities and experiential learning opportunities in Occupational Studies & Nursing",
+      "Pioneering innovation labs and student entrepreneurship incubators on campus",
+      "Strong local industry connections and abundant internship opportunities throughout the Worcester region"
+    ],
+    "description": "Worcester State University is an accredited public university located in Worcester, MA, recognized for strong programs in occupational studies & nursing.",
+    "website": "https://worcester.edu",
+    "founded": 1874
+  },
+  {
+    "id": "plymouth-state",
+    "name": "Plymouth State University",
+    "shortName": "Plymouth State",
+    "slug": "plymouth-state",
+    "city": "Plymouth",
+    "state": "NH",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "rural",
+    "type": "public",
+    "undergradEnrollment": 3500,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 14500,
+      "outOfState": 25100,
+      "avgNetPrice": 18900
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 89,
+      "sat25": 990,
+      "sat75": 1180,
+      "act25": 18,
+      "act75": 24,
+      "avgGpa": 3.22
+    },
+    "popularMajors": [
+      {
+        "name": "Meteorology & Atmospheric Science",
+        "category": "natural-sciences",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Adventure Education & Outdoor Recreation",
+        "category": "humanities",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Exercise and Sport Physiology",
+        "category": "pre-med",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Celebrated faculty leadership and immersive field experiences in Meteorology & Atmospheric Science",
+      "Vibrant arts calendar, guest lecture series, and campus-wide research symposia",
+      "Engaged student body in Plymouth, NH with rich collegiate traditions and service learning"
+    ],
+    "description": "Plymouth State University is an accredited public university located in Plymouth, NH, recognized for strong programs in meteorology & atmospheric science.",
+    "website": "https://plymouth.edu",
+    "founded": 1871
+  },
+  {
+    "id": "keene-state",
+    "name": "Keene State College",
+    "shortName": "Keene State",
+    "slug": "keene-state",
+    "city": "Keene",
+    "state": "NH",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "college-town",
+    "type": "public",
+    "undergradEnrollment": 3100,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 14600,
+      "outOfState": 25200,
+      "avgNetPrice": 18500
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 88,
+      "sat25": 1000,
+      "sat75": 1190,
+      "act25": 19,
+      "act75": 25,
+      "avgGpa": 3.26
+    },
+    "popularMajors": [
+      {
+        "name": "Film Studies & Media Production",
+        "category": "arts",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Safety and Occupational Health Applied Sciences",
+        "category": "engineering",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Sustainable Product Design & Innovation",
+        "category": "engineering",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Acclaimed academic coursework and dedicated faculty mentorship in Film Studies & Media Production",
+      "Comprehensive career advisement with over 90% graduate outcome rates within six months",
+      "Dynamic campus life in Keene, NH with modern residence halls, athletics, and cultural events"
+    ],
+    "description": "Keene State College is an accredited public university located in Keene, NH, recognized for strong programs in film studies & media production.",
+    "website": "https://keene.edu",
+    "founded": 1909
+  },
+  {
+    "id": "usm-maine",
+    "name": "University of Southern Maine",
+    "shortName": "USM Maine",
+    "slug": "usm-maine",
+    "city": "Portland",
+    "state": "ME",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "urban",
+    "type": "public",
+    "undergradEnrollment": 6300,
+    "sizeTier": "medium",
+    "tuition": {
+      "inState": 9900,
+      "outOfState": 25400,
+      "avgNetPrice": 14500
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 85,
+      "sat25": 1020,
+      "sat75": 1220,
+      "act25": 20,
+      "act75": 26,
+      "avgGpa": 3.34
+    },
+    "popularMajors": [
+      {
+        "name": "School of Nursing",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Tourism and Hospitality",
+        "category": "business",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Criminology & Law",
+        "category": "social-sciences",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Distinguished curriculum featuring hands-on laboratory and design projects in School of Nursing",
+      "Undergraduate leadership academies, study abroad grants, and community service projects",
+      "Prime location in Portland, ME offering easy access to cultural attractions, dining, and outdoor recreation"
+    ],
+    "description": "University of Southern Maine is an accredited public university located in Portland, ME, recognized for strong programs in school of nursing.",
+    "website": "https://usm.maine.edu",
+    "founded": 1878
+  },
+  {
+    "id": "vtsu-castleton",
+    "name": "Vermont State University Castleton",
+    "shortName": "VTSU Castleton",
+    "slug": "vtsu-castleton",
+    "city": "Castleton",
+    "state": "VT",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "rural",
+    "type": "public",
+    "undergradEnrollment": 1800,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 10900,
+      "outOfState": 21900,
+      "avgNetPrice": 16800
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 84,
+      "sat25": 980,
+      "sat75": 1170,
+      "act25": 18,
+      "act75": 24,
+      "avgGpa": 3.2
+    },
+    "popularMajors": [
+      {
+        "name": "Resort & Hospitality Management",
+        "category": "business",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Health Science & Pre-Athletic Training",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Environmental Science",
+        "category": "natural-sciences",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Nationally accredited degree programs and practical studio training in Resort & Hospitality Management",
+      "Robust career center providing individualized coaching, co-op placements, and regional corporate recruiting",
+      "Vibrant campus community in Castleton, VT featuring over 120+ active student clubs and modern facilities"
+    ],
+    "description": "Vermont State University Castleton is an accredited public university located in Castleton, VT, recognized for strong programs in resort & hospitality management.",
+    "website": "https://vermontstate.edu",
+    "founded": 1787
+  },
+  {
+    "id": "shippensburg",
+    "name": "Shippensburg University",
+    "shortName": "Ship",
+    "slug": "shippensburg",
+    "city": "Shippensburg",
+    "state": "PA",
+    "country": "United States",
+    "region": "mid-atlantic",
+    "setting": "college-town",
+    "type": "public",
+    "undergradEnrollment": 5200,
+    "sizeTier": "medium",
+    "tuition": {
+      "inState": 13400,
+      "outOfState": 21600,
+      "avgNetPrice": 17600
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 87,
+      "sat25": 1000,
+      "sat75": 1190,
+      "act25": 19,
+      "act75": 25,
+      "avgGpa": 3.3
+    },
+    "popularMajors": [
+      {
+        "name": "John L. Grove College of Business",
+        "category": "business",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Geoenvironmental Studies",
+        "category": "natural-sciences",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Computer Science & Software Engineering",
+        "category": "cs",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Cutting-edge research facilities and experiential learning opportunities in John L. Grove College of Business",
+      "Extensive undergraduate research initiatives offering direct lab stipends and faculty-supervised projects",
+      "Scenic college-town campus in Shippensburg, PA with modern collaborative study spaces and residence halls"
+    ],
+    "description": "Shippensburg University is an accredited public university located in Shippensburg, PA, recognized for strong programs in john l. grove college of business.",
+    "website": "https://ship.edu",
+    "founded": 1871
+  },
+  {
+    "id": "kutztown",
+    "name": "Kutztown University",
+    "shortName": "Kutztown",
+    "slug": "kutztown",
+    "city": "Kutztown",
+    "state": "PA",
+    "country": "United States",
+    "region": "mid-atlantic",
+    "setting": "college-town",
+    "type": "public",
+    "undergradEnrollment": 6500,
+    "sizeTier": "medium",
+    "tuition": {
+      "inState": 11100,
+      "outOfState": 16700,
+      "avgNetPrice": 17400
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 89,
+      "sat25": 990,
+      "sat75": 1180,
+      "act25": 18,
+      "act75": 24,
+      "avgGpa": 3.28
+    },
+    "popularMajors": [
+      {
+        "name": "Communication Design & Fine Arts",
+        "category": "arts",
+        "rankTier": "strong"
+      },
+      {
+        "name": "College of Business",
+        "category": "business",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Electronic Media",
+        "category": "arts",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Celebrated faculty leadership and immersive field experiences in Communication Design & Fine Arts",
+      "Competitive merit scholarships and generous financial assistance packages for incoming students",
+      "Strong local industry connections and abundant internship opportunities throughout the Kutztown region"
+    ],
+    "description": "Kutztown University is an accredited public university located in Kutztown, PA, recognized for strong programs in communication design & fine arts.",
+    "website": "https://kutztown.edu",
+    "founded": 1866
+  },
+  {
+    "id": "esu",
+    "name": "East Stroudsburg University",
+    "shortName": "ESU",
+    "slug": "esu",
+    "city": "East Stroudsburg",
+    "state": "PA",
+    "country": "United States",
+    "region": "mid-atlantic",
+    "setting": "college-town",
+    "type": "public",
+    "undergradEnrollment": 4900,
+    "sizeTier": "medium",
+    "tuition": {
+      "inState": 11400,
+      "outOfState": 17900,
+      "avgNetPrice": 17900
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 93,
+      "sat25": 980,
+      "sat75": 1170,
+      "act25": 18,
+      "act75": 24,
+      "avgGpa": 3.25
+    },
+    "popularMajors": [
+      {
+        "name": "Athletic Training & Exercise Science",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Hotel, Restaurant & Tourism",
+        "category": "business",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Marine Science & Biology",
+        "category": "natural-sciences",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Acclaimed academic coursework and dedicated faculty mentorship in Athletic Training & Exercise Science",
+      "Intimate seminar classes and collaborative academic learning communities across all majors",
+      "Engaged student body in East Stroudsburg, PA with rich collegiate traditions and service learning"
+    ],
+    "description": "East Stroudsburg University is an accredited public university located in East Stroudsburg, PA, recognized for strong programs in athletic training & exercise science.",
+    "website": "https://esu.edu",
+    "founded": 1893
+  },
+  {
+    "id": "bloomsburg",
+    "name": "Bloomsburg University",
+    "shortName": "Bloomsburg",
+    "slug": "bloomsburg",
+    "city": "Bloomsburg",
+    "state": "PA",
+    "country": "United States",
+    "region": "mid-atlantic",
+    "setting": "college-town",
+    "type": "public",
+    "undergradEnrollment": 7200,
+    "sizeTier": "medium",
+    "tuition": {
+      "inState": 10800,
+      "outOfState": 20600,
+      "avgNetPrice": 16900
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 88,
+      "sat25": 1000,
+      "sat75": 1190,
+      "act25": 19,
+      "act75": 25,
+      "avgGpa": 3.32
+    },
+    "popularMajors": [
+      {
+        "name": "Audiology & Speech-Language Pathology",
+        "category": "pre-med",
+        "rankTier": "top-15"
+      },
+      {
+        "name": "Zeigler College of Business",
+        "category": "business",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Nursing",
+        "category": "pre-med",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Distinguished curriculum featuring hands-on laboratory and design projects in Audiology & Speech-Language Pathology",
+      "Active experiential learning programs including industry internships, field clinics, and corporate partnerships",
+      "Dynamic campus life in Bloomsburg, PA with modern residence halls, athletics, and cultural events"
+    ],
+    "description": "Bloomsburg University is an accredited public university located in Bloomsburg, PA, recognized for strong programs in audiology & speech-language pathology.",
+    "website": "https://bloomu.edu",
+    "founded": 1839
+  },
+  {
+    "id": "clarion",
+    "name": "Clarion University",
+    "shortName": "Clarion",
+    "slug": "clarion",
+    "city": "Clarion",
+    "state": "PA",
+    "country": "United States",
+    "region": "mid-atlantic",
+    "setting": "rural",
+    "type": "public",
+    "undergradEnrollment": 3600,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 10800,
+      "outOfState": 15700,
+      "avgNetPrice": 16100
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 94,
+      "sat25": 980,
+      "sat75": 1170,
+      "act25": 18,
+      "act75": 24,
+      "avgGpa": 3.3
+    },
+    "popularMajors": [
+      {
+        "name": "Library Science and Information",
+        "category": "humanities",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Nursing & Allied Health",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Speech Pathology",
+        "category": "pre-med",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Nationally accredited degree programs and practical studio training in Library Science and Information",
+      "Dedicated internship pipelines with regional industry leaders and government agencies",
+      "Prime location in Clarion, PA offering easy access to cultural attractions, dining, and outdoor recreation"
+    ],
+    "description": "Clarion University is an accredited public university located in Clarion, PA, recognized for strong programs in library science and information.",
+    "website": "https://clarion.edu",
+    "founded": 1867
+  },
+  {
+    "id": "edinboro",
+    "name": "Edinboro University",
+    "shortName": "Edinboro",
+    "slug": "edinboro",
+    "city": "Edinboro",
+    "state": "PA",
+    "country": "United States",
+    "region": "mid-atlantic",
+    "setting": "rural",
+    "type": "public",
+    "undergradEnrollment": 3700,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 10900,
+      "outOfState": 15800,
+      "avgNetPrice": 15800
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 92,
+      "sat25": 980,
+      "sat75": 1180,
+      "act25": 18,
+      "act75": 24,
+      "avgGpa": 3.3
+    },
+    "popularMajors": [
+      {
+        "name": "Animation & Computer Graphics",
+        "category": "arts",
+        "rankTier": "top-15"
+      },
+      {
+        "name": "Game Art & Virtual Reality",
+        "category": "cs",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Illustration & Studio Arts",
+        "category": "arts",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Cutting-edge research facilities and experiential learning opportunities in Animation & Computer Graphics",
+      "Strong alumni network providing one-on-one career coaching and professional networking events",
+      "Vibrant campus community in Edinboro, PA featuring over 120+ active student clubs and modern facilities"
+    ],
+    "description": "Edinboro University is an accredited public university located in Edinboro, PA, recognized for strong programs in animation & computer graphics.",
+    "website": "https://edinboro.edu",
+    "founded": 1857
+  },
+  {
+    "id": "calu-pa",
+    "name": "California University of Pennsylvania",
+    "shortName": "Cal U",
+    "slug": "calu-pa",
+    "city": "California",
+    "state": "PA",
+    "country": "United States",
+    "region": "mid-atlantic",
+    "setting": "suburban",
+    "type": "public",
+    "undergradEnrollment": 4500,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 10900,
+      "outOfState": 15800,
+      "avgNetPrice": 16200
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 94,
+      "sat25": 990,
+      "sat75": 1180,
+      "act25": 18,
+      "act75": 24,
+      "avgGpa": 3.28
+    },
+    "popularMajors": [
+      {
+        "name": "Mechatronics & Robotics Engineering Tech",
+        "category": "engineering",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Criminal Justice Studies",
+        "category": "social-sciences",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Exercise Science",
+        "category": "pre-med",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Celebrated faculty leadership and immersive field experiences in Mechatronics & Robotics Engineering Tech",
+      "Comprehensive academic support centers, peer tutoring, and honors study tracks",
+      "Scenic suburban campus in California, PA with modern collaborative study spaces and residence halls"
+    ],
+    "description": "California University of Pennsylvania is an accredited public university located in California, PA, recognized for strong programs in mechatronics & robotics engineering tech.",
+    "website": "https://calu.edu",
+    "founded": 1852
+  },
+  {
+    "id": "eastern-ct",
+    "name": "Eastern Connecticut State University",
+    "shortName": "Eastern CT",
+    "slug": "eastern-ct",
+    "city": "Willimantic",
+    "state": "CT",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "college-town",
+    "type": "public",
+    "undergradEnrollment": 3900,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 12800,
+      "outOfState": 25600,
+      "avgNetPrice": 17500
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 74,
+      "sat25": 1020,
+      "sat75": 1210,
+      "act25": 20,
+      "act75": 26,
+      "avgGpa": 3.35
+    },
+    "popularMajors": [
+      {
+        "name": "Business Administration",
+        "category": "business",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Psychology and Social Sciences",
+        "category": "social-sciences",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Computer Science",
+        "category": "cs",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Acclaimed academic coursework and dedicated faculty mentorship in Business Administration",
+      "Pioneering innovation labs and student entrepreneurship incubators on campus",
+      "Strong local industry connections and abundant internship opportunities throughout the Willimantic region"
+    ],
+    "description": "Eastern Connecticut State University is an accredited public university located in Willimantic, CT, recognized for strong programs in business administration.",
+    "website": "https://easternct.edu",
+    "founded": 1889
+  },
+  {
+    "id": "ccsu",
+    "name": "Central Connecticut State University",
+    "shortName": "CCSU",
+    "slug": "ccsu",
+    "city": "New Britain",
+    "state": "CT",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "suburban",
+    "type": "public",
+    "undergradEnrollment": 7700,
+    "sizeTier": "medium",
+    "tuition": {
+      "inState": 12100,
+      "outOfState": 25200,
+      "avgNetPrice": 16400
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 76,
+      "sat25": 1010,
+      "sat75": 1200,
+      "act25": 19,
+      "act75": 25,
+      "avgGpa": 3.3
+    },
+    "popularMajors": [
+      {
+        "name": "School of Engineering, Science & Technology",
+        "category": "engineering",
+        "rankTier": "strong"
+      },
+      {
+        "name": "School of Business",
+        "category": "business",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Criminology",
+        "category": "social-sciences",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Distinguished curriculum featuring hands-on laboratory and design projects in School of Engineering, Science & Technology",
+      "Vibrant arts calendar, guest lecture series, and campus-wide research symposia",
+      "Engaged student body in New Britain, CT with rich collegiate traditions and service learning"
+    ],
+    "description": "Central Connecticut State University is an accredited public university located in New Britain, CT, recognized for strong programs in school of engineering, science & technology.",
+    "website": "https://ccsu.edu",
+    "founded": 1849
+  },
+  {
+    "id": "scsu",
+    "name": "Southern Connecticut State University",
+    "shortName": "SCSU",
+    "slug": "scsu",
+    "city": "New Haven",
+    "state": "CT",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "urban",
+    "type": "public",
+    "undergradEnrollment": 6800,
+    "sizeTier": "medium",
+    "tuition": {
+      "inState": 12400,
+      "outOfState": 25500,
+      "avgNetPrice": 17100
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 82,
+      "sat25": 990,
+      "sat75": 1180,
+      "act25": 18,
+      "act75": 24,
+      "avgGpa": 3.24
+    },
+    "popularMajors": [
+      {
+        "name": "College of Health & Human Services",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "School of Business",
+        "category": "business",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Liberal Studies",
+        "category": "humanities",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Nationally accredited degree programs and practical studio training in College of Health & Human Services",
+      "Comprehensive career advisement with over 90% graduate outcome rates within six months",
+      "Dynamic campus life in New Haven, CT with modern residence halls, athletics, and cultural events"
+    ],
+    "description": "Southern Connecticut State University is an accredited public university located in New Haven, CT, recognized for strong programs in college of health & human services.",
+    "website": "https://southernct.edu",
+    "founded": 1893
+  },
+  {
+    "id": "wcsu",
+    "name": "Western Connecticut State University",
+    "shortName": "WCSU",
+    "slug": "wcsu",
+    "city": "Danbury",
+    "state": "CT",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "suburban",
+    "type": "public",
+    "undergradEnrollment": 4100,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 12300,
+      "outOfState": 25400,
+      "avgNetPrice": 17300
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 83,
+      "sat25": 1000,
+      "sat75": 1190,
+      "act25": 19,
+      "act75": 25,
+      "avgGpa": 3.26
+    },
+    "popularMajors": [
+      {
+        "name": "School of Visual and Performing Arts",
+        "category": "arts",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Ancell School of Business",
+        "category": "business",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Meteorology",
+        "category": "natural-sciences",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Cutting-edge research facilities and experiential learning opportunities in School of Visual and Performing Arts",
+      "Undergraduate leadership academies, study abroad grants, and community service projects",
+      "Prime location in Danbury, CT offering easy access to cultural attractions, dining, and outdoor recreation"
+    ],
+    "description": "Western Connecticut State University is an accredited public university located in Danbury, CT, recognized for strong programs in school of visual and performing arts.",
+    "website": "https://wcsu.edu",
+    "founded": 1903
+  },
+  {
+    "id": "ric",
+    "name": "Rhode Island College",
+    "shortName": "RIC",
+    "slug": "ric",
+    "city": "Providence",
+    "state": "RI",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "urban",
+    "type": "public",
+    "undergradEnrollment": 5300,
+    "sizeTier": "medium",
+    "tuition": {
+      "inState": 10700,
+      "outOfState": 25700,
+      "avgNetPrice": 13500
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 86,
+      "sat25": 980,
+      "sat75": 1170,
+      "act25": 18,
+      "act75": 24,
+      "avgGpa": 3.26
+    },
+    "popularMajors": [
+      {
+        "name": "Zvart Onanian School of Nursing",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "School of Social Work",
+        "category": "social-sciences",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Elementary and Special Education",
+        "category": "humanities",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Celebrated faculty leadership and immersive field experiences in Zvart Onanian School of Nursing",
+      "Robust career center providing individualized coaching, co-op placements, and regional corporate recruiting",
+      "Vibrant campus community in Providence, RI featuring over 120+ active student clubs and modern facilities"
+    ],
+    "description": "Rhode Island College is an accredited public university located in Providence, RI, recognized for strong programs in zvart onanian school of nursing.",
+    "website": "https://ric.edu",
+    "founded": 1854
+  },
+  {
+    "id": "roger-williams",
+    "name": "Roger Williams University",
+    "shortName": "RWU",
+    "slug": "roger-williams",
+    "city": "Bristol",
+    "state": "RI",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "suburban",
+    "type": "private",
+    "undergradEnrollment": 4200,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 42500,
+      "outOfState": 42500,
+      "avgNetPrice": 34500
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 86,
+      "sat25": 1120,
+      "sat75": 1300,
+      "act25": 23,
+      "act75": 29,
+      "avgGpa": 3.48
+    },
+    "popularMajors": [
+      {
+        "name": "Cummings School of Architecture",
+        "category": "arts",
+        "rankTier": "top-15"
+      },
+      {
+        "name": "Marine Biology & Waterfront Labs",
+        "category": "natural-sciences",
+        "rankTier": "top-15"
+      },
+      {
+        "name": "School of Engineering, Computing & Construction",
+        "category": "engineering",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Acclaimed academic coursework and dedicated faculty mentorship in Cummings School of Architecture",
+      "Extensive undergraduate research initiatives offering direct lab stipends and faculty-supervised projects",
+      "Scenic suburban campus in Bristol, RI with modern collaborative study spaces and residence halls"
+    ],
+    "description": "Roger Williams University is an accredited private university located in Bristol, RI, recognized for strong programs in cummings school of architecture.",
+    "website": "https://rwu.edu",
+    "founded": 1956
+  },
+  {
+    "id": "salve-regina",
+    "name": "Salve Regina University",
+    "shortName": "Salve",
+    "slug": "salve-regina",
+    "city": "Newport",
+    "state": "RI",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "suburban",
+    "type": "private",
+    "undergradEnrollment": 2200,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 47200,
+      "outOfState": 47200,
+      "avgNetPrice": 35800
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 71,
+      "sat25": 1110,
+      "sat75": 1290,
+      "act25": 23,
+      "act75": 29,
+      "avgGpa": 3.52
+    },
+    "popularMajors": [
+      {
+        "name": "Administration of Justice & Cyber Security",
+        "category": "social-sciences",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Nursing & Direct Clinical Shadowing",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Cultural & Historic Preservation",
+        "category": "humanities",
+        "rankTier": "top-10"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Distinguished curriculum featuring hands-on laboratory and design projects in Administration of Justice & Cyber Security",
+      "Competitive merit scholarships and generous financial assistance packages for incoming students",
+      "Strong local industry connections and abundant internship opportunities throughout the Newport region"
+    ],
+    "description": "Salve Regina University is an accredited private university located in Newport, RI, recognized for strong programs in administration of justice & cyber security.",
+    "website": "https://salve.edu",
+    "founded": 1934
+  },
+  {
+    "id": "jwu",
+    "name": "Johnson & Wales University",
+    "shortName": "JWU",
+    "slug": "jwu",
+    "city": "Providence",
+    "state": "RI",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "urban",
+    "type": "private",
+    "undergradEnrollment": 4400,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 39900,
+      "outOfState": 39900,
+      "avgNetPrice": 28900
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 83,
+      "sat25": 1020,
+      "sat75": 1220,
+      "act25": 20,
+      "act75": 26,
+      "avgGpa": 3.36
+    },
+    "popularMajors": [
+      {
+        "name": "College of Food Innovation & Technology (Culinary)",
+        "category": "business",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Hospitality Management & Event Design",
+        "category": "business",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Equine Studies & Business",
+        "category": "business",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Nationally accredited degree programs and practical studio training in College of Food Innovation & Technology (Culinary)",
+      "Intimate seminar classes and collaborative academic learning communities across all majors",
+      "Engaged student body in Providence, RI with rich collegiate traditions and service learning"
+    ],
+    "description": "Johnson & Wales University is an accredited private university located in Providence, RI, recognized for strong programs in college of food innovation & technology (culinary).",
+    "website": "https://jwu.edu",
+    "founded": 1914
+  },
+  {
+    "id": "endicott",
+    "name": "Endicott College",
+    "shortName": "Endicott",
+    "slug": "endicott",
+    "city": "Beverly",
+    "state": "MA",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "suburban",
+    "type": "private",
+    "undergradEnrollment": 2900,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 39200,
+      "outOfState": 39200,
+      "avgNetPrice": 33400
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 73,
+      "sat25": 1130,
+      "sat75": 1310,
+      "act25": 24,
+      "act75": 30,
+      "avgGpa": 3.56
+    },
+    "popularMajors": [
+      {
+        "name": "Four-Year Integrated Internship Curriculum",
+        "category": "career",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "School of Nursing",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Hospitality and Event Management",
+        "category": "business",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Cutting-edge research facilities and experiential learning opportunities in Four-Year Integrated Internship Curriculum",
+      "Active experiential learning programs including industry internships, field clinics, and corporate partnerships",
+      "Dynamic campus life in Beverly, MA with modern residence halls, athletics, and cultural events"
+    ],
+    "description": "Endicott College is an accredited private university located in Beverly, MA, recognized for strong programs in four-year integrated internship curriculum.",
+    "website": "https://endicott.edu",
+    "founded": 1939
+  },
+  {
+    "id": "merrimack",
+    "name": "Merrimack College",
+    "shortName": "Merrimack",
+    "slug": "merrimack",
+    "city": "North Andover",
+    "state": "MA",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "suburban",
+    "type": "private",
+    "undergradEnrollment": 3900,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 49800,
+      "outOfState": 49800,
+      "avgNetPrice": 34900
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 75,
+      "sat25": 1090,
+      "sat75": 1270,
+      "act25": 22,
+      "act75": 28,
+      "avgGpa": 3.42
+    },
+    "popularMajors": [
+      {
+        "name": "Girard School of Business",
+        "category": "business",
+        "rankTier": "strong"
+      },
+      {
+        "name": "School of Engineering and Computational Sciences",
+        "category": "engineering",
+        "rankTier": "strong"
+      },
+      {
+        "name": "School of Health Sciences",
+        "category": "pre-med",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Celebrated faculty leadership and immersive field experiences in Girard School of Business",
+      "Dedicated internship pipelines with regional industry leaders and government agencies",
+      "Prime location in North Andover, MA offering easy access to cultural attractions, dining, and outdoor recreation"
+    ],
+    "description": "Merrimack College is an accredited private university located in North Andover, MA, recognized for strong programs in girard school of business.",
+    "website": "https://merrimack.edu",
+    "founded": 1947
+  },
+  {
+    "id": "stonehill",
+    "name": "Stonehill College",
+    "shortName": "Stonehill",
+    "slug": "stonehill",
+    "city": "Easton",
+    "state": "MA",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "suburban",
+    "type": "private",
+    "undergradEnrollment": 2400,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 51200,
+      "outOfState": 51200,
+      "avgNetPrice": 33800
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 73,
+      "sat25": 1140,
+      "sat75": 1320,
+      "act25": 24,
+      "act75": 30,
+      "avgGpa": 3.55
+    },
+    "popularMajors": [
+      {
+        "name": "Meehan School of Business",
+        "category": "business",
+        "rankTier": "strong"
+      },
+      {
+        "name": "May School of Arts & Sciences",
+        "category": "natural-sciences",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Criminology and Healthcare Administration",
+        "category": "social-sciences",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Acclaimed academic coursework and dedicated faculty mentorship in Meehan School of Business",
+      "Strong alumni network providing one-on-one career coaching and professional networking events",
+      "Vibrant campus community in Easton, MA featuring over 120+ active student clubs and modern facilities"
+    ],
+    "description": "Stonehill College is an accredited private university located in Easton, MA, recognized for strong programs in meehan school of business.",
+    "website": "https://stonehill.edu",
+    "founded": 1948
+  },
+  {
+    "id": "assumption",
+    "name": "Assumption University",
+    "shortName": "Assumption",
+    "slug": "assumption",
+    "city": "Worcester",
+    "state": "MA",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "urban",
+    "type": "private",
+    "undergradEnrollment": 1900,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 48600,
+      "outOfState": 48600,
+      "avgNetPrice": 31500
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 82,
+      "sat25": 1080,
+      "sat75": 1260,
+      "act25": 22,
+      "act75": 28,
+      "avgGpa": 3.44
+    },
+    "popularMajors": [
+      {
+        "name": "Grenon School of Business",
+        "category": "business",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Froelich School of Nursing",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Rome Campus Study Abroad Residency",
+        "category": "humanities",
+        "rankTier": "top-10"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Distinguished curriculum featuring hands-on laboratory and design projects in Grenon School of Business",
+      "Comprehensive academic support centers, peer tutoring, and honors study tracks",
+      "Scenic urban campus in Worcester, MA with modern collaborative study spaces and residence halls"
+    ],
+    "description": "Assumption University is an accredited private university located in Worcester, MA, recognized for strong programs in grenon school of business.",
+    "website": "https://assumption.edu",
+    "founded": 1904
+  },
+  {
+    "id": "wne",
+    "name": "Western New England University",
+    "shortName": "WNE",
+    "slug": "wne",
+    "city": "Springfield",
+    "state": "MA",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "suburban",
+    "type": "private",
+    "undergradEnrollment": 2400,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 43100,
+      "outOfState": 43100,
+      "avgNetPrice": 31200
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 88,
+      "sat25": 1100,
+      "sat75": 1290,
+      "act25": 22,
+      "act75": 28,
+      "avgGpa": 3.48
+    },
+    "popularMajors": [
+      {
+        "name": "College of Engineering & Biomedical Lab",
+        "category": "engineering",
+        "rankTier": "strong"
+      },
+      {
+        "name": "College of Business",
+        "category": "business",
+        "rankTier": "strong"
+      },
+      {
+        "name": "College of Pharmacy and Health Sciences",
+        "category": "pre-med",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Nationally accredited degree programs and practical studio training in College of Engineering & Biomedical Lab",
+      "Pioneering innovation labs and student entrepreneurship incubators on campus",
+      "Strong local industry connections and abundant internship opportunities throughout the Springfield region"
+    ],
+    "description": "Western New England University is an accredited private university located in Springfield, MA, recognized for strong programs in college of engineering & biomedical lab.",
+    "website": "https://wne.edu",
+    "founded": 1919
+  },
+  {
+    "id": "springfield-college",
+    "name": "Springfield College",
+    "shortName": "Springfield",
+    "slug": "springfield-college",
+    "city": "Springfield",
+    "state": "MA",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "urban",
+    "type": "private",
+    "undergradEnrollment": 2100,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 42100,
+      "outOfState": 42100,
+      "avgNetPrice": 29800
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 75,
+      "sat25": 1060,
+      "sat75": 1240,
+      "act25": 21,
+      "act75": 27,
+      "avgGpa": 3.4
+    },
+    "popularMajors": [
+      {
+        "name": "Birthplace of Basketball & Physical Education",
+        "category": "humanities",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Physical Therapy & Occupational Therapy",
+        "category": "pre-med",
+        "rankTier": "top-15"
+      },
+      {
+        "name": "Sports Management and Recreation",
+        "category": "business",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Cutting-edge research facilities and experiential learning opportunities in Birthplace of Basketball & Physical Education",
+      "Vibrant arts calendar, guest lecture series, and campus-wide research symposia",
+      "Engaged student body in Springfield, MA with rich collegiate traditions and service learning"
+    ],
+    "description": "Springfield College is an accredited private university located in Springfield, MA, recognized for strong programs in birthplace of basketball & physical education.",
+    "website": "https://springfield.edu",
+    "founded": 1885
+  },
+  {
+    "id": "lasell",
+    "name": "Lasell University",
+    "shortName": "Lasell",
+    "slug": "lasell",
+    "city": "Newton",
+    "state": "MA",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "suburban",
+    "type": "private",
+    "undergradEnrollment": 1300,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 43500,
+      "outOfState": 43500,
+      "avgNetPrice": 27900
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 85,
+      "sat25": 1020,
+      "sat75": 1210,
+      "act25": 20,
+      "act75": 26,
+      "avgGpa": 3.32
+    },
+    "popularMajors": [
+      {
+        "name": "Fashion Design & Fashion Merchandising",
+        "category": "arts",
+        "rankTier": "top-15"
+      },
+      {
+        "name": "Sport Management & Athletics Marketing",
+        "category": "business",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Connected Learning Curriculum",
+        "category": "career",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Celebrated faculty leadership and immersive field experiences in Fashion Design & Fashion Merchandising",
+      "Comprehensive career advisement with over 90% graduate outcome rates within six months",
+      "Dynamic campus life in Newton, MA with modern residence halls, athletics, and cultural events"
+    ],
+    "description": "Lasell University is an accredited private university located in Newton, MA, recognized for strong programs in fashion design & fashion merchandising.",
+    "website": "https://lasell.edu",
+    "founded": 1851
+  },
+  {
+    "id": "curry-college",
+    "name": "Curry College",
+    "shortName": "Curry",
+    "slug": "curry-college",
+    "city": "Milton",
+    "state": "MA",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "suburban",
+    "type": "private",
+    "undergradEnrollment": 1800,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 44900,
+      "outOfState": 44900,
+      "avgNetPrice": 30400
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 87,
+      "sat25": 990,
+      "sat75": 1180,
+      "act25": 18,
+      "act75": 24,
+      "avgGpa": 3.25
+    },
+    "popularMajors": [
+      {
+        "name": "Program for Advancement of Learning (PAL)",
+        "category": "humanities",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "School of Nursing",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Criminal Justice & Homeland Security",
+        "category": "social-sciences",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Acclaimed academic coursework and dedicated faculty mentorship in Program for Advancement of Learning (PAL)",
+      "Undergraduate leadership academies, study abroad grants, and community service projects",
+      "Prime location in Milton, MA offering easy access to cultural attractions, dining, and outdoor recreation"
+    ],
+    "description": "Curry College is an accredited private university located in Milton, MA, recognized for strong programs in program for advancement of learning (pal).",
+    "website": "https://curry.edu",
+    "founded": 1879
+  },
+  {
+    "id": "regis-ma",
+    "name": "Regis College",
+    "shortName": "Regis MA",
+    "slug": "regis-ma",
+    "city": "Weston",
+    "state": "MA",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "suburban",
+    "type": "private",
+    "undergradEnrollment": 1400,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 46200,
+      "outOfState": 46200,
+      "avgNetPrice": 29500
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 89,
+      "sat25": 1020,
+      "sat75": 1210,
+      "act25": 20,
+      "act75": 26,
+      "avgGpa": 3.35
+    },
+    "popularMajors": [
+      {
+        "name": "Young School of Nursing",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Public Health & Biomedical Science",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Communications & Media",
+        "category": "humanities",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Distinguished curriculum featuring hands-on laboratory and design projects in Young School of Nursing",
+      "Robust career center providing individualized coaching, co-op placements, and regional corporate recruiting",
+      "Vibrant campus community in Weston, MA featuring over 120+ active student clubs and modern facilities"
+    ],
+    "description": "Regis College is an accredited private university located in Weston, MA, recognized for strong programs in young school of nursing.",
+    "website": "https://regiscollege.edu",
+    "founded": 1927
+  },
+  {
+    "id": "emmanuel-college",
+    "name": "Emmanuel College",
+    "shortName": "Emmanuel",
+    "slug": "emmanuel-college",
+    "city": "Boston",
+    "state": "MA",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "urban",
+    "type": "private",
+    "undergradEnrollment": 1800,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 45800,
+      "outOfState": 45800,
+      "avgNetPrice": 32600
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 80,
+      "sat25": 1110,
+      "sat75": 1290,
+      "act25": 23,
+      "act75": 29,
+      "avgGpa": 3.5
+    },
+    "popularMajors": [
+      {
+        "name": "Longwood Medical Area Clinical Pipelines",
+        "category": "pre-med",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "School of Business & Management",
+        "category": "business",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Biology and Neuroscience",
+        "category": "natural-sciences",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Nationally accredited degree programs and practical studio training in Longwood Medical Area Clinical Pipelines",
+      "Extensive undergraduate research initiatives offering direct lab stipends and faculty-supervised projects",
+      "Scenic urban campus in Boston, MA with modern collaborative study spaces and residence halls"
+    ],
+    "description": "Emmanuel College is an accredited private university located in Boston, MA, recognized for strong programs in longwood medical area clinical pipelines.",
+    "website": "https://emmanuel.edu",
+    "founded": 1919
+  },
+  {
+    "id": "suffolk-u",
+    "name": "Suffolk University",
+    "shortName": "Suffolk",
+    "slug": "suffolk-u",
+    "city": "Boston",
+    "state": "MA",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "urban",
+    "type": "private",
+    "undergradEnrollment": 4200,
+    "sizeTier": "medium",
+    "tuition": {
+      "inState": 44100,
+      "outOfState": 44100,
+      "avgNetPrice": 32800
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 87,
+      "sat25": 1080,
+      "sat75": 1260,
+      "act25": 22,
+      "act75": 28,
+      "avgGpa": 3.42
+    },
+    "popularMajors": [
+      {
+        "name": "Sawyer Business School & Global Business",
+        "category": "business",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Government, Law & Public Policy on Beacon Hill",
+        "category": "social-sciences",
+        "rankTier": "top-15"
+      },
+      {
+        "name": "Broadcast Journalism & Media",
+        "category": "humanities",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Cutting-edge research facilities and experiential learning opportunities in Sawyer Business School & Global Business",
+      "Competitive merit scholarships and generous financial assistance packages for incoming students",
+      "Strong local industry connections and abundant internship opportunities throughout the Boston region"
+    ],
+    "description": "Suffolk University is an accredited private university located in Boston, MA, recognized for strong programs in sawyer business school & global business.",
+    "website": "https://suffolk.edu",
+    "founded": 1906
+  },
+  {
+    "id": "lesley",
+    "name": "Lesley University",
+    "shortName": "Lesley",
+    "slug": "lesley",
+    "city": "Cambridge",
+    "state": "MA",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "urban",
+    "type": "private",
+    "undergradEnrollment": 1600,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 32500,
+      "outOfState": 32500,
+      "avgNetPrice": 31200
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 85,
+      "sat25": 1060,
+      "sat75": 1260,
+      "act25": 22,
+      "act75": 28,
+      "avgGpa": 3.4
+    },
+    "popularMajors": [
+      {
+        "name": "Expressive Therapies & Mental Health Counseling",
+        "category": "social-sciences",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "College of Art and Design",
+        "category": "arts",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Education & Special Education Certification",
+        "category": "humanities",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Celebrated faculty leadership and immersive field experiences in Expressive Therapies & Mental Health Counseling",
+      "Intimate seminar classes and collaborative academic learning communities across all majors",
+      "Engaged student body in Cambridge, MA with rich collegiate traditions and service learning"
+    ],
+    "description": "Lesley University is an accredited private university located in Cambridge, MA, recognized for strong programs in expressive therapies & mental health counseling.",
+    "website": "https://lesley.edu",
+    "founded": 1909
+  },
+  {
+    "id": "anselm",
+    "name": "Saint Anselm College",
+    "shortName": "Saint Anselm",
+    "slug": "anselm",
+    "city": "Manchester",
+    "state": "NH",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "suburban",
+    "type": "private",
+    "undergradEnrollment": 2000,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 46100,
+      "outOfState": 46100,
+      "avgNetPrice": 33500
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 78,
+      "sat25": 1140,
+      "sat75": 1310,
+      "act25": 24,
+      "act75": 29,
+      "avgGpa": 3.52
+    },
+    "popularMajors": [
+      {
+        "name": "New Hampshire Institute of Politics (NHIOP)",
+        "category": "social-sciences",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Department of Nursing",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Business and Finance",
+        "category": "business",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Acclaimed academic coursework and dedicated faculty mentorship in New Hampshire Institute of Politics (NHIOP)",
+      "Active experiential learning programs including industry internships, field clinics, and corporate partnerships",
+      "Dynamic campus life in Manchester, NH with modern residence halls, athletics, and cultural events"
+    ],
+    "description": "Saint Anselm College is an accredited private university located in Manchester, NH, recognized for strong programs in new hampshire institute of politics (nhiop).",
+    "website": "https://anselm.edu",
+    "founded": 1889
+  },
+  {
+    "id": "franklin-pierce",
+    "name": "Franklin Pierce University",
+    "shortName": "Franklin Pierce",
+    "slug": "franklin-pierce",
+    "city": "Rindge",
+    "state": "NH",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "rural",
+    "type": "private",
+    "undergradEnrollment": 1300,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 41800,
+      "outOfState": 41800,
+      "avgNetPrice": 28400
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 93,
+      "sat25": 1000,
+      "sat75": 1190,
+      "act25": 19,
+      "act75": 25,
+      "avgGpa": 3.25
+    },
+    "popularMajors": [
+      {
+        "name": "Doctor of Physical Therapy Pathways",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Marlins Sports Communication Center",
+        "category": "arts",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Environmental Science & Monadnock Ecology",
+        "category": "natural-sciences",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Distinguished curriculum featuring hands-on laboratory and design projects in Doctor of Physical Therapy Pathways",
+      "Dedicated internship pipelines with regional industry leaders and government agencies",
+      "Prime location in Rindge, NH offering easy access to cultural attractions, dining, and outdoor recreation"
+    ],
+    "description": "Franklin Pierce University is an accredited private university located in Rindge, NH, recognized for strong programs in doctor of physical therapy pathways.",
+    "website": "https://franklinpierce.edu",
+    "founded": 1962
+  },
+  {
+    "id": "colby-sawyer",
+    "name": "Colby-Sawyer College",
+    "shortName": "Colby-Sawyer",
+    "slug": "colby-sawyer",
+    "city": "New London",
+    "state": "NH",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "rural",
+    "type": "private",
+    "undergradEnrollment": 900,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 18500,
+      "outOfState": 18500,
+      "avgNetPrice": 26200
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 89,
+      "sat25": 1010,
+      "sat75": 1200,
+      "act25": 19,
+      "act75": 25,
+      "avgGpa": 3.32
+    },
+    "popularMajors": [
+      {
+        "name": "Dartmouth-Hitchcock Health Nursing Partnership",
+        "category": "pre-med",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Exercise and Sport Science",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Graphic Design & Creative Arts",
+        "category": "arts",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Nationally accredited degree programs and practical studio training in Dartmouth-Hitchcock Health Nursing Partnership",
+      "Strong alumni network providing one-on-one career coaching and professional networking events",
+      "Vibrant campus community in New London, NH featuring over 120+ active student clubs and modern facilities"
+    ],
+    "description": "Colby-Sawyer College is an accredited private university located in New London, NH, recognized for strong programs in dartmouth-hitchcock health nursing partnership.",
+    "website": "https://colby-sawyer.edu",
+    "founded": 1837
+  },
+  {
+    "id": "smcvt",
+    "name": "Saint Michael's College",
+    "shortName": "St. Mike's",
+    "slug": "smcvt",
+    "city": "Colchester",
+    "state": "VT",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "suburban",
+    "type": "private",
+    "undergradEnrollment": 1400,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 50400,
+      "outOfState": 50400,
+      "avgNetPrice": 32400
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 85,
+      "sat25": 1120,
+      "sat75": 1300,
+      "act25": 23,
+      "act75": 29,
+      "avgGpa": 3.5
+    },
+    "popularMajors": [
+      {
+        "name": "Environmental Studies & Lake Champlain Basin",
+        "category": "natural-sciences",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Biology and Neuroscience",
+        "category": "natural-sciences",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Business Administration",
+        "category": "business",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Cutting-edge research facilities and experiential learning opportunities in Environmental Studies & Lake Champlain Basin",
+      "Comprehensive academic support centers, peer tutoring, and honors study tracks",
+      "Scenic suburban campus in Colchester, VT with modern collaborative study spaces and residence halls"
+    ],
+    "description": "Saint Michael's College is an accredited private university located in Colchester, VT, recognized for strong programs in environmental studies & lake champlain basin.",
+    "website": "https://smcvt.edu",
+    "founded": 1904
+  },
+  {
+    "id": "norwich",
+    "name": "Norwich University",
+    "shortName": "Norwich",
+    "slug": "norwich",
+    "city": "Northfield",
+    "state": "VT",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "rural",
+    "type": "private",
+    "undergradEnrollment": 2100,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 45800,
+      "outOfState": 45800,
+      "avgNetPrice": 28900
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 83,
+      "sat25": 1050,
+      "sat75": 1250,
+      "act25": 21,
+      "act75": 27,
+      "avgGpa": 3.38
+    },
+    "popularMajors": [
+      {
+        "name": "Corps of Cadets & Military Leadership",
+        "category": "social-sciences",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Cybersecurity & Cyber Defense Research",
+        "category": "cs",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Civil and Mechanical Engineering",
+        "category": "engineering",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Celebrated faculty leadership and immersive field experiences in Corps of Cadets & Military Leadership",
+      "Pioneering innovation labs and student entrepreneurship incubators on campus",
+      "Strong local industry connections and abundant internship opportunities throughout the Northfield region"
+    ],
+    "description": "Norwich University is an accredited private university located in Northfield, VT, recognized for strong programs in corps of cadets & military leadership.",
+    "website": "https://norwich.edu",
+    "founded": 1819
+  },
+  {
+    "id": "champlain",
+    "name": "Champlain College",
+    "shortName": "Champlain",
+    "slug": "champlain",
+    "city": "Burlington",
+    "state": "VT",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "urban",
+    "type": "private",
+    "undergradEnrollment": 1900,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 45100,
+      "outOfState": 45100,
+      "avgNetPrice": 36200
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 64,
+      "sat25": 1110,
+      "sat75": 1300,
+      "act25": 23,
+      "act75": 29,
+      "avgGpa": 3.46
+    },
+    "popularMajors": [
+      {
+        "name": "Game Studio & Game Art / Design",
+        "category": "cs",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Computer Forensics & Digital Investigation",
+        "category": "cs",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Upside-Down Curriculum & Creative Media",
+        "category": "career",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Acclaimed academic coursework and dedicated faculty mentorship in Game Studio & Game Art / Design",
+      "Vibrant arts calendar, guest lecture series, and campus-wide research symposia",
+      "Engaged student body in Burlington, VT with rich collegiate traditions and service learning"
+    ],
+    "description": "Champlain College is an accredited private university located in Burlington, VT, recognized for strong programs in game studio & game art / design.",
+    "website": "https://champlain.edu",
+    "founded": 1878
+  },
+  {
+    "id": "husson",
+    "name": "Husson University",
+    "shortName": "Husson",
+    "slug": "husson",
+    "city": "Bangor",
+    "state": "ME",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "suburban",
+    "type": "private",
+    "undergradEnrollment": 2300,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 21800,
+      "outOfState": 21800,
+      "avgNetPrice": 19400
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 82,
+      "sat25": 1000,
+      "sat75": 1190,
+      "act25": 19,
+      "act75": 25,
+      "avgGpa": 3.35
+    },
+    "popularMajors": [
+      {
+        "name": "New England School of Communications (NESCom)",
+        "category": "arts",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Pharmacy & Health Professions",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "School of Business and Management",
+        "category": "business",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Distinguished curriculum featuring hands-on laboratory and design projects in New England School of Communications (NESCom)",
+      "Comprehensive career advisement with over 90% graduate outcome rates within six months",
+      "Dynamic campus life in Bangor, ME with modern residence halls, athletics, and cultural events"
+    ],
+    "description": "Husson University is an accredited private university located in Bangor, ME, recognized for strong programs in new england school of communications (nescom).",
+    "website": "https://husson.edu",
+    "founded": 1898
+  },
+  {
+    "id": "sjcme",
+    "name": "Saint Joseph's College of Maine",
+    "shortName": "SJC Maine",
+    "slug": "sjcme",
+    "city": "Standish",
+    "state": "ME",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "rural",
+    "type": "private",
+    "undergradEnrollment": 1200,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 43200,
+      "outOfState": 43200,
+      "avgNetPrice": 28500
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 81,
+      "sat25": 1010,
+      "sat75": 1200,
+      "act25": 19,
+      "act75": 25,
+      "avgGpa": 3.32
+    },
+    "popularMajors": [
+      {
+        "name": "Department of Nursing on Sebago Lake",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Marine Science & Aquaculture Labs",
+        "category": "natural-sciences",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Sustainable Business & Leadership",
+        "category": "business",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Nationally accredited degree programs and practical studio training in Department of Nursing on Sebago Lake",
+      "Undergraduate leadership academies, study abroad grants, and community service projects",
+      "Prime location in Standish, ME offering easy access to cultural attractions, dining, and outdoor recreation"
+    ],
+    "description": "Saint Joseph's College of Maine is an accredited private university located in Standish, ME, recognized for strong programs in department of nursing on sebago lake.",
+    "website": "https://sjcme.edu",
+    "founded": 1912
+  },
+  {
+    "id": "thomas-college",
+    "name": "Thomas College",
+    "shortName": "Thomas",
+    "slug": "thomas-college",
+    "city": "Waterville",
+    "state": "ME",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "rural",
+    "type": "private",
+    "undergradEnrollment": 800,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 30800,
+      "outOfState": 30800,
+      "avgNetPrice": 22100
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 96,
+      "sat25": 970,
+      "sat75": 1160,
+      "act25": 18,
+      "act75": 24,
+      "avgGpa": 3.2
+    },
+    "popularMajors": [
+      {
+        "name": "Guaranteed Job Placement Program",
+        "category": "career",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Cybersecurity and Computer Science",
+        "category": "cs",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Business & Sport Management",
+        "category": "business",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Cutting-edge research facilities and experiential learning opportunities in Guaranteed Job Placement Program",
+      "Robust career center providing individualized coaching, co-op placements, and regional corporate recruiting",
+      "Vibrant campus community in Waterville, ME featuring over 120+ active student clubs and modern facilities"
+    ],
+    "description": "Thomas College is an accredited private university located in Waterville, ME, recognized for strong programs in guaranteed job placement program.",
+    "website": "https://thomas.edu",
+    "founded": 1894
+  },
+  {
+    "id": "mma-maine",
+    "name": "Maine Maritime Academy",
+    "shortName": "Maine Maritime",
+    "slug": "mma-maine",
+    "city": "Castine",
+    "state": "ME",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "rural",
+    "type": "public",
+    "undergradEnrollment": 950,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 14800,
+      "outOfState": 29800,
+      "avgNetPrice": 21500
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 68,
+      "sat25": 1060,
+      "sat75": 1250,
+      "act25": 21,
+      "act75": 27,
+      "avgGpa": 3.45
+    },
+    "popularMajors": [
+      {
+        "name": "Marine Transportation Operations & USCG License",
+        "category": "engineering",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Marine Engineering Technology & Ocean Power",
+        "category": "engineering",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "International Business and Logistics",
+        "category": "business",
+        "rankTier": "top-10"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Celebrated faculty leadership and immersive field experiences in Marine Transportation Operations & USCG License",
+      "Extensive undergraduate research initiatives offering direct lab stipends and faculty-supervised projects",
+      "Scenic rural campus in Castine, ME with modern collaborative study spaces and residence halls"
+    ],
+    "description": "Maine Maritime Academy is an accredited public university located in Castine, ME, recognized for strong programs in marine transportation operations & uscg license.",
+    "website": "https://mainemaritime.edu",
+    "founded": 1941
+  },
+  {
+    "id": "mass-maritime",
+    "name": "Massachusetts Maritime Academy",
+    "shortName": "Mass Maritime",
+    "slug": "mass-maritime",
+    "city": "Buzzards Bay",
+    "state": "MA",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "suburban",
+    "type": "public",
+    "undergradEnrollment": 1500,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 10900,
+      "outOfState": 26100,
+      "avgNetPrice": 17200
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 89,
+      "sat25": 1070,
+      "sat75": 1260,
+      "act25": 21,
+      "act75": 27,
+      "avgGpa": 3.42
+    },
+    "popularMajors": [
+      {
+        "name": "Marine Transportation & TS Kennedy Training Ship",
+        "category": "engineering",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Emergency Management & Homeland Security",
+        "category": "social-sciences",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Facilities and Energy Engineering",
+        "category": "engineering",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Acclaimed academic coursework and dedicated faculty mentorship in Marine Transportation & TS Kennedy Training Ship",
+      "Competitive merit scholarships and generous financial assistance packages for incoming students",
+      "Strong local industry connections and abundant internship opportunities throughout the Buzzards Bay region"
+    ],
+    "description": "Massachusetts Maritime Academy is an accredited public university located in Buzzards Bay, MA, recognized for strong programs in marine transportation & ts kennedy training ship.",
+    "website": "https://maritime.edu",
+    "founded": 1891
+  },
+  {
+    "id": "farmingdale",
+    "name": "Farmingdale State College (SUNY)",
+    "shortName": "Farmingdale State",
+    "slug": "farmingdale",
+    "city": "Farmingdale",
+    "state": "NY",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "suburban",
+    "type": "public",
+    "undergradEnrollment": 9300,
+    "sizeTier": "medium",
+    "tuition": {
+      "inState": 8500,
+      "outOfState": 18500,
+      "avgNetPrice": 8200
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 73,
+      "sat25": 1030,
+      "sat75": 1220,
+      "act25": 20,
+      "act75": 26,
+      "avgGpa": 3.42
+    },
+    "popularMajors": [
+      {
+        "name": "Aviation Flight & Pilot Training",
+        "category": "engineering",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "School of Engineering Technology",
+        "category": "engineering",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Computer Programming & Information Systems",
+        "category": "cs",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Distinguished curriculum featuring hands-on laboratory and design projects in Aviation Flight & Pilot Training",
+      "Intimate seminar classes and collaborative academic learning communities across all majors",
+      "Engaged student body in Farmingdale, NY with rich collegiate traditions and service learning"
+    ],
+    "description": "Farmingdale State College (SUNY) is an accredited public university located in Farmingdale, NY, recognized for strong programs in aviation flight & pilot training.",
+    "website": "https://farmingdale.edu",
+    "founded": 1912
+  },
+  {
+    "id": "suny-old-westbury",
+    "name": "SUNY Old Westbury",
+    "shortName": "Old Westbury",
+    "slug": "suny-old-westbury",
+    "city": "Old Westbury",
+    "state": "NY",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "suburban",
+    "type": "public",
+    "undergradEnrollment": 4100,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 8500,
+      "outOfState": 18500,
+      "avgNetPrice": 7900
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 91,
+      "sat25": 980,
+      "sat75": 1170,
+      "act25": 18,
+      "act75": 24,
+      "avgGpa": 3.28
+    },
+    "popularMajors": [
+      {
+        "name": "Accounting and Business Administration",
+        "category": "business",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Biological Sciences & Pre-Health",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Media and Communications",
+        "category": "arts",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Nationally accredited degree programs and practical studio training in Accounting and Business Administration",
+      "Active experiential learning programs including industry internships, field clinics, and corporate partnerships",
+      "Dynamic campus life in Old Westbury, NY with modern residence halls, athletics, and cultural events"
+    ],
+    "description": "SUNY Old Westbury is an accredited public university located in Old Westbury, NY, recognized for strong programs in accounting and business administration.",
+    "website": "https://oldwestbury.edu",
+    "founded": 1965
+  },
+  {
+    "id": "lemoyne",
+    "name": "Le Moyne College",
+    "shortName": "Le Moyne",
+    "slug": "lemoyne",
+    "city": "Syracuse",
+    "state": "NY",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "suburban",
+    "type": "private",
+    "undergradEnrollment": 2600,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 38500,
+      "outOfState": 38500,
+      "avgNetPrice": 23900
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 73,
+      "sat25": 1110,
+      "sat75": 1290,
+      "act25": 23,
+      "act75": 29,
+      "avgGpa": 3.54
+    },
+    "popularMajors": [
+      {
+        "name": "Madden School of Business",
+        "category": "business",
+        "rankTier": "top-15"
+      },
+      {
+        "name": "Physician Assistant Studies & Nursing",
+        "category": "pre-med",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Jesuit Liberal Arts & Philosophy",
+        "category": "humanities",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Cutting-edge research facilities and experiential learning opportunities in Madden School of Business",
+      "Dedicated internship pipelines with regional industry leaders and government agencies",
+      "Prime location in Syracuse, NY offering easy access to cultural attractions, dining, and outdoor recreation"
+    ],
+    "description": "Le Moyne College is an accredited private university located in Syracuse, NY, recognized for strong programs in madden school of business.",
+    "website": "https://lemoyne.edu",
+    "founded": 1946
+  },
+  {
+    "id": "nazareth-college",
+    "name": "Nazareth University",
+    "shortName": "Nazareth",
+    "slug": "nazareth-college",
+    "city": "Rochester",
+    "state": "NY",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "suburban",
+    "type": "private",
+    "undergradEnrollment": 2000,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 39500,
+      "outOfState": 39500,
+      "avgNetPrice": 31200
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 84,
+      "sat25": 1100,
+      "sat75": 1280,
+      "act25": 22,
+      "act75": 28,
+      "avgGpa": 3.52
+    },
+    "popularMajors": [
+      {
+        "name": "Music Therapy and Musical Theatre",
+        "category": "arts",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Physical Therapy & Clinical Doctorate",
+        "category": "pre-med",
+        "rankTier": "top-15"
+      },
+      {
+        "name": "School of Education",
+        "category": "humanities",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Celebrated faculty leadership and immersive field experiences in Music Therapy and Musical Theatre",
+      "Strong alumni network providing one-on-one career coaching and professional networking events",
+      "Vibrant campus community in Rochester, NY featuring over 120+ active student clubs and modern facilities"
+    ],
+    "description": "Nazareth University is an accredited private university located in Rochester, NY, recognized for strong programs in music therapy and musical theatre.",
+    "website": "https://naz.edu",
+    "founded": 1924
+  },
+  {
+    "id": "sjfc",
+    "name": "St. John Fisher University",
+    "shortName": "Fisher",
+    "slug": "sjfc",
+    "city": "Rochester",
+    "state": "NY",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "suburban",
+    "type": "private",
+    "undergradEnrollment": 2600,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 38900,
+      "outOfState": 38900,
+      "avgNetPrice": 28400
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 71,
+      "sat25": 1090,
+      "sat75": 1280,
+      "act25": 22,
+      "act75": 28,
+      "avgGpa": 3.5
+    },
+    "popularMajors": [
+      {
+        "name": "Wegmans School of Pharmacy & Nursing",
+        "category": "pre-med",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "School of Business",
+        "category": "business",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Sport Management",
+        "category": "business",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Acclaimed academic coursework and dedicated faculty mentorship in Wegmans School of Pharmacy & Nursing",
+      "Comprehensive academic support centers, peer tutoring, and honors study tracks",
+      "Scenic suburban campus in Rochester, NY with modern collaborative study spaces and residence halls"
+    ],
+    "description": "St. John Fisher University is an accredited private university located in Rochester, NY, recognized for strong programs in wegmans school of pharmacy & nursing.",
+    "website": "https://sjf.edu",
+    "founded": 1948
+  },
+  {
+    "id": "roberts",
+    "name": "Roberts Wesleyan University",
+    "shortName": "Roberts Wesleyan",
+    "slug": "roberts",
+    "city": "Rochester",
+    "state": "NY",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "suburban",
+    "type": "private",
+    "undergradEnrollment": 1200,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 37200,
+      "outOfState": 37200,
+      "avgNetPrice": 23600
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 98,
+      "sat25": 1030,
+      "sat75": 1220,
+      "act25": 20,
+      "act75": 26,
+      "avgGpa": 3.42
+    },
+    "popularMajors": [
+      {
+        "name": "School of Nursing & Simulation Labs",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Forensic Science & Criminal Justice",
+        "category": "natural-sciences",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Christian Ministry and Social Work",
+        "category": "social-sciences",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Distinguished curriculum featuring hands-on laboratory and design projects in School of Nursing & Simulation Labs",
+      "Pioneering innovation labs and student entrepreneurship incubators on campus",
+      "Strong local industry connections and abundant internship opportunities throughout the Rochester region"
+    ],
+    "description": "Roberts Wesleyan University is an accredited private university located in Rochester, NY, recognized for strong programs in school of nursing & simulation labs.",
+    "website": "https://roberts.edu",
+    "founded": 1866
+  },
+  {
+    "id": "canisius",
+    "name": "Canisius University",
+    "shortName": "Canisius",
+    "slug": "canisius",
+    "city": "Buffalo",
+    "state": "NY",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "urban",
+    "type": "private",
+    "undergradEnrollment": 1800,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 33400,
+      "outOfState": 33400,
+      "avgNetPrice": 20100
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 82,
+      "sat25": 1080,
+      "sat75": 1270,
+      "act25": 22,
+      "act75": 28,
+      "avgGpa": 3.48
+    },
+    "popularMajors": [
+      {
+        "name": "Wehle School of Business & Finance",
+        "category": "business",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Anthrozoology & Animal Behavior",
+        "category": "natural-sciences",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Pre-Medical and Biology",
+        "category": "pre-med",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Nationally accredited degree programs and practical studio training in Wehle School of Business & Finance",
+      "Vibrant arts calendar, guest lecture series, and campus-wide research symposia",
+      "Engaged student body in Buffalo, NY with rich collegiate traditions and service learning"
+    ],
+    "description": "Canisius University is an accredited private university located in Buffalo, NY, recognized for strong programs in wehle school of business & finance.",
+    "website": "https://canisius.edu",
+    "founded": 1870
+  },
+  {
+    "id": "dyouville",
+    "name": "D'Youville University",
+    "shortName": "D'Youville",
+    "slug": "dyouville",
+    "city": "Buffalo",
+    "state": "NY",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "urban",
+    "type": "private",
+    "undergradEnrollment": 1500,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 31200,
+      "outOfState": 31200,
+      "avgNetPrice": 21800
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 84,
+      "sat25": 1020,
+      "sat75": 1210,
+      "act25": 20,
+      "act75": 26,
+      "avgGpa": 3.38
+    },
+    "popularMajors": [
+      {
+        "name": "School of Pharmacy & Health Professions",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Nursing & Family Nurse Practitioner",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Dietetics and Nutrition",
+        "category": "pre-med",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Cutting-edge research facilities and experiential learning opportunities in School of Pharmacy & Health Professions",
+      "Comprehensive career advisement with over 90% graduate outcome rates within six months",
+      "Dynamic campus life in Buffalo, NY with modern residence halls, athletics, and cultural events"
+    ],
+    "description": "D'Youville University is an accredited private university located in Buffalo, NY, recognized for strong programs in school of pharmacy & health professions.",
+    "website": "https://dyu.edu",
+    "founded": 1908
+  },
+  {
+    "id": "daemen",
+    "name": "Daemen University",
+    "shortName": "Daemen",
+    "slug": "daemen",
+    "city": "Amherst",
+    "state": "NY",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "suburban",
+    "type": "private",
+    "undergradEnrollment": 1600,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 33900,
+      "outOfState": 33900,
+      "avgNetPrice": 20900
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 80,
+      "sat25": 1040,
+      "sat75": 1230,
+      "act25": 21,
+      "act75": 27,
+      "avgGpa": 3.45
+    },
+    "popularMajors": [
+      {
+        "name": "Physical Therapy & Physician Assistant",
+        "category": "pre-med",
+        "rankTier": "top-15"
+      },
+      {
+        "name": "Animation and Graphic Design",
+        "category": "arts",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Global & Local Sustainability",
+        "category": "natural-sciences",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Celebrated faculty leadership and immersive field experiences in Physical Therapy & Physician Assistant",
+      "Undergraduate leadership academies, study abroad grants, and community service projects",
+      "Prime location in Amherst, NY offering easy access to cultural attractions, dining, and outdoor recreation"
+    ],
+    "description": "Daemen University is an accredited private university located in Amherst, NY, recognized for strong programs in physical therapy & physician assistant.",
+    "website": "https://daemen.edu",
+    "founded": 1947
+  },
+  {
+    "id": "niagara-u",
+    "name": "Niagara University",
+    "shortName": "Niagara",
+    "slug": "niagara-u",
+    "city": "Lewiston",
+    "state": "NY",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "suburban",
+    "type": "private",
+    "undergradEnrollment": 2700,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 37800,
+      "outOfState": 37800,
+      "avgNetPrice": 20800
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 89,
+      "sat25": 1060,
+      "sat75": 1250,
+      "act25": 21,
+      "act75": 27,
+      "avgGpa": 3.5
+    },
+    "popularMajors": [
+      {
+        "name": "College of Hospitality and Tourism Management",
+        "category": "business",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Vincentian Institute for Social Justice",
+        "category": "social-sciences",
+        "rankTier": "strong"
+      },
+      {
+        "name": "College of Business Administration",
+        "category": "business",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Acclaimed academic coursework and dedicated faculty mentorship in College of Hospitality and Tourism Management",
+      "Robust career center providing individualized coaching, co-op placements, and regional corporate recruiting",
+      "Vibrant campus community in Lewiston, NY featuring over 120+ active student clubs and modern facilities"
+    ],
+    "description": "Niagara University is an accredited private university located in Lewiston, NY, recognized for strong programs in college of hospitality and tourism management.",
+    "website": "https://niagara.edu",
+    "founded": 1856
+  },
+  {
+    "id": "bonaventure",
+    "name": "St. Bonaventure University",
+    "shortName": "Bonaventure",
+    "slug": "bonaventure",
+    "city": "St. Bonaventure",
+    "state": "NY",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "rural",
+    "type": "private",
+    "undergradEnrollment": 1900,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 39500,
+      "outOfState": 39500,
+      "avgNetPrice": 24500
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 81,
+      "sat25": 1070,
+      "sat75": 1260,
+      "act25": 21,
+      "act75": 27,
+      "avgGpa": 3.46
+    },
+    "popularMajors": [
+      {
+        "name": "Jandoli School of Communication (Pulitzer Alumni)",
+        "category": "humanities",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "School of Business",
+        "category": "business",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Franciscan Health System Pre-Med Pathways",
+        "category": "pre-med",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Distinguished curriculum featuring hands-on laboratory and design projects in Jandoli School of Communication (Pulitzer Alumni)",
+      "Extensive undergraduate research initiatives offering direct lab stipends and faculty-supervised projects",
+      "Scenic rural campus in St. Bonaventure, NY with modern collaborative study spaces and residence halls"
+    ],
+    "description": "St. Bonaventure University is an accredited private university located in St. Bonaventure, NY, recognized for strong programs in jandoli school of communication (pulitzer alumni).",
+    "website": "https://sbu.edu",
+    "founded": 1858
+  },
+  {
+    "id": "elmira",
+    "name": "Elmira College",
+    "shortName": "Elmira",
+    "slug": "elmira",
+    "city": "Elmira",
+    "state": "NY",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "college-town",
+    "type": "private",
+    "undergradEnrollment": 750,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 37100,
+      "outOfState": 37100,
+      "avgNetPrice": 23100
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 96,
+      "sat25": 1030,
+      "sat75": 1230,
+      "act25": 20,
+      "act75": 26,
+      "avgGpa": 3.38
+    },
+    "popularMajors": [
+      {
+        "name": "Mark Twain Studies & Center for Twain Studies",
+        "category": "humanities",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Nurse Education with Arnot Health",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Speech and Hearing Disabilities",
+        "category": "pre-med",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Nationally accredited degree programs and practical studio training in Mark Twain Studies & Center for Twain Studies",
+      "Competitive merit scholarships and generous financial assistance packages for incoming students",
+      "Strong local industry connections and abundant internship opportunities throughout the Elmira region"
+    ],
+    "description": "Elmira College is an accredited private university located in Elmira, NY, recognized for strong programs in mark twain studies & center for twain studies.",
+    "website": "https://elmira.edu",
+    "founded": 1855
+  },
+  {
+    "id": "hartwick",
+    "name": "Hartwick College",
+    "shortName": "Hartwick",
+    "slug": "hartwick",
+    "city": "Oneonta",
+    "state": "NY",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "college-town",
+    "type": "private",
+    "undergradEnrollment": 1100,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 52100,
+      "outOfState": 52100,
+      "avgNetPrice": 26500
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 96,
+      "sat25": 1040,
+      "sat75": 1230,
+      "act25": 21,
+      "act75": 27,
+      "avgGpa": 3.4
+    },
+    "popularMajors": [
+      {
+        "name": "Three-Year Degree Programs & FlightPath",
+        "category": "career",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Department of Nursing",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Geology and Environmental Chemistry",
+        "category": "natural-sciences",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Cutting-edge research facilities and experiential learning opportunities in Three-Year Degree Programs & FlightPath",
+      "Intimate seminar classes and collaborative academic learning communities across all majors",
+      "Engaged student body in Oneonta, NY with rich collegiate traditions and service learning"
+    ],
+    "description": "Hartwick College is an accredited private university located in Oneonta, NY, recognized for strong programs in three-year degree programs & flightpath.",
+    "website": "https://hartwick.edu",
+    "founded": 1797
+  },
+  {
+    "id": "utica-u",
+    "name": "Utica University",
+    "shortName": "Utica",
+    "slug": "utica-u",
+    "city": "Utica",
+    "state": "NY",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "urban",
+    "type": "private",
+    "undergradEnrollment": 2800,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 24100,
+      "outOfState": 24100,
+      "avgNetPrice": 23400
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 81,
+      "sat25": 1020,
+      "sat75": 1220,
+      "act25": 20,
+      "act75": 26,
+      "avgGpa": 3.32
+    },
+    "popularMajors": [
+      {
+        "name": "Economic Crime and Cybersecurity Center",
+        "category": "cs",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Nursing and Physical Therapy Programs",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Construction Management",
+        "category": "engineering",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Celebrated faculty leadership and immersive field experiences in Economic Crime and Cybersecurity Center",
+      "Active experiential learning programs including industry internships, field clinics, and corporate partnerships",
+      "Dynamic campus life in Utica, NY with modern residence halls, athletics, and cultural events"
+    ],
+    "description": "Utica University is an accredited private university located in Utica, NY, recognized for strong programs in economic crime and cybersecurity center.",
+    "website": "https://utica.edu",
+    "founded": 1946
+  },
+  {
+    "id": "sage-college",
+    "name": "Russell Sage College",
+    "shortName": "Russell Sage",
+    "slug": "sage-college",
+    "city": "Troy",
+    "state": "NY",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "urban",
+    "type": "private",
+    "undergradEnrollment": 1200,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 35800,
+      "outOfState": 35800,
+      "avgNetPrice": 22800
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 74,
+      "sat25": 1010,
+      "sat75": 1200,
+      "act25": 19,
+      "act75": 25,
+      "avgGpa": 3.34
+    },
+    "popularMajors": [
+      {
+        "name": "Health Sciences, PT & Occupational Therapy",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Creative and Performing Arts",
+        "category": "arts",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Women in Leadership & Management",
+        "category": "business",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Acclaimed academic coursework and dedicated faculty mentorship in Health Sciences, PT & Occupational Therapy",
+      "Dedicated internship pipelines with regional industry leaders and government agencies",
+      "Prime location in Troy, NY offering easy access to cultural attractions, dining, and outdoor recreation"
+    ],
+    "description": "Russell Sage College is an accredited private university located in Troy, NY, recognized for strong programs in health sciences, pt & occupational therapy.",
+    "website": "https://sage.edu",
+    "founded": 1916
+  },
+  {
+    "id": "msmc",
+    "name": "Mount Saint Mary College",
+    "shortName": "MSMC",
+    "slug": "msmc",
+    "city": "Newburgh",
+    "state": "NY",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "suburban",
+    "type": "private",
+    "undergradEnrollment": 1600,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 36800,
+      "outOfState": 36800,
+      "avgNetPrice": 26400
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 90,
+      "sat25": 1020,
+      "sat75": 1210,
+      "act25": 20,
+      "act75": 26,
+      "avgGpa": 3.35
+    },
+    "popularMajors": [
+      {
+        "name": "School of Nursing on the Hudson River",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Teacher Education & STEM Certification",
+        "category": "humanities",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Business Administration",
+        "category": "business",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Distinguished curriculum featuring hands-on laboratory and design projects in School of Nursing on the Hudson River",
+      "Strong alumni network providing one-on-one career coaching and professional networking events",
+      "Vibrant campus community in Newburgh, NY featuring over 120+ active student clubs and modern facilities"
+    ],
+    "description": "Mount Saint Mary College is an accredited private university located in Newburgh, NY, recognized for strong programs in school of nursing on the hudson river.",
+    "website": "https://msmc.edu",
+    "founded": 1960
+  },
+  {
+    "id": "dominican-ny",
+    "name": "Dominican University New York",
+    "shortName": "Dominican NY",
+    "slug": "dominican-ny",
+    "city": "Orangeburg",
+    "state": "NY",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "suburban",
+    "type": "private",
+    "undergradEnrollment": 1300,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 32600,
+      "outOfState": 32600,
+      "avgNetPrice": 21900
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 89,
+      "sat25": 990,
+      "sat75": 1180,
+      "act25": 18,
+      "act75": 24,
+      "avgGpa": 3.26
+    },
+    "popularMajors": [
+      {
+        "name": "Division of Nursing & Clinical Simulation",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Doctor of Physical Therapy Direct Track",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Criminal Justice and Social Sciences",
+        "category": "social-sciences",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Nationally accredited degree programs and practical studio training in Division of Nursing & Clinical Simulation",
+      "Comprehensive academic support centers, peer tutoring, and honors study tracks",
+      "Scenic suburban campus in Orangeburg, NY with modern collaborative study spaces and residence halls"
+    ],
+    "description": "Dominican University New York is an accredited private university located in Orangeburg, NY, recognized for strong programs in division of nursing & clinical simulation.",
+    "website": "https://duny.edu",
+    "founded": 1952
+  },
+  {
+    "id": "stac",
+    "name": "St. Thomas Aquinas College",
+    "shortName": "STAC",
+    "slug": "stac",
+    "city": "Sparkill",
+    "state": "NY",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "suburban",
+    "type": "private",
+    "undergradEnrollment": 1500,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 36500,
+      "outOfState": 36500,
+      "avgNetPrice": 23100
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 89,
+      "sat25": 1010,
+      "sat75": 1200,
+      "act25": 19,
+      "act75": 25,
+      "avgGpa": 3.32
+    },
+    "popularMajors": [
+      {
+        "name": "School of Business & Innovation Lab",
+        "category": "business",
+        "rankTier": "strong"
+      },
+      {
+        "name": "School of Education",
+        "category": "humanities",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Forensic Science & Criminal Justice",
+        "category": "natural-sciences",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Cutting-edge research facilities and experiential learning opportunities in School of Business & Innovation Lab",
+      "Pioneering innovation labs and student entrepreneurship incubators on campus",
+      "Strong local industry connections and abundant internship opportunities throughout the Sparkill region"
+    ],
+    "description": "St. Thomas Aquinas College is an accredited private university located in Sparkill, NY, recognized for strong programs in school of business & innovation lab.",
+    "website": "https://stac.edu",
+    "founded": 1952
+  },
+  {
+    "id": "manhattanville",
+    "name": "Manhattanville University",
+    "shortName": "Manhattanville",
+    "slug": "manhattanville",
+    "city": "Purchase",
+    "state": "NY",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "suburban",
+    "type": "private",
+    "undergradEnrollment": 1400,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 41800,
+      "outOfState": 41800,
+      "avgNetPrice": 25800
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 84,
+      "sat25": 1060,
+      "sat75": 1260,
+      "act25": 21,
+      "act75": 27,
+      "avgGpa": 3.42
+    },
+    "popularMajors": [
+      {
+        "name": "School of Nursing and Health Sciences",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Musical Theatre and Dance Performance",
+        "category": "arts",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Sport Studies and Event Management",
+        "category": "business",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Celebrated faculty leadership and immersive field experiences in School of Nursing and Health Sciences",
+      "Vibrant arts calendar, guest lecture series, and campus-wide research symposia",
+      "Engaged student body in Purchase, NY with rich collegiate traditions and service learning"
+    ],
+    "description": "Manhattanville University is an accredited private university located in Purchase, NY, recognized for strong programs in school of nursing and health sciences.",
+    "website": "https://mville.edu",
+    "founded": 1841
+  },
+  {
+    "id": "iona",
+    "name": "Iona University",
+    "shortName": "Iona",
+    "slug": "iona",
+    "city": "New Rochelle",
+    "state": "NY",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "suburban",
+    "type": "private",
+    "undergradEnrollment": 2900,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 44200,
+      "outOfState": 44200,
+      "avgNetPrice": 28900
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 93,
+      "sat25": 1080,
+      "sat75": 1260,
+      "act25": 21,
+      "act75": 27,
+      "avgGpa": 3.46
+    },
+    "popularMajors": [
+      {
+        "name": "LaPenta School of Business & Trading Desk",
+        "category": "business",
+        "rankTier": "strong"
+      },
+      {
+        "name": "NewYork-Presbyterian Iona School of Health",
+        "category": "pre-med",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Computer Science & Cyber Security",
+        "category": "cs",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Acclaimed academic coursework and dedicated faculty mentorship in LaPenta School of Business & Trading Desk",
+      "Comprehensive career advisement with over 90% graduate outcome rates within six months",
+      "Dynamic campus life in New Rochelle, NY with modern residence halls, athletics, and cultural events"
+    ],
+    "description": "Iona University is an accredited private university located in New Rochelle, NY, recognized for strong programs in lapenta school of business & trading desk.",
+    "website": "https://iona.edu",
+    "founded": 1940
+  },
+  {
+    "id": "mercy-u",
+    "name": "Mercy University",
+    "shortName": "Mercy",
+    "slug": "mercy-u",
+    "city": "Dobbs Ferry",
+    "state": "NY",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "suburban",
+    "type": "private",
+    "undergradEnrollment": 6100,
+    "sizeTier": "medium",
+    "tuition": {
+      "inState": 21800,
+      "outOfState": 21800,
+      "avgNetPrice": 17200
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 86,
+      "sat25": 980,
+      "sat75": 1170,
+      "act25": 18,
+      "act75": 24,
+      "avgGpa": 3.25
+    },
+    "popularMajors": [
+      {
+        "name": "School of Health and Natural Sciences",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "School of Business & Finance",
+        "category": "business",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Veterinary Technology",
+        "category": "natural-sciences",
+        "rankTier": "top-15"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Distinguished curriculum featuring hands-on laboratory and design projects in School of Health and Natural Sciences",
+      "Undergraduate leadership academies, study abroad grants, and community service projects",
+      "Prime location in Dobbs Ferry, NY offering easy access to cultural attractions, dining, and outdoor recreation"
+    ],
+    "description": "Mercy University is an accredited private university located in Dobbs Ferry, NY, recognized for strong programs in school of health and natural sciences.",
+    "website": "https://mercy.edu",
+    "founded": 1950
+  },
+  {
+    "id": "wagner",
+    "name": "Wagner College",
+    "shortName": "Wagner",
+    "slug": "wagner",
+    "city": "Staten Island",
+    "state": "NY",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "urban",
+    "type": "private",
+    "undergradEnrollment": 1500,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 50400,
+      "outOfState": 50400,
+      "avgNetPrice": 32900
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 70,
+      "sat25": 1110,
+      "sat75": 1290,
+      "act25": 23,
+      "act75": 29,
+      "avgGpa": 3.52
+    },
+    "popularMajors": [
+      {
+        "name": "Theatre and Musical Theatre",
+        "category": "arts",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Evelyn L. Spiro School of Nursing",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Wagner Plan for Practical Liberal Arts",
+        "category": "career",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Nationally accredited degree programs and practical studio training in Theatre and Musical Theatre",
+      "Robust career center providing individualized coaching, co-op placements, and regional corporate recruiting",
+      "Vibrant campus community in Staten Island, NY featuring over 120+ active student clubs and modern facilities"
+    ],
+    "description": "Wagner College is an accredited private university located in Staten Island, NY, recognized for strong programs in theatre and musical theatre.",
+    "website": "https://wagner.edu",
+    "founded": 1883
+  },
+  {
+    "id": "manhattan-college",
+    "name": "Manhattan University",
+    "shortName": "Manhattan",
+    "slug": "manhattan-college",
+    "city": "Riverdale",
+    "state": "NY",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "urban",
+    "type": "private",
+    "undergradEnrollment": 3200,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 47200,
+      "outOfState": 47200,
+      "avgNetPrice": 33400
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 82,
+      "sat25": 1110,
+      "sat75": 1300,
+      "act25": 23,
+      "act75": 29,
+      "avgGpa": 3.54
+    },
+    "popularMajors": [
+      {
+        "name": "School of Engineering (Civil & Electrical)",
+        "category": "engineering",
+        "rankTier": "top-15"
+      },
+      {
+        "name": "O'Malley School of Business",
+        "category": "business",
+        "rankTier": "strong"
+      },
+      {
+        "name": "School of Science (Biochemistry & Math)",
+        "category": "natural-sciences",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Cutting-edge research facilities and experiential learning opportunities in School of Engineering (Civil & Electrical)",
+      "Extensive undergraduate research initiatives offering direct lab stipends and faculty-supervised projects",
+      "Scenic urban campus in Riverdale, NY with modern collaborative study spaces and residence halls"
+    ],
+    "description": "Manhattan University is an accredited private university located in Riverdale, NY, recognized for strong programs in school of engineering (civil & electrical).",
+    "website": "https://manhattan.edu",
+    "founded": 1853
+  },
+  {
+    "id": "sarah-lawrence",
+    "name": "Sarah Lawrence College",
+    "shortName": "Sarah Lawrence",
+    "slug": "sarah-lawrence",
+    "city": "Bronxville",
+    "state": "NY",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "suburban",
+    "type": "private",
+    "undergradEnrollment": 1500,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 63800,
+      "outOfState": 63800,
+      "avgNetPrice": 41200
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 53,
+      "sat25": 1260,
+      "sat75": 1440,
+      "act25": 28,
+      "act75": 33,
+      "avgGpa": 3.75
+    },
+    "popularMajors": [
+      {
+        "name": "Creative Writing and Literature",
+        "category": "humanities",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Visual and Performing Arts",
+        "category": "arts",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Individualized Oxford-Cambridge Seminar Model",
+        "category": "humanities",
+        "rankTier": "top-5"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Celebrated faculty leadership and immersive field experiences in Creative Writing and Literature",
+      "Competitive merit scholarships and generous financial assistance packages for incoming students",
+      "Strong local industry connections and abundant internship opportunities throughout the Bronxville region"
+    ],
+    "description": "Sarah Lawrence College is an accredited private university located in Bronxville, NY, recognized for strong programs in creative writing and literature.",
+    "website": "https://sarahlawrence.edu",
+    "founded": 1926
+  },
+  {
+    "id": "st-cloud-state",
+    "name": "St. Cloud State University",
+    "shortName": "SCSU MN",
+    "slug": "st-cloud-state",
+    "city": "St. Cloud",
+    "state": "MN",
+    "country": "United States",
+    "region": "midwest",
+    "setting": "college-town",
+    "type": "public",
+    "undergradEnrollment": 7800,
+    "sizeTier": "medium",
+    "tuition": {
+      "inState": 9900,
+      "outOfState": 19400,
+      "avgNetPrice": 14100
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 95,
+      "sat25": 980,
+      "sat75": 1180,
+      "act25": 18,
+      "act75": 24,
+      "avgGpa": 3.28
+    },
+    "popularMajors": [
+      {
+        "name": "Aviation Flight & Air Traffic Control",
+        "category": "engineering",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Herberger Business School",
+        "category": "business",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Meteorology & Broadcast Weather",
+        "category": "natural-sciences",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Acclaimed academic coursework and dedicated faculty mentorship in Aviation Flight & Air Traffic Control",
+      "Intimate seminar classes and collaborative academic learning communities across all majors",
+      "Engaged student body in St. Cloud, MN with rich collegiate traditions and service learning"
+    ],
+    "description": "St. Cloud State University is an accredited public university located in St. Cloud, MN, recognized for strong programs in aviation flight & air traffic control.",
+    "website": "https://stcloudstate.edu",
+    "founded": 1869
+  },
+  {
+    "id": "winona-state",
+    "name": "Winona State University",
+    "shortName": "Winona State",
+    "slug": "winona-state",
+    "city": "Winona",
+    "state": "MN",
+    "country": "United States",
+    "region": "midwest",
+    "setting": "college-town",
+    "type": "public",
+    "undergradEnrollment": 6100,
+    "sizeTier": "medium",
+    "tuition": {
+      "inState": 10400,
+      "outOfState": 17200,
+      "avgNetPrice": 15200
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 74,
+      "sat25": 1020,
+      "sat75": 1220,
+      "act25": 20,
+      "act75": 26,
+      "avgGpa": 3.42
+    },
+    "popularMajors": [
+      {
+        "name": "Composite Materials Engineering",
+        "category": "engineering",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Department of Nursing",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Outdoor Recreation and River Studies",
+        "category": "natural-sciences",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Distinguished curriculum featuring hands-on laboratory and design projects in Composite Materials Engineering",
+      "Active experiential learning programs including industry internships, field clinics, and corporate partnerships",
+      "Dynamic campus life in Winona, MN with modern residence halls, athletics, and cultural events"
+    ],
+    "description": "Winona State University is an accredited public university located in Winona, MN, recognized for strong programs in composite materials engineering.",
+    "website": "https://winona.edu",
+    "founded": 1858
+  },
+  {
+    "id": "u-south-dakota",
+    "name": "University of South Dakota",
+    "shortName": "USD",
+    "slug": "u-south-dakota",
+    "city": "Vermillion",
+    "state": "SD",
+    "country": "United States",
+    "region": "midwest",
+    "setting": "college-town",
+    "type": "public",
+    "undergradEnrollment": 6900,
+    "sizeTier": "medium",
+    "tuition": {
+      "inState": 9400,
+      "outOfState": 13500,
+      "avgNetPrice": 17200
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 99,
+      "sat25": 1030,
+      "sat75": 1230,
+      "act25": 20,
+      "act75": 26,
+      "avgGpa": 3.52
+    },
+    "popularMajors": [
+      {
+        "name": "Sanford School of Medicine Pathways",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Beacom School of Business",
+        "category": "business",
+        "rankTier": "strong"
+      },
+      {
+        "name": "National Music Museum & Audio Arts",
+        "category": "arts",
+        "rankTier": "top-5"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Nationally accredited degree programs and practical studio training in Sanford School of Medicine Pathways",
+      "Dedicated internship pipelines with regional industry leaders and government agencies",
+      "Prime location in Vermillion, SD offering easy access to cultural attractions, dining, and outdoor recreation"
+    ],
+    "description": "University of South Dakota is an accredited public university located in Vermillion, SD, recognized for strong programs in sanford school of medicine pathways.",
+    "website": "https://usd.edu",
+    "founded": 1862
+  },
+  {
+    "id": "u-north-dakota",
+    "name": "University of North Dakota",
+    "shortName": "UND",
+    "slug": "u-north-dakota",
+    "city": "Grand Forks",
+    "state": "ND",
+    "country": "United States",
+    "region": "midwest",
+    "setting": "college-town",
+    "type": "public",
+    "undergradEnrollment": 9600,
+    "sizeTier": "medium",
+    "tuition": {
+      "inState": 10800,
+      "outOfState": 16100,
+      "avgNetPrice": 17400
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 83,
+      "sat25": 1030,
+      "sat75": 1250,
+      "act25": 21,
+      "act75": 27,
+      "avgGpa": 3.5
+    },
+    "popularMajors": [
+      {
+        "name": "John D. Odegard School of Aerospace Sciences",
+        "category": "engineering",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Unmanned Aircraft Systems Operations",
+        "category": "engineering",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Petroleum Engineering",
+        "category": "engineering",
+        "rankTier": "top-10"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Cutting-edge research facilities and experiential learning opportunities in John D. Odegard School of Aerospace Sciences",
+      "Strong alumni network providing one-on-one career coaching and professional networking events",
+      "Vibrant campus community in Grand Forks, ND featuring over 120+ active student clubs and modern facilities"
+    ],
+    "description": "University of North Dakota is an accredited public university located in Grand Forks, ND, recognized for strong programs in john d. odegard school of aerospace sciences.",
+    "website": "https://und.edu",
+    "founded": 1883
+  },
+  {
+    "id": "montana-state-billings",
+    "name": "Montana State University Billings",
+    "shortName": "MSU Billings",
+    "slug": "montana-state-billings",
+    "city": "Billings",
+    "state": "MT",
+    "country": "United States",
+    "region": "west",
+    "setting": "urban",
+    "type": "public",
+    "undergradEnrollment": 3100,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 6200,
+      "outOfState": 20100,
+      "avgNetPrice": 12900
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 98,
+      "sat25": 980,
+      "sat75": 1170,
+      "act25": 18,
+      "act75": 24,
+      "avgGpa": 3.25
+    },
+    "popularMajors": [
+      {
+        "name": "College of Health Professions and Science",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "College of Business",
+        "category": "business",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Rehabilitation & Human Services",
+        "category": "social-sciences",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Celebrated faculty leadership and immersive field experiences in College of Health Professions and Science",
+      "Comprehensive academic support centers, peer tutoring, and honors study tracks",
+      "Scenic urban campus in Billings, MT with modern collaborative study spaces and residence halls"
+    ],
+    "description": "Montana State University Billings is an accredited public university located in Billings, MT, recognized for strong programs in college of health professions and science.",
+    "website": "https://msubillings.edu",
+    "founded": 1927
+  },
+  {
+    "id": "montana-tech",
+    "name": "Montana Technological University",
+    "shortName": "Montana Tech",
+    "slug": "montana-tech",
+    "city": "Butte",
+    "state": "MT",
+    "country": "United States",
+    "region": "west",
+    "setting": "college-town",
+    "type": "public",
+    "undergradEnrollment": 1900,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 7900,
+      "outOfState": 24200,
+      "avgNetPrice": 14800
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 92,
+      "sat25": 1110,
+      "sat75": 1310,
+      "act25": 23,
+      "act75": 29,
+      "avgGpa": 3.6
+    },
+    "popularMajors": [
+      {
+        "name": "Petroleum, Mining & Geological Engineering",
+        "category": "engineering",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Metallurgical and Materials Engineering",
+        "category": "engineering",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Environmental Engineering",
+        "category": "engineering",
+        "rankTier": "top-10"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Acclaimed academic coursework and dedicated faculty mentorship in Petroleum, Mining & Geological Engineering",
+      "Pioneering innovation labs and student entrepreneurship incubators on campus",
+      "Strong local industry connections and abundant internship opportunities throughout the Butte region"
+    ],
+    "description": "Montana Technological University is an accredited public university located in Butte, MT, recognized for strong programs in petroleum, mining & geological engineering.",
+    "website": "https://mtech.edu",
+    "founded": 1895
+  },
+  {
+    "id": "utah-tech",
+    "name": "Utah Tech University",
+    "shortName": "Utah Tech",
+    "slug": "utah-tech",
+    "city": "St. George",
+    "state": "UT",
+    "country": "United States",
+    "region": "west",
+    "setting": "college-town",
+    "type": "public",
+    "undergradEnrollment": 10400,
+    "sizeTier": "medium",
+    "tuition": {
+      "inState": 6100,
+      "outOfState": 17800,
+      "avgNetPrice": 13900
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 100,
+      "sat25": 990,
+      "sat75": 1190,
+      "act25": 19,
+      "act75": 25,
+      "avgGpa": 3.38
+    },
+    "popularMajors": [
+      {
+        "name": "Active Learning & Polytechnic Healthcare",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Mechanical & Software Engineering",
+        "category": "engineering",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Film & Digital Media",
+        "category": "arts",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Distinguished curriculum featuring hands-on laboratory and design projects in Active Learning & Polytechnic Healthcare",
+      "Vibrant arts calendar, guest lecture series, and campus-wide research symposia",
+      "Engaged student body in St. George, UT with rich collegiate traditions and service learning"
+    ],
+    "description": "Utah Tech University is an accredited public university located in St. George, UT, recognized for strong programs in active learning & polytechnic healthcare.",
+    "website": "https://utahtech.edu",
+    "founded": 1911
+  },
+  {
+    "id": "alaska-anchorage",
+    "name": "University of Alaska Anchorage",
+    "shortName": "UAA",
+    "slug": "alaska-anchorage",
+    "city": "Anchorage",
+    "state": "AK",
+    "country": "United States",
+    "region": "west",
+    "setting": "urban",
+    "type": "public",
+    "undergradEnrollment": 9800,
+    "sizeTier": "medium",
+    "tuition": {
+      "inState": 8800,
+      "outOfState": 25100,
+      "avgNetPrice": 12200
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 77,
+      "sat25": 1000,
+      "sat75": 1200,
+      "act25": 19,
+      "act75": 25,
+      "avgGpa": 3.38
+    },
+    "popularMajors": [
+      {
+        "name": "School of Nursing and Alaska Native Health",
+        "category": "pre-med",
+        "rankTier": "top-15"
+      },
+      {
+        "name": "Aviation Technology & Air Transportation",
+        "category": "engineering",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "College of Engineering & Cold Climate Systems",
+        "category": "engineering",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Nationally accredited degree programs and practical studio training in School of Nursing and Alaska Native Health",
+      "Comprehensive career advisement with over 90% graduate outcome rates within six months",
+      "Dynamic campus life in Anchorage, AK with modern residence halls, athletics, and cultural events"
+    ],
+    "description": "University of Alaska Anchorage is an accredited public university located in Anchorage, AK, recognized for strong programs in school of nursing and alaska native health.",
+    "website": "https://uaa.alaska.edu",
+    "founded": 1954
+  },
+  {
+    "id": "cuny-baruch",
+    "name": "CUNY Bernard M Baruch College",
+    "shortName": "Baruch",
+    "slug": "cuny-baruch",
+    "city": "New York",
+    "state": "NY",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "urban",
+    "type": "public",
+    "undergradEnrollment": 15800,
+    "sizeTier": "large",
+    "tuition": {
+      "inState": 7460,
+      "outOfState": 15400,
+      "avgNetPrice": 4200
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 43,
+      "sat25": 1180,
+      "sat75": 1390,
+      "act25": 25,
+      "act75": 31,
+      "avgGpa": 3.75
+    },
+    "popularMajors": [
+      {
+        "name": "Zicklin School of Business and Wall Street Placement",
+        "category": "business",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Financial Mathematics and Quantitative Modeling",
+        "category": "business",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Weissman School of Arts and Sciences",
+        "category": "social-sciences",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Cutting-edge research facilities and experiential learning opportunities in Zicklin School of Business and Wall Street Placement",
+      "Dedicated internship pipelines with regional industry leaders and government agencies",
+      "Prime location in New York, NY offering easy access to cultural attractions, dining, and outdoor recreation"
+    ],
+    "description": "CUNY Bernard M Baruch College is an accredited public university located in New York, NY, recognized for strong programs in zicklin school of business and wall street placement.",
+    "website": "https://baruch.cuny.edu",
+    "founded": 1919
+  },
+  {
+    "id": "cuny-hunter",
+    "name": "CUNY Hunter College",
+    "shortName": "Hunter",
+    "slug": "cuny-hunter",
+    "city": "New York",
+    "state": "NY",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "urban",
+    "type": "public",
+    "undergradEnrollment": 16500,
+    "sizeTier": "large",
+    "tuition": {
+      "inState": 7340,
+      "outOfState": 15300,
+      "avgNetPrice": 4100
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 46,
+      "sat25": 1170,
+      "sat75": 1360,
+      "act25": 25,
+      "act75": 30,
+      "avgGpa": 3.7
+    },
+    "popularMajors": [
+      {
+        "name": "Hunter-Bellevue School of Nursing",
+        "category": "pre-med",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Pre-Med and Medical Laboratory Sciences",
+        "category": "pre-med",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Creative Writing and Fine Arts",
+        "category": "humanities",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Celebrated faculty leadership and immersive field experiences in Hunter-Bellevue School of Nursing",
+      "Strong alumni network providing one-on-one career coaching and professional networking events",
+      "Vibrant campus community in New York, NY featuring over 120+ active student clubs and modern facilities"
+    ],
+    "description": "CUNY Hunter College is an accredited public university located in New York, NY, recognized for strong programs in hunter-bellevue school of nursing.",
+    "website": "https://hunter.cuny.edu",
+    "founded": 1870
+  },
+  {
+    "id": "ccny",
+    "name": "CUNY City College of New York",
+    "shortName": "CCNY",
+    "slug": "ccny",
+    "city": "New York",
+    "state": "NY",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "urban",
+    "type": "public",
+    "undergradEnrollment": 12500,
+    "sizeTier": "large",
+    "tuition": {
+      "inState": 7340,
+      "outOfState": 15300,
+      "avgNetPrice": 4500
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 64,
+      "sat25": 1140,
+      "sat75": 1340,
+      "act25": 23,
+      "act75": 29,
+      "avgGpa": 3.65
+    },
+    "popularMajors": [
+      {
+        "name": "Grove School of Engineering",
+        "category": "engineering",
+        "rankTier": "top-15"
+      },
+      {
+        "name": "Spitzer School of Architecture",
+        "category": "arts",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Biomedical Engineering and Discovery",
+        "category": "engineering",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Acclaimed academic coursework and dedicated faculty mentorship in Grove School of Engineering",
+      "Comprehensive academic support centers, peer tutoring, and honors study tracks",
+      "Scenic urban campus in New York, NY with modern collaborative study spaces and residence halls"
+    ],
+    "description": "CUNY City College of New York is an accredited public university located in New York, NY, recognized for strong programs in grove school of engineering.",
+    "website": "https://ccny.cuny.edu",
+    "founded": 1847
+  },
+  {
+    "id": "cuny-brooklyn",
+    "name": "CUNY Brooklyn College",
+    "shortName": "Brooklyn College",
+    "slug": "cuny-brooklyn",
+    "city": "Brooklyn",
+    "state": "NY",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "urban",
+    "type": "public",
+    "undergradEnrollment": 13200,
+    "sizeTier": "large",
+    "tuition": {
+      "inState": 7440,
+      "outOfState": 15300,
+      "avgNetPrice": 4300
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 51,
+      "sat25": 1080,
+      "sat75": 1280,
+      "act25": 22,
+      "act75": 28,
+      "avgGpa": 3.52
+    },
+    "popularMajors": [
+      {
+        "name": "Feirstein Graduate School of Cinema Pathways",
+        "category": "arts",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Koppelman School of Business",
+        "category": "business",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Computer and Information Science",
+        "category": "cs",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Distinguished curriculum featuring hands-on laboratory and design projects in Feirstein Graduate School of Cinema Pathways",
+      "Pioneering innovation labs and student entrepreneurship incubators on campus",
+      "Strong local industry connections and abundant internship opportunities throughout the Brooklyn region"
+    ],
+    "description": "CUNY Brooklyn College is an accredited public university located in Brooklyn, NY, recognized for strong programs in feirstein graduate school of cinema pathways.",
+    "website": "https://brooklyn.edu",
+    "founded": 1930
+  },
+  {
+    "id": "cuny-queens",
+    "name": "CUNY Queens College",
+    "shortName": "Queens College",
+    "slug": "cuny-queens",
+    "city": "Queens",
+    "state": "NY",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "urban",
+    "type": "public",
+    "undergradEnrollment": 14800,
+    "sizeTier": "large",
+    "tuition": {
+      "inState": 7500,
+      "outOfState": 15400,
+      "avgNetPrice": 4600
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 53,
+      "sat25": 1090,
+      "sat75": 1290,
+      "act25": 22,
+      "act75": 28,
+      "avgGpa": 3.55
+    },
+    "popularMajors": [
+      {
+        "name": "Aaron Copland School of Music",
+        "category": "arts",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Computer Science and Tech Incubator",
+        "category": "cs",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Accounting and Information Systems",
+        "category": "business",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Nationally accredited degree programs and practical studio training in Aaron Copland School of Music",
+      "Vibrant arts calendar, guest lecture series, and campus-wide research symposia",
+      "Engaged student body in Queens, NY with rich collegiate traditions and service learning"
+    ],
+    "description": "CUNY Queens College is an accredited public university located in Queens, NY, recognized for strong programs in aaron copland school of music.",
+    "website": "https://qc.cuny.edu",
+    "founded": 1937
+  },
+  {
+    "id": "john-jay",
+    "name": "CUNY John Jay College of Criminal Justice",
+    "shortName": "John Jay",
+    "slug": "john-jay",
+    "city": "New York",
+    "state": "NY",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "urban",
+    "type": "public",
+    "undergradEnrollment": 13000,
+    "sizeTier": "large",
+    "tuition": {
+      "inState": 7470,
+      "outOfState": 15400,
+      "avgNetPrice": 4200
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 45,
+      "sat25": 1040,
+      "sat75": 1220,
+      "act25": 20,
+      "act75": 26,
+      "avgGpa": 3.4
+    },
+    "popularMajors": [
+      {
+        "name": "Criminal Justice and Law Enforcement",
+        "category": "social-sciences",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Forensic Science and Forensic Psychology",
+        "category": "natural-sciences",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "International Criminal Justice",
+        "category": "social-sciences",
+        "rankTier": "top-10"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Cutting-edge research facilities and experiential learning opportunities in Criminal Justice and Law Enforcement",
+      "Comprehensive career advisement with over 90% graduate outcome rates within six months",
+      "Dynamic campus life in New York, NY with modern residence halls, athletics, and cultural events"
+    ],
+    "description": "CUNY John Jay College of Criminal Justice is an accredited public university located in New York, NY, recognized for strong programs in criminal justice and law enforcement.",
+    "website": "https://jjay.cuny.edu",
+    "founded": 1964
+  },
+  {
+    "id": "suny-esf",
+    "name": "SUNY College of Environmental Science and Forestry",
+    "shortName": "SUNY-ESF",
+    "slug": "suny-esf",
+    "city": "Syracuse",
+    "state": "NY",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "urban",
+    "type": "public",
+    "undergradEnrollment": 1700,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 9200,
+      "outOfState": 19900,
+      "avgNetPrice": 18500
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 69,
+      "sat25": 1170,
+      "sat75": 1350,
+      "act25": 25,
+      "act75": 31,
+      "avgGpa": 3.75
+    },
+    "popularMajors": [
+      {
+        "name": "Environmental Biology and Forestry",
+        "category": "natural-sciences",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Environmental Resources Engineering",
+        "category": "engineering",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Landscape Architecture",
+        "category": "arts",
+        "rankTier": "top-5"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Celebrated faculty leadership and immersive field experiences in Environmental Biology and Forestry",
+      "Undergraduate leadership academies, study abroad grants, and community service projects",
+      "Prime location in Syracuse, NY offering easy access to cultural attractions, dining, and outdoor recreation"
+    ],
+    "description": "SUNY College of Environmental Science and Forestry is an accredited public university located in Syracuse, NY, recognized for strong programs in environmental biology and forestry.",
+    "website": "https://esf.edu",
+    "founded": 1911
+  },
+  {
+    "id": "suny-maritime",
+    "name": "SUNY Maritime College",
+    "shortName": "Maritime College",
+    "slug": "suny-maritime",
+    "city": "Throggs Neck",
+    "state": "NY",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "urban",
+    "type": "public",
+    "undergradEnrollment": 1400,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 8900,
+      "outOfState": 18900,
+      "avgNetPrice": 19200
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 74,
+      "sat25": 1090,
+      "sat75": 1280,
+      "act25": 22,
+      "act75": 28,
+      "avgGpa": 3.5
+    },
+    "popularMajors": [
+      {
+        "name": "Marine Transportation and USCG License",
+        "category": "engineering",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Naval Architecture and Marine Engineering",
+        "category": "engineering",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "International Transportation and Trade",
+        "category": "business",
+        "rankTier": "top-10"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Acclaimed academic coursework and dedicated faculty mentorship in Marine Transportation and USCG License",
+      "Robust career center providing individualized coaching, co-op placements, and regional corporate recruiting",
+      "Vibrant campus community in Throggs Neck, NY featuring over 120+ active student clubs and modern facilities"
+    ],
+    "description": "SUNY Maritime College is an accredited public university located in Throggs Neck, NY, recognized for strong programs in marine transportation and uscg license.",
+    "website": "https://sunymaritime.edu",
+    "founded": 1874
+  },
+  {
+    "id": "suny-poly",
+    "name": "SUNY Polytechnic Institute",
+    "shortName": "SUNY Poly",
+    "slug": "suny-poly",
+    "city": "Utica",
+    "state": "NY",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "suburban",
+    "type": "public",
+    "undergradEnrollment": 2100,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 8500,
+      "outOfState": 18800,
+      "avgNetPrice": 14200
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 82,
+      "sat25": 1150,
+      "sat75": 1340,
+      "act25": 24,
+      "act75": 30,
+      "avgGpa": 3.65
+    },
+    "popularMajors": [
+      {
+        "name": "Nanoscale Science and Semiconductor Engineering",
+        "category": "engineering",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Computer Science and Cybersecurity",
+        "category": "cs",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Mechanical and Electrical Engineering",
+        "category": "engineering",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Distinguished curriculum featuring hands-on laboratory and design projects in Nanoscale Science and Semiconductor Engineering",
+      "Extensive undergraduate research initiatives offering direct lab stipends and faculty-supervised projects",
+      "Scenic suburban campus in Utica, NY with modern collaborative study spaces and residence halls"
+    ],
+    "description": "SUNY Polytechnic Institute is an accredited public university located in Utica, NY, recognized for strong programs in nanoscale science and semiconductor engineering.",
+    "website": "https://sunypoly.edu",
+    "founded": 1966
+  },
+  {
+    "id": "wcupa",
+    "name": "West Chester University of Pennsylvania",
+    "shortName": "WCU PA",
+    "slug": "wcupa",
+    "city": "West Chester",
+    "state": "PA",
+    "country": "United States",
+    "region": "mid-atlantic",
+    "setting": "suburban",
+    "type": "public",
+    "undergradEnrollment": 14200,
+    "sizeTier": "large",
+    "tuition": {
+      "inState": 10400,
+      "outOfState": 22200,
+      "avgNetPrice": 19200
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 88,
+      "sat25": 1060,
+      "sat75": 1240,
+      "act25": 21,
+      "act75": 27,
+      "avgGpa": 3.55
+    },
+    "popularMajors": [
+      {
+        "name": "Wells School of Music",
+        "category": "arts",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "College of Health Sciences and Nursing",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "College of Business and Public Management",
+        "category": "business",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Nationally accredited degree programs and practical studio training in Wells School of Music",
+      "Competitive merit scholarships and generous financial assistance packages for incoming students",
+      "Strong local industry connections and abundant internship opportunities throughout the West Chester region"
+    ],
+    "description": "West Chester University of Pennsylvania is an accredited public university located in West Chester, PA, recognized for strong programs in wells school of music.",
+    "website": "https://wcupa.edu",
+    "founded": 1871
+  },
+  {
+    "id": "xula",
+    "name": "Xavier University of Louisiana",
+    "shortName": "XULA",
+    "slug": "xula",
+    "city": "New Orleans",
+    "state": "LA",
+    "country": "United States",
+    "region": "south",
+    "setting": "urban",
+    "type": "private",
+    "undergradEnrollment": 2700,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 26800,
+      "outOfState": 26800,
+      "avgNetPrice": 18200
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 95,
+      "sat25": 1050,
+      "sat75": 1260,
+      "act25": 21,
+      "act75": 27,
+      "avgGpa": 3.68
+    },
+    "popularMajors": [
+      {
+        "name": "Pre-Med and Biomedical Sciences (Top for MDs)",
+        "category": "pre-med",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "College of Pharmacy",
+        "category": "pre-med",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Chemistry and Biological Sciences",
+        "category": "natural-sciences",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Cutting-edge research facilities and experiential learning opportunities in Pre-Med and Biomedical Sciences (Top for MDs)",
+      "Intimate seminar classes and collaborative academic learning communities across all majors",
+      "Engaged student body in New Orleans, LA with rich collegiate traditions and service learning"
+    ],
+    "description": "Xavier University of Louisiana is an accredited private university located in New Orleans, LA, recognized for strong programs in pre-med and biomedical sciences (top for mds).",
+    "website": "https://xula.edu",
+    "founded": 1925
+  },
+  {
+    "id": "tuskegee",
+    "name": "Tuskegee University",
+    "shortName": "Tuskegee",
+    "slug": "tuskegee",
+    "city": "Tuskegee",
+    "state": "AL",
+    "country": "United States",
+    "region": "south",
+    "setting": "rural",
+    "type": "private",
+    "undergradEnrollment": 2500,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 22800,
+      "outOfState": 22800,
+      "avgNetPrice": 24500
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 30,
+      "sat25": 980,
+      "sat75": 1170,
+      "act25": 18,
+      "act75": 24,
+      "avgGpa": 3.42
+    },
+    "popularMajors": [
+      {
+        "name": "College of Veterinary Medicine",
+        "category": "pre-med",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Aerospace Science Engineering",
+        "category": "engineering",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Agricultural Innovation Labs",
+        "category": "natural-sciences",
+        "rankTier": "top-10"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Celebrated faculty leadership and immersive field experiences in College of Veterinary Medicine",
+      "Active experiential learning programs including industry internships, field clinics, and corporate partnerships",
+      "Dynamic campus life in Tuskegee, AL with modern residence halls, athletics, and cultural events"
+    ],
+    "description": "Tuskegee University is an accredited private university located in Tuskegee, AL, recognized for strong programs in college of veterinary medicine.",
+    "website": "https://tuskegee.edu",
+    "founded": 1881
+  },
+  {
+    "id": "cau",
+    "name": "Clark Atlanta University",
+    "shortName": "CAU",
+    "slug": "cau",
+    "city": "Atlanta",
+    "state": "GA",
+    "country": "United States",
+    "region": "south",
+    "setting": "urban",
+    "type": "private",
+    "undergradEnrollment": 3400,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 25200,
+      "outOfState": 25200,
+      "avgNetPrice": 26800
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 56,
+      "sat25": 990,
+      "sat75": 1180,
+      "act25": 18,
+      "act75": 24,
+      "avgGpa": 3.35
+    },
+    "popularMajors": [
+      {
+        "name": "School of Business Administration",
+        "category": "business",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Mass Media Arts and Production",
+        "category": "arts",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Center for Cancer Research",
+        "category": "natural-sciences",
+        "rankTier": "top-15"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Acclaimed academic coursework and dedicated faculty mentorship in School of Business Administration",
+      "Dedicated internship pipelines with regional industry leaders and government agencies",
+      "Prime location in Atlanta, GA offering easy access to cultural attractions, dining, and outdoor recreation"
+    ],
+    "description": "Clark Atlanta University is an accredited private university located in Atlanta, GA, recognized for strong programs in school of business administration.",
+    "website": "https://cau.edu",
+    "founded": 1988
+  },
+  {
+    "id": "fisk",
+    "name": "Fisk University",
+    "shortName": "Fisk",
+    "slug": "fisk",
+    "city": "Nashville",
+    "state": "TN",
+    "country": "United States",
+    "region": "south",
+    "setting": "urban",
+    "type": "private",
+    "undergradEnrollment": 1050,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 24100,
+      "outOfState": 24100,
+      "avgNetPrice": 21500
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 71,
+      "sat25": 1040,
+      "sat75": 1240,
+      "act25": 20,
+      "act75": 26,
+      "avgGpa": 3.52
+    },
+    "popularMajors": [
+      {
+        "name": "Fisk-Vanderbilt Masters Bridge Program",
+        "category": "natural-sciences",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Fisk Jubilee Singers and Music",
+        "category": "arts",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Biology and Pre-Medical Studies",
+        "category": "pre-med",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Distinguished curriculum featuring hands-on laboratory and design projects in Fisk-Vanderbilt Masters Bridge Program",
+      "Strong alumni network providing one-on-one career coaching and professional networking events",
+      "Vibrant campus community in Nashville, TN featuring over 120+ active student clubs and modern facilities"
+    ],
+    "description": "Fisk University is an accredited private university located in Nashville, TN, recognized for strong programs in fisk-vanderbilt masters bridge program.",
+    "website": "https://fisk.edu",
+    "founded": 1866
+  },
+  {
+    "id": "uvu",
+    "name": "Utah Valley University",
+    "shortName": "UVU",
+    "slug": "uvu",
+    "city": "Orem",
+    "state": "UT",
+    "country": "United States",
+    "region": "west",
+    "setting": "suburban",
+    "type": "public",
+    "undergradEnrollment": 28500,
+    "sizeTier": "large",
+    "tuition": {
+      "inState": 6200,
+      "outOfState": 17800,
+      "avgNetPrice": 9200
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 100,
+      "sat25": 1010,
+      "sat75": 1220,
+      "act25": 20,
+      "act75": 26,
+      "avgGpa": 3.45
+    },
+    "popularMajors": [
+      {
+        "name": "School of Aviation Sciences",
+        "category": "engineering",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Woodbury School of Business",
+        "category": "business",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Computer Science and Tech",
+        "category": "cs",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Nationally accredited degree programs and practical studio training in School of Aviation Sciences",
+      "Comprehensive academic support centers, peer tutoring, and honors study tracks",
+      "Scenic suburban campus in Orem, UT with modern collaborative study spaces and residence halls"
+    ],
+    "description": "Utah Valley University is an accredited public university located in Orem, UT, recognized for strong programs in school of aviation sciences.",
+    "website": "https://uvu.edu",
+    "founded": 1941
+  },
+  {
+    "id": "fdu",
+    "name": "Fairleigh Dickinson University",
+    "shortName": "FDU",
+    "slug": "fdu",
+    "city": "Teaneck",
+    "state": "NJ",
+    "country": "United States",
+    "region": "mid-atlantic",
+    "setting": "suburban",
+    "type": "private",
+    "undergradEnrollment": 6800,
+    "sizeTier": "medium",
+    "tuition": {
+      "inState": 40200,
+      "outOfState": 40200,
+      "avgNetPrice": 24100
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 84,
+      "sat25": 1020,
+      "sat75": 1220,
+      "act25": 20,
+      "act75": 26,
+      "avgGpa": 3.45
+    },
+    "popularMajors": [
+      {
+        "name": "Silberman College of Business",
+        "category": "business",
+        "rankTier": "strong"
+      },
+      {
+        "name": "School of Pharmacy and Health",
+        "category": "pre-med",
+        "rankTier": "strong"
+      },
+      {
+        "name": "International Global Campus Program",
+        "category": "humanities",
+        "rankTier": "top-10"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Cutting-edge research facilities and experiential learning opportunities in Silberman College of Business",
+      "Pioneering innovation labs and student entrepreneurship incubators on campus",
+      "Strong local industry connections and abundant internship opportunities throughout the Teaneck region"
+    ],
+    "description": "Fairleigh Dickinson University is an accredited private university located in Teaneck, NJ, recognized for strong programs in silberman college of business.",
+    "website": "https://fdu.edu",
+    "founded": 1942
+  },
+  {
+    "id": "rutgers-newark",
+    "name": "Rutgers University - Newark",
+    "shortName": "Rutgers-Newark",
+    "slug": "rutgers-newark",
+    "city": "Newark",
+    "state": "NJ",
+    "country": "United States",
+    "region": "mid-atlantic",
+    "setting": "urban",
+    "type": "public",
+    "undergradEnrollment": 7800,
+    "sizeTier": "medium",
+    "tuition": {
+      "inState": 15800,
+      "outOfState": 33800,
+      "avgNetPrice": 13900
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 74,
+      "sat25": 1040,
+      "sat75": 1250,
+      "act25": 21,
+      "act75": 27,
+      "avgGpa": 3.48
+    },
+    "popularMajors": [
+      {
+        "name": "Rutgers Business School Newark",
+        "category": "business",
+        "rankTier": "top-15"
+      },
+      {
+        "name": "School of Criminal Justice",
+        "category": "social-sciences",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Urban Education and Public Affairs",
+        "category": "social-sciences",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Celebrated faculty leadership and immersive field experiences in Rutgers Business School Newark",
+      "Vibrant arts calendar, guest lecture series, and campus-wide research symposia",
+      "Engaged student body in Newark, NJ with rich collegiate traditions and service learning"
+    ],
+    "description": "Rutgers University - Newark is an accredited public university located in Newark, NJ, recognized for strong programs in rutgers business school newark.",
+    "website": "https://newark.rutgers.edu",
+    "founded": 1908
+  },
+  {
+    "id": "rutgers-camden",
+    "name": "Rutgers University - Camden",
+    "shortName": "Rutgers-Camden",
+    "slug": "rutgers-camden",
+    "city": "Camden",
+    "state": "NJ",
+    "country": "United States",
+    "region": "mid-atlantic",
+    "setting": "urban",
+    "type": "public",
+    "undergradEnrollment": 4500,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 15600,
+      "outOfState": 33600,
+      "avgNetPrice": 14200
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 77,
+      "sat25": 1030,
+      "sat75": 1240,
+      "act25": 20,
+      "act75": 26,
+      "avgGpa": 3.44
+    },
+    "popularMajors": [
+      {
+        "name": "School of Nursing - Camden",
+        "category": "pre-med",
+        "rankTier": "top-15"
+      },
+      {
+        "name": "School of Business - Camden",
+        "category": "business",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Digital Studies and Humanities",
+        "category": "humanities",
+        "rankTier": "top-10"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Acclaimed academic coursework and dedicated faculty mentorship in School of Nursing - Camden",
+      "Comprehensive career advisement with over 90% graduate outcome rates within six months",
+      "Dynamic campus life in Camden, NJ with modern residence halls, athletics, and cultural events"
+    ],
+    "description": "Rutgers University - Camden is an accredited public university located in Camden, NJ, recognized for strong programs in school of nursing - camden.",
+    "website": "https://camden.rutgers.edu",
+    "founded": 1926
+  },
+  {
+    "id": "cheyney",
+    "name": "Cheyney University of Pennsylvania",
+    "shortName": "Cheyney",
+    "slug": "cheyney",
+    "city": "Cheyney",
+    "state": "PA",
+    "country": "United States",
+    "region": "mid-atlantic",
+    "setting": "suburban",
+    "type": "public",
+    "undergradEnrollment": 720,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 10900,
+      "outOfState": 15900,
+      "avgNetPrice": 11400
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 97,
+      "sat25": 920,
+      "sat75": 1080,
+      "act25": 16,
+      "act75": 21,
+      "avgGpa": 3.12
+    },
+    "popularMajors": [
+      {
+        "name": "Historic HBCU Leadership",
+        "category": "humanities",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Aquaculture and Environmental Science",
+        "category": "natural-sciences",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Business Administration",
+        "category": "business",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Distinguished curriculum featuring hands-on laboratory and design projects in Historic HBCU Leadership",
+      "Undergraduate leadership academies, study abroad grants, and community service projects",
+      "Prime location in Cheyney, PA offering easy access to cultural attractions, dining, and outdoor recreation"
+    ],
+    "description": "Cheyney University of Pennsylvania is an accredited public university located in Cheyney, PA, recognized for strong programs in historic hbcu leadership.",
+    "website": "https://cheyney.edu",
+    "founded": 1837
+  },
+  {
+    "id": "bowie-state",
+    "name": "Bowie State University",
+    "shortName": "Bowie State",
+    "slug": "bowie-state",
+    "city": "Bowie",
+    "state": "MD",
+    "country": "United States",
+    "region": "mid-atlantic",
+    "setting": "suburban",
+    "type": "public",
+    "undergradEnrollment": 5100,
+    "sizeTier": "medium",
+    "tuition": {
+      "inState": 8900,
+      "outOfState": 19800,
+      "avgNetPrice": 13900
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 87,
+      "sat25": 950,
+      "sat75": 1120,
+      "act25": 17,
+      "act75": 22,
+      "avgGpa": 3.26
+    },
+    "popularMajors": [
+      {
+        "name": "Cybersecurity and Computing",
+        "category": "cs",
+        "rankTier": "top-15"
+      },
+      {
+        "name": "College of Business",
+        "category": "business",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Visual Arts and New Media",
+        "category": "arts",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Cutting-edge research facilities and experiential learning opportunities in Cybersecurity and Computing",
+      "Extensive undergraduate research initiatives offering direct lab stipends and faculty-supervised projects",
+      "Scenic suburban campus in Bowie, MD with modern collaborative study spaces and residence halls"
+    ],
+    "description": "Bowie State University is an accredited public university located in Bowie, MD, recognized for strong programs in cybersecurity and computing.",
+    "website": "https://bowiestate.edu",
+    "founded": 1865
+  },
+  {
+    "id": "frostburg",
+    "name": "Frostburg State University",
+    "shortName": "Frostburg",
+    "slug": "frostburg",
+    "city": "Frostburg",
+    "state": "MD",
+    "country": "United States",
+    "region": "mid-atlantic",
+    "setting": "college-town",
+    "type": "public",
+    "undergradEnrollment": 3400,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 9800,
+      "outOfState": 24500,
+      "avgNetPrice": 15600
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": true,
+      "pctReceivingAid": 85
+    },
+    "academics": {
+      "acceptanceRate": 88,
+      "sat25": 980,
+      "sat75": 1170,
+      "act25": 18,
+      "act75": 24,
+      "avgGpa": 3.32
+    },
+    "popularMajors": [
+      {
+        "name": "Wildlife and Fisheries Management",
+        "category": "natural-sciences",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "College of Business",
+        "category": "business",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Recreation and Parks Management",
+        "category": "humanities",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Celebrated faculty leadership and immersive field experiences in Wildlife and Fisheries Management",
+      "Competitive merit scholarships and generous financial assistance packages for incoming students",
+      "Strong local industry connections and abundant internship opportunities throughout the Frostburg region"
+    ],
+    "description": "Frostburg State University is an accredited public university located in Frostburg, MD, recognized for strong programs in wildlife and fisheries management.",
+    "website": "https://frostburg.edu",
+    "founded": 1898
   }
 ];
 
