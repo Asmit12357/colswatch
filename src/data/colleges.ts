@@ -626,7 +626,7 @@ export const COLLEGES: College[] = [
     "slug": "princeton",
     "city": "Princeton",
     "state": "NJ",
-    "region": "northeast",
+    "region": "mid-atlantic",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 5548,
@@ -5443,7 +5443,7 @@ export const COLLEGES: College[] = [
     "city": "Tallahassee",
     "state": "FL",
     "region": "south",
-    "setting": "urban",
+    "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 33000,
     "sizeTier": "large",
@@ -5514,7 +5514,7 @@ export const COLLEGES: College[] = [
     "slug": "virginia-tech",
     "city": "Blacksburg",
     "state": "VA",
-    "region": "south",
+    "region": "mid-atlantic",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 30000,
@@ -6882,7 +6882,7 @@ export const COLLEGES: College[] = [
     "city": "Knoxville",
     "state": "TN",
     "region": "south",
-    "setting": "urban",
+    "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 27000,
     "sizeTier": "large",
@@ -7026,7 +7026,7 @@ export const COLLEGES: College[] = [
     "city": "Columbia",
     "state": "SC",
     "region": "south",
-    "setting": "urban",
+    "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 27300,
     "sizeTier": "large",
@@ -8318,7 +8318,7 @@ export const COLLEGES: College[] = [
     "slug": "richmond",
     "city": "Richmond",
     "state": "VA",
-    "region": "south",
+    "region": "mid-atlantic",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 3150,
@@ -8462,7 +8462,7 @@ export const COLLEGES: College[] = [
     "slug": "hampton-university",
     "city": "Hampton",
     "state": "VA",
-    "region": "south",
+    "region": "mid-atlantic",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 3300,
@@ -8535,7 +8535,7 @@ export const COLLEGES: College[] = [
     "city": "Tallahassee",
     "state": "FL",
     "region": "south",
-    "setting": "urban",
+    "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 7400,
     "sizeTier": "medium",
@@ -8606,7 +8606,7 @@ export const COLLEGES: College[] = [
     "slug": "william-and-mary",
     "city": "Williamsburg",
     "state": "VA",
-    "region": "south",
+    "region": "mid-atlantic",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 6500,
@@ -9613,7 +9613,7 @@ export const COLLEGES: College[] = [
     "slug": "baruch",
     "city": "New York",
     "state": "NY",
-    "region": "mid-atlantic",
+    "region": "northeast",
     "setting": "urban",
     "type": "public",
     "undergradEnrollment": 15500,
@@ -10046,7 +10046,7 @@ export const COLLEGES: College[] = [
     "city": "Irvine",
     "state": "CA",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "suburban",
     "type": "public",
     "undergradEnrollment": 29000,
@@ -10113,7 +10113,7 @@ export const COLLEGES: College[] = [
     "city": "Merced",
     "state": "CA",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "rural",
     "type": "public",
     "undergradEnrollment": 8500,
@@ -10175,7 +10175,7 @@ export const COLLEGES: College[] = [
     "city": "San Diego",
     "state": "CA",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "urban",
     "type": "public",
     "undergradEnrollment": 31000,
@@ -10242,7 +10242,7 @@ export const COLLEGES: College[] = [
     "city": "Long Beach",
     "state": "CA",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "suburban",
     "type": "public",
     "undergradEnrollment": 33000,
@@ -10309,7 +10309,7 @@ export const COLLEGES: College[] = [
     "city": "Fullerton",
     "state": "CA",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "suburban",
     "type": "public",
     "undergradEnrollment": 35000,
@@ -10371,7 +10371,7 @@ export const COLLEGES: College[] = [
     "city": "Santa Clara",
     "state": "CA",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 6000,
@@ -10437,7 +10437,7 @@ export const COLLEGES: College[] = [
     "city": "Malibu",
     "state": "CA",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 3700,
@@ -10499,7 +10499,7 @@ export const COLLEGES: College[] = [
     "city": "Los Angeles",
     "state": "CA",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 7000,
@@ -10561,7 +10561,7 @@ export const COLLEGES: College[] = [
     "city": "Orange",
     "state": "CA",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 7500,
@@ -10623,7 +10623,7 @@ export const COLLEGES: College[] = [
     "city": "San Diego",
     "state": "CA",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "urban",
     "type": "private",
     "undergradEnrollment": 5500,
@@ -10685,7 +10685,7 @@ export const COLLEGES: College[] = [
     "city": "Los Angeles",
     "state": "CA",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "urban",
     "type": "private",
     "undergradEnrollment": 2000,
@@ -10747,7 +10747,7 @@ export const COLLEGES: College[] = [
     "city": "Fort Collins",
     "state": "CO",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 26000,
@@ -10814,7 +10814,7 @@ export const COLLEGES: College[] = [
     "city": "Colorado Springs",
     "state": "CO",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "urban",
     "type": "private",
     "undergradEnrollment": 2200,
@@ -10876,7 +10876,7 @@ export const COLLEGES: College[] = [
     "city": "Provo",
     "state": "UT",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 31000,
@@ -10942,7 +10942,7 @@ export const COLLEGES: College[] = [
     "city": "Seattle",
     "state": "WA",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "urban",
     "type": "private",
     "undergradEnrollment": 4500,
@@ -11004,7 +11004,7 @@ export const COLLEGES: College[] = [
     "city": "Walla Walla",
     "state": "WA",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "college-town",
     "type": "private",
     "undergradEnrollment": 1500,
@@ -11065,7 +11065,7 @@ export const COLLEGES: College[] = [
     "city": "Portland",
     "state": "OR",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "urban",
     "type": "private",
     "undergradEnrollment": 1500,
@@ -11127,7 +11127,7 @@ export const COLLEGES: College[] = [
     "city": "Portland",
     "state": "OR",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "urban",
     "type": "private",
     "undergradEnrollment": 3700,
@@ -11189,7 +11189,7 @@ export const COLLEGES: College[] = [
     "city": "Salem",
     "state": "OR",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "urban",
     "type": "private",
     "undergradEnrollment": 1800,
@@ -11512,7 +11512,7 @@ export const COLLEGES: College[] = [
     "city": "Lewisburg",
     "state": "PA",
     "country": "United States",
-    "region": "northeast",
+    "region": "mid-atlantic",
     "setting": "college-town",
     "type": "private",
     "undergradEnrollment": 3700,
@@ -11573,7 +11573,7 @@ export const COLLEGES: College[] = [
     "city": "Easton",
     "state": "PA",
     "country": "United States",
-    "region": "northeast",
+    "region": "mid-atlantic",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 2700,
@@ -11635,7 +11635,7 @@ export const COLLEGES: College[] = [
     "city": "Newark",
     "state": "DE",
     "country": "United States",
-    "region": "northeast",
+    "region": "mid-atlantic",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 19000,
@@ -11702,7 +11702,7 @@ export const COLLEGES: College[] = [
     "city": "Baltimore",
     "state": "MD",
     "country": "United States",
-    "region": "northeast",
+    "region": "mid-atlantic",
     "setting": "suburban",
     "type": "public",
     "undergradEnrollment": 11000,
@@ -11764,7 +11764,7 @@ export const COLLEGES: College[] = [
     "city": "Washington",
     "state": "DC",
     "country": "United States",
-    "region": "northeast",
+    "region": "mid-atlantic",
     "setting": "urban",
     "type": "private",
     "undergradEnrollment": 7800,
@@ -11831,7 +11831,7 @@ export const COLLEGES: College[] = [
     "city": "Harrisonburg",
     "state": "VA",
     "country": "United States",
-    "region": "northeast",
+    "region": "mid-atlantic",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 20000,
@@ -11898,7 +11898,7 @@ export const COLLEGES: College[] = [
     "city": "Fairfax",
     "state": "VA",
     "country": "United States",
-    "region": "northeast",
+    "region": "mid-atlantic",
     "setting": "suburban",
     "type": "public",
     "undergradEnrollment": 27000,
@@ -11965,7 +11965,7 @@ export const COLLEGES: College[] = [
     "city": "Lexington",
     "state": "VA",
     "country": "United States",
-    "region": "northeast",
+    "region": "mid-atlantic",
     "setting": "college-town",
     "type": "private",
     "undergradEnrollment": 1850,
@@ -12026,7 +12026,7 @@ export const COLLEGES: College[] = [
     "city": "Greenville",
     "state": "SC",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 2600,
@@ -13141,7 +13141,7 @@ export const COLLEGES: College[] = [
     "city": "Ewing",
     "state": "NJ",
     "country": "United States",
-    "region": "northeast",
+    "region": "mid-atlantic",
     "setting": "suburban",
     "type": "public",
     "undergradEnrollment": 7000,
@@ -13203,7 +13203,7 @@ export const COLLEGES: College[] = [
     "city": "Glassboro",
     "state": "NJ",
     "country": "United States",
-    "region": "northeast",
+    "region": "mid-atlantic",
     "setting": "suburban",
     "type": "public",
     "undergradEnrollment": 15500,
@@ -13265,8 +13265,8 @@ export const COLLEGES: College[] = [
     "city": "Newark",
     "state": "NJ",
     "country": "United States",
-    "region": "northeast",
-    "setting": "urban",
+    "region": "mid-atlantic",
+    "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 9200,
     "sizeTier": "medium",
@@ -13327,7 +13327,7 @@ export const COLLEGES: College[] = [
     "city": "South Orange",
     "state": "NJ",
     "country": "United States",
-    "region": "northeast",
+    "region": "mid-atlantic",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 6000,
@@ -13389,7 +13389,7 @@ export const COLLEGES: College[] = [
     "city": "Louisville",
     "state": "KY",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "urban",
     "type": "public",
     "undergradEnrollment": 16000,
@@ -13451,7 +13451,7 @@ export const COLLEGES: College[] = [
     "city": "Starkville",
     "state": "MS",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 18000,
@@ -13513,7 +13513,7 @@ export const COLLEGES: College[] = [
     "city": "Oxford",
     "state": "MS",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 19000,
@@ -13575,7 +13575,7 @@ export const COLLEGES: College[] = [
     "city": "Birmingham",
     "state": "AL",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "urban",
     "type": "public",
     "undergradEnrollment": 13500,
@@ -15108,7 +15108,7 @@ export const COLLEGES: College[] = [
     "city": "West Chester",
     "state": "PA",
     "country": "United States",
-    "region": "northeast",
+    "region": "mid-atlantic",
     "setting": "suburban",
     "type": "public",
     "undergradEnrollment": 14164,
@@ -15175,7 +15175,7 @@ export const COLLEGES: College[] = [
     "city": "Millersville",
     "state": "PA",
     "country": "United States",
-    "region": "northeast",
+    "region": "mid-atlantic",
     "setting": "suburban",
     "type": "public",
     "undergradEnrollment": 5728,
@@ -15242,7 +15242,7 @@ export const COLLEGES: College[] = [
     "city": "Slippery Rock",
     "state": "PA",
     "country": "United States",
-    "region": "northeast",
+    "region": "mid-atlantic",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 6788,
@@ -15309,7 +15309,7 @@ export const COLLEGES: College[] = [
     "city": "Pittsburgh",
     "state": "PA",
     "country": "United States",
-    "region": "northeast",
+    "region": "mid-atlantic",
     "setting": "urban",
     "type": "private",
     "undergradEnrollment": 5350,
@@ -15376,7 +15376,7 @@ export const COLLEGES: College[] = [
     "city": "Philadelphia",
     "state": "PA",
     "country": "United States",
-    "region": "northeast",
+    "region": "mid-atlantic",
     "setting": "urban",
     "type": "private",
     "undergradEnrollment": 4948,
@@ -15442,7 +15442,7 @@ export const COLLEGES: College[] = [
     "city": "Scranton",
     "state": "PA",
     "country": "United States",
-    "region": "northeast",
+    "region": "mid-atlantic",
     "setting": "urban",
     "type": "private",
     "undergradEnrollment": 3554,
@@ -15509,7 +15509,7 @@ export const COLLEGES: College[] = [
     "city": "Bethlehem",
     "state": "PA",
     "country": "United States",
-    "region": "northeast",
+    "region": "mid-atlantic",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 1949,
@@ -15576,7 +15576,7 @@ export const COLLEGES: College[] = [
     "city": "Carlisle",
     "state": "PA",
     "country": "United States",
-    "region": "northeast",
+    "region": "mid-atlantic",
     "setting": "college-town",
     "type": "private",
     "undergradEnrollment": 2273,
@@ -15643,7 +15643,7 @@ export const COLLEGES: College[] = [
     "city": "Gettysburg",
     "state": "PA",
     "country": "United States",
-    "region": "northeast",
+    "region": "mid-atlantic",
     "setting": "college-town",
     "type": "private",
     "undergradEnrollment": 2099,
@@ -15710,7 +15710,7 @@ export const COLLEGES: College[] = [
     "city": "Allentown",
     "state": "PA",
     "country": "United States",
-    "region": "northeast",
+    "region": "mid-atlantic",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 1727,
@@ -15777,7 +15777,7 @@ export const COLLEGES: College[] = [
     "city": "Collegeville",
     "state": "PA",
     "country": "United States",
-    "region": "northeast",
+    "region": "mid-atlantic",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 1491,
@@ -15844,7 +15844,7 @@ export const COLLEGES: College[] = [
     "city": "Lancaster",
     "state": "PA",
     "country": "United States",
-    "region": "northeast",
+    "region": "mid-atlantic",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 1799,
@@ -15911,7 +15911,7 @@ export const COLLEGES: College[] = [
     "city": "Montclair",
     "state": "NJ",
     "country": "United States",
-    "region": "northeast",
+    "region": "mid-atlantic",
     "setting": "suburban",
     "type": "public",
     "undergradEnrollment": 18376,
@@ -15978,7 +15978,7 @@ export const COLLEGES: College[] = [
     "city": "Lawrenceville",
     "state": "NJ",
     "country": "United States",
-    "region": "northeast",
+    "region": "mid-atlantic",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 3106,
@@ -16045,7 +16045,7 @@ export const COLLEGES: College[] = [
     "city": "Madison",
     "state": "NJ",
     "country": "United States",
-    "region": "northeast",
+    "region": "mid-atlantic",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 1533,
@@ -16112,7 +16112,7 @@ export const COLLEGES: College[] = [
     "city": "West Long Branch",
     "state": "NJ",
     "country": "United States",
-    "region": "northeast",
+    "region": "mid-atlantic",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 3684,
@@ -16178,7 +16178,7 @@ export const COLLEGES: College[] = [
     "city": "Mahwah",
     "state": "NJ",
     "country": "United States",
-    "region": "northeast",
+    "region": "mid-atlantic",
     "setting": "suburban",
     "type": "public",
     "undergradEnrollment": 4898,
@@ -16244,7 +16244,7 @@ export const COLLEGES: College[] = [
     "city": "Towson",
     "state": "MD",
     "country": "United States",
-    "region": "northeast",
+    "region": "mid-atlantic",
     "setting": "suburban",
     "type": "public",
     "undergradEnrollment": 16136,
@@ -16311,7 +16311,7 @@ export const COLLEGES: College[] = [
     "city": "Salisbury",
     "state": "MD",
     "country": "United States",
-    "region": "northeast",
+    "region": "mid-atlantic",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 6057,
@@ -16377,7 +16377,7 @@ export const COLLEGES: College[] = [
     "city": "St. Mary's City",
     "state": "MD",
     "country": "United States",
-    "region": "northeast",
+    "region": "mid-atlantic",
     "setting": "rural",
     "type": "public",
     "undergradEnrollment": 1603,
@@ -16444,7 +16444,7 @@ export const COLLEGES: College[] = [
     "city": "Westminster",
     "state": "MD",
     "country": "United States",
-    "region": "northeast",
+    "region": "mid-atlantic",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 1617,
@@ -16511,7 +16511,7 @@ export const COLLEGES: College[] = [
     "city": "Washington",
     "state": "DC",
     "country": "United States",
-    "region": "northeast",
+    "region": "mid-atlantic",
     "setting": "urban",
     "type": "private",
     "undergradEnrollment": 3154,
@@ -16578,7 +16578,7 @@ export const COLLEGES: College[] = [
     "city": "Norfolk",
     "state": "VA",
     "country": "United States",
-    "region": "northeast",
+    "region": "mid-atlantic",
     "setting": "urban",
     "type": "public",
     "undergradEnrollment": 17514,
@@ -16645,7 +16645,7 @@ export const COLLEGES: College[] = [
     "city": "Richmond",
     "state": "VA",
     "country": "United States",
-    "region": "northeast",
+    "region": "mid-atlantic",
     "setting": "urban",
     "type": "public",
     "undergradEnrollment": 20753,
@@ -16712,7 +16712,7 @@ export const COLLEGES: College[] = [
     "city": "Newport News",
     "state": "VA",
     "country": "United States",
-    "region": "northeast",
+    "region": "mid-atlantic",
     "setting": "suburban",
     "type": "public",
     "undergradEnrollment": 4365,
@@ -16779,7 +16779,7 @@ export const COLLEGES: College[] = [
     "city": "Fredericksburg",
     "state": "VA",
     "country": "United States",
-    "region": "northeast",
+    "region": "mid-atlantic",
     "setting": "suburban",
     "type": "public",
     "undergradEnrollment": 3566,
@@ -16846,7 +16846,7 @@ export const COLLEGES: College[] = [
     "city": "Salem",
     "state": "VA",
     "country": "United States",
-    "region": "northeast",
+    "region": "mid-atlantic",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 1767,
@@ -16913,7 +16913,7 @@ export const COLLEGES: College[] = [
     "city": "Charlotte",
     "state": "NC",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "urban",
     "type": "public",
     "undergradEnrollment": 24453,
@@ -16979,7 +16979,7 @@ export const COLLEGES: College[] = [
     "city": "Elon",
     "state": "NC",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 6452,
@@ -17046,7 +17046,7 @@ export const COLLEGES: College[] = [
     "city": "High Point",
     "state": "NC",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 5129,
@@ -17112,7 +17112,7 @@ export const COLLEGES: College[] = [
     "city": "Charleston",
     "state": "SC",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "urban",
     "type": "public",
     "undergradEnrollment": 2705,
@@ -17179,7 +17179,7 @@ export const COLLEGES: College[] = [
     "city": "Conway",
     "state": "SC",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "suburban",
     "type": "public",
     "undergradEnrollment": 10377,
@@ -17246,7 +17246,7 @@ export const COLLEGES: College[] = [
     "city": "Atlanta",
     "state": "GA",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "urban",
     "type": "public",
     "undergradEnrollment": 26623,
@@ -17312,7 +17312,7 @@ export const COLLEGES: College[] = [
     "city": "Kennesaw",
     "state": "GA",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "suburban",
     "type": "public",
     "undergradEnrollment": 41254,
@@ -17379,7 +17379,7 @@ export const COLLEGES: College[] = [
     "city": "Macon",
     "state": "GA",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "urban",
     "type": "private",
     "undergradEnrollment": 4500,
@@ -17446,7 +17446,7 @@ export const COLLEGES: College[] = [
     "city": "Savannah",
     "state": "GA",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "urban",
     "type": "private",
     "undergradEnrollment": 15243,
@@ -17513,7 +17513,7 @@ export const COLLEGES: College[] = [
     "city": "Melbourne",
     "state": "FL",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 3404,
@@ -17580,7 +17580,7 @@ export const COLLEGES: College[] = [
     "city": "Tampa",
     "state": "FL",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "urban",
     "type": "private",
     "undergradEnrollment": 10572,
@@ -17646,7 +17646,7 @@ export const COLLEGES: College[] = [
     "city": "Daytona Beach",
     "state": "FL",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 7860,
@@ -17713,7 +17713,7 @@ export const COLLEGES: College[] = [
     "city": "Detroit",
     "state": "MI",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "urban",
     "type": "public",
     "undergradEnrollment": 15587,
@@ -17780,7 +17780,7 @@ export const COLLEGES: College[] = [
     "city": "Houghton",
     "state": "MI",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "rural",
     "type": "public",
     "undergradEnrollment": 5955,
@@ -17847,7 +17847,7 @@ export const COLLEGES: College[] = [
     "city": "Holland",
     "state": "MI",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "college-town",
     "type": "private",
     "undergradEnrollment": 3288,
@@ -17914,8 +17914,8 @@ export const COLLEGES: College[] = [
     "city": "Kalamazoo",
     "state": "MI",
     "country": "United States",
-    "region": "northeast",
-    "setting": "urban",
+    "region": "midwest",
+    "setting": "college-town",
     "type": "private",
     "undergradEnrollment": 1149,
     "sizeTier": "small",
@@ -17981,7 +17981,7 @@ export const COLLEGES: College[] = [
     "city": "Flint",
     "state": "MI",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 1205,
@@ -18048,7 +18048,7 @@ export const COLLEGES: College[] = [
     "city": "Greencastle",
     "state": "IN",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "college-town",
     "type": "private",
     "undergradEnrollment": 1905,
@@ -18115,7 +18115,7 @@ export const COLLEGES: College[] = [
     "city": "Crawfordsville",
     "state": "IN",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "college-town",
     "type": "private",
     "undergradEnrollment": 866,
@@ -18182,7 +18182,7 @@ export const COLLEGES: College[] = [
     "city": "Peoria",
     "state": "IL",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 3574,
@@ -18249,7 +18249,7 @@ export const COLLEGES: College[] = [
     "city": "Normal",
     "state": "IL",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 19057,
@@ -18316,7 +18316,7 @@ export const COLLEGES: College[] = [
     "city": "Wheaton",
     "state": "IL",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 2121,
@@ -18383,7 +18383,7 @@ export const COLLEGES: College[] = [
     "city": "Rock Island",
     "state": "IL",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "urban",
     "type": "private",
     "undergradEnrollment": 2490,
@@ -18450,7 +18450,7 @@ export const COLLEGES: College[] = [
     "city": "Galesburg",
     "state": "IL",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "college-town",
     "type": "private",
     "undergradEnrollment": 1127,
@@ -18517,7 +18517,7 @@ export const COLLEGES: College[] = [
     "city": "Lake Forest",
     "state": "IL",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 1813,
@@ -18583,7 +18583,7 @@ export const COLLEGES: College[] = [
     "city": "Appleton",
     "state": "WI",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "urban",
     "type": "private",
     "undergradEnrollment": 1396,
@@ -18650,7 +18650,7 @@ export const COLLEGES: College[] = [
     "city": "Beloit",
     "state": "WI",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "college-town",
     "type": "private",
     "undergradEnrollment": 926,
@@ -18717,7 +18717,7 @@ export const COLLEGES: College[] = [
     "city": "Milwaukee",
     "state": "WI",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "urban",
     "type": "public",
     "undergradEnrollment": 16758,
@@ -18784,7 +18784,7 @@ export const COLLEGES: College[] = [
     "city": "La Crosse",
     "state": "WI",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 9277,
@@ -18851,7 +18851,7 @@ export const COLLEGES: College[] = [
     "city": "Eau Claire",
     "state": "WI",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 8895,
@@ -18918,7 +18918,7 @@ export const COLLEGES: College[] = [
     "city": "St. Peter",
     "state": "MN",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "college-town",
     "type": "private",
     "undergradEnrollment": 1878,
@@ -18985,7 +18985,7 @@ export const COLLEGES: College[] = [
     "city": "Arcata",
     "state": "CA",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "rural",
     "type": "public",
     "undergradEnrollment": 5612,
@@ -19052,7 +19052,7 @@ export const COLLEGES: College[] = [
     "city": "Chico",
     "state": "CA",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 13631,
@@ -19119,7 +19119,7 @@ export const COLLEGES: College[] = [
     "city": "Fresno",
     "state": "CA",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "urban",
     "type": "public",
     "undergradEnrollment": 21605,
@@ -19186,7 +19186,7 @@ export const COLLEGES: College[] = [
     "city": "Rohnert Park",
     "state": "CA",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "suburban",
     "type": "public",
     "undergradEnrollment": 5166,
@@ -19252,7 +19252,7 @@ export const COLLEGES: College[] = [
     "city": "Stockton",
     "state": "CA",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "urban",
     "type": "private",
     "undergradEnrollment": 3204,
@@ -19319,7 +19319,7 @@ export const COLLEGES: College[] = [
     "city": "Redlands",
     "state": "CA",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 2049,
@@ -19386,7 +19386,7 @@ export const COLLEGES: College[] = [
     "city": "Thousand Oaks",
     "state": "CA",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 2296,
@@ -19452,7 +19452,7 @@ export const COLLEGES: College[] = [
     "city": "San Diego",
     "state": "CA",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 3188,
@@ -19519,7 +19519,7 @@ export const COLLEGES: College[] = [
     "city": "Santa Barbara",
     "state": "CA",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 1302,
@@ -19586,7 +19586,7 @@ export const COLLEGES: College[] = [
     "city": "Seattle",
     "state": "WA",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "urban",
     "type": "private",
     "undergradEnrollment": 1762,
@@ -19653,7 +19653,7 @@ export const COLLEGES: College[] = [
     "city": "Portland",
     "state": "OR",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "urban",
     "type": "public",
     "undergradEnrollment": 13182,
@@ -19720,7 +19720,7 @@ export const COLLEGES: College[] = [
     "city": "Portland",
     "state": "OR",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 2120,
@@ -19787,7 +19787,7 @@ export const COLLEGES: College[] = [
     "city": "McMinnville",
     "state": "OR",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "college-town",
     "type": "private",
     "undergradEnrollment": 1621,
@@ -19853,7 +19853,7 @@ export const COLLEGES: College[] = [
     "city": "Boise",
     "state": "ID",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "urban",
     "type": "public",
     "undergradEnrollment": 17674,
@@ -19920,7 +19920,7 @@ export const COLLEGES: College[] = [
     "city": "Moscow",
     "state": "ID",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 7747,
@@ -19987,7 +19987,7 @@ export const COLLEGES: College[] = [
     "city": "Bozeman",
     "state": "MT",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 14451,
@@ -20054,7 +20054,7 @@ export const COLLEGES: College[] = [
     "city": "Missoula",
     "state": "MT",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 585,
@@ -20121,7 +20121,7 @@ export const COLLEGES: College[] = [
     "city": "Laramie",
     "state": "WY",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 7944,
@@ -20188,7 +20188,7 @@ export const COLLEGES: College[] = [
     "city": "Socorro",
     "state": "NM",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "rural",
     "type": "public",
     "undergradEnrollment": 995,
@@ -20255,7 +20255,7 @@ export const COLLEGES: College[] = [
     "city": "Albuquerque",
     "state": "NM",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "urban",
     "type": "public",
     "undergradEnrollment": 17244,
@@ -20322,7 +20322,7 @@ export const COLLEGES: College[] = [
     "city": "Honolulu",
     "state": "HI",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "urban",
     "type": "public",
     "undergradEnrollment": 15029,
@@ -20389,7 +20389,7 @@ export const COLLEGES: College[] = [
     "city": "Fairbanks",
     "state": "AK",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 4207,
@@ -20456,7 +20456,7 @@ export const COLLEGES: College[] = [
     "city": "Toledo",
     "state": "OH",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "urban",
     "type": "public",
     "undergradEnrollment": 13000,
@@ -20523,7 +20523,7 @@ export const COLLEGES: College[] = [
     "city": "Bowling Green",
     "state": "OH",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 15000,
@@ -20590,7 +20590,7 @@ export const COLLEGES: College[] = [
     "city": "Kent",
     "state": "OH",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 21000,
@@ -20657,7 +20657,7 @@ export const COLLEGES: College[] = [
     "city": "Akron",
     "state": "OH",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "urban",
     "type": "public",
     "undergradEnrollment": 12500,
@@ -20724,7 +20724,7 @@ export const COLLEGES: College[] = [
     "city": "Cleveland",
     "state": "OH",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "urban",
     "type": "public",
     "undergradEnrollment": 11000,
@@ -20791,7 +20791,7 @@ export const COLLEGES: College[] = [
     "city": "Dayton",
     "state": "OH",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "suburban",
     "type": "public",
     "undergradEnrollment": 9000,
@@ -20858,7 +20858,7 @@ export const COLLEGES: College[] = [
     "city": "Granville",
     "state": "OH",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "college-town",
     "type": "private",
     "undergradEnrollment": 2300,
@@ -20925,7 +20925,7 @@ export const COLLEGES: College[] = [
     "city": "Oberlin",
     "state": "OH",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "college-town",
     "type": "private",
     "undergradEnrollment": 2900,
@@ -20992,7 +20992,7 @@ export const COLLEGES: College[] = [
     "city": "Wooster",
     "state": "OH",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "college-town",
     "type": "private",
     "undergradEnrollment": 2000,
@@ -21059,7 +21059,7 @@ export const COLLEGES: College[] = [
     "city": "Mount Pleasant",
     "state": "MI",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 13000,
@@ -21126,8 +21126,8 @@ export const COLLEGES: College[] = [
     "city": "Ypsilanti",
     "state": "MI",
     "country": "United States",
-    "region": "northeast",
-    "setting": "urban",
+    "region": "midwest",
+    "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 12500,
     "sizeTier": "medium",
@@ -21193,7 +21193,7 @@ export const COLLEGES: College[] = [
     "city": "Rochester",
     "state": "MI",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "suburban",
     "type": "public",
     "undergradEnrollment": 14000,
@@ -21260,7 +21260,7 @@ export const COLLEGES: College[] = [
     "city": "Big Rapids",
     "state": "MI",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 9500,
@@ -21327,7 +21327,7 @@ export const COLLEGES: College[] = [
     "city": "Marquette",
     "state": "MI",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 6500,
@@ -21394,7 +21394,7 @@ export const COLLEGES: College[] = [
     "city": "Albion",
     "state": "MI",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "college-town",
     "type": "private",
     "undergradEnrollment": 1500,
@@ -21461,7 +21461,7 @@ export const COLLEGES: College[] = [
     "city": "Grand Rapids",
     "state": "MI",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 3200,
@@ -21528,7 +21528,7 @@ export const COLLEGES: College[] = [
     "city": "Detroit",
     "state": "MI",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "urban",
     "type": "private",
     "undergradEnrollment": 2900,
@@ -21595,7 +21595,7 @@ export const COLLEGES: College[] = [
     "city": "Muncie",
     "state": "IN",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 15000,
@@ -21662,7 +21662,7 @@ export const COLLEGES: College[] = [
     "city": "Terre Haute",
     "state": "IN",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "urban",
     "type": "public",
     "undergradEnrollment": 8500,
@@ -21729,7 +21729,7 @@ export const COLLEGES: College[] = [
     "city": "Evansville",
     "state": "IN",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "urban",
     "type": "private",
     "undergradEnrollment": 1900,
@@ -21796,7 +21796,7 @@ export const COLLEGES: College[] = [
     "city": "Richmond",
     "state": "IN",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 750,
@@ -21863,7 +21863,7 @@ export const COLLEGES: College[] = [
     "city": "Upland",
     "state": "IN",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "rural",
     "type": "private",
     "undergradEnrollment": 1900,
@@ -21930,7 +21930,7 @@ export const COLLEGES: College[] = [
     "city": "DeKalb",
     "state": "IL",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 11500,
@@ -21997,7 +21997,7 @@ export const COLLEGES: College[] = [
     "city": "Carbondale",
     "state": "IL",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 8500,
@@ -22064,7 +22064,7 @@ export const COLLEGES: College[] = [
     "city": "Macomb",
     "state": "IL",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 5500,
@@ -22131,8 +22131,8 @@ export const COLLEGES: College[] = [
     "city": "Bloomington",
     "state": "IL",
     "country": "United States",
-    "region": "northeast",
-    "setting": "urban",
+    "region": "midwest",
+    "setting": "college-town",
     "type": "private",
     "undergradEnrollment": 1600,
     "sizeTier": "small",
@@ -22198,7 +22198,7 @@ export const COLLEGES: College[] = [
     "city": "Elmhurst",
     "state": "IL",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 2800,
@@ -22265,7 +22265,7 @@ export const COLLEGES: College[] = [
     "city": "Naperville",
     "state": "IL",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 2700,
@@ -22332,7 +22332,7 @@ export const COLLEGES: College[] = [
     "city": "Oshkosh",
     "state": "WI",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 9500,
@@ -22399,7 +22399,7 @@ export const COLLEGES: College[] = [
     "city": "Stevens Point",
     "state": "WI",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 7200,
@@ -22466,7 +22466,7 @@ export const COLLEGES: College[] = [
     "city": "Whitewater",
     "state": "WI",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 9800,
@@ -22533,7 +22533,7 @@ export const COLLEGES: College[] = [
     "city": "De Pere",
     "state": "WI",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 1900,
@@ -22600,7 +22600,7 @@ export const COLLEGES: College[] = [
     "city": "Kenosha",
     "state": "WI",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 2600,
@@ -22667,7 +22667,7 @@ export const COLLEGES: College[] = [
     "city": "Duluth",
     "state": "MN",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "urban",
     "type": "public",
     "undergradEnrollment": 8500,
@@ -22734,7 +22734,7 @@ export const COLLEGES: College[] = [
     "city": "Mankato",
     "state": "MN",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 12500,
@@ -22801,7 +22801,7 @@ export const COLLEGES: College[] = [
     "city": "St. Paul",
     "state": "MN",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 2700,
@@ -22868,7 +22868,7 @@ export const COLLEGES: College[] = [
     "city": "St. Paul",
     "state": "MN",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "urban",
     "type": "private",
     "undergradEnrollment": 1800,
@@ -22935,7 +22935,7 @@ export const COLLEGES: College[] = [
     "city": "Cedar Falls",
     "state": "IA",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 8000,
@@ -23002,7 +23002,7 @@ export const COLLEGES: College[] = [
     "city": "Cedar Rapids",
     "state": "IA",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "urban",
     "type": "private",
     "undergradEnrollment": 1300,
@@ -23136,7 +23136,7 @@ export const COLLEGES: College[] = [
     "city": "Decorah",
     "state": "IA",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "college-town",
     "type": "private",
     "undergradEnrollment": 1600,
@@ -23203,7 +23203,7 @@ export const COLLEGES: College[] = [
     "city": "Kirksville",
     "state": "MO",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 3800,
@@ -23270,7 +23270,7 @@ export const COLLEGES: College[] = [
     "city": "Springfield",
     "state": "MO",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "urban",
     "type": "public",
     "undergradEnrollment": 17000,
@@ -23337,7 +23337,7 @@ export const COLLEGES: College[] = [
     "city": "Kansas City",
     "state": "MO",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "urban",
     "type": "public",
     "undergradEnrollment": 7500,
@@ -23404,7 +23404,7 @@ export const COLLEGES: College[] = [
     "city": "Springfield",
     "state": "MO",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "urban",
     "type": "private",
     "undergradEnrollment": 1400,
@@ -23471,7 +23471,7 @@ export const COLLEGES: College[] = [
     "city": "Wichita",
     "state": "KS",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "urban",
     "type": "public",
     "undergradEnrollment": 12000,
@@ -23538,7 +23538,7 @@ export const COLLEGES: College[] = [
     "city": "Omaha",
     "state": "NE",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "urban",
     "type": "public",
     "undergradEnrollment": 12000,
@@ -23605,7 +23605,7 @@ export const COLLEGES: College[] = [
     "city": "Tulsa",
     "state": "OK",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "urban",
     "type": "private",
     "undergradEnrollment": 2700,
@@ -23672,7 +23672,7 @@ export const COLLEGES: College[] = [
     "city": "Stillwater",
     "state": "OK",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 20000,
@@ -23739,7 +23739,7 @@ export const COLLEGES: College[] = [
     "city": "Brookings",
     "state": "SD",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 10000,
@@ -23806,7 +23806,7 @@ export const COLLEGES: College[] = [
     "city": "Fargo",
     "state": "ND",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "urban",
     "type": "public",
     "undergradEnrollment": 10500,
@@ -23873,7 +23873,7 @@ export const COLLEGES: College[] = [
     "city": "Logan",
     "state": "UT",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 24000,
@@ -23940,7 +23940,7 @@ export const COLLEGES: College[] = [
     "city": "Ogden",
     "state": "UT",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "suburban",
     "type": "public",
     "undergradEnrollment": 18000,
@@ -24007,7 +24007,7 @@ export const COLLEGES: College[] = [
     "city": "Cedar City",
     "state": "UT",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 12000,
@@ -24074,7 +24074,7 @@ export const COLLEGES: College[] = [
     "city": "San Marcos",
     "state": "TX",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 33000,
@@ -24141,7 +24141,7 @@ export const COLLEGES: College[] = [
     "city": "Huntsville",
     "state": "TX",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 18000,
@@ -24208,7 +24208,7 @@ export const COLLEGES: College[] = [
     "city": "San Antonio",
     "state": "TX",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "urban",
     "type": "public",
     "undergradEnrollment": 29000,
@@ -24275,7 +24275,7 @@ export const COLLEGES: College[] = [
     "city": "El Paso",
     "state": "TX",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "urban",
     "type": "public",
     "undergradEnrollment": 21000,
@@ -24342,7 +24342,7 @@ export const COLLEGES: College[] = [
     "city": "Denton",
     "state": "TX",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 34000,
@@ -24409,7 +24409,7 @@ export const COLLEGES: College[] = [
     "city": "Georgetown",
     "state": "TX",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 1500,
@@ -24476,7 +24476,7 @@ export const COLLEGES: College[] = [
     "city": "Austin",
     "state": "TX",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "urban",
     "type": "private",
     "undergradEnrollment": 2700,
@@ -24543,7 +24543,7 @@ export const COLLEGES: College[] = [
     "city": "Ruston",
     "state": "LA",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 9000,
@@ -24610,7 +24610,7 @@ export const COLLEGES: College[] = [
     "city": "Lafayette",
     "state": "LA",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "urban",
     "type": "public",
     "undergradEnrollment": 13500,
@@ -24677,7 +24677,7 @@ export const COLLEGES: College[] = [
     "city": "Conway",
     "state": "AR",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 1100,
@@ -24744,7 +24744,7 @@ export const COLLEGES: College[] = [
     "city": "Jonesboro",
     "state": "AR",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 8500,
@@ -24811,7 +24811,7 @@ export const COLLEGES: College[] = [
     "city": "Troy",
     "state": "AL",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 11500,
@@ -24878,7 +24878,7 @@ export const COLLEGES: College[] = [
     "city": "Mobile",
     "state": "AL",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "urban",
     "type": "public",
     "undergradEnrollment": 9000,
@@ -24945,7 +24945,7 @@ export const COLLEGES: College[] = [
     "city": "Huntsville",
     "state": "AL",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "urban",
     "type": "public",
     "undergradEnrollment": 7500,
@@ -25012,7 +25012,7 @@ export const COLLEGES: College[] = [
     "city": "San Francisco",
     "state": "CA",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "urban",
     "type": "public",
     "undergradEnrollment": 23000,
@@ -25079,7 +25079,7 @@ export const COLLEGES: College[] = [
     "city": "Northridge",
     "state": "CA",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "suburban",
     "type": "public",
     "undergradEnrollment": 33000,
@@ -25146,7 +25146,7 @@ export const COLLEGES: College[] = [
     "city": "San Marcos",
     "state": "CA",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "suburban",
     "type": "public",
     "undergradEnrollment": 14000,
@@ -25213,7 +25213,7 @@ export const COLLEGES: College[] = [
     "city": "San Francisco",
     "state": "CA",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "urban",
     "type": "private",
     "undergradEnrollment": 5800,
@@ -25280,7 +25280,7 @@ export const COLLEGES: College[] = [
     "city": "Moraga",
     "state": "CA",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 2000,
@@ -25347,7 +25347,7 @@ export const COLLEGES: College[] = [
     "city": "Whittier",
     "state": "CA",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 1200,
@@ -25414,7 +25414,7 @@ export const COLLEGES: College[] = [
     "city": "Bellingham",
     "state": "WA",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 14000,
@@ -25481,7 +25481,7 @@ export const COLLEGES: College[] = [
     "city": "Cheney",
     "state": "WA",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 9500,
@@ -25548,7 +25548,7 @@ export const COLLEGES: College[] = [
     "city": "Ellensburg",
     "state": "WA",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 9000,
@@ -25615,7 +25615,7 @@ export const COLLEGES: College[] = [
     "city": "Tacoma",
     "state": "WA",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "urban",
     "type": "private",
     "undergradEnrollment": 2100,
@@ -25682,7 +25682,7 @@ export const COLLEGES: College[] = [
     "city": "Tacoma",
     "state": "WA",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 2300,
@@ -25749,7 +25749,7 @@ export const COLLEGES: College[] = [
     "city": "Spokane",
     "state": "WA",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 2200,
@@ -25816,7 +25816,7 @@ export const COLLEGES: College[] = [
     "city": "Klamath Falls",
     "state": "OR",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 4200,
@@ -25883,7 +25883,7 @@ export const COLLEGES: College[] = [
     "city": "Ashland",
     "state": "OR",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 4400,
@@ -25950,7 +25950,7 @@ export const COLLEGES: College[] = [
     "city": "Pocatello",
     "state": "ID",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 9000,
@@ -26017,7 +26017,7 @@ export const COLLEGES: College[] = [
     "city": "Reno",
     "state": "NV",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "urban",
     "type": "public",
     "undergradEnrollment": 17000,
@@ -26084,7 +26084,7 @@ export const COLLEGES: College[] = [
     "city": "Las Vegas",
     "state": "NV",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "urban",
     "type": "public",
     "undergradEnrollment": 25000,
@@ -26151,7 +26151,7 @@ export const COLLEGES: College[] = [
     "city": "Flagstaff",
     "state": "AZ",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 21000,
@@ -26218,7 +26218,7 @@ export const COLLEGES: College[] = [
     "city": "Las Cruces",
     "state": "NM",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 12000,
@@ -26285,7 +26285,7 @@ export const COLLEGES: College[] = [
     "city": "Greeley",
     "state": "CO",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 7500,
@@ -26352,7 +26352,7 @@ export const COLLEGES: College[] = [
     "city": "Grand Junction",
     "state": "CO",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 8500,
@@ -26419,7 +26419,7 @@ export const COLLEGES: College[] = [
     "city": "Gunnison",
     "state": "CO",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 2800,
@@ -26486,7 +26486,7 @@ export const COLLEGES: College[] = [
     "city": "Durango",
     "state": "CO",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 3200,
@@ -26553,7 +26553,7 @@ export const COLLEGES: College[] = [
     "city": "Denver",
     "state": "CO",
     "country": "United States",
-    "region": "northeast",
+    "region": "west",
     "setting": "urban",
     "type": "private",
     "undergradEnrollment": 2700,
@@ -26620,7 +26620,7 @@ export const COLLEGES: College[] = [
     "city": "Chicago",
     "state": "IL",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "urban",
     "type": "private",
     "undergradEnrollment": 14000,
@@ -26687,7 +26687,7 @@ export const COLLEGES: College[] = [
     "city": "Chicago",
     "state": "IL",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "urban",
     "type": "private",
     "undergradEnrollment": 11500,
@@ -26754,7 +26754,7 @@ export const COLLEGES: College[] = [
     "city": "Valparaiso",
     "state": "IN",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "college-town",
     "type": "private",
     "undergradEnrollment": 2500,
@@ -26821,7 +26821,7 @@ export const COLLEGES: College[] = [
     "city": "Indianapolis",
     "state": "IN",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 4500,
@@ -26888,7 +26888,7 @@ export const COLLEGES: College[] = [
     "city": "Cincinnati",
     "state": "OH",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "urban",
     "type": "private",
     "undergradEnrollment": 4800,
@@ -26955,7 +26955,7 @@ export const COLLEGES: College[] = [
     "city": "Dayton",
     "state": "OH",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "urban",
     "type": "private",
     "undergradEnrollment": 8300,
@@ -27022,7 +27022,7 @@ export const COLLEGES: College[] = [
     "city": "University Heights",
     "state": "OH",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 2500,
@@ -27089,7 +27089,7 @@ export const COLLEGES: College[] = [
     "city": "Allendale",
     "state": "MI",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "suburban",
     "type": "public",
     "undergradEnrollment": 19000,
@@ -27156,8 +27156,8 @@ export const COLLEGES: College[] = [
     "city": "Kalamazoo",
     "state": "MI",
     "country": "United States",
-    "region": "northeast",
-    "setting": "urban",
+    "region": "midwest",
+    "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 14000,
     "sizeTier": "medium",
@@ -27223,7 +27223,7 @@ export const COLLEGES: College[] = [
     "city": "Milwaukee",
     "state": "WI",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "urban",
     "type": "private",
     "undergradEnrollment": 7600,
@@ -27290,7 +27290,7 @@ export const COLLEGES: College[] = [
     "city": "Milwaukee",
     "state": "WI",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "urban",
     "type": "private",
     "undergradEnrollment": 2600,
@@ -27357,7 +27357,7 @@ export const COLLEGES: College[] = [
     "city": "St. Paul",
     "state": "MN",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "urban",
     "type": "private",
     "undergradEnrollment": 5900,
@@ -27424,7 +27424,7 @@ export const COLLEGES: College[] = [
     "city": "Northfield",
     "state": "MN",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "college-town",
     "type": "private",
     "undergradEnrollment": 3000,
@@ -27491,7 +27491,7 @@ export const COLLEGES: College[] = [
     "city": "St. Paul",
     "state": "MN",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "urban",
     "type": "private",
     "undergradEnrollment": 2100,
@@ -27558,7 +27558,7 @@ export const COLLEGES: College[] = [
     "city": "Des Moines",
     "state": "IA",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "urban",
     "type": "private",
     "undergradEnrollment": 2800,
@@ -27625,7 +27625,7 @@ export const COLLEGES: College[] = [
     "city": "Grinnell",
     "state": "IA",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "college-town",
     "type": "private",
     "undergradEnrollment": 1700,
@@ -27692,7 +27692,7 @@ export const COLLEGES: College[] = [
     "city": "Omaha",
     "state": "NE",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "urban",
     "type": "private",
     "undergradEnrollment": 4400,
@@ -27759,7 +27759,7 @@ export const COLLEGES: College[] = [
     "city": "St. Louis",
     "state": "MO",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "urban",
     "type": "private",
     "undergradEnrollment": 7500,
@@ -27826,7 +27826,7 @@ export const COLLEGES: College[] = [
     "city": "Kansas City",
     "state": "MO",
     "country": "United States",
-    "region": "northeast",
+    "region": "midwest",
     "setting": "urban",
     "type": "private",
     "undergradEnrollment": 2100,
@@ -27893,7 +27893,7 @@ export const COLLEGES: College[] = [
     "city": "Nashville",
     "state": "TN",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "urban",
     "type": "private",
     "undergradEnrollment": 7100,
@@ -27960,7 +27960,7 @@ export const COLLEGES: College[] = [
     "city": "Nashville",
     "state": "TN",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 2900,
@@ -28027,7 +28027,7 @@ export const COLLEGES: College[] = [
     "city": "Sewanee",
     "state": "TN",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "rural",
     "type": "private",
     "undergradEnrollment": 1700,
@@ -28094,7 +28094,7 @@ export const COLLEGES: College[] = [
     "city": "Memphis",
     "state": "TN",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "urban",
     "type": "private",
     "undergradEnrollment": 2000,
@@ -28161,7 +28161,7 @@ export const COLLEGES: College[] = [
     "city": "Mount Berry",
     "state": "GA",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "college-town",
     "type": "private",
     "undergradEnrollment": 2100,
@@ -28228,7 +28228,7 @@ export const COLLEGES: College[] = [
     "city": "Birmingham",
     "state": "AL",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 3600,
@@ -28295,7 +28295,7 @@ export const COLLEGES: College[] = [
     "city": "Winter Park",
     "state": "FL",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "suburban",
     "type": "private",
     "undergradEnrollment": 2600,
@@ -28362,7 +28362,7 @@ export const COLLEGES: College[] = [
     "city": "DeLand",
     "state": "FL",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "college-town",
     "type": "private",
     "undergradEnrollment": 2600,
@@ -28429,7 +28429,7 @@ export const COLLEGES: College[] = [
     "city": "Fort Myers",
     "state": "FL",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "suburban",
     "type": "public",
     "undergradEnrollment": 14000,
@@ -28496,7 +28496,7 @@ export const COLLEGES: College[] = [
     "city": "Jacksonville",
     "state": "FL",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "suburban",
     "type": "public",
     "undergradEnrollment": 14000,
@@ -28563,7 +28563,7 @@ export const COLLEGES: College[] = [
     "city": "Boca Raton",
     "state": "FL",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "suburban",
     "type": "public",
     "undergradEnrollment": 24000,
@@ -28630,7 +28630,7 @@ export const COLLEGES: College[] = [
     "city": "Boone",
     "state": "NC",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 18500,
@@ -28697,7 +28697,7 @@ export const COLLEGES: College[] = [
     "city": "Wilmington",
     "state": "NC",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "suburban",
     "type": "public",
     "undergradEnrollment": 14500,
@@ -28764,7 +28764,7 @@ export const COLLEGES: College[] = [
     "city": "Greenville",
     "state": "NC",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "urban",
     "type": "public",
     "undergradEnrollment": 21000,
@@ -28831,7 +28831,7 @@ export const COLLEGES: College[] = [
     "city": "Spartanburg",
     "state": "SC",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "urban",
     "type": "private",
     "undergradEnrollment": 1800,
@@ -28898,7 +28898,7 @@ export const COLLEGES: College[] = [
     "city": "Charleston",
     "state": "SC",
     "country": "United States",
-    "region": "northeast",
+    "region": "south",
     "setting": "urban",
     "type": "public",
     "undergradEnrollment": 10000,
@@ -28965,7 +28965,7 @@ export const COLLEGES: College[] = [
     "city": "Galloway",
     "state": "NJ",
     "country": "United States",
-    "region": "northeast",
+    "region": "mid-atlantic",
     "setting": "suburban",
     "type": "public",
     "undergradEnrollment": 8500,
@@ -29099,7 +29099,7 @@ export const COLLEGES: College[] = [
     "city": "Hampden Sydney",
     "state": "VA",
     "country": "United States",
-    "region": "northeast",
+    "region": "mid-atlantic",
     "setting": "rural",
     "type": "private",
     "undergradEnrollment": 1000,
@@ -29166,7 +29166,7 @@ export const COLLEGES: College[] = [
     "city": "Washington",
     "state": "PA",
     "country": "United States",
-    "region": "northeast",
+    "region": "mid-atlantic",
     "setting": "college-town",
     "type": "private",
     "undergradEnrollment": 1200,
@@ -29233,7 +29233,7 @@ export const COLLEGES: College[] = [
     "city": "Huntingdon",
     "state": "PA",
     "country": "United States",
-    "region": "northeast",
+    "region": "mid-atlantic",
     "setting": "college-town",
     "type": "private",
     "undergradEnrollment": 1300,
@@ -29300,7 +29300,7 @@ export const COLLEGES: College[] = [
     "city": "Selinsgrove",
     "state": "PA",
     "country": "United States",
-    "region": "northeast",
+    "region": "mid-atlantic",
     "setting": "college-town",
     "type": "private",
     "undergradEnrollment": 2200,
@@ -29384,10 +29384,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 43,
-      "sat25": 1330,
-      "sat75": 1500,
-      "act25": 29,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.85
     },
     "popularMajors": [
@@ -29456,10 +29456,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 39,
-      "sat25": 1350,
-      "sat75": 1520,
-      "act25": 30,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.9
     },
     "popularMajors": [
@@ -29528,10 +29528,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 45,
-      "sat25": 1300,
-      "sat75": 1480,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.82
     },
     "popularMajors": [
@@ -29600,10 +29600,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 53,
-      "sat25": 1380,
-      "sat75": 1540,
-      "act25": 31,
-      "act75": 35,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.92
     },
     "popularMajors": [
@@ -29672,10 +29672,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 56,
-      "sat25": 1300,
-      "sat75": 1470,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.85
     },
     "popularMajors": [
@@ -29744,10 +29744,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 14,
-      "sat25": 1480,
-      "sat75": 1570,
-      "act25": 33,
-      "act75": 36,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.98
     },
     "popularMajors": [
@@ -29816,10 +29816,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 16,
-      "sat25": 1500,
-      "sat75": 1580,
-      "act25": 34,
-      "act75": 36,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.98
     },
     "popularMajors": [
@@ -29888,10 +29888,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 12,
-      "sat25": 1460,
-      "sat75": 1560,
-      "act25": 33,
-      "act75": 35,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.95
     },
     "popularMajors": [
@@ -29960,10 +29960,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 15,
-      "sat25": 1420,
-      "sat75": 1530,
-      "act25": 32,
-      "act75": 35,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.9
     },
     "popularMajors": [
@@ -30032,10 +30032,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 9,
-      "sat25": 1450,
-      "sat75": 1550,
-      "act25": 33,
-      "act75": 35,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.94
     },
     "popularMajors": [
@@ -30104,10 +30104,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 29,
-      "sat25": 1350,
-      "sat75": 1490,
-      "act25": 29,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.86
     },
     "popularMajors": [
@@ -30176,10 +30176,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 52,
-      "sat25": 1240,
-      "sat75": 1420,
-      "act25": 25,
-      "act75": 31,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.7
     },
     "popularMajors": [
@@ -30243,10 +30243,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 60,
-      "sat25": 1220,
-      "sat75": 1400,
-      "act25": 25,
-      "act75": 30,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.65
     },
     "popularMajors": [
@@ -30310,10 +30310,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 75,
-      "sat25": 1140,
-      "sat75": 1300,
-      "act25": 22,
-      "act75": 27,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.4
     },
     "popularMajors": [
@@ -30371,10 +30371,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 68,
-      "sat25": 1120,
-      "sat75": 1290,
-      "act25": 22,
-      "act75": 27,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.35
     },
     "popularMajors": [
@@ -30432,10 +30432,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 70,
-      "sat25": 1100,
-      "sat75": 1280,
-      "act25": 21,
-      "act75": 27,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.3
     },
     "popularMajors": [
@@ -30494,10 +30494,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 58,
-      "sat25": 1250,
-      "sat75": 1440,
-      "act25": 26,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.7
     },
     "popularMajors": [
@@ -30561,10 +30561,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 64,
-      "sat25": 1210,
-      "sat75": 1390,
-      "act25": 25,
-      "act75": 30,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.6
     },
     "popularMajors": [
@@ -30628,10 +30628,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 65,
-      "sat25": 1240,
-      "sat75": 1420,
-      "act25": 25,
-      "act75": 31,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.65
     },
     "popularMajors": [
@@ -30690,10 +30690,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 65,
-      "sat25": 1150,
-      "sat75": 1320,
-      "act25": 23,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.4
     },
     "popularMajors": [
@@ -30751,10 +30751,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 78,
-      "sat25": 1100,
-      "sat75": 1260,
-      "act25": 21,
-      "act75": 26,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.2
     },
     "popularMajors": [
@@ -30812,10 +30812,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 72,
-      "sat25": 1120,
-      "sat75": 1280,
-      "act25": 22,
-      "act75": 27,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.3
     },
     "popularMajors": [
@@ -30873,10 +30873,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 75,
-      "sat25": 1080,
-      "sat75": 1250,
-      "act25": 21,
-      "act75": 26,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.2
     },
     "popularMajors": [
@@ -30934,10 +30934,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 70,
-      "sat25": 1110,
-      "sat75": 1270,
-      "act25": 22,
-      "act75": 26,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.3
     },
     "popularMajors": [
@@ -30996,10 +30996,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 74,
-      "sat25": 1090,
-      "sat75": 1260,
-      "act25": 21,
-      "act75": 26,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.25
     },
     "popularMajors": [
@@ -31057,10 +31057,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 58,
-      "sat25": 1140,
-      "sat75": 1320,
-      "act25": 22,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.45
     },
     "popularMajors": [
@@ -31119,10 +31119,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 54,
-      "sat25": 1220,
-      "sat75": 1410,
-      "act25": 25,
-      "act75": 31,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.65
     },
     "popularMajors": [
@@ -31186,10 +31186,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 65,
-      "sat25": 1160,
-      "sat75": 1340,
-      "act25": 23,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.5
     },
     "popularMajors": [
@@ -31248,10 +31248,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 68,
-      "sat25": 1150,
-      "sat75": 1330,
-      "act25": 23,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.45
     },
     "popularMajors": [
@@ -31309,10 +31309,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 72,
-      "sat25": 1120,
-      "sat75": 1290,
-      "act25": 22,
-      "act75": 27,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.35
     },
     "popularMajors": [
@@ -31371,10 +31371,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 70,
-      "sat25": 1160,
-      "sat75": 1340,
-      "act25": 23,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.5
     },
     "popularMajors": [
@@ -31433,10 +31433,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 62,
-      "sat25": 1200,
-      "sat75": 1390,
-      "act25": 24,
-      "act75": 30,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.65
     },
     "popularMajors": [
@@ -31494,10 +31494,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 68,
-      "sat25": 1140,
-      "sat75": 1320,
-      "act25": 22,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.4
     },
     "popularMajors": [
@@ -31555,10 +31555,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 38,
-      "sat25": 1320,
-      "sat75": 1480,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.85
     },
     "popularMajors": [
@@ -31622,10 +31622,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 45,
-      "sat25": 1290,
-      "sat75": 1460,
-      "act25": 27,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -31689,10 +31689,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 50,
-      "sat25": 1260,
-      "sat75": 1440,
-      "act25": 26,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -31756,10 +31756,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 62,
-      "sat25": 1210,
-      "sat75": 1390,
-      "act25": 25,
-      "act75": 30,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.6
     },
     "popularMajors": [
@@ -31823,10 +31823,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 60,
-      "sat25": 1220,
-      "sat75": 1400,
-      "act25": 25,
-      "act75": 30,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.6
     },
     "popularMajors": [
@@ -31890,10 +31890,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 58,
-      "sat25": 1210,
-      "sat75": 1390,
-      "act25": 25,
-      "act75": 30,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.6
     },
     "popularMajors": [
@@ -31957,10 +31957,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 64,
-      "sat25": 1200,
-      "sat75": 1380,
-      "act25": 24,
-      "act75": 30,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.6
     },
     "popularMajors": [
@@ -32023,10 +32023,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 68,
-      "sat25": 1180,
-      "sat75": 1360,
-      "act25": 24,
-      "act75": 29,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.55
     },
     "popularMajors": [
@@ -32085,10 +32085,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 72,
-      "sat25": 1140,
-      "sat75": 1310,
-      "act25": 22,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.4
     },
     "popularMajors": [
@@ -32146,10 +32146,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 68,
-      "sat25": 1150,
-      "sat75": 1330,
-      "act25": 23,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.45
     },
     "popularMajors": [
@@ -32208,10 +32208,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 68,
-      "sat25": 1160,
-      "sat75": 1340,
-      "act25": 23,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.5
     },
     "popularMajors": [
@@ -32270,10 +32270,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 72,
-      "sat25": 1140,
-      "sat75": 1310,
-      "act25": 22,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.4
     },
     "popularMajors": [
@@ -32331,10 +32331,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 75,
-      "sat25": 1120,
-      "sat75": 1290,
-      "act25": 22,
-      "act75": 27,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.35
     },
     "popularMajors": [
@@ -32392,10 +32392,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 62,
-      "sat25": 1230,
-      "sat75": 1410,
-      "act25": 25,
-      "act75": 31,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.65
     },
     "popularMajors": [
@@ -32459,10 +32459,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 52,
-      "sat25": 1250,
-      "sat75": 1430,
-      "act25": 26,
-      "act75": 31,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.7
     },
     "popularMajors": [
@@ -32526,10 +32526,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 56,
-      "sat25": 1220,
-      "sat75": 1400,
-      "act25": 25,
-      "act75": 30,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.6
     },
     "popularMajors": [
@@ -32587,10 +32587,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 68,
-      "sat25": 1150,
-      "sat75": 1330,
-      "act25": 23,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.45
     },
     "popularMajors": [
@@ -32648,10 +32648,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 64,
-      "sat25": 1170,
-      "sat75": 1350,
-      "act25": 23,
-      "act75": 29,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.5
     },
     "popularMajors": [
@@ -32709,10 +32709,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 72,
-      "sat25": 1110,
-      "sat75": 1270,
-      "act25": 22,
-      "act75": 26,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.3
     },
     "popularMajors": [
@@ -32770,10 +32770,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 66,
-      "sat25": 1180,
-      "sat75": 1360,
-      "act25": 24,
-      "act75": 29,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.55
     },
     "popularMajors": [
@@ -32836,10 +32836,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 74,
-      "sat25": 1110,
-      "sat75": 1280,
-      "act25": 22,
-      "act75": 27,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.3
     },
     "popularMajors": [
@@ -32897,10 +32897,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 13,
-      "sat25": 1380,
-      "sat75": 1520,
-      "act25": 30,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.85
     },
     "popularMajors": [
@@ -32964,10 +32964,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 28,
-      "sat25": 1320,
-      "sat75": 1480,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -33031,10 +33031,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 24,
-      "sat25": 1340,
-      "sat75": 1490,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -33098,10 +33098,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 14,
-      "sat25": 1370,
-      "sat75": 1520,
-      "act25": 29,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.9
     },
     "popularMajors": [
@@ -33165,10 +33165,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 26,
-      "sat25": 1310,
-      "sat75": 1470,
-      "act25": 28,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -33232,10 +33232,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 9,
-      "sat25": 1390,
-      "sat75": 1530,
-      "act25": 30,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.9
     },
     "popularMajors": [
@@ -33299,10 +33299,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 18,
-      "sat25": 1350,
-      "sat75": 1500,
-      "act25": 29,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.85
     },
     "popularMajors": [
@@ -33366,10 +33366,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 20,
-      "sat25": 1330,
-      "sat75": 1480,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -33433,10 +33433,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 30,
-      "sat25": 1300,
-      "sat75": 1460,
-      "act25": 27,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -33500,10 +33500,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 32,
-      "sat25": 1300,
-      "sat75": 1450,
-      "act25": 27,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.7
     },
     "popularMajors": [
@@ -33567,10 +33567,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 34,
-      "sat25": 1290,
-      "sat75": 1450,
-      "act25": 27,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.7
     },
     "popularMajors": [
@@ -33634,10 +33634,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 36,
-      "sat25": 1280,
-      "sat75": 1440,
-      "act25": 27,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.7
     },
     "popularMajors": [
@@ -33701,10 +33701,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 38,
-      "sat25": 1280,
-      "sat75": 1440,
-      "act25": 27,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.7
     },
     "popularMajors": [
@@ -33768,10 +33768,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 36,
-      "sat25": 1290,
-      "sat75": 1450,
-      "act25": 27,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.7
     },
     "popularMajors": [
@@ -33835,10 +33835,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 35,
-      "sat25": 1290,
-      "sat75": 1450,
-      "act25": 27,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.7
     },
     "popularMajors": [
@@ -33901,10 +33901,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 35,
-      "sat25": 1300,
-      "sat75": 1460,
-      "act25": 27,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -33968,10 +33968,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 38,
-      "sat25": 1280,
-      "sat75": 1440,
-      "act25": 27,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.65
     },
     "popularMajors": [
@@ -34035,10 +34035,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 42,
-      "sat25": 1260,
-      "sat75": 1420,
-      "act25": 26,
-      "act75": 31,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.6
     },
     "popularMajors": [
@@ -34101,10 +34101,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 35,
-      "sat25": 1300,
-      "sat75": 1460,
-      "act25": 27,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -34168,10 +34168,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 32,
-      "sat25": 1290,
-      "sat75": 1450,
-      "act25": 27,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.7
     },
     "popularMajors": [
@@ -34235,10 +34235,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 22,
-      "sat25": 1260,
-      "sat75": 1420,
-      "act25": 26,
-      "act75": 31,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.65
     },
     "popularMajors": [
@@ -34302,10 +34302,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 50,
-      "sat25": 1160,
-      "sat75": 1340,
-      "act25": 23,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.5
     },
     "popularMajors": [
@@ -34359,10 +34359,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 75,
-      "sat25": 1100,
-      "sat75": 1270,
-      "act25": 21,
-      "act75": 26,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.3
     },
     "popularMajors": [
@@ -34416,10 +34416,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 78,
-      "sat25": 1080,
-      "sat75": 1250,
-      "act25": 21,
-      "act75": 26,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.25
     },
     "popularMajors": [
@@ -34473,10 +34473,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 74,
-      "sat25": 1090,
-      "sat75": 1260,
-      "act25": 21,
-      "act75": 26,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.3
     },
     "popularMajors": [
@@ -34535,10 +34535,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 78,
-      "sat25": 1080,
-      "sat75": 1240,
-      "act25": 21,
-      "act75": 25,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.2
     },
     "popularMajors": [
@@ -34592,10 +34592,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 48,
-      "sat25": 1180,
-      "sat75": 1360,
-      "act25": 24,
-      "act75": 29,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.5
     },
     "popularMajors": [
@@ -34654,10 +34654,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 65,
-      "sat25": 1140,
-      "sat75": 1310,
-      "act25": 22,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.4
     },
     "popularMajors": [
@@ -34716,10 +34716,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 62,
-      "sat25": 1180,
-      "sat75": 1360,
-      "act25": 24,
-      "act75": 29,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.55
     },
     "popularMajors": [
@@ -34778,10 +34778,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 38,
-      "sat25": 1280,
-      "sat75": 1450,
-      "act25": 27,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -34840,10 +34840,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 65,
-      "sat25": 1190,
-      "sat75": 1370,
-      "act25": 24,
-      "act75": 29,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.6
     },
     "popularMajors": [
@@ -34902,10 +34902,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 38,
-      "sat25": 1260,
-      "sat75": 1430,
-      "act25": 26,
-      "act75": 31,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.65
     },
     "popularMajors": [
@@ -34964,10 +34964,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 45,
-      "sat25": 1240,
-      "sat75": 1410,
-      "act25": 25,
-      "act75": 31,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.6
     },
     "popularMajors": [
@@ -35026,10 +35026,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 46,
-      "sat25": 1250,
-      "sat75": 1420,
-      "act25": 26,
-      "act75": 31,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.65
     },
     "popularMajors": [
@@ -35088,10 +35088,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 42,
-      "sat25": 1250,
-      "sat75": 1420,
-      "act25": 26,
-      "act75": 31,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.65
     },
     "popularMajors": [
@@ -35150,10 +35150,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 48,
-      "sat25": 1240,
-      "sat75": 1410,
-      "act25": 25,
-      "act75": 31,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.6
     },
     "popularMajors": [
@@ -35212,10 +35212,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 52,
-      "sat25": 1220,
-      "sat75": 1390,
-      "act25": 25,
-      "act75": 30,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.55
     },
     "popularMajors": [
@@ -35274,10 +35274,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 45,
-      "sat25": 1250,
-      "sat75": 1420,
-      "act25": 26,
-      "act75": 31,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.65
     },
     "popularMajors": [
@@ -35336,10 +35336,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 48,
-      "sat25": 1240,
-      "sat75": 1400,
-      "act25": 25,
-      "act75": 30,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.6
     },
     "popularMajors": [
@@ -35398,10 +35398,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 55,
-      "sat25": 1200,
-      "sat75": 1380,
-      "act25": 24,
-      "act75": 30,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.5
     },
     "popularMajors": [
@@ -35460,10 +35460,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 49,
-      "sat25": 1230,
-      "sat75": 1400,
-      "act25": 25,
-      "act75": 30,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.6
     },
     "popularMajors": [
@@ -35522,10 +35522,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 75,
-      "sat25": 1100,
-      "sat75": 1270,
-      "act25": 21,
-      "act75": 26,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.3
     },
     "popularMajors": [
@@ -35589,10 +35589,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 74,
-      "sat25": 1120,
-      "sat75": 1300,
-      "act25": 23,
-      "act75": 27,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.4
     },
     "popularMajors": [
@@ -35656,10 +35656,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 78,
-      "sat25": 1080,
-      "sat75": 1260,
-      "act25": 21,
-      "act75": 26,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.3
     },
     "popularMajors": [
@@ -35723,10 +35723,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 76,
-      "sat25": 1110,
-      "sat75": 1290,
-      "act25": 22,
-      "act75": 27,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.35
     },
     "popularMajors": [
@@ -35790,10 +35790,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 72,
-      "sat25": 1090,
-      "sat75": 1270,
-      "act25": 21,
-      "act75": 26,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.3
     },
     "popularMajors": [
@@ -35856,10 +35856,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 60,
-      "sat25": 1240,
-      "sat75": 1420,
-      "act25": 25,
-      "act75": 31,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.7
     },
     "popularMajors": [
@@ -35923,10 +35923,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 72,
-      "sat25": 1120,
-      "sat75": 1310,
-      "act25": 22,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.4
     },
     "popularMajors": [
@@ -35990,10 +35990,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 73,
-      "sat25": 1140,
-      "sat75": 1320,
-      "act25": 22,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.45
     },
     "popularMajors": [
@@ -36057,10 +36057,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 76,
-      "sat25": 1100,
-      "sat75": 1280,
-      "act25": 21,
-      "act75": 27,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.35
     },
     "popularMajors": [
@@ -36124,10 +36124,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 75,
-      "sat25": 1110,
-      "sat75": 1290,
-      "act25": 22,
-      "act75": 27,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.4
     },
     "popularMajors": [
@@ -36191,10 +36191,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 74,
-      "sat25": 1110,
-      "sat75": 1280,
-      "act25": 22,
-      "act75": 27,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.3
     },
     "popularMajors": [
@@ -36258,10 +36258,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 70,
-      "sat25": 1120,
-      "sat75": 1300,
-      "act25": 22,
-      "act75": 27,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.35
     },
     "popularMajors": [
@@ -36325,10 +36325,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 72,
-      "sat25": 1100,
-      "sat75": 1270,
-      "act25": 21,
-      "act75": 26,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.3
     },
     "popularMajors": [
@@ -36392,10 +36392,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 72,
-      "sat25": 1120,
-      "sat75": 1300,
-      "act25": 22,
-      "act75": 27,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.35
     },
     "popularMajors": [
@@ -36459,10 +36459,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 58,
-      "sat25": 1220,
-      "sat75": 1400,
-      "act25": 25,
-      "act75": 30,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.65
     },
     "popularMajors": [
@@ -36525,10 +36525,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 62,
-      "sat25": 1200,
-      "sat75": 1380,
-      "act25": 24,
-      "act75": 30,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.6
     },
     "popularMajors": [
@@ -36592,10 +36592,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 60,
-      "sat25": 1230,
-      "sat75": 1410,
-      "act25": 25,
-      "act75": 31,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.65
     },
     "popularMajors": [
@@ -36659,10 +36659,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 78,
-      "sat25": 1080,
-      "sat75": 1250,
-      "act25": 21,
-      "act75": 26,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.3
     },
     "popularMajors": [
@@ -36726,10 +36726,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 15,
-      "sat25": 1280,
-      "sat75": 1450,
-      "act25": 27,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -36793,10 +36793,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 80,
-      "sat25": 1080,
-      "sat75": 1250,
-      "act25": 21,
-      "act75": 26,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.25
     },
     "popularMajors": [
@@ -36859,10 +36859,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 82,
-      "sat25": 1060,
-      "sat75": 1230,
-      "act25": 20,
-      "act75": 25,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.2
     },
     "popularMajors": [
@@ -36926,10 +36926,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 56,
-      "sat25": 1200,
-      "sat75": 1380,
-      "act25": 24,
-      "act75": 30,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.5
     },
     "popularMajors": [
@@ -36993,10 +36993,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 64,
-      "sat25": 1160,
-      "sat75": 1340,
-      "act25": 23,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.45
     },
     "popularMajors": [
@@ -37060,10 +37060,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 68,
-      "sat25": 1140,
-      "sat75": 1320,
-      "act25": 22,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.4
     },
     "popularMajors": [
@@ -37127,10 +37127,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 65,
-      "sat25": 1150,
-      "sat75": 1330,
-      "act25": 23,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.45
     },
     "popularMajors": [
@@ -37194,10 +37194,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 66,
-      "sat25": 1150,
-      "sat75": 1330,
-      "act25": 23,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.45
     },
     "popularMajors": [
@@ -37261,10 +37261,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 68,
-      "sat25": 1130,
-      "sat75": 1310,
-      "act25": 22,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.4
     },
     "popularMajors": [
@@ -37328,10 +37328,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 72,
-      "sat25": 1120,
-      "sat75": 1300,
-      "act25": 22,
-      "act75": 27,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.35
     },
     "popularMajors": [
@@ -37395,10 +37395,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 75,
-      "sat25": 1100,
-      "sat75": 1280,
-      "act25": 21,
-      "act75": 27,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.3
     },
     "popularMajors": [
@@ -37462,10 +37462,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 74,
-      "sat25": 1120,
-      "sat75": 1300,
-      "act25": 22,
-      "act75": 27,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.35
     },
     "popularMajors": [
@@ -37529,10 +37529,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 70,
-      "sat25": 1130,
-      "sat75": 1310,
-      "act25": 22,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.4
     },
     "popularMajors": [
@@ -37596,10 +37596,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 72,
-      "sat25": 1140,
-      "sat75": 1320,
-      "act25": 22,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.45
     },
     "popularMajors": [
@@ -37662,10 +37662,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 73,
-      "sat25": 1130,
-      "sat75": 1310,
-      "act25": 22,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.4
     },
     "popularMajors": [
@@ -37729,10 +37729,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 74,
-      "sat25": 1120,
-      "sat75": 1300,
-      "act25": 22,
-      "act75": 27,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.35
     },
     "popularMajors": [
@@ -37796,10 +37796,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 76,
-      "sat25": 1110,
-      "sat75": 1290,
-      "act25": 22,
-      "act75": 27,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.3
     },
     "popularMajors": [
@@ -37863,10 +37863,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 70,
-      "sat25": 1150,
-      "sat75": 1330,
-      "act25": 23,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.45
     },
     "popularMajors": [
@@ -37930,10 +37930,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 78,
-      "sat25": 1090,
-      "sat75": 1270,
-      "act25": 21,
-      "act75": 26,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.25
     },
     "popularMajors": [
@@ -37996,10 +37996,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 75,
-      "sat25": 1110,
-      "sat75": 1290,
-      "act25": 22,
-      "act75": 27,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.3
     },
     "popularMajors": [
@@ -38063,10 +38063,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 68,
-      "sat25": 1160,
-      "sat75": 1340,
-      "act25": 23,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.45
     },
     "popularMajors": [
@@ -38130,10 +38130,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 75,
-      "sat25": 1120,
-      "sat75": 1300,
-      "act25": 22,
-      "act75": 27,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.35
     },
     "popularMajors": [
@@ -38196,10 +38196,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 72,
-      "sat25": 1140,
-      "sat75": 1320,
-      "act25": 22,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.4
     },
     "popularMajors": [
@@ -38263,10 +38263,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 69,
-      "sat25": 1150,
-      "sat75": 1330,
-      "act25": 23,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.45
     },
     "popularMajors": [
@@ -38329,10 +38329,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 74,
-      "sat25": 1120,
-      "sat75": 1300,
-      "act25": 22,
-      "act75": 27,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.35
     },
     "popularMajors": [
@@ -38396,10 +38396,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 70,
-      "sat25": 1140,
-      "sat75": 1320,
-      "act25": 22,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.4
     },
     "popularMajors": [
@@ -38463,10 +38463,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 78,
-      "sat25": 1090,
-      "sat75": 1270,
-      "act25": 21,
-      "act75": 26,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.3
     },
     "popularMajors": [
@@ -38530,10 +38530,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 72,
-      "sat25": 1130,
-      "sat75": 1310,
-      "act25": 22,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.4
     },
     "popularMajors": [
@@ -38597,10 +38597,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 68,
-      "sat25": 1150,
-      "sat75": 1330,
-      "act25": 23,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.45
     },
     "popularMajors": [
@@ -38663,10 +38663,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 75,
-      "sat25": 1110,
-      "sat75": 1290,
-      "act25": 22,
-      "act75": 27,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.3
     },
     "popularMajors": [
@@ -38730,10 +38730,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 70,
-      "sat25": 1140,
-      "sat75": 1320,
-      "act25": 22,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.4
     },
     "popularMajors": [
@@ -38797,10 +38797,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 64,
-      "sat25": 1190,
-      "sat75": 1370,
-      "act25": 24,
-      "act75": 29,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.6
     },
     "popularMajors": [
@@ -38864,10 +38864,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 66,
-      "sat25": 1160,
-      "sat75": 1340,
-      "act25": 23,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.5
     },
     "popularMajors": [
@@ -38931,10 +38931,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 52,
-      "sat25": 1220,
-      "sat75": 1400,
-      "act25": 25,
-      "act75": 30,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.65
     },
     "popularMajors": [
@@ -38998,10 +38998,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 58,
-      "sat25": 1190,
-      "sat75": 1370,
-      "act25": 24,
-      "act75": 29,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.6
     },
     "popularMajors": [
@@ -39065,10 +39065,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 76,
-      "sat25": 1110,
-      "sat75": 1290,
-      "act25": 22,
-      "act75": 27,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.3
     },
     "popularMajors": [
@@ -39132,10 +39132,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 62,
-      "sat25": 1160,
-      "sat75": 1340,
-      "act25": 23,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.5
     },
     "popularMajors": [
@@ -39198,10 +39198,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 54,
-      "sat25": 1220,
-      "sat75": 1400,
-      "act25": 25,
-      "act75": 30,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.65
     },
     "popularMajors": [
@@ -39265,10 +39265,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 58,
-      "sat25": 1200,
-      "sat75": 1380,
-      "act25": 24,
-      "act75": 30,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.6
     },
     "popularMajors": [
@@ -39332,10 +39332,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 48,
-      "sat25": 1260,
-      "sat75": 1430,
-      "act25": 26,
-      "act75": 31,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.7
     },
     "popularMajors": [
@@ -39399,10 +39399,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 45,
-      "sat25": 1280,
-      "sat75": 1450,
-      "act25": 27,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -39465,10 +39465,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 70,
-      "sat25": 1140,
-      "sat75": 1320,
-      "act25": 22,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.4
     },
     "popularMajors": [
@@ -39532,10 +39532,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 72,
-      "sat25": 1130,
-      "sat75": 1310,
-      "act25": 22,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.4
     },
     "popularMajors": [
@@ -39599,10 +39599,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 68,
-      "sat25": 1150,
-      "sat75": 1330,
-      "act25": 23,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.45
     },
     "popularMajors": [
@@ -39665,10 +39665,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 71,
-      "sat25": 1140,
-      "sat75": 1320,
-      "act25": 22,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.4
     },
     "popularMajors": [
@@ -39732,10 +39732,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 78,
-      "sat25": 1100,
-      "sat75": 1280,
-      "act25": 21,
-      "act75": 27,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.3
     },
     "popularMajors": [
@@ -39799,10 +39799,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 74,
-      "sat25": 1120,
-      "sat75": 1300,
-      "act25": 22,
-      "act75": 27,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.35
     },
     "popularMajors": [
@@ -39866,10 +39866,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 48,
-      "sat25": 1240,
-      "sat75": 1420,
-      "act25": 25,
-      "act75": 31,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.65
     },
     "popularMajors": [
@@ -39933,10 +39933,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 52,
-      "sat25": 1230,
-      "sat75": 1410,
-      "act25": 25,
-      "act75": 31,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.6
     },
     "popularMajors": [
@@ -39984,7 +39984,7 @@ export const COLLEGES: College[] = [
     "state": "Oxfordshire",
     "country": "United Kingdom",
     "region": "international",
-    "setting": "urban",
+    "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 14000,
     "sizeTier": "medium",
@@ -40000,10 +40000,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 60,
-      "sat25": 1190,
-      "sat75": 1370,
-      "act25": 24,
-      "act75": 29,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.55
     },
     "popularMajors": [
@@ -40067,10 +40067,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 65,
-      "sat25": 1160,
-      "sat75": 1340,
-      "act25": 23,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.5
     },
     "popularMajors": [
@@ -40134,10 +40134,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 66,
-      "sat25": 1160,
-      "sat75": 1340,
-      "act25": 23,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.5
     },
     "popularMajors": [
@@ -40201,10 +40201,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 64,
-      "sat25": 1170,
-      "sat75": 1350,
-      "act25": 23,
-      "act75": 29,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.5
     },
     "popularMajors": [
@@ -40268,10 +40268,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 68,
-      "sat25": 1150,
-      "sat75": 1330,
-      "act25": 23,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.45
     },
     "popularMajors": [
@@ -40335,10 +40335,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 65,
-      "sat25": 1160,
-      "sat75": 1340,
-      "act25": 23,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.5
     },
     "popularMajors": [
@@ -40402,10 +40402,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 69,
-      "sat25": 1140,
-      "sat75": 1320,
-      "act25": 22,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.45
     },
     "popularMajors": [
@@ -40469,10 +40469,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 68,
-      "sat25": 1150,
-      "sat75": 1330,
-      "act25": 23,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.45
     },
     "popularMajors": [
@@ -40536,10 +40536,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 72,
-      "sat25": 1130,
-      "sat75": 1310,
-      "act25": 22,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.4
     },
     "popularMajors": [
@@ -40603,10 +40603,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 70,
-      "sat25": 1140,
-      "sat75": 1320,
-      "act25": 22,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.4
     },
     "popularMajors": [
@@ -40669,10 +40669,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 68,
-      "sat25": 1150,
-      "sat75": 1330,
-      "act25": 23,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.45
     },
     "popularMajors": [
@@ -40736,10 +40736,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 67,
-      "sat25": 1160,
-      "sat75": 1340,
-      "act25": 23,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.5
     },
     "popularMajors": [
@@ -40803,10 +40803,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 71,
-      "sat25": 1140,
-      "sat75": 1320,
-      "act25": 22,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.4
     },
     "popularMajors": [
@@ -40870,10 +40870,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 62,
-      "sat25": 1180,
-      "sat75": 1360,
-      "act25": 24,
-      "act75": 29,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.55
     },
     "popularMajors": [
@@ -40937,10 +40937,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 70,
-      "sat25": 1140,
-      "sat75": 1320,
-      "act25": 22,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.4
     },
     "popularMajors": [
@@ -41004,10 +41004,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 55,
-      "sat25": 1220,
-      "sat75": 1400,
-      "act25": 25,
-      "act75": 30,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.6
     },
     "popularMajors": [
@@ -41071,10 +41071,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 68,
-      "sat25": 1150,
-      "sat75": 1330,
-      "act25": 23,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.45
     },
     "popularMajors": [
@@ -41138,10 +41138,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 69,
-      "sat25": 1140,
-      "sat75": 1320,
-      "act25": 22,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.45
     },
     "popularMajors": [
@@ -41205,10 +41205,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 34,
-      "sat25": 1350,
-      "sat75": 1480,
-      "act25": 29,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.84
     },
     "popularMajors": [
@@ -41277,10 +41277,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 20,
-      "sat25": 1360,
-      "sat75": 1510,
-      "act25": 30,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.88
     },
     "popularMajors": [
@@ -41348,10 +41348,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 40,
-      "sat25": 1300,
-      "sat75": 1480,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.82
     },
     "popularMajors": [
@@ -41420,10 +41420,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 35,
-      "sat25": 1280,
-      "sat75": 1460,
-      "act25": 27,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -41493,10 +41493,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 8,
-      "sat25": 1420,
-      "sat75": 1560,
-      "act25": 31,
-      "act75": 35,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.9
     },
     "popularMajors": [
@@ -41557,10 +41557,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 15,
-      "sat25": 1380,
-      "sat75": 1530,
-      "act25": 30,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.9
     },
     "popularMajors": [
@@ -41620,10 +41620,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 16,
-      "sat25": 1370,
-      "sat75": 1520,
-      "act25": 29,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.85
     },
     "popularMajors": [
@@ -41682,10 +41682,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 12,
-      "sat25": 1390,
-      "sat75": 1540,
-      "act25": 30,
-      "act75": 35,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.85
     },
     "popularMajors": [
@@ -41745,10 +41745,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 18,
-      "sat25": 1360,
-      "sat75": 1510,
-      "act25": 29,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -41808,10 +41808,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 18,
-      "sat25": 1350,
-      "sat75": 1500,
-      "act25": 29,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -41872,10 +41872,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 19,
-      "sat25": 1340,
-      "sat75": 1490,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -41935,10 +41935,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 25,
-      "sat25": 1310,
-      "sat75": 1480,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -42002,10 +42002,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 14,
-      "sat25": 1420,
-      "sat75": 1560,
-      "act25": 31,
-      "act75": 35,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.9
     },
     "popularMajors": [
@@ -42069,10 +42069,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 28,
-      "sat25": 1300,
-      "sat75": 1470,
-      "act25": 27,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -42130,10 +42130,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 26,
-      "sat25": 1310,
-      "sat75": 1470,
-      "act25": 28,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -42192,10 +42192,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 22,
-      "sat25": 1330,
-      "sat75": 1490,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -42254,10 +42254,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 18,
-      "sat25": 1320,
-      "sat75": 1480,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -42315,10 +42315,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 10,
-      "sat25": 1480,
-      "sat75": 1580,
-      "act25": 33,
-      "act75": 36,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.95
     },
     "popularMajors": [
@@ -42377,10 +42377,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 12,
-      "sat25": 1450,
-      "sat75": 1570,
-      "act25": 32,
-      "act75": 35,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.95
     },
     "popularMajors": [
@@ -42439,10 +42439,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 18,
-      "sat25": 1370,
-      "sat75": 1520,
-      "act25": 29,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.85
     },
     "popularMajors": [
@@ -42501,10 +42501,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 16,
-      "sat25": 1380,
-      "sat75": 1530,
-      "act25": 30,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.85
     },
     "popularMajors": [
@@ -42564,10 +42564,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 9,
-      "sat25": 1460,
-      "sat75": 1570,
-      "act25": 32,
-      "act75": 35,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.95
     },
     "popularMajors": [
@@ -42628,10 +42628,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 10,
-      "sat25": 1470,
-      "sat75": 1580,
-      "act25": 32,
-      "act75": 36,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.95
     },
     "popularMajors": [
@@ -42691,10 +42691,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 10,
-      "sat25": 1390,
-      "sat75": 1530,
-      "act25": 30,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.9
     },
     "popularMajors": [
@@ -42753,10 +42753,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 32,
-      "sat25": 1280,
-      "sat75": 1450,
-      "act25": 27,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -42820,10 +42820,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 42,
-      "sat25": 1230,
-      "sat75": 1400,
-      "act25": 25,
-      "act75": 30,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.65
     },
     "popularMajors": [
@@ -42882,10 +42882,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 22,
-      "sat25": 1340,
-      "sat75": 1500,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -42949,10 +42949,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 35,
-      "sat25": 1260,
-      "sat75": 1440,
-      "act25": 26,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.7
     },
     "popularMajors": [
@@ -43016,10 +43016,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 30,
-      "sat25": 1340,
-      "sat75": 1510,
-      "act25": 28,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.85
     },
     "popularMajors": [
@@ -43083,10 +43083,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 29,
-      "sat25": 1350,
-      "sat75": 1520,
-      "act25": 29,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.9
     },
     "popularMajors": [
@@ -43150,10 +43150,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 36,
-      "sat25": 1290,
-      "sat75": 1470,
-      "act25": 27,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -43217,10 +43217,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 33,
-      "sat25": 1310,
-      "sat75": 1480,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -43284,10 +43284,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 38,
-      "sat25": 1280,
-      "sat75": 1460,
-      "act25": 27,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -43345,10 +43345,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 42,
-      "sat25": 1260,
-      "sat75": 1440,
-      "act25": 26,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.7
     },
     "popularMajors": [
@@ -43406,10 +43406,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 38,
-      "sat25": 1260,
-      "sat75": 1440,
-      "act25": 26,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.7
     },
     "popularMajors": [
@@ -43468,10 +43468,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 45,
-      "sat25": 1260,
-      "sat75": 1440,
-      "act25": 26,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.7
     },
     "popularMajors": [
@@ -43535,10 +43535,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 52,
-      "sat25": 1220,
-      "sat75": 1410,
-      "act25": 25,
-      "act75": 31,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.65
     },
     "popularMajors": [
@@ -43597,10 +43597,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 20,
-      "sat25": 1380,
-      "sat75": 1530,
-      "act25": 30,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.9
     },
     "popularMajors": [
@@ -43659,10 +43659,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 22,
-      "sat25": 1350,
-      "sat75": 1510,
-      "act25": 29,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.85
     },
     "popularMajors": [
@@ -43721,10 +43721,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 20,
-      "sat25": 1360,
-      "sat75": 1520,
-      "act25": 29,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.9
     },
     "popularMajors": [
@@ -43783,10 +43783,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 24,
-      "sat25": 1360,
-      "sat75": 1510,
-      "act25": 29,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.85
     },
     "popularMajors": [
@@ -43846,10 +43846,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 25,
-      "sat25": 1330,
-      "sat75": 1490,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -43910,10 +43910,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 17,
-      "sat25": 1340,
-      "sat75": 1500,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.85
     },
     "popularMajors": [
@@ -43974,10 +43974,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 19,
-      "sat25": 1360,
-      "sat75": 1520,
-      "act25": 29,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.85
     },
     "popularMajors": [
@@ -44037,10 +44037,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 35,
-      "sat25": 1330,
-      "sat75": 1500,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -44099,10 +44099,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 30,
-      "sat25": 1320,
-      "sat75": 1490,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -44161,10 +44161,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 28,
-      "sat25": 1290,
-      "sat75": 1460,
-      "act25": 27,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.7
     },
     "popularMajors": [
@@ -44223,10 +44223,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 42,
-      "sat25": 1230,
-      "sat75": 1410,
-      "act25": 25,
-      "act75": 31,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.65
     },
     "popularMajors": [
@@ -44285,10 +44285,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 44,
-      "sat25": 1220,
-      "sat75": 1400,
-      "act25": 25,
-      "act75": 30,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.65
     },
     "popularMajors": [
@@ -44347,10 +44347,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 45,
-      "sat25": 1220,
-      "sat75": 1390,
-      "act25": 25,
-      "act75": 30,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.6
     },
     "popularMajors": [
@@ -44409,10 +44409,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 48,
-      "sat25": 1200,
-      "sat75": 1380,
-      "act25": 24,
-      "act75": 30,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.6
     },
     "popularMajors": [
@@ -44471,10 +44471,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 46,
-      "sat25": 1210,
-      "sat75": 1390,
-      "act25": 25,
-      "act75": 30,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.6
     },
     "popularMajors": [
@@ -44534,10 +44534,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 22,
-      "sat25": 1340,
-      "sat75": 1490,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -44602,10 +44602,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 24,
-      "sat25": 1330,
-      "sat75": 1480,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -44669,10 +44669,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 23,
-      "sat25": 1340,
-      "sat75": 1490,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -44737,10 +44737,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 25,
-      "sat25": 1310,
-      "sat75": 1470,
-      "act25": 28,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -44805,10 +44805,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 20,
-      "sat25": 1360,
-      "sat75": 1510,
-      "act25": 29,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.85
     },
     "popularMajors": [
@@ -44873,10 +44873,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 24,
-      "sat25": 1340,
-      "sat75": 1490,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -44942,10 +44942,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 22,
-      "sat25": 1350,
-      "sat75": 1500,
-      "act25": 29,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -45011,10 +45011,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 26,
-      "sat25": 1320,
-      "sat75": 1480,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -45079,10 +45079,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 28,
-      "sat25": 1300,
-      "sat75": 1460,
-      "act25": 27,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.7
     },
     "popularMajors": [
@@ -45147,10 +45147,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 26,
-      "sat25": 1310,
-      "sat75": 1470,
-      "act25": 28,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -45216,10 +45216,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 24,
-      "sat25": 1330,
-      "sat75": 1490,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -45284,10 +45284,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 16,
-      "sat25": 1380,
-      "sat75": 1520,
-      "act25": 30,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.9
     },
     "popularMajors": [
@@ -45350,10 +45350,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 28,
-      "sat25": 1300,
-      "sat75": 1470,
-      "act25": 27,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -45417,10 +45417,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 18,
-      "sat25": 1380,
-      "sat75": 1530,
-      "act25": 30,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.9
     },
     "popularMajors": [
@@ -45484,10 +45484,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 28,
-      "sat25": 1300,
-      "sat75": 1460,
-      "act25": 27,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -45551,10 +45551,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 30,
-      "sat25": 1290,
-      "sat75": 1450,
-      "act25": 27,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.7
     },
     "popularMajors": [
@@ -45618,10 +45618,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 25,
-      "sat25": 1320,
-      "sat75": 1480,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -45685,10 +45685,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 32,
-      "sat25": 1280,
-      "sat75": 1450,
-      "act25": 27,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.7
     },
     "popularMajors": [
@@ -45751,10 +45751,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 28,
-      "sat25": 1310,
-      "sat75": 1470,
-      "act25": 28,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -45818,10 +45818,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 22,
-      "sat25": 1350,
-      "sat75": 1500,
-      "act25": 29,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -45885,10 +45885,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 20,
-      "sat25": 1360,
-      "sat75": 1510,
-      "act25": 29,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.85
     },
     "popularMajors": [
@@ -45952,10 +45952,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 24,
-      "sat25": 1330,
-      "sat75": 1490,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -46018,10 +46018,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 22,
-      "sat25": 1340,
-      "sat75": 1490,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -46086,10 +46086,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 15,
-      "sat25": 1390,
-      "sat75": 1540,
-      "act25": 30,
-      "act75": 35,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.9
     },
     "popularMajors": [
@@ -46155,10 +46155,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 12,
-      "sat25": 1440,
-      "sat75": 1570,
-      "act25": 32,
-      "act75": 35,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.95
     },
     "popularMajors": [
@@ -46223,10 +46223,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 8,
-      "sat25": 1490,
-      "sat75": 1590,
-      "act25": 33,
-      "act75": 36,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 4
     },
     "popularMajors": [
@@ -46290,10 +46290,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 9,
-      "sat25": 1470,
-      "sat75": 1580,
-      "act25": 32,
-      "act75": 36,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.95
     },
     "popularMajors": [
@@ -46357,10 +46357,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 8,
-      "sat25": 1470,
-      "sat75": 1580,
-      "act25": 32,
-      "act75": 36,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 4
     },
     "popularMajors": [
@@ -46424,10 +46424,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 24,
-      "sat25": 1330,
-      "sat75": 1480,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -46493,10 +46493,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 26,
-      "sat25": 1310,
-      "sat75": 1470,
-      "act25": 28,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -46561,10 +46561,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 36,
-      "sat25": 1260,
-      "sat75": 1430,
-      "act25": 26,
-      "act75": 31,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.7
     },
     "popularMajors": [
@@ -46628,10 +46628,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 38,
-      "sat25": 1250,
-      "sat75": 1420,
-      "act25": 26,
-      "act75": 31,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.65
     },
     "popularMajors": [
@@ -46695,10 +46695,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 40,
-      "sat25": 1240,
-      "sat75": 1410,
-      "act25": 25,
-      "act75": 31,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.65
     },
     "popularMajors": [
@@ -46762,10 +46762,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 25,
-      "sat25": 1320,
-      "sat75": 1480,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -46829,10 +46829,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 26,
-      "sat25": 1310,
-      "sat75": 1470,
-      "act25": 28,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -46896,10 +46896,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 24,
-      "sat25": 1330,
-      "sat75": 1490,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -46963,10 +46963,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 20,
-      "sat25": 1350,
-      "sat75": 1500,
-      "act25": 29,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -47030,10 +47030,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 24,
-      "sat25": 1330,
-      "sat75": 1490,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -47097,10 +47097,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 25,
-      "sat25": 1320,
-      "sat75": 1480,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -47164,10 +47164,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 26,
-      "sat25": 1310,
-      "sat75": 1470,
-      "act25": 28,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -47231,10 +47231,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 18,
-      "sat25": 1360,
-      "sat75": 1510,
-      "act25": 29,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.85
     },
     "popularMajors": [
@@ -47297,10 +47297,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 16,
-      "sat25": 1370,
-      "sat75": 1520,
-      "act25": 29,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.85
     },
     "popularMajors": [
@@ -47363,10 +47363,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 22,
-      "sat25": 1330,
-      "sat75": 1490,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -47430,10 +47430,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 24,
-      "sat25": 1330,
-      "sat75": 1490,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -47497,10 +47497,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 20,
-      "sat25": 1350,
-      "sat75": 1510,
-      "act25": 29,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.85
     },
     "popularMajors": [
@@ -47564,10 +47564,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 22,
-      "sat25": 1330,
-      "sat75": 1490,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -47631,10 +47631,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 22,
-      "sat25": 1360,
-      "sat75": 1510,
-      "act25": 29,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.85
     },
     "popularMajors": [
@@ -47699,10 +47699,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 22,
-      "sat25": 1350,
-      "sat75": 1500,
-      "act25": 29,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.85
     },
     "popularMajors": [
@@ -47767,10 +47767,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 18,
-      "sat25": 1370,
-      "sat75": 1520,
-      "act25": 29,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.85
     },
     "popularMajors": [
@@ -47833,10 +47833,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 22,
-      "sat25": 1340,
-      "sat75": 1500,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -47900,10 +47900,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 28,
-      "sat25": 1320,
-      "sat75": 1480,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -47967,10 +47967,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 30,
-      "sat25": 1300,
-      "sat75": 1460,
-      "act25": 27,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.7
     },
     "popularMajors": [
@@ -48034,10 +48034,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 24,
-      "sat25": 1350,
-      "sat75": 1500,
-      "act25": 29,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -48101,10 +48101,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 25,
-      "sat25": 1320,
-      "sat75": 1480,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -48168,10 +48168,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 26,
-      "sat25": 1310,
-      "sat75": 1470,
-      "act25": 28,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -48235,10 +48235,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 48,
-      "sat25": 1210,
-      "sat75": 1390,
-      "act25": 25,
-      "act75": 30,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.6
     },
     "popularMajors": [
@@ -48302,10 +48302,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 50,
-      "sat25": 1200,
-      "sat75": 1380,
-      "act25": 24,
-      "act75": 30,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.55
     },
     "popularMajors": [
@@ -48369,10 +48369,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 52,
-      "sat25": 1190,
-      "sat75": 1370,
-      "act25": 24,
-      "act75": 29,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.55
     },
     "popularMajors": [
@@ -48436,10 +48436,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 54,
-      "sat25": 1180,
-      "sat75": 1360,
-      "act25": 24,
-      "act75": 29,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.5
     },
     "popularMajors": [
@@ -48503,10 +48503,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 56,
-      "sat25": 1170,
-      "sat75": 1360,
-      "act25": 23,
-      "act75": 29,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.5
     },
     "popularMajors": [
@@ -48570,10 +48570,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 52,
-      "sat25": 1190,
-      "sat75": 1370,
-      "act25": 24,
-      "act75": 29,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.55
     },
     "popularMajors": [
@@ -48636,10 +48636,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 49,
-      "sat25": 1200,
-      "sat75": 1380,
-      "act25": 24,
-      "act75": 30,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.6
     },
     "popularMajors": [
@@ -48703,10 +48703,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 58,
-      "sat25": 1160,
-      "sat75": 1350,
-      "act25": 23,
-      "act75": 29,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.45
     },
     "popularMajors": [
@@ -48770,10 +48770,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 55,
-      "sat25": 1180,
-      "sat75": 1360,
-      "act25": 24,
-      "act75": 29,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.5
     },
     "popularMajors": [
@@ -48837,10 +48837,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 38,
-      "sat25": 1260,
-      "sat75": 1440,
-      "act25": 26,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.7
     },
     "popularMajors": [
@@ -48904,10 +48904,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 48,
-      "sat25": 1230,
-      "sat75": 1410,
-      "act25": 25,
-      "act75": 31,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.65
     },
     "popularMajors": [
@@ -48971,10 +48971,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 50,
-      "sat25": 1220,
-      "sat75": 1400,
-      "act25": 25,
-      "act75": 30,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.65
     },
     "popularMajors": [
@@ -49038,10 +49038,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 54,
-      "sat25": 1190,
-      "sat75": 1380,
-      "act25": 24,
-      "act75": 30,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.55
     },
     "popularMajors": [
@@ -49105,10 +49105,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 56,
-      "sat25": 1180,
-      "sat75": 1370,
-      "act25": 24,
-      "act75": 29,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.5
     },
     "popularMajors": [
@@ -49172,10 +49172,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 52,
-      "sat25": 1200,
-      "sat75": 1380,
-      "act25": 24,
-      "act75": 30,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.55
     },
     "popularMajors": [
@@ -49240,10 +49240,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 20,
-      "sat25": 1360,
-      "sat75": 1510,
-      "act25": 29,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.85
     },
     "popularMajors": [
@@ -49309,10 +49309,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 24,
-      "sat25": 1340,
-      "sat75": 1490,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -49378,10 +49378,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 23,
-      "sat25": 1340,
-      "sat75": 1490,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -49447,10 +49447,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 25,
-      "sat25": 1330,
-      "sat75": 1480,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -49516,10 +49516,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 24,
-      "sat25": 1330,
-      "sat75": 1480,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -49585,10 +49585,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 26,
-      "sat25": 1320,
-      "sat75": 1470,
-      "act25": 28,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -49654,10 +49654,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 25,
-      "sat25": 1330,
-      "sat75": 1480,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -49723,10 +49723,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 24,
-      "sat25": 1330,
-      "sat75": 1480,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -49792,10 +49792,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 26,
-      "sat25": 1320,
-      "sat75": 1470,
-      "act25": 28,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -49861,10 +49861,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 25,
-      "sat25": 1330,
-      "sat75": 1480,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -49930,10 +49930,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 26,
-      "sat25": 1320,
-      "sat75": 1470,
-      "act25": 28,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -49999,10 +49999,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 24,
-      "sat25": 1330,
-      "sat75": 1480,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -50067,10 +50067,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 25,
-      "sat25": 1330,
-      "sat75": 1480,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -50134,10 +50134,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 26,
-      "sat25": 1320,
-      "sat75": 1470,
-      "act25": 28,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -50201,10 +50201,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 24,
-      "sat25": 1340,
-      "sat75": 1490,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -50269,10 +50269,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 14,
-      "sat25": 1400,
-      "sat75": 1530,
-      "act25": 30,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.9
     },
     "popularMajors": [
@@ -50337,10 +50337,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 12,
-      "sat25": 1420,
-      "sat75": 1550,
-      "act25": 31,
-      "act75": 35,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.95
     },
     "popularMajors": [
@@ -50406,10 +50406,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 22,
-      "sat25": 1350,
-      "sat75": 1500,
-      "act25": 29,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -50475,10 +50475,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 24,
-      "sat25": 1330,
-      "sat75": 1480,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -50544,10 +50544,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 24,
-      "sat25": 1340,
-      "sat75": 1490,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -50613,10 +50613,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 22,
-      "sat25": 1350,
-      "sat75": 1500,
-      "act25": 29,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -50682,10 +50682,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 18,
-      "sat25": 1370,
-      "sat75": 1520,
-      "act25": 29,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.85
     },
     "popularMajors": [
@@ -50750,10 +50750,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 25,
-      "sat25": 1320,
-      "sat75": 1470,
-      "act25": 28,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -50819,10 +50819,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 24,
-      "sat25": 1330,
-      "sat75": 1480,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -50887,10 +50887,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 24,
-      "sat25": 1330,
-      "sat75": 1480,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -50954,10 +50954,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 26,
-      "sat25": 1320,
-      "sat75": 1470,
-      "act25": 28,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -51021,10 +51021,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 25,
-      "sat25": 1330,
-      "sat75": 1480,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -51088,10 +51088,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 23,
-      "sat25": 1340,
-      "sat75": 1490,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -51155,10 +51155,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 4,
-      "sat25": 1520,
-      "sat75": 1590,
-      "act25": 34,
-      "act75": 36,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 4
     },
     "popularMajors": [
@@ -51222,10 +51222,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 5,
-      "sat25": 1500,
-      "sat75": 1580,
-      "act25": 33,
-      "act75": 36,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 4
     },
     "popularMajors": [
@@ -51289,10 +51289,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 25,
-      "sat25": 1320,
-      "sat75": 1480,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -51356,10 +51356,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 26,
-      "sat25": 1310,
-      "sat75": 1470,
-      "act25": 28,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -51423,10 +51423,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 24,
-      "sat25": 1330,
-      "sat75": 1480,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -51490,10 +51490,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 26,
-      "sat25": 1320,
-      "sat75": 1470,
-      "act25": 28,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -51556,10 +51556,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 20,
-      "sat25": 1360,
-      "sat75": 1510,
-      "act25": 29,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.85
     },
     "popularMajors": [
@@ -51623,10 +51623,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 24,
-      "sat25": 1330,
-      "sat75": 1480,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -51690,10 +51690,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 22,
-      "sat25": 1350,
-      "sat75": 1500,
-      "act25": 29,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -51757,10 +51757,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 26,
-      "sat25": 1320,
-      "sat75": 1470,
-      "act25": 28,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -51824,10 +51824,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 24,
-      "sat25": 1340,
-      "sat75": 1490,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -51891,10 +51891,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 25,
-      "sat25": 1330,
-      "sat75": 1480,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -51958,10 +51958,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 18,
-      "sat25": 1380,
-      "sat75": 1520,
-      "act25": 30,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.9
     },
     "popularMajors": [
@@ -52025,10 +52025,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 22,
-      "sat25": 1350,
-      "sat75": 1500,
-      "act25": 29,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -52092,10 +52092,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 24,
-      "sat25": 1330,
-      "sat75": 1480,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -52159,10 +52159,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 10,
-      "sat25": 1450,
-      "sat75": 1570,
-      "act25": 32,
-      "act75": 35,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.95
     },
     "popularMajors": [
@@ -52226,10 +52226,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 26,
-      "sat25": 1320,
-      "sat75": 1470,
-      "act25": 28,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -52292,10 +52292,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 25,
-      "sat25": 1330,
-      "sat75": 1480,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -52359,10 +52359,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 28,
-      "sat25": 1310,
-      "sat75": 1460,
-      "act25": 28,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.7
     },
     "popularMajors": [
@@ -52427,10 +52427,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 22,
-      "sat25": 1340,
-      "sat75": 1490,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -52496,10 +52496,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 26,
-      "sat25": 1320,
-      "sat75": 1470,
-      "act25": 28,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -52565,10 +52565,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 24,
-      "sat25": 1330,
-      "sat75": 1480,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -52633,10 +52633,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 22,
-      "sat25": 1350,
-      "sat75": 1500,
-      "act25": 29,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -52700,10 +52700,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 22,
-      "sat25": 1350,
-      "sat75": 1500,
-      "act25": 29,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -52767,10 +52767,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 22,
-      "sat25": 1340,
-      "sat75": 1490,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -52834,10 +52834,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 24,
-      "sat25": 1330,
-      "sat75": 1480,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -52901,10 +52901,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 22,
-      "sat25": 1340,
-      "sat75": 1490,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -52968,10 +52968,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 24,
-      "sat25": 1330,
-      "sat75": 1480,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -53034,10 +53034,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 22,
-      "sat25": 1350,
-      "sat75": 1500,
-      "act25": 29,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -53101,10 +53101,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 38,
-      "sat25": 1250,
-      "sat75": 1420,
-      "act25": 26,
-      "act75": 31,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.65
     },
     "popularMajors": [
@@ -53168,10 +53168,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 42,
-      "sat25": 1230,
-      "sat75": 1410,
-      "act25": 25,
-      "act75": 31,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.6
     },
     "popularMajors": [
@@ -53235,10 +53235,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 52,
-      "sat25": 1190,
-      "sat75": 1370,
-      "act25": 24,
-      "act75": 29,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.55
     },
     "popularMajors": [
@@ -53302,10 +53302,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 56,
-      "sat25": 1180,
-      "sat75": 1360,
-      "act25": 24,
-      "act75": 29,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.5
     },
     "popularMajors": [
@@ -53369,10 +53369,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 60,
-      "sat25": 1150,
-      "sat75": 1330,
-      "act25": 23,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.45
     },
     "popularMajors": [
@@ -53436,10 +53436,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 58,
-      "sat25": 1160,
-      "sat75": 1340,
-      "act25": 23,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.45
     },
     "popularMajors": [
@@ -53503,10 +53503,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 59,
-      "sat25": 1150,
-      "sat75": 1330,
-      "act25": 23,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.45
     },
     "popularMajors": [
@@ -53570,10 +53570,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 60,
-      "sat25": 1150,
-      "sat75": 1330,
-      "act25": 23,
-      "act75": 28,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.45
     },
     "popularMajors": [
@@ -53637,10 +53637,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 50,
-      "sat25": 1210,
-      "sat75": 1390,
-      "act25": 25,
-      "act75": 30,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.6
     },
     "popularMajors": [
@@ -53704,10 +53704,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 22,
-      "sat25": 1360,
-      "sat75": 1510,
-      "act25": 29,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.85
     },
     "popularMajors": [
@@ -53771,10 +53771,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 24,
-      "sat25": 1340,
-      "sat75": 1490,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -53838,10 +53838,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 26,
-      "sat25": 1320,
-      "sat75": 1470,
-      "act25": 28,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -53905,10 +53905,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 28,
-      "sat25": 1310,
-      "sat75": 1460,
-      "act25": 28,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.7
     },
     "popularMajors": [
@@ -53972,10 +53972,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 10,
-      "sat25": 1450,
-      "sat75": 1560,
-      "act25": 33,
-      "act75": 35,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.95
     },
     "popularMajors": [
@@ -54044,10 +54044,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 24,
-      "sat25": 1410,
-      "sat75": 1540,
-      "act25": 31,
-      "act75": 35,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.9
     },
     "popularMajors": [
@@ -54106,10 +54106,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 28,
-      "sat25": 1340,
-      "sat75": 1490,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -54168,10 +54168,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 16,
-      "sat25": 1380,
-      "sat75": 1530,
-      "act25": 30,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.9
     },
     "popularMajors": [
@@ -54230,10 +54230,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 19,
-      "sat25": 1370,
-      "sat75": 1520,
-      "act25": 29,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.9
     },
     "popularMajors": [
@@ -54292,10 +54292,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 22,
-      "sat25": 1340,
-      "sat75": 1490,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.85
     },
     "popularMajors": [
@@ -54354,10 +54354,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 15,
-      "sat25": 1440,
-      "sat75": 1560,
-      "act25": 32,
-      "act75": 35,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.95
     },
     "popularMajors": [
@@ -54416,10 +54416,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 17,
-      "sat25": 1420,
-      "sat75": 1550,
-      "act25": 31,
-      "act75": 35,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.95
     },
     "popularMajors": [
@@ -54477,10 +54477,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 16,
-      "sat25": 1340,
-      "sat75": 1490,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -54539,10 +54539,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 18,
-      "sat25": 1350,
-      "sat75": 1500,
-      "act25": 29,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -54601,10 +54601,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 12,
-      "sat25": 1430,
-      "sat75": 1560,
-      "act25": 31,
-      "act75": 35,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.95
     },
     "popularMajors": [
@@ -54663,10 +54663,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 14,
-      "sat25": 1450,
-      "sat75": 1570,
-      "act25": 32,
-      "act75": 35,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.95
     },
     "popularMajors": [
@@ -54725,10 +54725,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 17,
-      "sat25": 1370,
-      "sat75": 1520,
-      "act25": 29,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.85
     },
     "popularMajors": [
@@ -54787,10 +54787,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 18,
-      "sat25": 1340,
-      "sat75": 1500,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -54849,10 +54849,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 22,
-      "sat25": 1360,
-      "sat75": 1510,
-      "act25": 29,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.85
     },
     "popularMajors": [
@@ -54911,10 +54911,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 24,
-      "sat25": 1310,
-      "sat75": 1470,
-      "act25": 28,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -54972,10 +54972,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 4,
-      "sat25": 1450,
-      "sat75": 1560,
-      "act25": 32,
-      "act75": 35,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.95
     },
     "popularMajors": [
@@ -55039,10 +55039,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 15,
-      "sat25": 1380,
-      "sat75": 1530,
-      "act25": 30,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.9
     },
     "popularMajors": [
@@ -55101,10 +55101,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 8,
-      "sat25": 1420,
-      "sat75": 1550,
-      "act25": 31,
-      "act75": 35,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.9
     },
     "popularMajors": [
@@ -55163,10 +55163,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 16,
-      "sat25": 1420,
-      "sat75": 1560,
-      "act25": 31,
-      "act75": 35,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.9
     },
     "popularMajors": [
@@ -55225,10 +55225,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 30,
-      "sat25": 1260,
-      "sat75": 1440,
-      "act25": 26,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -55287,10 +55287,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 24,
-      "sat25": 1280,
-      "sat75": 1460,
-      "act25": 27,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -55349,10 +55349,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 25,
-      "sat25": 1290,
-      "sat75": 1470,
-      "act25": 27,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -55411,10 +55411,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 24,
-      "sat25": 1310,
-      "sat75": 1470,
-      "act25": 28,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -55473,10 +55473,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 26,
-      "sat25": 1300,
-      "sat75": 1460,
-      "act25": 27,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -55535,10 +55535,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 18,
-      "sat25": 1390,
-      "sat75": 1530,
-      "act25": 30,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.9
     },
     "popularMajors": [
@@ -55597,10 +55597,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 20,
-      "sat25": 1380,
-      "sat75": 1520,
-      "act25": 30,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.85
     },
     "popularMajors": [
@@ -55659,10 +55659,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 18,
-      "sat25": 1360,
-      "sat75": 1510,
-      "act25": 29,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.85
     },
     "popularMajors": [
@@ -55721,10 +55721,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 20,
-      "sat25": 1350,
-      "sat75": 1500,
-      "act25": 29,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -55783,10 +55783,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 15,
-      "sat25": 1390,
-      "sat75": 1540,
-      "act25": 30,
-      "act75": 35,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.9
     },
     "popularMajors": [
@@ -55845,10 +55845,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 18,
-      "sat25": 1370,
-      "sat75": 1520,
-      "act25": 29,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.85
     },
     "popularMajors": [
@@ -55907,10 +55907,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 48,
-      "sat25": 1220,
-      "sat75": 1400,
-      "act25": 25,
-      "act75": 30,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.65
     },
     "popularMajors": [
@@ -55969,10 +55969,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 42,
-      "sat25": 1260,
-      "sat75": 1440,
-      "act25": 26,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -56031,10 +56031,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 26,
-      "sat25": 1350,
-      "sat75": 1520,
-      "act25": 29,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.85
     },
     "popularMajors": [
@@ -56094,10 +56094,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 10,
-      "sat25": 1250,
-      "sat75": 1440,
-      "act25": 26,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.7
     },
     "popularMajors": [
@@ -56157,10 +56157,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 15,
-      "sat25": 1310,
-      "sat75": 1480,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.85
     },
     "popularMajors": [
@@ -56219,10 +56219,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 8,
-      "sat25": 1330,
-      "sat75": 1500,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.85
     },
     "popularMajors": [
@@ -56281,10 +56281,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 35,
-      "sat25": 1220,
-      "sat75": 1410,
-      "act25": 25,
-      "act75": 31,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.65
     },
     "popularMajors": [
@@ -56343,10 +56343,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 15,
-      "sat25": 1250,
-      "sat75": 1430,
-      "act25": 26,
-      "act75": 31,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -56405,10 +56405,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 26,
-      "sat25": 1370,
-      "sat75": 1520,
-      "act25": 29,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.85
     },
     "popularMajors": [
@@ -56472,10 +56472,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 34,
-      "sat25": 1260,
-      "sat75": 1430,
-      "act25": 26,
-      "act75": 31,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.7
     },
     "popularMajors": [
@@ -56539,10 +56539,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 32,
-      "sat25": 1270,
-      "sat75": 1430,
-      "act25": 26,
-      "act75": 31,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.7
     },
     "popularMajors": [
@@ -56606,10 +56606,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 35,
-      "sat25": 1260,
-      "sat75": 1420,
-      "act25": 26,
-      "act75": 31,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.65
     },
     "popularMajors": [
@@ -56673,10 +56673,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 22,
-      "sat25": 1370,
-      "sat75": 1510,
-      "act25": 29,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.85
     },
     "popularMajors": [
@@ -56740,10 +56740,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 24,
-      "sat25": 1350,
-      "sat75": 1490,
-      "act25": 29,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -56807,10 +56807,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 24,
-      "sat25": 1360,
-      "sat75": 1500,
-      "act25": 29,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -56874,10 +56874,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 24,
-      "sat25": 1300,
-      "sat75": 1460,
-      "act25": 27,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -56941,10 +56941,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 25,
-      "sat25": 1310,
-      "sat75": 1470,
-      "act25": 28,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -57008,10 +57008,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 32,
-      "sat25": 1240,
-      "sat75": 1410,
-      "act25": 25,
-      "act75": 31,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.65
     },
     "popularMajors": [
@@ -57075,10 +57075,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 26,
-      "sat25": 1290,
-      "sat75": 1450,
-      "act25": 27,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.7
     },
     "popularMajors": [
@@ -57142,10 +57142,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 25,
-      "sat25": 1330,
-      "sat75": 1480,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -57209,10 +57209,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 24,
-      "sat25": 1340,
-      "sat75": 1490,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -57276,10 +57276,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 25,
-      "sat25": 1330,
-      "sat75": 1480,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -57343,10 +57343,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 22,
-      "sat25": 1350,
-      "sat75": 1500,
-      "act25": 29,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -57410,10 +57410,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 16,
-      "sat25": 1410,
-      "sat75": 1540,
-      "act25": 31,
-      "act75": 35,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.9
     },
     "popularMajors": [
@@ -57477,10 +57477,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 12,
-      "sat25": 1450,
-      "sat75": 1570,
-      "act25": 32,
-      "act75": 35,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.95
     },
     "popularMajors": [
@@ -57544,10 +57544,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 16,
-      "sat25": 1380,
-      "sat75": 1530,
-      "act25": 30,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.9
     },
     "popularMajors": [
@@ -57611,10 +57611,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 18,
-      "sat25": 1360,
-      "sat75": 1510,
-      "act25": 29,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.85
     },
     "popularMajors": [
@@ -57678,10 +57678,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 22,
-      "sat25": 1320,
-      "sat75": 1470,
-      "act25": 28,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -57745,10 +57745,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 28,
-      "sat25": 1280,
-      "sat75": 1440,
-      "act25": 27,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.7
     },
     "popularMajors": [
@@ -57812,10 +57812,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 34,
-      "sat25": 1240,
-      "sat75": 1410,
-      "act25": 25,
-      "act75": 31,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.65
     },
     "popularMajors": [
@@ -57879,10 +57879,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 25,
-      "sat25": 1310,
-      "sat75": 1470,
-      "act25": 28,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -57946,10 +57946,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 26,
-      "sat25": 1300,
-      "sat75": 1460,
-      "act25": 27,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -58013,10 +58013,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 30,
-      "sat25": 1260,
-      "sat75": 1430,
-      "act25": 26,
-      "act75": 31,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.7
     },
     "popularMajors": [
@@ -58080,10 +58080,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 32,
-      "sat25": 1270,
-      "sat75": 1440,
-      "act25": 26,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.7
     },
     "popularMajors": [
@@ -58147,10 +58147,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 25,
-      "sat25": 1300,
-      "sat75": 1460,
-      "act25": 27,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -58214,10 +58214,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 28,
-      "sat25": 1250,
-      "sat75": 1430,
-      "act25": 26,
-      "act75": 31,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.65
     },
     "popularMajors": [
@@ -58281,10 +58281,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 12,
-      "sat25": 1390,
-      "sat75": 1540,
-      "act25": 30,
-      "act75": 35,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.9
     },
     "popularMajors": [
@@ -58348,10 +58348,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 14,
-      "sat25": 1410,
-      "sat75": 1540,
-      "act25": 31,
-      "act75": 35,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.9
     },
     "popularMajors": [
@@ -58415,10 +58415,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 15,
-      "sat25": 1380,
-      "sat75": 1520,
-      "act25": 30,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.9
     },
     "popularMajors": [
@@ -58482,10 +58482,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 18,
-      "sat25": 1350,
-      "sat75": 1500,
-      "act25": 29,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.85
     },
     "popularMajors": [
@@ -58549,10 +58549,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 16,
-      "sat25": 1370,
-      "sat75": 1510,
-      "act25": 29,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.85
     },
     "popularMajors": [
@@ -58616,10 +58616,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 15,
-      "sat25": 1360,
-      "sat75": 1510,
-      "act25": 29,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.85
     },
     "popularMajors": [
@@ -58683,10 +58683,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 18,
-      "sat25": 1380,
-      "sat75": 1530,
-      "act25": 30,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.9
     },
     "popularMajors": [
@@ -58750,10 +58750,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 24,
-      "sat25": 1330,
-      "sat75": 1490,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -58817,10 +58817,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 26,
-      "sat25": 1270,
-      "sat75": 1450,
-      "act25": 26,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -58884,10 +58884,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 28,
-      "sat25": 1280,
-      "sat75": 1460,
-      "act25": 27,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -58951,10 +58951,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 15,
-      "sat25": 1220,
-      "sat75": 1410,
-      "act25": 25,
-      "act75": 31,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.7
     },
     "popularMajors": [
@@ -59018,10 +59018,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 28,
-      "sat25": 1290,
-      "sat75": 1460,
-      "act25": 27,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -59085,10 +59085,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 32,
-      "sat25": 1240,
-      "sat75": 1420,
-      "act25": 25,
-      "act75": 31,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.7
     },
     "popularMajors": [
@@ -59152,10 +59152,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 16,
-      "sat25": 1340,
-      "sat75": 1500,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.85
     },
     "popularMajors": [
@@ -59219,10 +59219,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 14,
-      "sat25": 1370,
-      "sat75": 1530,
-      "act25": 29,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.9
     },
     "popularMajors": [
@@ -59286,10 +59286,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 12,
-      "sat25": 1330,
-      "sat75": 1500,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.85
     },
     "popularMajors": [
@@ -59353,10 +59353,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 25,
-      "sat25": 1310,
-      "sat75": 1480,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -59420,10 +59420,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 24,
-      "sat25": 1260,
-      "sat75": 1440,
-      "act25": 26,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -59487,10 +59487,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 20,
-      "sat25": 1360,
-      "sat75": 1510,
-      "act25": 29,
-      "act75": 34,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.85
     },
     "popularMajors": [
@@ -59554,10 +59554,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 14,
-      "sat25": 1420,
-      "sat75": 1550,
-      "act25": 31,
-      "act75": 35,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.95
     },
     "popularMajors": [
@@ -59621,10 +59621,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 24,
-      "sat25": 1310,
-      "sat75": 1470,
-      "act25": 28,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -59688,10 +59688,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 28,
-      "sat25": 1260,
-      "sat75": 1430,
-      "act25": 26,
-      "act75": 31,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.65
     },
     "popularMajors": [
@@ -59755,10 +59755,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 22,
-      "sat25": 1320,
-      "sat75": 1480,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -59822,10 +59822,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 30,
-      "sat25": 1250,
-      "sat75": 1420,
-      "act25": 26,
-      "act75": 31,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.65
     },
     "popularMajors": [
@@ -59889,10 +59889,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 25,
-      "sat25": 1300,
-      "sat75": 1470,
-      "act25": 27,
-      "act75": 32,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.75
     },
     "popularMajors": [
@@ -59956,10 +59956,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 22,
-      "sat25": 1330,
-      "sat75": 1480,
-      "act25": 28,
-      "act75": 33,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.8
     },
     "popularMajors": [
@@ -60023,10 +60023,10 @@ export const COLLEGES: College[] = [
     },
     "academics": {
       "acceptanceRate": 58,
-      "sat25": 1200,
-      "sat75": 1380,
-      "act25": 24,
-      "act75": 30,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
       "avgGpa": 3.55
     },
     "popularMajors": [
@@ -60932,7 +60932,7 @@ export const COLLEGES: College[] = [
     "city": "Radford",
     "state": "VA",
     "country": "United States",
-    "region": "south",
+    "region": "mid-atlantic",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 6200,
@@ -60993,7 +60993,7 @@ export const COLLEGES: College[] = [
     "city": "Huntington",
     "state": "WV",
     "country": "United States",
-    "region": "south",
+    "region": "mid-atlantic",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 8800,
@@ -61055,7 +61055,7 @@ export const COLLEGES: College[] = [
     "city": "Morgantown",
     "state": "WV",
     "country": "United States",
-    "region": "south",
+    "region": "mid-atlantic",
     "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 19500,
@@ -67342,7 +67342,7 @@ export const COLLEGES: College[] = [
     "state": "NJ",
     "country": "United States",
     "region": "mid-atlantic",
-    "setting": "urban",
+    "setting": "college-town",
     "type": "public",
     "undergradEnrollment": 7800,
     "sizeTier": "medium",

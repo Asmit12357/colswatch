@@ -75,7 +75,7 @@ const imageUrl = getCollegeImageUrl(college.id);
     <div class="p-5">
       <!-- Title -->
       <h3 class="text-lg font-semibold text-ink tracking-tight hover:text-link transition-colors mb-2">
-        <a href={college.website} target="_blank" rel="noopener noreferrer">{college.name}</a>
+        <a href={`/colleges/${college.id}`}>{college.name}</a>
       </h3>
 
       <!-- Description -->
@@ -113,7 +113,7 @@ const imageUrl = getCollegeImageUrl(college.id);
         <div class="text-[10px] font-mono text-mute uppercase">SAT Range</div>
         <div class="text-xs font-mono font-bold text-ink mt-0.5">
           {college.academics.sat25 === 0 || !college.academics.sat25 
-            ? 'Test-Optional' 
+            ? (college.country && college.country !== 'United States' ? 'SAT Not Published' : 'Test-Optional') 
             : `${college.academics.sat25}–${college.academics.sat75}`}
         </div>
       </div>
@@ -132,15 +132,19 @@ const imageUrl = getCollegeImageUrl(college.id);
 
     <!-- Card Action Footer -->
     <div class="flex items-center justify-between pt-1">
-      <span class="text-[11px] font-mono text-mute">
-        {college.city}, {college.state}
-      </span>
+      <a 
+        href={`/colleges/${college.id}`} 
+        class="text-xs font-mono font-medium text-ink hover:text-link flex items-center gap-1 transition-colors"
+      >
+        <span>View Profile</span>
+        <span>&rarr;</span>
+      </a>
 
       <a 
         href={college.website}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-1 text-xs font-medium text-ink hover:text-link py-1 transition-colors"
+        class="inline-flex items-center gap-1 text-xs font-medium text-mute hover:text-ink py-1 transition-colors"
       >
         <span>Official Site</span>
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

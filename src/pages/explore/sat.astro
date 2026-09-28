@@ -96,10 +96,22 @@ const tiers = [
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {tier.colleges.map(college => (
+              {tier.colleges.slice(0, 6).map(college => (
                 <CollegeCard college={college} />
               ))}
             </div>
+
+            {tier.colleges.length > 6 && (
+              <div class="mt-6 text-center">
+                <a 
+                  href={`/explore/sat/${tier.id}`}
+                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-hairline bg-canvas-elevated hover:bg-canvas hover:border-ink text-ink font-mono text-xs transition-colors shadow-xs"
+                >
+                  <span>Explore all {tier.colleges.length} {tier.range} colleges</span>
+                  <span>&rarr;</span>
+                </a>
+              </div>
+            )}
           </section>
         ))}
       </div>

@@ -1,7 +1,7 @@
 ---
 // explore/research.astro - Universities with massive research expenditures and lab access
 import Layout from '../../layouts/Layout.astro';
-import CollegeCard from '../../components/CollegeCard.astro';
+import CollegeBatchGrid from '../../components/CollegeBatchGrid.astro';
 import { COLLEGES } from '../../data/colleges';
 
 const researchColleges = COLLEGES.filter(c => c.strengths.includes('research'));
@@ -37,12 +37,8 @@ const researchColleges = COLLEGES.filter(c => c.strengths.includes('research'));
         </div>
       </div>
 
-      <!-- Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {researchColleges.map(college => (
-          <CollegeCard college={college} />
-        ))}
-      </div>
+      <!-- Batch Grid -->
+      <CollegeBatchGrid colleges={researchColleges} id="research-grid" />
     </div>
   </div>
 </Layout>

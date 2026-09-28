@@ -1,0 +1,275 @@
+---
+// [id].astro - Dedicated SEO profile page for every college in the directory
+import Layout from '../../layouts/Layout.astro';
+import { COLLEGES, type College } from '../../data/colleges';
+import { getCollegeImageUrl } from '../../data/collegeImages';
+
+export async function getStaticPaths() {
+  return COLLEGES.map(college => ({
+    params: { id: college.id },
+    props: { college }
+  }));
+}
+
+interface Props {
+  college: College;
+}
+
+const { college } = Astro.props;
+const imageUrl = getCollegeImageUrl(college.id);
+const isIntl = college.country && college.country !== 'United States';
+const satDisplay = college.academics.sat25 === 0 || !college.academics.sat25
+  ? (isIntl ? 'SAT Not Published' : 'Test-Optional')
+  : `${college.academics.sat25}–${college.academics.sat75}`;
+
+const priceDisplay = college.tuition.avgNetPrice === 0 
+  ? '$0/yr' 
+  : college.tuition.avgNetPrice < 1000 
+    ? `$${college.tuition.avgNetPrice}/yr` 
+    : `$${(college.tuition.avgNetPrice / 1000).toFixed(0)}k/yr`;
+
+const locationDisplay = `${college.city}, ${isIntl ? college.country : college.state}`;
+
+const collegeSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollegeOrUniversity",
+  "name": college.name,
+  "alternateName": college.shortName || undefined,
+  "url": college.website,
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": college.city,
+    "addressRegion": college.state,
+    "addressCountry": isIntl ? college.country : "United States"
+  },
+  "description": college.description
+};
+---
+
+<Layout
+  title={`${college.name} - Admissions, SAT Range, Tuition & Majors | EZ College Finder`}
+  description={`Comprehensive admissions guide for ${college.name} in ${locationDisplay}. Acceptance rate: ${college.academics.acceptanceRate}%, SAT middle 50%: ${satDisplay}, average net price: ${priceDisplay}, top majors, and admissions standards.`}
+  canonical={`https://ezcollegefinder.com/colleges/${college.id}`}
+  ogImage={imageUrl}
+  schema={collegeSchema}
+>
+  <div class="py-8 bg-canvas">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Breadcrumbs -->
+      <nav class="flex items-center gap-2 text-xs font-mono text-mute mb-6" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-ink transition-colors">Home</a>
+        <span>/</span>
+        <a href="/colleges" class="hover:text-ink transition-colors">Colleges</a>
+        <span>/</span>
+        <span class="text-ink truncate font-medium">{college.name}</span>
+      </nav>
+
+      <!-- Hero Header & Photo Banner -->
+      <div class="bg-canvas-elevated border border-hairline rounded-2xl overflow-hidden whisper-shadow mb-8">
+        <div class="relative h-64 sm:h-80 w-full overflow-hidden bg-hairline-soft">
+          <img 
+            src={imageUrl} 
+            alt={`${college.name} campus view`}
+            class="w-full h-full object-cover"
+            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1200&q=80'"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent"></div>
+
+          <!-- Top Badges -->
+          <div class="absolute top-4 left-4 right-4 flex items-center justify-between z-10 flex-wrap gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-mono font-medium px-3 py-1 rounded-full capitalize bg-black/60 backdrop-blur-md border border-white/20 text-white shadow-xs">
+                {college.type} University
+              </span>
+              <span class="text-xs font-mono font-medium px-3 py-1 rounded-full capitalize bg-black/60 backdrop-blur-md border border-white/20 text-white shadow-xs">
+                {college.setting.replace('-', ' ')} Setting
+              </span>
+              <span class="text-xs font-mono font-medium px-3 py-1 rounded-full capitalize bg-black/60 backdrop-blur-md border border-white/20 text-white shadow-xs">
+                {college.region}
+              </span>
+            </div>
+            {college.founded && (
+              <span class="text-xs font-mono text-white/80 bg-black/40 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/10 hidden sm:inline-block">
+                Est. {college.founded}
+              </span>
+            )}
+          </div>
+
+          <!-- Bottom Title Overlay -->
+          <div class="absolute bottom-5 left-4 right-4 z-10 text-white">
+            <div class="flex items-center gap-1.5 text-xs font-mono text-white/90 mb-1.5">
+              <svg class="w-4 h-4 text-white/80 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+              <span>{locationDisplay}</span>
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-white drop-shadow-sm">
+              {college.name}
+            </h1>
+          </div>
+        </div>
+
+        <!-- Hero Sub-Bar: Official Links & Quick Description -->
+        <div class="p-6 sm:p-8 space-y-4">
+          <p class="text-sm sm:text-base text-body leading-relaxed">
+            {college.description}
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-4 border-t border-hairline">
+            <div class="text-xs font-mono text-mute">
+              <span>Undergraduate Population: </span>
+              <strong class="text-ink">{college.undergradEnrollment.toLocaleString()} students</strong>
+              <span class="mx-1">&middot;</span>
+              <span class="capitalize">{college.sizeTier} campus tier</span>
+            </div>
+
+            <a 
+              href={college.website} 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 bg-ink text-white hover:bg-body px-5 py-2 rounded-full text-xs font-medium tracking-tight transition-all whisper-shadow cursor-pointer"
+            >
+              <span>Visit Official Website</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Admissions & Cost Metrics Grid -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="p-4 rounded-xl bg-canvas-elevated border border-hairline text-center whisper-shadow">
+          <div class="text-xs font-mono text-mute uppercase">Admissions Rate</div>
+          <div class="text-2xl font-bold text-ink mt-1 font-mono">{college.academics.acceptanceRate}%</div>
+          <div class="text-[11px] text-mute mt-1">
+            {college.academics.acceptanceRate < 15 ? 'Highly Selective' : college.academics.acceptanceRate < 40 ? 'Selective' : college.academics.acceptanceRate < 70 ? 'Moderately Selective' : 'High Acceptance'}
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-canvas-elevated border border-hairline text-center whisper-shadow">
+          <div class="text-xs font-mono text-mute uppercase">SAT Middle 50%</div>
+          <div class="text-xl sm:text-2xl font-bold text-ink mt-1 font-mono">{satDisplay}</div>
+          <div class="text-[11px] text-mute mt-1">
+            {college.academics.sat25 > 0 ? `25th: ${college.academics.sat25} | 75th: ${college.academics.sat75}` : (isIntl ? 'Global credentials evaluated' : 'Test-optional policy')}
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-canvas-elevated border border-hairline text-center whisper-shadow">
+          <div class="text-xs font-mono text-mute uppercase">Average Net Price</div>
+          <div class="text-2xl font-bold text-link mt-1 font-mono">${college.tuition.avgNetPrice.toLocaleString()}</div>
+          <div class="text-[11px] text-mute mt-1">per year for aided students</div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-canvas-elevated border border-hairline text-center whisper-shadow">
+          <div class="text-xs font-mono text-mute uppercase">Average GPA</div>
+          <div class="text-2xl font-bold text-ink mt-1 font-mono">{college.academics.avgGpa.toFixed(2)}</div>
+          <div class="text-[11px] text-mute mt-1">unweighted high school GPA</div>
+        </div>
+      </div>
+
+      <!-- Two-Column Detail Sections -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+        <!-- Popular Majors & Programs -->
+        <div class="bg-canvas-elevated border border-hairline rounded-xl p-6 whisper-shadow space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-hairline">
+            <h2 class="text-lg font-semibold text-ink tracking-tight">Popular Majors &amp; Strengths</h2>
+            <span class="text-xs font-mono text-mute">{college.popularMajors.length} Featured Fields</span>
+          </div>
+
+          <div class="space-y-3">
+            {college.popularMajors.map(m => (
+              <div class="p-3 rounded-lg bg-canvas border border-hairline flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-xs font-semibold text-ink">{m.name}</div>
+                  <div class="text-[10px] font-mono text-mute capitalize mt-0.5">{m.category}</div>
+                </div>
+                <span class={`text-[10px] font-mono font-medium px-2 py-0.5 rounded-full capitalize ${
+                  m.rankTier === 'top-5' ? 'bg-amber-500/10 text-amber-600 border border-amber-500/20' :
+                  m.rankTier === 'top-10' ? 'bg-blue-500/10 text-blue-600 border border-blue-500/20' :
+                  m.rankTier === 'top-15' ? 'bg-emerald-500/10 text-emerald-600 border border-emerald-500/20' :
+                  'bg-canvas-elevated text-mute border border-hairline'
+                }`}>
+                  {m.rankTier.replace('-', ' ')}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Tuition & Financial Aid Breakdown -->
+        <div class="bg-canvas-elevated border border-hairline rounded-xl p-6 whisper-shadow space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-hairline">
+            <h2 class="text-lg font-semibold text-ink tracking-tight">Tuition &amp; Aid Profile</h2>
+            <span class="text-xs font-mono text-mute">{college.type === 'public' ? 'Public In/Out State' : 'Private'}</span>
+          </div>
+
+          <div class="space-y-3">
+            <div class="p-3 rounded-lg bg-canvas border border-hairline flex items-center justify-between">
+              <span class="text-xs text-body">Published In-State Tuition</span>
+              <span class="text-xs font-mono font-bold text-ink">${college.tuition.inState.toLocaleString()}/yr</span>
+            </div>
+
+            <div class="p-3 rounded-lg bg-canvas border border-hairline flex items-center justify-between">
+              <span class="text-xs text-body">Published Out-of-State Tuition</span>
+              <span class="text-xs font-mono font-bold text-ink">${college.tuition.outOfState.toLocaleString()}/yr</span>
+            </div>
+
+            <div class="p-3 rounded-lg bg-canvas border border-hairline flex items-center justify-between">
+              <span class="text-xs text-body">Financial Aid Policy</span>
+              <span class="text-xs font-mono font-semibold text-ink">
+                {college.financialAid.meetsFullNeed ? 'Meets 100% Full Need' : `${college.financialAid.pctReceivingAid}% Receive Aid`}
+              </span>
+            </div>
+
+            <div class="p-3 rounded-lg bg-canvas border border-hairline flex items-center justify-between">
+              <span class="text-xs text-body">Admissions Financial Policy</span>
+              <span class="text-xs font-mono text-mute">
+                {college.financialAid.needBlind ? 'Need-Blind Admissions' : 'Need-Aware Admissions'}
+              </span>
+            </div>
+
+            {college.tuition.tuitionNote && (
+              <div class="p-3 rounded-lg bg-link/5 border border-link/20 text-xs text-body leading-relaxed">
+                <span class="font-mono font-semibold text-[10px] text-link uppercase block mb-1">Tuition Note</span>
+                {college.tuition.tuitionNote}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <!-- Institutional Highlights -->
+      <div class="bg-canvas-elevated border border-hairline rounded-xl p-6 sm:p-8 whisper-shadow mb-8">
+        <h2 class="text-lg font-semibold text-ink tracking-tight mb-4">Key Campus Highlights &amp; Reputation</h2>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {college.highlights.map(h => (
+            <li class="flex items-start gap-2.5 p-3 rounded-lg bg-canvas border border-hairline text-xs text-body leading-relaxed">
+              <span class="text-link mt-0.5 font-bold">&check;</span>
+              <span>{h}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Interactive Fit Matcher Banner -->
+      <div class="p-6 sm:p-8 rounded-2xl bg-ink text-white text-center space-y-3">
+        <h2 class="text-xl sm:text-2xl font-bold tracking-tight">Where Do You Stand at {college.name}?</h2>
+        <p class="text-xs sm:text-sm text-white/80 max-w-xl mx-auto leading-relaxed">
+          Use our free interactive College Match Quiz to evaluate whether {college.name} is a Reach, Target, or Safety school based on your GPA, SAT scores, and budget.
+        </p>
+        <div class="pt-2">
+          <a 
+            href="/#matcher" 
+            class="inline-flex items-center gap-2 bg-white text-ink hover:bg-canvas-elevated font-medium text-xs px-6 py-2.5 rounded-full transition-all shadow-md cursor-pointer"
+          >
+            <span>Take the Free Match Quiz</span>
+            <span>&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>

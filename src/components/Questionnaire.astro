@@ -859,11 +859,13 @@ const MAJOR_CODES: Record<string, string> = {
   }
 
   let latestResults: any[] = [];
+  let currentTop5: any[] = [];
 
   function calculateAndRenderMatches(prefs?: StudentPreferences) {
     const currentPrefs = prefs || getFormPreferences();
     const { results: ranked, meta } = rankColleges(currentPrefs, COLLEGES);
     latestResults = ranked;
+    currentTop5 = ranked.slice(0, 5);
 
     // Set questionnaire progress bar to 100% completed
     const pctEl = document.getElementById('step-pct');
@@ -916,7 +918,7 @@ const MAJOR_CODES: Record<string, string> = {
       `).join('');
     }
 
-    renderCards(ranked);
+    renderCards(currentTop5);
 
     // Show results section and scroll smoothly
     const resultsSec = document.getElementById('results-section');
@@ -929,12 +931,12 @@ const MAJOR_CODES: Record<string, string> = {
     updateUrlParams(currentPrefs);
   }
 
-  function renderCards(results: any[]) {
+  function renderCards(cardsToRender: any[]) {
     const list = document.getElementById('results-cards-list');
     if (!list) return;
 
-    // Display strictly the 5 best fit colleges in a flashcard setting
-    const top5 = results.slice(0, 5);
+    // Display the matching colleges (strictly the 5 best fit colleges)
+    const top5 = cardsToRender.slice(0, 5);
 
     list.innerHTML = top5.map((item, index) => {
       const { college, overallScore, subscores, academicTier, reasons, regionFiltered } = item;
@@ -1020,7 +1022,7 @@ const MAJOR_CODES: Record<string, string> = {
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5 p-2.5 sm:p-3.5 rounded-xl bg-canvas border border-hairline text-center">
                 <div class="p-1">
                   <div class="text-[10px] font-mono uppercase text-mute">SAT Middle 50%</div>
-                  <div class="text-xs font-mono font-bold text-ink mt-0.5">${college.academics.sat25}–${college.academics.sat75}</div>
+                  <div class="text-xs font-mono font-bold text-ink mt-0.5">${college.academics.sat25 === 0 ? (college.country && college.country !== 'United States' ? 'SAT Not Published' : 'Test-Optional') : `${college.academics.sat25}–${college.academics.sat75}`}</div>
                 </div>
                 <div class="p-1 relative group/tip">
                   <div class="text-[10px] font-mono uppercase text-mute flex items-center justify-center gap-0.5">
@@ -1089,8 +1091,14 @@ const MAJOR_CODES: Record<string, string> = {
             </div>
 
             <!-- Card Actions & Direct Outbound Hyperlink -->
-            <div class="mt-5 pt-4 border-t border-hairline flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3">
-              <!-- Direct Hyperlink to College Website -->
+            <div class="mt-5 pt-4 border-t border-hairline flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+              <a 
+                href="/colleges/${college.id}"
+                class="inline-flex items-center gap-1.5 text-xs font-mono text-mute hover:text-ink transition-colors"
+              >
+                <span>View Full Profile &rarr;</span>
+              </a>
+
               <a 
                 href="${college.website}"
                 target="_blank"
@@ -1109,10 +1117,10 @@ const MAJOR_CODES: Record<string, string> = {
     }).join('');
   }
 
-  // Sorting
+  // Sorting strictly reorders the same 5 matched colleges without replacing them
   document.getElementById('results-sort')?.addEventListener('change', (e) => {
     const sortBy = (e.target as HTMLSelectElement).value;
-    let sorted = [...latestResults];
+    let sorted = [...currentTop5];
     if (sortBy === 'fit') {
       sorted.sort((a, b) => b.overallScore - a.overallScore);
     } else if (sortBy === 'tuition-asc') {
@@ -1125,9 +1133,125 @@ const MAJOR_CODES: Record<string, string> = {
     renderCards(sorted);
   });
 
-  // URL Hash Management (scrolls to results without writing query params)
-  function updateUrlParams(_prefs?: StudentPreferences) {
-    window.history.replaceState({}, '', `${window.location.pathname}#results-section`);
+  // URL Query Parameters Serialization for Sharable Links
+  function updateUrlParams(prefs?: StudentPreferences) {
+    const p = prefs || getFormPreferences();
+    const params = new URLSearchParams();
+    if (p.gpa !== null) params.set('gpa', p.gpa.toFixed(2));
+    if (p.sat !== null) {
+      params.set('sat', p.sat.toString());
+    } else {
+      params.set('sat', 'test-optional');
+    }
+    if (p.major) params.set('major', p.major);
+    if (p.regions && p.regions.length > 0) params.set('regions', p.regions.join(','));
+    if (p.settings && p.settings.length > 0) params.set('settings', p.settings.join(','));
+    if (p.sizeTiers && p.sizeTiers.length > 0) params.set('sizes', p.sizeTiers.join(','));
+    if (p.maxBudget) params.set('budget', p.maxBudget.toString());
+    if (p.priority) params.set('priority', p.priority);
+
+    const newUrl = `${window.location.pathname}?${params.toString()}#results-section`;
+    window.history.replaceState({}, '', newUrl);
+  }
+
+  // Hydrate quiz form from URL parameters (supports shared links)
+  function hydrateFromUrl(): boolean {
+    const params = new URLSearchParams(window.location.search);
+    const gpaParam = params.get('gpa');
+    const satParam = params.get('sat');
+    const majorParam = params.get('major');
+    const regionsParam = params.get('regions');
+    const settingsParam = params.get('settings');
+    const sizesParam = params.get('sizes');
+    const budgetParam = params.get('budget');
+    const priorityParam = params.get('priority');
+
+    if (!majorParam && !gpaParam && !satParam) {
+      return false;
+    }
+
+    if (gpaParam && gpaInput && gpaDisplay) {
+      gpaInput.value = gpaParam;
+      gpaDisplay.textContent = parseFloat(gpaParam).toFixed(2);
+    }
+
+    if (satParam) {
+      if (satParam === 'test-optional' && testOptionalToggle) {
+        testOptionalToggle.checked = true;
+        satSliderWrap?.classList.add('opacity-40', 'pointer-events-none');
+        if (satDisplay) satDisplay.textContent = 'Test-Optional';
+      } else if (satInput && satDisplay) {
+        satInput.value = satParam;
+        satDisplay.textContent = satParam;
+      }
+    }
+
+    if (majorParam) {
+      const radio = document.querySelector<HTMLInputElement>(`input[name="major"][value="${majorParam}"]`);
+      if (radio) {
+        radio.checked = true;
+        const card = radio.closest('label');
+        card?.classList.add('border-ink', 'bg-canvas-elevated');
+        card?.classList.remove('border-hairline', 'bg-canvas');
+        card?.querySelector('.major-dot')?.classList.remove('hidden');
+      }
+    }
+
+    if (regionsParam) {
+      const regList = regionsParam.split(',');
+      regList.forEach(r => {
+        const cb = document.querySelector<HTMLInputElement>(`input[name="region"][value="${r}"]`);
+        if (cb) {
+          cb.checked = true;
+          updateCheckboxCardStyle(cb);
+        }
+      });
+    }
+
+    if (settingsParam) {
+      const setList = settingsParam.split(',');
+      setList.forEach(s => {
+        const cb = document.querySelector<HTMLInputElement>(`input[name="setting"][value="${s}"]`);
+        if (cb) {
+          cb.checked = true;
+          updateCheckboxCardStyle(cb);
+        }
+      });
+    }
+
+    if (sizesParam) {
+      const szList = sizesParam.split(',');
+      szList.forEach(sz => {
+        const cb = document.querySelector<HTMLInputElement>(`input[name="size"][value="${sz}"]`);
+        if (cb) {
+          cb.checked = true;
+          updateCheckboxCardStyle(cb);
+        }
+      });
+    }
+
+    if (budgetParam) {
+      const radio = document.querySelector<HTMLInputElement>(`input[name="budget"][value="${budgetParam}"]`);
+      if (radio) {
+        radio.checked = true;
+        const card = radio.closest('label');
+        card?.classList.add('border-ink', 'bg-canvas-elevated');
+        card?.classList.remove('border-hairline', 'bg-canvas');
+      }
+    }
+
+    if (priorityParam) {
+      const radio = document.querySelector<HTMLInputElement>(`input[name="priority"][value="${priorityParam}"]`);
+      if (radio) {
+        radio.checked = true;
+        const card = radio.closest('label');
+        card?.classList.add('border-ink', 'bg-canvas-elevated');
+        card?.classList.remove('border-hairline', 'bg-canvas');
+        card?.querySelector('.priority-dot')?.classList.remove('hidden');
+      }
+    }
+
+    return true;
   }
 
   // Form Submit - strictly validate all questions before calculating
@@ -1147,8 +1271,9 @@ const MAJOR_CODES: Record<string, string> = {
     calculateAndRenderMatches();
   });
 
-  // Share Results Button
+  // Share Results Button (copies complete URL with quiz answers)
   document.getElementById('share-results-btn')?.addEventListener('click', () => {
+    updateUrlParams();
     navigator.clipboard.writeText(window.location.href);
     const textEl = document.getElementById('share-btn-text');
     if (textEl) {
@@ -1159,7 +1284,13 @@ const MAJOR_CODES: Record<string, string> = {
     }
   });
 
-  // Init - reset form to clean unselected state and show step 1
-  resetAllFormInputs();
-  updateStepUI();
+  // Init - hydrate from URL if query params present, otherwise reset to clean state
+  if (hydrateFromUrl()) {
+    currentStep = 7;
+    updateStepUI();
+    calculateAndRenderMatches();
+  } else {
+    resetAllFormInputs();
+    updateStepUI();
+  }
 </script>

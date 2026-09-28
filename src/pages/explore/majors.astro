@@ -61,10 +61,22 @@ const majorGroups = MAJOR_CATEGORIES.map(category => ({
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {group.colleges.map(college => (
+              {group.colleges.slice(0, 6).map(college => (
                 <CollegeCard college={college} />
               ))}
             </div>
+
+            {group.colleges.length > 6 && (
+              <div class="mt-6 text-center">
+                <a 
+                  href={`/explore/majors/${group.id}`}
+                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-hairline bg-canvas-elevated hover:bg-canvas hover:border-ink text-ink font-mono text-xs transition-colors shadow-xs"
+                >
+                  <span>Explore all {group.colleges.length} {group.label} colleges</span>
+                  <span>&rarr;</span>
+                </a>
+              </div>
+            )}
           </section>
         ))}
       </div>

@@ -1,7 +1,7 @@
 ---
 // explore/majors/[category].astro - Dedicated standalone page for each college major / field
 import Layout from '../../../layouts/Layout.astro';
-import CollegeCard from '../../../components/CollegeCard.astro';
+import CollegeBatchGrid from '../../../components/CollegeBatchGrid.astro';
 import { COLLEGES, MAJOR_CATEGORIES } from '../../../data/colleges';
 
 export async function getStaticPaths() {
@@ -170,11 +170,7 @@ const meta = CATEGORY_META[categoryInfo.id] || {
       </div>
 
       <!-- Colleges Grid: ONLY colleges matching this major category! -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {colleges.map(college => (
-          <CollegeCard college={college} />
-        ))}
-      </div>
+      <CollegeBatchGrid colleges={colleges} id={`major-grid-${categoryInfo.id}`} />
 
       <!-- Bottom Navigation Footer -->
       <div class="mt-16 p-8 rounded-lg bg-canvas-elevated border border-hairline text-center whisper-shadow max-w-3xl mx-auto">

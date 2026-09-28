@@ -1,7 +1,7 @@
 ---
 // explore/affordable.astro - Colleges with generous financial aid and low net prices
 import Layout from '../../layouts/Layout.astro';
-import CollegeCard from '../../components/CollegeCard.astro';
+import CollegeBatchGrid from '../../components/CollegeBatchGrid.astro';
 import { COLLEGES } from '../../data/colleges';
 
 const lowNetPrice = COLLEGES.filter(c => c.tuition.avgNetPrice < 20000);
@@ -73,11 +73,7 @@ const fullNeedMet = COLLEGES.filter(c => c.financialAid.meetsFullNeed);
           </div>
           <span class="text-xs font-mono text-mute">{lowNetPrice.length} Colleges</span>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {lowNetPrice.map(college => (
-            <CollegeCard college={college} />
-          ))}
-        </div>
+        <CollegeBatchGrid colleges={lowNetPrice} id="low-net-price-grid" />
       </section>
 
       <!-- Section: Meets 100% Need -->
@@ -89,11 +85,7 @@ const fullNeedMet = COLLEGES.filter(c => c.financialAid.meetsFullNeed);
           </div>
           <span class="text-xs font-mono text-mute">{fullNeedMet.length} Colleges</span>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {fullNeedMet.map(college => (
-            <CollegeCard college={college} />
-          ))}
-        </div>
+        <CollegeBatchGrid colleges={fullNeedMet} id="full-need-met-grid" />
       </section>
     </div>
   </div>

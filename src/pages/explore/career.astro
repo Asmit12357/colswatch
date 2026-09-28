@@ -1,7 +1,7 @@
 ---
 // explore/career.astro - Universities with top co-ops, career services, and high mid-career ROI
 import Layout from '../../layouts/Layout.astro';
-import CollegeCard from '../../components/CollegeCard.astro';
+import CollegeBatchGrid from '../../components/CollegeBatchGrid.astro';
 import { COLLEGES } from '../../data/colleges';
 
 const careerColleges = COLLEGES.filter(c => c.strengths.includes('career'));
@@ -37,12 +37,8 @@ const careerColleges = COLLEGES.filter(c => c.strengths.includes('career'));
         </div>
       </div>
 
-      <!-- Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {careerColleges.map(college => (
-          <CollegeCard college={college} />
-        ))}
-      </div>
+      <!-- Batch Grid -->
+      <CollegeBatchGrid colleges={careerColleges} id="career-grid" />
     </div>
   </div>
 </Layout>

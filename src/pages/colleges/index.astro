@@ -303,7 +303,7 @@ const totalCollegesCount = COLLEGES.length;
         </div>
 
         <!-- Active Filter Tags Row -->
-        <div id="active-filters-row" class="hidden pt-2 border-t border-hairline flex flex-wrap items-center gap-1.5 text-xs">
+        <div id="active-filters-row" class="hidden pt-2 border-t border-hairline flex-wrap items-center gap-1.5 text-xs">
           <span class="text-[11px] font-mono text-mute mr-1">Active filters:</span>
           <div id="active-tags-container" class="flex flex-wrap items-center gap-1.5"></div>
           <button 
@@ -469,6 +469,24 @@ const totalCollegesCount = COLLEGES.length;
   renderedCount = allColleges.length;
   updateLoadMoreUI();
 
+  // Read URL query parameters on load (e.g. ?q=purdue, ?search=purdue, ?sat=1400)
+  if (typeof window !== 'undefined') {
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialQuery = urlParams.get('q') || urlParams.get('search');
+    if (initialQuery && searchInput) {
+      searchInput.value = initialQuery;
+      searchClearBtn?.classList.remove('hidden');
+    }
+    const initialSat = urlParams.get('sat');
+    if (initialSat && userSatInput) {
+      userSatInput.value = initialSat;
+      standingFilterGroup?.classList.remove('hidden');
+    }
+    if (initialQuery || initialSat) {
+      filterAndSortColleges();
+    }
+  }
+
   // Asynchronously fetch complete directory dataset (/data/colleges.json)
   fetch('/data/colleges.json')
     .then(res => res.json())
@@ -536,19 +554,21 @@ const totalCollegesCount = COLLEGES.length;
     }
   });
 
-  // Search input events
-  searchInput?.addEventListener('input', () => {
-    if (searchInput.value.trim().length > 0) {
-      searchClearBtn?.classList.remove('hidden');
-    } else {
-      searchClearBtn?.classList.add('hidden');
-    }
-    filterAndSortColleges();
+  // Search input events (input, keyup, search, change)
+  ['input', 'keyup', 'search', 'change'].forEach(evt => {
+    searchInput?.addEventListener(evt, () => {
+      if (searchInput.value.trim().length > 0) {
+        searchClearBtn?.classList.remove('hidden');
+      } else {
+        searchClearBtn?.classList.add('hidden');
+      }
+      filterAndSortColleges();
+    });
   });
 
   searchClearBtn?.addEventListener('click', () => {
     if (searchInput) searchInput.value = '';
-    searchClearBtn.classList.add('hidden');
+    searchClearBtn?.classList.add('hidden');
     filterAndSortColleges();
   });
 
@@ -628,7 +648,10 @@ const totalCollegesCount = COLLEGES.length;
 
   // Generate Card HTML
   function renderCard(c: CollegeDirectoryItem, standingTier: string = ''): string {
-    const satDisplay = (!c.sat25 || c.sat25 === 0) ? 'Test-Optional' : `${c.sat25}–${c.sat75}`;
+    const isNonUs = c.country && c.country !== 'United States';
+    const satDisplay = (!c.sat25 || c.sat25 === 0) 
+      ? (isNonUs ? 'SAT Not Published' : 'Test-Optional') 
+      : `${c.sat25}–${c.sat75}`;
     const priceDisplay = c.netPrice === 0 ? '$0/yr' : c.netPrice < 1000 ? `$${c.netPrice}/yr` : `$${(c.netPrice / 1000).toFixed(0)}k/yr`;
     const locationDisplay = escapeHtml(`${c.city}, ${c.country && c.country !== 'United States' ? c.country : c.state}`);
 
@@ -715,7 +738,7 @@ const totalCollegesCount = COLLEGES.length;
 
     <div class="p-5">
       <h3 class="text-lg font-semibold text-ink tracking-tight hover:text-link transition-colors mb-2">
-        <a href="${escapeHtml(c.website)}" target="_blank" rel="noopener noreferrer">${escapeHtml(c.name)}</a>
+        <a href="/colleges/${escapeHtml(c.id)}">${escapeHtml(c.name)}</a>
       </h3>
 
       <p class="text-xs text-mute line-clamp-2 leading-relaxed mb-4">
@@ -748,15 +771,19 @@ const totalCollegesCount = COLLEGES.length;
     </div>
 
     <div class="flex items-center justify-between pt-1">
-      <span class="text-[11px] font-mono text-mute">
-        ${escapeHtml(c.city)}, ${escapeHtml(c.state)}
-      </span>
+      <a 
+        href="/colleges/${escapeHtml(c.id)}" 
+        class="text-xs font-mono font-medium text-ink hover:text-link flex items-center gap-1 transition-colors"
+      >
+        <span>View Profile</span>
+        <span>&rarr;</span>
+      </a>
 
       <a 
         href="${escapeHtml(c.website)}" 
         target="_blank" 
         rel="noopener noreferrer" 
-        class="inline-flex items-center gap-1 text-xs font-medium text-ink hover:text-link py-1 transition-colors"
+        class="inline-flex items-center gap-1 text-xs font-medium text-mute hover:text-ink py-1 transition-colors"
       >
         <span>Official Site</span>
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -840,6 +867,7 @@ const totalCollegesCount = COLLEGES.length;
     filteredColleges = allColleges.filter(c => {
       const name = c.name.toLowerCase();
       const shortName = (c.shortName || '').toLowerCase();
+      const id = (c.id || '').toLowerCase();
       const state = c.state.toLowerCase();
       const city = c.city.toLowerCase();
       const country = (c.country || '').toLowerCase();
@@ -848,6 +876,7 @@ const totalCollegesCount = COLLEGES.length;
       const matchesSearch = !query || 
         name.includes(query) || 
         shortName.includes(query) || 
+        id.includes(query) ||
         state.includes(query) || 
         city.includes(query) || 
         country.includes(query);
@@ -875,10 +904,9 @@ const totalCollegesCount = COLLEGES.length;
       if (priceBand === '50k-plus' && c.netPrice <= 50000) return false;
 
       // 8. SAT Range Filter
-      if (c.sat25 > 0 && c.sat75 > 0) {
-        if (minSat > 0 && c.sat75 < minSat) return false;
-        if (maxSat < 1600 && c.sat25 > maxSat) return false;
-      }
+      const hasSat = c.sat25 > 0 && c.sat75 > 0;
+      if (minSat > 0 && (!hasSat || c.sat75 < minSat)) return false;
+      if (maxSat < 1600 && (!hasSat || c.sat25 > maxSat)) return false;
 
       // 9. Acceptance Rate Selectivity Filter
       if (acceptanceTier === 'under-15' && c.acceptanceRate >= 15) return false;
@@ -1041,6 +1069,7 @@ const totalCollegesCount = COLLEGES.length;
 
     if (tags.length > 0) {
       activeFiltersRow.classList.remove('hidden');
+      activeFiltersRow.classList.add('flex');
       activeTagsContainer.innerHTML = '';
       tags.forEach(t => {
         const span = document.createElement('span');
@@ -1051,6 +1080,7 @@ const totalCollegesCount = COLLEGES.length;
       });
     } else {
       activeFiltersRow.classList.add('hidden');
+      activeFiltersRow.classList.remove('flex');
       activeTagsContainer.innerHTML = '';
     }
   }

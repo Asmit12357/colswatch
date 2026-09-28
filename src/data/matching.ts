@@ -91,7 +91,7 @@ function determineAcademicTier(
 export function calculateCollegeMatch(college: College, prefs: StudentPreferences): CollegeMatchResult {
   const reasons: string[] = [];
 
-  // ── 1. Academic Fit (Weight: 30%) ────────────────────────────────────────
+  // ── 1. Academic Fit (Weight: 35%) ────────────────────────────────────────
   let academicScore = 75;
   const academicTier = determineAcademicTier(college, prefs);
 
@@ -100,31 +100,41 @@ export function calculateCollegeMatch(college: College, prefs: StudentPreference
   let satScore = 80;
 
   if (prefs.sat !== null) {
-    if (prefs.sat >= college.academics.sat75) {
-      satScore = 98;
-      reasons.push(`Your SAT score (${prefs.sat}) is at or above the 75th percentile (${college.academics.sat75}).`);
-    } else if (prefs.sat >= college.academics.sat25) {
-      satScore = 88;
-      reasons.push(`Your SAT score (${prefs.sat}) falls within the middle 50% range (${college.academics.sat25}–${college.academics.sat75}).`);
+    if (college.academics.sat25 > 0 && college.academics.sat75 > 0) {
+      const { sat25, sat75 } = college.academics;
+      if (prefs.sat >= sat25 && prefs.sat <= sat75) {
+        satScore = 93;
+        reasons.push(`Your SAT score (${prefs.sat}) falls directly in the competitive middle 50% range (${sat25}–${sat75}).`);
+      } else if (prefs.sat > sat75) {
+        if (prefs.sat <= sat75 + 100) {
+          satScore = 97;
+          reasons.push(`Your SAT score (${prefs.sat}) is at or above the 75th percentile (${sat75}).`);
+        } else {
+          satScore = 88;
+          reasons.push(`Your SAT score (${prefs.sat}) significantly exceeds typical admissions averages.`);
+        }
+      } else {
+        const satDeficit = sat25 - prefs.sat;
+        satScore = Math.max(50, 84 - Math.round(satDeficit / 15));
+        reasons.push(`Aspirational reach program where your GPA and extracurricular profile strengthen your application.`);
+      }
     } else {
-      const satDeficit = college.academics.sat25 - prefs.sat;
-      satScore = Math.max(40, 78 - Math.round(satDeficit / 12));
+      satScore = 85;
+      reasons.push('Holistic test-optional review evaluating your complete academic profile.');
     }
 
     if (userGpa !== null) {
-      academicScore = Math.round((satScore * 0.6) + ((100 + gpaDiff * 50) * 0.4));
+      const gpaScore = Math.round(Math.min(98, Math.max(50, 90 + (gpaDiff * 30))));
+      academicScore = Math.round((satScore * 0.6) + (gpaScore * 0.4));
     } else {
-      // International / No GPA: rely on SAT and holistic evaluation
       academicScore = satScore;
       reasons.push('Holistic international review evaluating standardized testing and course rigor in national context.');
     }
   } else {
     if (userGpa !== null) {
-      // Test-optional evaluation purely on GPA
-      academicScore = Math.round(Math.min(95, Math.max(50, 82 + (gpaDiff * 35))));
+      academicScore = Math.round(Math.min(95, Math.max(50, 85 + (gpaDiff * 30))));
       reasons.push(`GPA alignment (${userGpa.toFixed(2)}) evaluated under test-optional review.`);
     } else {
-      // Test-optional + International transcript
       academicScore = 75;
       reasons.push('Holistic evaluation reviewing international marks and extracurricular profile.');
     }
@@ -143,13 +153,13 @@ export function calculateCollegeMatch(college: College, prefs: StudentPreference
         majorScore = 98;
         reasons.push(`Nationally acclaimed ${matchedMajor.name} program, ranked among the top 5.`);
       } else if (matchedMajor.rankTier === 'top-10') {
-        majorScore = 92;
+        majorScore = 94;
         reasons.push(`Top-10 nationally ranked program in ${matchedMajor.name}.`);
       } else if (matchedMajor.rankTier === 'top-15') {
-        majorScore = 85;
+        majorScore = 88;
         reasons.push(`Highly respected program in ${matchedMajor.name}.`);
       } else {
-        majorScore = 74;
+        majorScore = 78;
         reasons.push(`Solid department and resources in ${matchedMajor.name}.`);
       }
     } else {
@@ -157,54 +167,41 @@ export function calculateCollegeMatch(college: College, prefs: StudentPreference
     }
   }
 
-  // ── 3. Budget & Financial Aid (Weight: 20%) ─────────────────────────────
+  // ── 3. Budget & Financial Aid (Weight: 15%) ─────────────────────────────
   let budgetScore = 60;
   const targetCost = college.tuition.avgNetPrice;
   const ratio = targetCost / Math.max(prefs.maxBudget, 1);
 
   if (ratio <= 1.0) {
-    // Meaningful spread based on affordability ratio
-    if (ratio <= 0.25) {
-      budgetScore = Math.round(98 - ratio * 16); // 94–98%
-      reasons.push(`Exceptional affordability: Est. net price ($${targetCost.toLocaleString()}/yr) is well below your $${(prefs.maxBudget / 1000).toFixed(0)}k budget.`);
-    } else if (ratio <= 0.55) {
-      budgetScore = Math.round(94 - ((ratio - 0.25) / 0.30) * 12); // 82–94%
-      reasons.push(`Comfortably within budget: Est. net price ($${targetCost.toLocaleString()}/yr for aided students). Out-of-state or international cost may differ.`);
-    } else if (ratio <= 0.85) {
-      budgetScore = Math.round(82 - ((ratio - 0.55) / 0.30) * 12); // 70–82%
-      reasons.push(`Within budget: Est. net price ($${targetCost.toLocaleString()}/yr for aided students). Out-of-state or international cost may differ.`);
-    } else {
-      budgetScore = Math.round(70 - ((ratio - 0.85) / 0.15) * 10); // 60–70%
-      reasons.push(`Near budget limit: Est. net price ($${targetCost.toLocaleString()}/yr for aided students). Out-of-state or international cost may differ.`);
-    }
+    budgetScore = Math.round(96 - ratio * 10); // 86–96% for all within-budget schools
+    reasons.push(`Within budget: Est. net price ($${targetCost.toLocaleString()}/yr for aided students). Out-of-state or international cost may differ.`);
   } else if (college.financialAid.meetsFullNeed) {
     const overagePct = (targetCost - prefs.maxBudget) / prefs.maxBudget;
-    budgetScore = Math.max(50, Math.round(80 - overagePct * 35));
+    budgetScore = Math.max(65, Math.round(85 - overagePct * 25));
     reasons.push('Exceeds direct budget, but meets 100% of demonstrated financial need with institutional grants.');
   } else {
     const overagePct = (targetCost - prefs.maxBudget) / prefs.maxBudget;
-    budgetScore = Math.max(25, Math.round(55 - overagePct * 50));
+    budgetScore = Math.max(30, Math.round(60 - overagePct * 45));
   }
 
   // ── 4. Environment & Setting (Weight: 15%) ──────────────────────────────
-  // Each sub-factor scores independently, then averages
-  let regionPts = 50; // neutral default
+  let regionPts = 50;
   let settingPts = 50;
   let sizePts = 50;
 
   // Region
   if (prefs.regions.length === 0) {
-    regionPts = 60; // no preference = slight positive
+    regionPts = 60;
   } else if (prefs.regions.includes(college.region)) {
     regionPts = 100;
     if (college.region === 'international') {
-      reasons.push(`Top-ranked global university in ${college.country} accepting your SAT score.`);
+      reasons.push(`Top-ranked global university in ${college.country} evaluating holistic international credentials.`);
     } else {
       const regionName = college.region.charAt(0).toUpperCase() + college.region.slice(1);
-      reasons.push(`Located in your preferred ${regionName} region.`);
+      reasons.push(`Located in ${college.city}, ${college.state}, in your preferred ${regionName} region.`);
     }
   } else {
-    regionPts = 15; // strong penalty for wrong region
+    regionPts = 15;
   }
 
   // Setting
@@ -212,7 +209,7 @@ export function calculateCollegeMatch(college: College, prefs: StudentPreference
     settingPts = 60;
   } else if (prefs.settings.includes(college.setting)) {
     settingPts = 100;
-    reasons.push(`Offers your ideal ${college.setting.replace('-', ' ')} campus environment.`);
+    reasons.push(`Features a ${college.setting.replace('-', ' ')} campus in ${college.city}.`);
   } else {
     settingPts = 20;
   }
@@ -223,13 +220,13 @@ export function calculateCollegeMatch(college: College, prefs: StudentPreference
   } else if (prefs.sizeTiers.includes(college.sizeTier)) {
     sizePts = 100;
   } else {
-    sizePts = 15; // strong penalty: user said Large, this is Small
+    sizePts = 20;
   }
 
   const envScore = Math.round(regionPts * 0.40 + settingPts * 0.30 + sizePts * 0.30);
 
   // ── 5. Priority Match (Weight: 10%) ─────────────────────────────────────
-  let priorityScore = 50; // no match = middling, not near-perfect
+  let priorityScore = 50;
   if (college.strengths.includes(prefs.priority)) {
     priorityScore = 95;
     const priorityLabels: Record<string, string> = {
@@ -243,15 +240,13 @@ export function calculateCollegeMatch(college: College, prefs: StudentPreference
   }
 
   // ── Overall Weighted Score ──────────────────────────────────────────────
-  const rawScore = (academicScore * 0.30) +
+  const rawScore = (academicScore * 0.35) +
                    (majorScore * 0.25) +
-                   (budgetScore * 0.20) +
+                   (budgetScore * 0.15) +
                    (envScore * 0.15) +
                    (priorityScore * 0.10);
 
   const overallScore = Math.round(Math.min(99, Math.max(30, rawScore)));
-
-  // Trim reasons to top 4 most impactful
   const topReasons = reasons.slice(0, 4);
 
   return {
@@ -270,11 +265,68 @@ export function calculateCollegeMatch(college: College, prefs: StudentPreference
 }
 
 /**
+ * Build a balanced top-5 portfolio mixing Reach, Target, and Safety schools
+ */
+function assembleBalancedTop5(pool: CollegeMatchResult[], prefs: StudentPreferences): CollegeMatchResult[] {
+  if (pool.length <= 5) return pool;
+
+  const reaches = pool.filter(r => r.academicTier === 'Reach');
+  const targets = pool.filter(r => r.academicTier === 'Target');
+  const safeties = pool.filter(r => r.academicTier === 'Safety');
+
+  const userSat = prefs.sat || 0;
+  const userGpa = prefs.gpa || 3.0;
+  const isHighStats = userSat >= 1350 || userGpa >= 3.75;
+
+  const selected: CollegeMatchResult[] = [];
+  const selectedIds = new Set<string>();
+
+  const addFrom = (list: CollegeMatchResult[], count: number) => {
+    let added = 0;
+    for (const item of list) {
+      if (added >= count) break;
+      if (!selectedIds.has(item.college.id)) {
+        selected.push(item);
+        selectedIds.add(item.college.id);
+        added++;
+      }
+    }
+  };
+
+  if (isHighStats) {
+    // For strong students: 2 Reach, 2 Target, 1 Safety
+    addFrom(targets, 1);
+    addFrom(reaches, 1);
+    addFrom(targets, 1);
+    addFrom(reaches, 1);
+    addFrom(safeties, 1);
+  } else {
+    // For average / moderate students: 1 Reach, 2 Target, 2 Safety
+    addFrom(targets, 1);
+    addFrom(safeties, 1);
+    addFrom(targets, 1);
+    addFrom(reaches, 1);
+    addFrom(safeties, 1);
+  }
+
+  // Backfill if any tier lacked enough candidates
+  if (selected.length < 5) {
+    for (const item of pool) {
+      if (!selectedIds.has(item.college.id)) {
+        selected.push(item);
+        selectedIds.add(item.college.id);
+        if (selected.length === 5) break;
+      }
+    }
+  }
+
+  // Append remainder of pool in descending order of score
+  const remainder = pool.filter(item => !selectedIds.has(item.college.id));
+  return [...selected, ...remainder];
+}
+
+/**
  * Rank colleges against student preferences.
- *
- * Region handling: when the user selects regions, we FIRST try to fill results
- * from matching regions. If fewer than `minResults` colleges match, we backfill
- * from other regions and set a notice in the returned metadata.
  */
 export function rankColleges(
   prefs: StudentPreferences,
@@ -286,7 +338,6 @@ export function rankColleges(
   let regionNotice: string | null = null;
 
   if (prefs.regions.length > 0) {
-    // Split into in-region and out-of-region
     const inRegion = allScored.filter(r => prefs.regions.includes(r.college.region));
     const outRegion = allScored.filter(r => !prefs.regions.includes(r.college.region));
 
@@ -294,13 +345,12 @@ export function rankColleges(
     outRegion.sort((a, b) => b.overallScore - a.overallScore);
 
     if (inRegion.length >= minResults) {
-      // Enough matches — return only in-region colleges
+      const balanced = assembleBalancedTop5(inRegion, prefs);
       return {
-        results: inRegion,
+        results: balanced,
         meta: { regionNotice: null },
       };
     } else {
-      // Not enough in-region matches — backfill, but flag it
       const regionLabels = prefs.regions.map(r => r.charAt(0).toUpperCase() + r.slice(1));
       const regionStr = regionLabels.join(' / ');
       const inCount = inRegion.length;
@@ -311,21 +361,20 @@ export function rankColleges(
         regionNotice = `Only ${inCount} match${inCount === 1 ? '' : 'es'} found in ${regionStr}. Filling remaining slots from other regions.`;
       }
 
-      // Mark out-of-region colleges
       outRegion.forEach(r => { r.regionFiltered = true; });
-
       const combined = [...inRegion, ...outRegion];
+      const balanced = assembleBalancedTop5(combined, prefs);
       return {
-        results: combined,
+        results: balanced,
         meta: { regionNotice },
       };
     }
   }
 
-  // No region preference — rank everything
   allScored.sort((a, b) => b.overallScore - a.overallScore);
+  const balanced = assembleBalancedTop5(allScored, prefs);
   return {
-    results: allScored,
+    results: balanced,
     meta: { regionNotice: null },
   };
 }
