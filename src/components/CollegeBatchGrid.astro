@@ -144,7 +144,7 @@ const remainingColleges = colleges.slice(batchSize).map(c => ({
 
     <div class="p-5">
       <h3 class="text-lg font-semibold text-ink tracking-tight hover:text-link transition-colors mb-2">
-        <a href="/colleges/${escapeHtml(c.id)}">${escapeHtml(c.name)}</a>
+        <a href="/colleges/${escapeHtml(c.id)}/">${escapeHtml(c.name)}</a>
       </h3>
 
       <p class="text-xs text-mute line-clamp-2 leading-relaxed mb-4">
@@ -178,7 +178,7 @@ const remainingColleges = colleges.slice(batchSize).map(c => ({
 
     <div class="flex items-center justify-between pt-1">
       <a 
-        href="/colleges/${escapeHtml(c.id)}" 
+        href="/colleges/${escapeHtml(c.id)}/" 
         class="text-xs font-mono font-medium text-ink hover:text-link flex items-center gap-1 transition-colors"
       >
         <span>View Profile</span>

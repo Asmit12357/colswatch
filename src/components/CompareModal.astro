@@ -92,11 +92,25 @@
 </div>
 
 <script>
-  import { COLLEGES, type College } from '../data/colleges';
+  import type { College } from '../data/colleges';
   import { getCollegeImageUrl } from '../data/collegeImages';
 
   const STORAGE_KEY = 'ez_compare_colleges';
   const MAX_COMPARE = 4;
+
+  let allColleges: College[] = [];
+  let collegesPromise: Promise<College[]> | null = null;
+
+  async function loadColleges(): Promise<College[]> {
+    if (allColleges.length > 0) return allColleges;
+    if (!collegesPromise) {
+      collegesPromise = import('../data/colleges').then(m => {
+        allColleges = m.COLLEGES;
+        return allColleges;
+      });
+    }
+    return collegesPromise;
+  }
 
   // Popular preset matchups to help students get started
   const POPULAR_PRESETS: Array<{ label: string; ids: [string, string] }> = [
@@ -104,7 +118,7 @@
     { label: 'Harvard vs. Yale', ids: ['harvard', 'yale'] },
     { label: 'UC Berkeley vs. UCLA', ids: ['uc-berkeley', 'ucla'] },
     { label: 'Georgia Tech vs. Purdue', ids: ['georgia-tech', 'purdue'] },
-    { label: 'NYU vs. Boston University', ids: ['nyu', 'bu'] },
+    { label: 'NYU vs. Boston University', ids: ['nyu', 'boston-university'] },
     { label: 'Oxford vs. Cambridge', ids: ['oxford', 'cambridge'] }
   ];
 
@@ -121,7 +135,8 @@
     render();
   }
 
-  function addCollegeToCompare(id: string) {
+  async function addCollegeToCompare(id: string) {
+    if (allColleges.length === 0) await loadColleges();
     const ids = getCompareIds();
     if (ids.includes(id)) return;
     if (ids.length >= MAX_COMPARE) {
@@ -150,11 +165,25 @@
     if (clearBtn) clearBtn.classList.add('hidden');
   }
 
-  function openCompareModal() {
+  async function openCompareModal() {
     const modal = document.getElementById('compare-modal-overlay');
     if (!modal) return;
     modal.classList.remove('hidden');
     document.body.classList.add('overflow-hidden');
+
+    if (allColleges.length === 0) {
+      const content = document.getElementById('compare-content-container');
+      if (content && getCompareIds().length > 0) {
+        content.innerHTML = `
+          <div class="flex items-center justify-center py-20 text-mute font-mono text-xs">
+            <span class="inline-block w-4 h-4 border-2 border-link border-t-transparent rounded-full animate-spin mr-2"></span>
+            Loading comparison data...
+          </div>
+        `;
+      }
+      await loadColleges();
+    }
+
     render();
 
     // Auto-focus search box
@@ -174,7 +203,7 @@
 
   function render() {
     const ids = getCompareIds();
-    const colleges = ids.map(id => COLLEGES.find(c => c.id === id)).filter(Boolean) as College[];
+    const colleges = ids.map(id => allColleges.find(c => c.id === id)).filter(Boolean) as College[];
 
     // 1. Update count badge
     const badge = document.getElementById('compare-count-badge');
@@ -255,10 +284,11 @@
       `;
 
       content.querySelectorAll('.preset-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => {
+        btn.addEventListener('click', async (e) => {
           const index = parseInt((e.currentTarget as HTMLElement).dataset.index || '0', 10);
           const preset = POPULAR_PRESETS[index];
           if (preset) {
+            if (allColleges.length === 0) await loadColleges();
             setCompareIds([...preset.ids]);
           }
         });
@@ -309,7 +339,9 @@
                     </div>
 
                     <div class="space-y-1">
-                      <div class="text-sm sm:text-base font-bold text-ink tracking-tight leading-snug line-clamp-2">${c.name}</div>
+                      <div class="text-sm sm:text-base font-bold text-ink tracking-tight leading-snug line-clamp-2">
+                        <a href="/colleges/${c.id}/" class="hover:text-link transition-colors">${c.name}</a>
+                      </div>
                       <div class="text-xs text-mute font-mono truncate">${c.city}, ${c.country && c.country !== 'United States' ? c.country : c.state}</div>
                       <div class="pt-1">
                         <a 
@@ -486,7 +518,7 @@
 
     if (!searchInput || !dropdown) return;
 
-    searchInput.addEventListener('input', () => {
+    searchInput.addEventListener('input', async () => {
       const query = searchInput.value.toLowerCase().trim();
       if (!query) {
         hideSearchDropdown();
@@ -495,8 +527,10 @@
 
       clearBtn?.classList.remove('hidden');
 
+      if (allColleges.length === 0) await loadColleges();
+
       const currentIds = getCompareIds();
-      const matches = COLLEGES.filter(col => {
+      const matches = allColleges.filter(col => {
         const name = col.name.toLowerCase();
         const short = col.shortName.toLowerCase();
         const city = col.city.toLowerCase();

@@ -118,16 +118,24 @@ export function calculateCollegeMatch(college: College, prefs: StudentPreference
         }
       } else {
         const satDeficit = sat25 - prefs.sat;
-        satScore = Math.max(50, 84 - Math.round(satDeficit / 15));
-        reasons.push(`Aspirational reach program where your GPA and extracurricular profile strengthen your application.`);
+        satScore = Math.max(25, 84 - Math.round(satDeficit / 12));
+        if (userGpa !== null && gpaDiff >= 0) {
+          reasons.push(`Aspirational reach program where your GPA (${userGpa.toFixed(2)}) strengthens your application.`);
+        } else {
+          reasons.push(`Aspirational reach program where essays, extracurricular profile, and distinctive talents are decisive.`);
+        }
       }
     } else {
       satScore = 85;
-      reasons.push('Holistic test-optional review evaluating your complete academic profile.');
+      if (college.region === 'international' || (college.country && college.country !== 'United States')) {
+        reasons.push(`Evaluates your academic profile (${prefs.sat} SAT) holistically in international context without published SAT cutoffs.`);
+      } else {
+        reasons.push('Holistic test-optional review evaluating your complete academic profile.');
+      }
     }
 
     if (userGpa !== null) {
-      const gpaScore = Math.round(Math.min(98, Math.max(50, 90 + (gpaDiff * 30))));
+      const gpaScore = Math.round(Math.min(98, Math.max(25, 90 + (gpaDiff * 30))));
       academicScore = Math.round((satScore * 0.6) + (gpaScore * 0.4));
     } else {
       academicScore = satScore;
@@ -135,14 +143,14 @@ export function calculateCollegeMatch(college: College, prefs: StudentPreference
     }
   } else {
     if (userGpa !== null) {
-      academicScore = Math.round(Math.min(95, Math.max(50, 85 + (gpaDiff * 30))));
+      academicScore = Math.round(Math.min(95, Math.max(25, 85 + (gpaDiff * 30))));
       reasons.push(`GPA alignment (${userGpa.toFixed(2)}) evaluated under test-optional review.`);
     } else {
       academicScore = 75;
       reasons.push('Holistic evaluation reviewing international marks and extracurricular profile.');
     }
   }
-  academicScore = Math.min(99, Math.max(35, academicScore));
+  academicScore = Math.min(99, Math.max(25, academicScore));
 
   // ── 2. Major Alignment (Weight: 25%) ────────────────────────────────────
   let majorScore = 70;
@@ -166,7 +174,7 @@ export function calculateCollegeMatch(college: College, prefs: StudentPreference
         reasons.push(`Solid department and resources in ${matchedMajor.name}.`);
       }
     } else {
-      majorScore = 50;
+      majorScore = 35;
     }
   }
 
@@ -203,7 +211,7 @@ export function calculateCollegeMatch(college: College, prefs: StudentPreference
 
   // Region
   if (prefs.regions.length === 0) {
-    regionPts = 60;
+    regionPts = 85;
   } else if (prefs.regions.includes(college.region)) {
     regionPts = 100;
     if (college.region === 'international') {
@@ -218,7 +226,7 @@ export function calculateCollegeMatch(college: College, prefs: StudentPreference
 
   // Setting
   if (prefs.settings.length === 0) {
-    settingPts = 60;
+    settingPts = 85;
   } else if (prefs.settings.includes(college.setting)) {
     settingPts = 100;
     reasons.push(`Features a ${college.setting.replace('-', ' ')} campus in ${college.city}.`);
@@ -231,7 +239,7 @@ export function calculateCollegeMatch(college: College, prefs: StudentPreference
   const isSizeMatch = !hasSizePref || prefs.sizeTiers.includes(college.sizeTier);
 
   if (!hasSizePref) {
-    sizePts = 60;
+    sizePts = 85;
   } else if (isSizeMatch) {
     sizePts = 100;
     const sizeLabels: Record<string, string> = {
@@ -312,13 +320,25 @@ export function calculateCollegeMatch(college: College, prefs: StudentPreference
 function assembleBalancedTop5(pool: CollegeMatchResult[], prefs: StudentPreferences): CollegeMatchResult[] {
   if (pool.length <= 5) return pool;
 
-  const reaches = pool.filter(r => r.academicTier === 'Reach');
+  let reaches = pool.filter(r => r.academicTier === 'Reach');
   const targets = pool.filter(r => r.academicTier === 'Target');
   const safeties = pool.filter(r => r.academicTier === 'Safety');
 
   const userSat = prefs.sat || 0;
   const userGpa = prefs.gpa || 3.0;
   const isHighStats = userSat >= 1350 || userGpa >= 3.75;
+  const isLowStats = (prefs.sat !== null && userSat < 1050) || (userGpa < 2.8);
+
+  // For students with below-average stats, prioritize attainable reaches (25%-50% admit rate)
+  // over sub-15% hyper-selective institutions that represent an unrealistic match
+  if (isLowStats) {
+    reaches = [...reaches].sort((a, b) => {
+      const aHyper = a.college.academics.acceptanceRate < 15;
+      const bHyper = b.college.academics.acceptanceRate < 15;
+      if (aHyper !== bHyper) return aHyper ? 1 : -1;
+      return b.overallScore - a.overallScore;
+    });
+  }
 
   const selected: CollegeMatchResult[] = [];
   const selectedIds = new Set<string>();
@@ -403,6 +423,10 @@ function assembleBalancedTop5(pool: CollegeMatchResult[], prefs: StudentPreferen
       }
     }
   }
+
+  // Sort the final 5 selected colleges by overall fit score descending so that Card #1
+  // is strictly the highest fit score among the balanced portfolio, matching the "Highest Fit Score" label
+  selected.sort((a, b) => b.overallScore - a.overallScore);
 
   // Append remainder of pool in descending order of score
   const remainder = pool.filter(item => !selectedIds.has(item.college.id));

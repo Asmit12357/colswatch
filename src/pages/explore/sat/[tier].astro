@@ -57,7 +57,7 @@ const { tier, allTiers } = Astro.props;
       <nav class="mb-6 flex items-center gap-2 text-xs font-mono text-mute">
         <a href="/" class="hover:text-ink transition-colors">Home</a>
         <span>/</span>
-        <a href="/explore/sat" class="hover:text-ink transition-colors">SAT Ranges</a>
+        <a href="/explore/sat/" class="hover:text-ink transition-colors">SAT Ranges</a>
         <span>/</span>
         <span class="text-ink font-medium">{tier.range}</span>
       </nav>
@@ -80,7 +80,7 @@ const { tier, allTiers } = Astro.props;
             Score Bracket: {tier.range}
           </span>
           <a 
-            href="/explore/sat" 
+            href="/explore/sat/" 
             class="px-3 py-1 rounded-full bg-canvas-elevated border border-hairline text-link hover:text-ink hover:border-ink transition-all whisper-shadow"
           >
             View All SAT Tiers &rarr;
@@ -93,7 +93,7 @@ const { tier, allTiers } = Astro.props;
             <span class="text-xs text-mute font-mono mr-1">Other SAT Brackets:</span>
             {allTiers.map(t => (
               <a 
-                href={`/explore/sat/${t.id}`}
+                href={`/explore/sat/${t.id}/`}
                 class={`text-xs px-3 py-1 rounded-full border transition-all ${
                   t.id === tier.id 
                     ? 'bg-ink text-canvas-elevated border-ink font-medium' 
@@ -118,7 +118,7 @@ const { tier, allTiers } = Astro.props;
         </p>
         <div class="flex flex-wrap items-center justify-center gap-3 mt-5">
           <a 
-            href="/explore/sat" 
+            href="/explore/sat/" 
             class="inline-flex items-center px-5 py-2.5 rounded-full bg-ink text-canvas-elevated text-xs font-medium hover:bg-body transition-colors"
           >
             All SAT Score Ranges

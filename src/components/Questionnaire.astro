@@ -58,7 +58,7 @@ const MAJOR_CODES: Record<string, string> = {
               <div id="us-gpa-container">
                 <div class="flex items-center justify-between mb-2">
                   <label for="gpa-input" class="text-xs sm:text-sm font-semibold text-ink">Unweighted GPA (4.0 scale)</label>
-                  <span id="gpa-display" class="font-mono text-sm sm:text-base font-bold text-ink px-2.5 py-0.5 rounded-sm bg-canvas-elevated border border-hairline">2.00</span>
+                  <span id="gpa-display" class="font-mono text-sm sm:text-base font-bold text-ink px-2.5 py-0.5 rounded-sm bg-canvas-elevated border border-hairline">3.40</span>
                 </div>
                 <input 
                   type="range" 
@@ -66,7 +66,7 @@ const MAJOR_CODES: Record<string, string> = {
                   min="2.00" 
                   max="4.00" 
                   step="0.05" 
-                  value="2.00" 
+                  value="3.40" 
                   class="w-full h-2 bg-hairline rounded-lg appearance-none cursor-pointer"
                 />
                 <div class="relative w-full h-5 mt-1.5">
@@ -133,7 +133,7 @@ const MAJOR_CODES: Record<string, string> = {
                   <label for="sat-input" class="text-xs sm:text-sm font-semibold text-ink">SAT Score (or ACT equivalent)</label>
                   <p class="text-[11px] text-mute">Or choose test-optional below</p>
                 </div>
-                <span id="sat-display" class="font-mono text-sm sm:text-base font-bold text-ink px-2.5 py-0.5 rounded-sm bg-canvas-elevated border border-hairline">900</span>
+                <span id="sat-display" class="font-mono text-sm sm:text-base font-bold text-ink px-2.5 py-0.5 rounded-sm bg-canvas-elevated border border-hairline">1150</span>
               </div>
               <div id="sat-slider-wrap">
                 <input 
@@ -142,7 +142,7 @@ const MAJOR_CODES: Record<string, string> = {
                   min="900" 
                   max="1600" 
                   step="10" 
-                  value="900" 
+                  value="1150" 
                   class="w-full h-2 bg-hairline rounded-lg appearance-none cursor-pointer"
                 />
                 <div class="relative w-full h-5 mt-1.5">
@@ -215,6 +215,13 @@ const MAJOR_CODES: Record<string, string> = {
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3" id="region-options">
+            <label class="region-option-card flex items-start gap-3 p-3.5 sm:p-4 rounded-xl border border-hairline hover:border-ink bg-canvas hover:bg-canvas-elevated cursor-pointer transition-all sm:col-span-2">
+              <input type="checkbox" name="region" value="any" class="w-4 h-4 mt-0.5 accent-[#171717] rounded shrink-0" />
+              <div class="min-w-0">
+                <div class="text-sm font-semibold text-ink">Any Region / Open to All Locations</div>
+                <div class="text-xs text-mute mt-0.5">Explore the best matches nationwide across all US and international universities</div>
+              </div>
+            </label>
             {REGIONS.map(region => (
               <label class="region-option-card flex items-start gap-3 p-3.5 sm:p-4 rounded-xl border border-hairline hover:border-ink bg-canvas hover:bg-canvas-elevated cursor-pointer transition-all">
                 <input type="checkbox" name="region" value={region.id} class="w-4 h-4 mt-0.5 accent-[#171717] rounded shrink-0" />
@@ -236,6 +243,13 @@ const MAJOR_CODES: Record<string, string> = {
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3" id="setting-options">
+            <label class="setting-option-card flex items-start gap-3 p-3.5 sm:p-4 rounded-xl border border-hairline hover:border-ink bg-canvas hover:bg-canvas-elevated cursor-pointer transition-all sm:col-span-2">
+              <input type="checkbox" name="setting" value="any" class="w-4 h-4 mt-0.5 accent-[#171717] rounded shrink-0" />
+              <div class="min-w-0">
+                <div class="text-sm font-semibold text-ink">Any Campus Setting / No Preference</div>
+                <div class="text-xs text-mute mt-0.5">Open to urban cities, classic college towns, suburbs, and scenic rural campuses</div>
+              </div>
+            </label>
             {SETTINGS.map(setting => (
               <label class="setting-option-card flex items-start gap-3 p-3.5 sm:p-4 rounded-xl border border-hairline hover:border-ink bg-canvas hover:bg-canvas-elevated cursor-pointer transition-all">
                 <input type="checkbox" name="setting" value={setting.id} class="w-4 h-4 mt-0.5 accent-[#171717] rounded shrink-0" />
@@ -257,6 +271,13 @@ const MAJOR_CODES: Record<string, string> = {
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3" id="size-options">
+            <label class="size-option-card flex flex-col justify-between p-3.5 sm:p-4 rounded-xl border border-hairline hover:border-ink bg-canvas hover:bg-canvas-elevated cursor-pointer transition-all sm:col-span-3">
+              <div class="flex items-start justify-between gap-2 mb-1.5">
+                <div class="text-sm font-semibold text-ink">Any Campus Size / No Preference</div>
+                <input type="checkbox" name="size" value="any" class="w-4 h-4 accent-[#171717] rounded shrink-0" />
+              </div>
+              <div class="text-xs text-mute leading-relaxed">Consider colleges of all sizes from intimate liberal arts to large flagship universities</div>
+            </label>
             {SIZE_TIERS.map(size => (
               <label class="size-option-card flex flex-col justify-between p-3.5 sm:p-4 rounded-xl border border-hairline hover:border-ink bg-canvas hover:bg-canvas-elevated cursor-pointer transition-all">
                 <div class="flex items-start justify-between gap-2 mb-2">
@@ -523,19 +544,19 @@ const MAJOR_CODES: Record<string, string> = {
         const regionsChecked = document.querySelectorAll('input[name="region"]:checked');
         return regionsChecked.length > 0
           ? { valid: true, message: '' }
-          : { valid: false, message: 'Please select at least one preferred region to continue.' };
+          : { valid: false, message: 'Please select at least one preferred region, or choose "Any Region".' };
       }
       case 4: {
         const settingsChecked = document.querySelectorAll('input[name="setting"]:checked');
         return settingsChecked.length > 0
           ? { valid: true, message: '' }
-          : { valid: false, message: 'Please select at least one campus environment to continue.' };
+          : { valid: false, message: 'Please select at least one campus environment, or choose "Any Campus Setting".' };
       }
       case 5: {
         const sizesChecked = document.querySelectorAll('input[name="size"]:checked');
         return sizesChecked.length > 0
           ? { valid: true, message: '' }
-          : { valid: false, message: 'Please select at least one campus size to continue.' };
+          : { valid: false, message: 'Please select at least one campus size, or choose "Any Campus Size".' };
       }
       case 6: {
         const budgetChecked = document.querySelector('input[name="budget"]:checked');
@@ -749,6 +770,22 @@ const MAJOR_CODES: Record<string, string> = {
     checkboxes.forEach(cb => {
       cb.addEventListener('change', () => {
         hideValidationError();
+        if (cb.value === 'any' && cb.checked) {
+          // If 'any' is selected, uncheck all specific options
+          checkboxes.forEach(other => {
+            if (other !== cb && other.checked) {
+              other.checked = false;
+              updateCheckboxCardStyle(other);
+            }
+          });
+        } else if (cb.value !== 'any' && cb.checked) {
+          // If a specific option is selected, uncheck 'any'
+          const anyCb = document.querySelector<HTMLInputElement>(`input[name="${name}"][value="any"]`);
+          if (anyCb && anyCb.checked) {
+            anyCb.checked = false;
+            updateCheckboxCardStyle(anyCb);
+          }
+        }
         updateCheckboxCardStyle(cb);
       });
     });
@@ -796,11 +833,11 @@ const MAJOR_CODES: Record<string, string> = {
       dot.classList.add('hidden');
     });
 
-    // Reset GPA / SAT baseline displays
-    if (gpaInput) gpaInput.value = '2.00';
-    if (gpaDisplay) gpaDisplay.textContent = '2.00';
-    if (satInput) satInput.value = '900';
-    if (satDisplay) satDisplay.textContent = '900';
+    // Reset GPA / SAT baseline displays to typical national medians
+    if (gpaInput) gpaInput.value = '3.40';
+    if (gpaDisplay) gpaDisplay.textContent = '3.40';
+    if (satInput) satInput.value = '1150';
+    if (satDisplay) satDisplay.textContent = '1150';
     if (testOptionalToggle) testOptionalToggle.checked = false;
     satSliderWrap?.classList.remove('opacity-40', 'pointer-events-none');
     if (intlGpaToggle) intlGpaToggle.checked = false;
@@ -809,7 +846,7 @@ const MAJOR_CODES: Record<string, string> = {
 
   function getFormPreferences(): StudentPreferences {
     const isTestOpt = (document.getElementById('test-optional-toggle') as HTMLInputElement)?.checked;
-    const sat = isTestOpt ? null : parseInt((document.getElementById('sat-input') as HTMLInputElement)?.value || '900', 10);
+    const sat = isTestOpt ? null : parseInt((document.getElementById('sat-input') as HTMLInputElement)?.value || '1150', 10);
     
     const hasIntlGpa = (document.getElementById('intl-gpa-toggle') as HTMLInputElement)?.checked;
     const intlType = (document.getElementById('intl-grade-type') as HTMLSelectElement)?.value || 'percentage';
@@ -831,14 +868,20 @@ const MAJOR_CODES: Record<string, string> = {
         internationalGradeVal = isNaN(intlVal) ? 85 : intlVal;
       }
     } else {
-      gpa = parseFloat((document.getElementById('gpa-input') as HTMLInputElement)?.value || '2.00');
+      gpa = parseFloat((document.getElementById('gpa-input') as HTMLInputElement)?.value || '3.40');
     }
 
     const major = (document.querySelector('input[name="major"]:checked') as HTMLInputElement)?.value || 'undecided';
 
-    const regions = Array.from(document.querySelectorAll<HTMLInputElement>('input[name="region"]:checked')).map(cb => cb.value);
-    const settings = Array.from(document.querySelectorAll<HTMLInputElement>('input[name="setting"]:checked')).map(cb => cb.value);
-    const sizeTiers = Array.from(document.querySelectorAll<HTMLInputElement>('input[name="size"]:checked')).map(cb => cb.value);
+    const regions = Array.from(document.querySelectorAll<HTMLInputElement>('input[name="region"]:checked'))
+      .map(cb => cb.value)
+      .filter(v => v !== 'any');
+    const settings = Array.from(document.querySelectorAll<HTMLInputElement>('input[name="setting"]:checked'))
+      .map(cb => cb.value)
+      .filter(v => v !== 'any');
+    const sizeTiers = Array.from(document.querySelectorAll<HTMLInputElement>('input[name="size"]:checked'))
+      .map(cb => cb.value)
+      .filter(v => v !== 'any');
 
     const maxBudget = parseInt((document.querySelector('input[name="budget"]:checked') as HTMLInputElement)?.value || '65000', 10);
     const priority = ((document.querySelector('input[name="priority"]:checked') as HTMLInputElement)?.value || 'career') as StudentPreferences['priority'];
@@ -901,16 +944,54 @@ const MAJOR_CODES: Record<string, string> = {
           ? `Intl: ${currentPrefs.internationalGradeVal}${currentPrefs.internationalGradeType === 'percentage' ? '%' : ' CGPA'} (Est. ${currentPrefs.gpa.toFixed(2)} GPA)`
           : `GPA: ${currentPrefs.gpa.toFixed(2)}`;
 
+      const majorLabels: Record<string, string> = {
+        cs: 'Computer Science & AI',
+        engineering: 'Engineering',
+        business: 'Business & Finance',
+        'pre-med': 'Pre-Med & Health',
+        'natural-sciences': 'Natural Sciences',
+        'social-sciences': 'Social Sciences',
+        humanities: 'Humanities',
+        arts: 'Arts & Design',
+        undecided: 'Undecided / Broad'
+      };
+
+      const regionLabels: Record<string, string> = {
+        northeast: 'Northeast',
+        west: 'West Coast',
+        south: 'South',
+        midwest: 'Midwest',
+        'mid-atlantic': 'Mid-Atlantic',
+        international: 'Global'
+      };
+
+      const priorityLabels: Record<string, string> = {
+        career: 'Career ROI',
+        research: 'Research',
+        sports: 'Athletics & Spirit',
+        diversity: 'Campus Diversity',
+        value: 'Best Value'
+      };
+
+      const budgetTag = currentPrefs.maxBudget >= 95000 
+        ? 'Budget: No Limit ($65k+)' 
+        : `Max Budget: $${(currentPrefs.maxBudget / 1000).toFixed(0)}k/yr`;
+
       const tags: string[] = [
         gpaTag,
         currentPrefs.sat ? `SAT: ${currentPrefs.sat}` : 'Test-Optional',
-        `Major: ${currentPrefs.major.toUpperCase()}`,
-        `Max Budget: $${(currentPrefs.maxBudget / 1000).toFixed(0)}k/yr`,
-        `Priority: ${currentPrefs.priority.toUpperCase()}`,
+        `Major: ${majorLabels[currentPrefs.major] || currentPrefs.major}`,
+        budgetTag,
+        `Priority: ${priorityLabels[currentPrefs.priority] || currentPrefs.priority}`,
       ];
+
       if (currentPrefs.regions.length > 0) {
-        tags.push(`Regions: ${currentPrefs.regions.join(', ')}`);
+        const formattedRegions = currentPrefs.regions.map(r => regionLabels[r] || r).join(', ');
+        tags.push(`Regions: ${formattedRegions}`);
+      } else {
+        tags.push('Regions: Any (Open)');
       }
+
       tagsContainer.innerHTML = tags.map(t => `
         <span class="inline-flex items-center px-2.5 py-1 rounded-sm bg-canvas-elevated border border-hairline font-mono text-[11px] text-ink">
           ${t}
@@ -959,7 +1040,7 @@ const MAJOR_CODES: Record<string, string> = {
             <img 
               src="${imageUrl}" 
               alt="${college.name} campus" 
-              class="w-full h-full object-cover opacity-90 transition-transform duration-700 ease-out group-hover:scale-105"
+              class="w-full h-full object-cover opacity-90 transition-transform duration-700 ease-out group-hover:scale-105" 
               loading="lazy"
               referrerpolicy="no-referrer"
               onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=960&q=80'"
@@ -994,7 +1075,7 @@ const MAJOR_CODES: Record<string, string> = {
                   <span>${locationText}</span>
                 </span>
                 <span class="opacity-50">&bull;</span>
-                <span class="capitalize opacity-90 truncate max-w-[140px] sm:max-w-none">${college.setting} &middot; ${college.type}</span>
+                <span class="capitalize opacity-90 truncate max-w-[140px] sm:max-w-none">${college.setting.replace('-', ' ')} &middot; ${college.type}</span>
                 ${outsideRegionBadge}
                 ${sizeMismatchBadge}
                 <span class="opacity-50">&bull;</span>
@@ -1101,7 +1182,7 @@ const MAJOR_CODES: Record<string, string> = {
             <!-- Card Actions & Direct Outbound Hyperlink -->
             <div class="mt-5 pt-4 border-t border-hairline flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
               <a 
-                href="/colleges/${college.id}"
+                href="/colleges/${college.id}/"
                 class="inline-flex items-center gap-1.5 text-xs font-mono text-mute hover:text-ink transition-colors"
               >
                 <span>View Full Profile &rarr;</span>
@@ -1145,7 +1226,17 @@ const MAJOR_CODES: Record<string, string> = {
   function updateUrlParams(prefs?: StudentPreferences) {
     const p = prefs || getFormPreferences();
     const params = new URLSearchParams();
-    if (p.gpa !== null) params.set('gpa', p.gpa.toFixed(2));
+
+    if (p.hasNoGpa) {
+      params.set('intl', 'none');
+    } else if (p.internationalGradeType && p.internationalGradeVal) {
+      params.set('intl', p.internationalGradeType);
+      params.set('intlVal', p.internationalGradeVal.toString());
+      if (p.gpa !== null) params.set('gpa', p.gpa.toFixed(2));
+    } else if (p.gpa !== null) {
+      params.set('gpa', p.gpa.toFixed(2));
+    }
+
     if (p.sat !== null) {
       params.set('sat', p.sat.toString());
     } else {
@@ -1167,6 +1258,8 @@ const MAJOR_CODES: Record<string, string> = {
     const params = new URLSearchParams(window.location.search);
     const gpaParam = params.get('gpa');
     const satParam = params.get('sat');
+    const intlParam = params.get('intl');
+    const intlValParam = params.get('intlVal');
     const majorParam = params.get('major');
     const regionsParam = params.get('regions');
     const settingsParam = params.get('settings');
@@ -1174,11 +1267,18 @@ const MAJOR_CODES: Record<string, string> = {
     const budgetParam = params.get('budget');
     const priorityParam = params.get('priority');
 
-    if (!majorParam && !gpaParam && !satParam) {
+    if (!majorParam && !gpaParam && !satParam && !intlParam) {
       return false;
     }
 
-    if (gpaParam && gpaInput && gpaDisplay) {
+    if (intlParam && intlGpaToggle) {
+      intlGpaToggle.checked = true;
+      if (intlGradeType) intlGradeType.value = intlParam;
+      if (intlValParam && intlGradeVal) intlGradeVal.value = intlValParam;
+      updateIntlGpaUI();
+    } else if (gpaParam && gpaInput && gpaDisplay) {
+      if (intlGpaToggle) intlGpaToggle.checked = false;
+      updateIntlGpaUI();
       gpaInput.value = gpaParam;
       gpaDisplay.textContent = parseFloat(gpaParam).toFixed(2);
     }
@@ -1282,13 +1382,26 @@ const MAJOR_CODES: Record<string, string> = {
   // Share Results Button (copies complete URL with quiz answers)
   document.getElementById('share-results-btn')?.addEventListener('click', () => {
     updateUrlParams();
-    navigator.clipboard.writeText(window.location.href);
     const textEl = document.getElementById('share-btn-text');
-    if (textEl) {
-      textEl.textContent = 'Link Copied!';
-      setTimeout(() => {
-        textEl.textContent = 'Share Results';
-      }, 2000);
+    const showCopied = () => {
+      if (textEl) {
+        textEl.textContent = 'Link Copied!';
+        setTimeout(() => {
+          textEl.textContent = 'Share Results';
+        }, 2000);
+      }
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(window.location.href)
+        .then(showCopied)
+        .catch(() => {
+          window.prompt('Copy your college matches link:', window.location.href);
+          showCopied();
+        });
+    } else {
+      window.prompt('Copy your college matches link:', window.location.href);
+      showCopied();
     }
   });
 

@@ -29,7 +29,7 @@ const majorGroups = MAJOR_CATEGORIES.map(category => ({
         <div class="flex flex-wrap items-center justify-center gap-2 mt-6">
           {majorGroups.map(group => (
             <a 
-              href={`/explore/majors/${group.id}`}
+              href={`/explore/majors/${group.id}/`}
               class="text-xs px-3.5 py-1.5 rounded-full border border-hairline bg-canvas-elevated hover:border-ink text-ink transition-all whisper-shadow flex items-center gap-1.5 group"
             >
               <span>{group.label}</span>
@@ -51,7 +51,7 @@ const majorGroups = MAJOR_CATEGORIES.map(category => ({
               <div class="flex items-center gap-3">
                 <span class="text-xs font-mono text-mute">{group.colleges.length} Top Programs</span>
                 <a 
-                  href={`/explore/majors/${group.id}`} 
+                  href={`/explore/majors/${group.id}/`} 
                   class="text-xs font-mono text-link hover:underline font-medium inline-flex items-center gap-1"
                 >
                   <span>View {group.label} Only</span>
@@ -69,7 +69,7 @@ const majorGroups = MAJOR_CATEGORIES.map(category => ({
             {group.colleges.length > 6 && (
               <div class="mt-6 text-center">
                 <a 
-                  href={`/explore/majors/${group.id}`}
+                  href={`/explore/majors/${group.id}/`}
                   class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-hairline bg-canvas-elevated hover:bg-canvas hover:border-ink text-ink font-mono text-xs transition-colors shadow-xs"
                 >
                   <span>Explore all {group.colleges.length} {group.label} colleges</span>
@@ -88,7 +88,7 @@ const majorGroups = MAJOR_CATEGORIES.map(category => ({
     const params = new URLSearchParams(window.location.search);
     const m = params.get('m') || params.get('category');
     if (m) {
-      window.location.replace(`/explore/majors/${m}`);
+      window.location.replace(`/explore/majors/${m}/`);
     }
   </script>
 </Layout>

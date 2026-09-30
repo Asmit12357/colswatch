@@ -107,7 +107,7 @@ const meta = CATEGORY_META[categoryInfo.id] || {
       <nav class="mb-6 flex items-center gap-2 text-xs font-mono text-mute">
         <a href="/" class="hover:text-ink transition-colors">Home</a>
         <span>/</span>
-        <a href="/explore/majors" class="hover:text-ink transition-colors">By Major</a>
+        <a href="/explore/majors/" class="hover:text-ink transition-colors">By Major</a>
         <span>/</span>
         <span class="text-ink font-medium">{categoryInfo.label}</span>
       </nav>
@@ -127,7 +127,7 @@ const meta = CATEGORY_META[categoryInfo.id] || {
             {colleges.length} Top Programs Featured
           </span>
           <a 
-            href="/explore/majors" 
+            href="/explore/majors/" 
             class="px-3 py-1 rounded-full bg-canvas-elevated border border-hairline text-link hover:text-ink hover:border-ink transition-all whisper-shadow"
           >
             View All Majors Directory &rarr;
@@ -140,7 +140,7 @@ const meta = CATEGORY_META[categoryInfo.id] || {
             <span class="text-xs text-mute font-mono mr-1">Other Fields:</span>
             {MAJOR_CATEGORIES.map(cat => (
               <a 
-                href={`/explore/majors/${cat.id}`}
+                href={`/explore/majors/${cat.id}/`}
                 class={`text-xs px-3 py-1 rounded-full border transition-all ${
                   cat.id === categoryInfo.id 
                     ? 'bg-ink text-canvas-elevated border-ink font-medium' 
@@ -180,7 +180,7 @@ const meta = CATEGORY_META[categoryInfo.id] || {
         </p>
         <div class="flex flex-wrap items-center justify-center gap-3 mt-5">
           <a 
-            href="/explore/majors" 
+            href="/explore/majors/" 
             class="inline-flex items-center px-5 py-2.5 rounded-full bg-ink text-canvas-elevated text-xs font-medium hover:bg-body transition-colors"
           >
             All Colleges by Major Directory

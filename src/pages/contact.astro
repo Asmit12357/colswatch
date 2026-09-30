@@ -183,7 +183,7 @@ import Layout from '../layouts/Layout.astro';
 
               <!-- Privacy Notice -->
               <p class="text-[11px] text-mute leading-normal">
-                By submitting this form, you agree to our <a href="/privacy" class="underline hover:text-ink">Privacy Policy</a>. We never share your contact details.
+                By submitting this form, you agree to our <a href="/privacy/" class="underline hover:text-ink">Privacy Policy</a>. We never share your contact details.
               </p>
 
               <!-- Submit Button -->
@@ -218,7 +218,7 @@ import Layout from '../layouts/Layout.astro';
   </div>
 
   <script is:inline>
-    document.addEventListener('DOMContentLoaded', () => {
+    function initContactForm() {
       const form = document.getElementById('contact-form');
       const successBox = document.getElementById('form-success');
       const submitBtn = document.getElementById('submit-btn');
@@ -240,6 +240,12 @@ import Layout from '../layouts/Layout.astro';
           }, 600);
         });
       }
-    });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initContactForm);
+    } else {
+      initContactForm();
+    }
   </script>
 </Layout>

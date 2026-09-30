@@ -46,7 +46,7 @@ const tiers = [
       <nav class="mb-6 flex items-center gap-2 text-xs font-mono text-mute">
         <a href="/" class="hover:text-ink transition-colors">Home</a>
         <span>/</span>
-        <a href="/explore/majors" class="hover:text-ink transition-colors">Explore</a>
+        <a href="/explore/majors/" class="hover:text-ink transition-colors">Explore</a>
         <span>/</span>
         <span class="text-ink font-medium">SAT Score Ranges</span>
       </nav>
@@ -64,7 +64,7 @@ const tiers = [
         <div class="flex flex-wrap items-center justify-center gap-2 mt-6">
           {tiers.map(t => (
             <a 
-              href={`/explore/sat/${t.id}`}
+              href={`/explore/sat/${t.id}/`}
               class="text-xs font-mono px-3 py-1.5 rounded-full border border-hairline bg-canvas-elevated text-ink hover:border-ink transition-all whisper-shadow flex items-center gap-1.5"
             >
               <span>{t.range}</span>
@@ -86,7 +86,7 @@ const tiers = [
               <div class="flex items-center gap-3">
                 <span class="text-xs font-mono text-mute">{tier.colleges.length} Universities</span>
                 <a 
-                  href={`/explore/sat/${tier.id}`} 
+                  href={`/explore/sat/${tier.id}/`} 
                   class="text-xs font-mono text-link hover:underline font-medium inline-flex items-center gap-1"
                 >
                   <span>View {tier.range} Only</span>
@@ -104,7 +104,7 @@ const tiers = [
             {tier.colleges.length > 6 && (
               <div class="mt-6 text-center">
                 <a 
-                  href={`/explore/sat/${tier.id}`}
+                  href={`/explore/sat/${tier.id}/`}
                   class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-hairline bg-canvas-elevated hover:bg-canvas hover:border-ink text-ink font-mono text-xs transition-colors shadow-xs"
                 >
                   <span>Explore all {tier.colleges.length} {tier.range} colleges</span>
@@ -124,11 +124,11 @@ const tiers = [
     const range = params.get('range');
     if (range) {
       if (range.includes('1400') || range.includes('1500')) {
-        window.location.replace('/explore/sat/1400-1490');
+        window.location.replace('/explore/sat/1400-1490/');
       } else if (range.includes('1500') || range.includes('1600')) {
-        window.location.replace('/explore/sat/1500-plus');
+        window.location.replace('/explore/sat/1500-plus/');
       } else if (range.includes('1250') || range.includes('1300')) {
-        window.location.replace('/explore/sat/1250-1390');
+        window.location.replace('/explore/sat/1250-1390/');
       }
     }
   </script>
