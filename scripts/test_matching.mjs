@@ -153,6 +153,15 @@ for (const acad of academics) {
         check(top.every(r => !r.teachingLanguage), `non-English-taught college in top 5 without International region for ${label}`);
       }
 
+      // "Anywhere" keeps most picks in the US: at most one abroad for US residents, two for everyone else,
+      // whenever the US alone has enough colleges that fit the budget and size
+      if (prefs.regions.length === 0) {
+        const usFits = results.filter(r => r.college.country === 'United States' && !r.isOverBudget && r.isSizeMatch && !r.specialMission &&
+          !(prefs.sat === null && r.testPolicy === 'required') && (r.academicTier !== 'Reach' || r.likelihood >= 0.05)).length;
+        const abroad = top.filter(r => r.college.country !== 'United States').length;
+        if (usFits >= 15) check(abroad <= (prefs.homeState === 'intl' ? 2 : 1), `${abroad} picks abroad with location open for ${label}`);
+      }
+
       // US residents who leave location open get realistic study-abroad picks only
       const COMMON = ['United States', 'United Kingdom', 'Ireland', 'Canada', 'Australia', 'New Zealand', 'Singapore', 'Hong Kong', 'Netherlands'];
       if (prefs.regions.length === 0 && prefs.homeState !== 'intl') {
@@ -172,6 +181,8 @@ for (const acad of academics) {
         const tiers = new Set(top.map(r => r.academicTier));
         const fittingTiers = new Set(eligible.map(r => r.academicTier));
         if (fittingTiers.size >= 2) check(tiers.size >= 2, `top 5 is all one tier (${[...tiers]}) for ${label}`);
+        // A college where the student is far above the admitted class is never presented as a target or reach
+        check(top.every(r => r.academicTier === 'Safety' || !r.overqualified), `overqualified "${top.find(r => r.academicTier !== 'Safety' && r.overqualified)?.college.id}" shown as a target/reach for ${label}`);
       }
     }
   }
@@ -238,6 +249,40 @@ check(calculateCollegeMatch(smallNoEng, { ...avg, major: 'engineering' }).subsco
 const toElite = { ...prefsElite, sat: null };
 check(calculateCollegeMatch(byId('mit'), toElite).cautions[0].startsWith('Requires SAT or ACT'), 'MIT should warn test-optional students that scores are required');
 check(actToSat(36) === 1590 && actToSat(24) === 1180 && actToSat(12) === 710, 'ACT concordance table');
+
+// ── 8. Quiz accuracy fixes ──
+const eng = { sat: 1370, gpa: 3.7, major: 'engineering', regions: [], settings: [], sizeTiers: [], maxBudget: 45000, priority: 'career' };
+// Architecture schools count as arts and design in the quiz, not engineering
+check(calculateCollegeMatch(byId('drury-u'), eng).programTier === null, 'Drury\'s architecture school should not count as an engineering program');
+check(calculateCollegeMatch(byId('drury-u'), { ...eng, major: 'arts' }).programTier !== null, 'Drury\'s architecture school should count for arts and design');
+// Comprehensive universities and liberal arts colleges that list few programs still teach the common fields
+const premed = { ...eng, major: 'pre-med' };
+check(calculateCollegeMatch(byId('ccny'), premed).subscores.major >= 50, `CCNY should get credit for pre-med (${calculateCollegeMatch(byId('ccny'), premed).subscores.major})`);
+check(calculateCollegeMatch(byId('univ-south-carolina'), eng).subscores.major >= 50, 'South Carolina should get credit for engineering');
+check(calculateCollegeMatch(byId('clark-u'), { ...eng, major: 'humanities' }).subscores.major >= 55, 'Clark should get credit for the humanities');
+check(calculateCollegeMatch(byId('baruch'), premed).subscores.major <= 30, 'Baruch (a business school) should score low for pre-med');
+// A named program outweighs a generic filler entry in the same field
+check(calculateCollegeMatch(byId('suny-buffalo'), premed).subscores.major > calculateCollegeMatch(byId('northern-illinois'), premed).subscores.major,
+  'a named pre-med program (Buffalo) should outscore a generic "Health Sciences & Nursing" entry (NIU)');
+// Far above on one score and below on the other is not a peer fit
+const lopsided = calculateCollegeMatch(byId('tuskegee'), { ...eng, sat: 1500, gpa: 3.0 });
+check(lopsided.subscores.academic < 85, `a 1500 SAT / 3.0 GPA student is not a peer at Tuskegee (academic ${lopsided.subscores.academic})`);
+// Home state: a small edge for realistic options, none for long-shot reaches
+const atHome = (id, home) => calculateCollegeMatch(byId(id), { ...eng, major: 'undecided', homeState: home });
+check(Math.abs(atHome('depaul-u', 'IL').fitScore - atHome('depaul-u', 'TX').fitScore - 2) < 1e-9, 'an in-state target should get the home-state edge');
+check(Math.abs(atHome('depaul-u', 'OH').fitScore - atHome('depaul-u', 'TX').fitScore - 1) < 1e-9, 'a target in the home region should get a smaller edge');
+check(atHome('stanford', 'CA').fitScore === atHome('stanford', 'TX').fitScore, 'a long-shot reach should not get the home-state edge');
+const nyPremed = rankColleges({ sat: 1350, gpa: 3.7, major: 'pre-med', regions: [], settings: [], sizeTiers: [], maxBudget: 25000, priority: 'value', homeState: 'NY' }, COLLEGES).results.slice(0, 5);
+check(nyPremed.filter(r => r.college.state === 'NY').length >= 3, `a value-minded NY pre-med student should see mostly in-state SUNY/CUNY picks (${nyPremed.map(r => r.college.id).join(', ')})`);
+// Campus setting is honored for the headline picks when matching colleges exist
+const rural = rankColleges({ sat: 1250, gpa: 3.5, major: 'undecided', regions: [], settings: ['rural', 'college-town'], sizeTiers: [], maxBudget: 95000, priority: 'career', homeState: 'OH' }, COLLEGES).results.slice(0, 5);
+check(rural.every(r => r.isSettingMatch), `rural/college-town request should get matching campuses (${rural.map(r => `${r.college.id}:${r.college.setting}`).join(', ')})`);
+// Students who chose International see English-taught programs first
+const intlOnly = rankColleges({ sat: 1300, gpa: 3.6, major: 'business', regions: ['international'], settings: [], sizeTiers: [], maxBudget: 95000, priority: 'career', homeState: 'intl' }, COLLEGES).results.slice(0, 5);
+check(intlOnly.every(r => !r.teachingLanguage), `International picks should be English-taught first (${intlOnly.map(r => r.college.id).join(', ')})`);
+// An elite student keeps a realistic reach instead of two long shots
+const eliteCa = rankColleges({ ...prefsElite, homeState: 'CA' }, COLLEGES).results.slice(0, 5);
+check(eliteCa.some(r => r.academicTier === 'Reach' && r.likelihood >= 0.15), `elite CS student should keep a realistic reach (${eliteCa.map(r => `${r.college.id} ${r.likelihood.toFixed(2)}`).join(', ')})`);
 
 console.log(`Matching tests: ${checks - failures}/${checks} checks passed across ${profiles} student profiles (slowest ranking ${slowest.toFixed(1)} ms, median top-5 spread ${medianSpread} points, all-90+ lists ${allTopNinety}).`);
 if (failures > 0) {

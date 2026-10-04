@@ -78,6 +78,8 @@ export interface CollegeMatchResult {
   estNetPrice: number;
   priceBasis: PriceBasis;
   isSizeMatch: boolean;
+  /** True when the campus setting is one the student picked (or they had no preference). */
+  isSettingMatch: boolean;
   programTier: ProgramTier | null;
   /** Set for single-sex, military, and similar colleges that are not open to every applicant. */
   specialMission: string | null;
@@ -110,6 +112,9 @@ const GAP_WIDEN_SCALE = 2.5;
 /** Admission likelihood at which the outlook part of the score reaches full marks (a solid target). */
 const OUTLOOK_FULL_AT = 0.65;
 
+/** A reach at or above this likelihood is one the student has a fair chance at (not a long shot). */
+const ATTAINABLE_REACH = 0.15;
+
 // Every sentence written into a result comes from a MatchMessages set (English by default; see
 // matchMessages.ts), so the quiz can explain matches in the visitor's language.
 
@@ -130,11 +135,47 @@ function institutionalCeiling(c: College): number {
   return 1;
 }
 
+// ── Quiz view of a college's programs ──
+// The quiz reads the dataset's program list with two corrections; the explore pages and profiles keep
+// the dataset's own categories (effectiveProgramTier above).
+// 1. Architecture schools are filed under engineering; for a student they belong with arts and design
+//    (naval architecture is engineering and stays there).
+// 2. Hundreds of records fill out their list with the same generic entries ("Business & Management",
+//    "Health Sciences & Nursing"…). Those show the field is taught, not that it is a signature program.
+type QuizMajor = { name: string; category: string; rankTier: string };
+
+const GENERIC_MAJOR_NAMES = new Set([
+  'Engineering & Technical Systems', 'Science & Mathematics', 'Economics & Global Commerce', 'Computer Information Systems',
+  'Health Sciences & Nursing', 'Business Administration & Management', 'Business & Management', 'Computer Science & Tech',
+  'Biomedical & Pre-Health', 'Business Management & Commerce', 'Computer & Data Science', 'Health & Applied Sciences',
+  'Applied Sciences & Health', 'Global Management & Business', 'Computer Science & Information',
+]);
+
+function quizMajors(c: College): QuizMajor[] {
+  return c.popularMajors.map(m =>
+    m.category === 'engineering' && /architect/i.test(m.name) && !/naval|engineer/i.test(m.name) ? { ...m, category: 'arts' } : m);
+}
+
+// Names that mark a specialized institution: tech institutes, business, art, and music schools.
+const SPECIALIZED_NAME = /\btech\b|technolog|technical|polytechn|institute|école|ecole|\bhec\b|epfl|rwth|\bkth\b|sciences po|maritime|school of (economics|business|management|mines)|business school|management university|criminal justice|\b(art|arts|design|music|conservatory)\b/i;
+// Specialized institutions whose names don't say so.
+const SPECIALIZED_IDS = new Set(['baruch', 'bentley', 'emerson', 'plaksha-india', 'khalifa-u', 'wageningen', 'unisg']);
+
+/**
+ * A college whose listed programs cover only one or two fields is treated as specialized when its name says so
+ * or it lists a single field. A comprehensive university (CCNY, South Carolina, Kyoto) or liberal arts college
+ * (Clark, Saint Michael's) that happens to list few programs still teaches the common fields.
+ */
+function isSpecialized(c: College, majors: QuizMajor[]): boolean {
+  const breadth = new Set(majors.map(m => m.category)).size;
+  if (breadth > 2) return false;
+  return SPECIALIZED_NAME.test(c.name) || SPECIALIZED_IDS.has(c.id) || (breadth === 1 && c.sizeTier !== 'large');
+}
+
 // Colleges list only their 3–5 signature programs, so a field that isn't listed is usually
 // still taught. Score it by how commonly that field is offered at a college of this kind.
-function unlistedMajorScore(c: College, category: string): number {
-  const breadth = new Set(c.popularMajors.map(m => m.category)).size;
-  if (breadth <= 2) return 30; // specialized institution: art school, tech institute, business school
+function unlistedMajorScore(c: College, category: string, majors: QuizMajor[]): number {
+  if (isSpecialized(c, majors)) return 30; // specialized institution: art school, tech institute, business school
   const notSmall = c.sizeTier !== 'small';
   switch (category) {
     case 'humanities':
@@ -294,6 +335,16 @@ function academicFitFromZ(z: number): number {
   return clamp(98 - 12 * Math.pow(z - IDEAL_Z, 1.3), 30, 98);
 }
 
+/**
+ * Peer fit from both scores. Averaging the two z-scores alone would call a 1500 SAT / 3.0 GPA student a
+ * perfect peer at a college whose class scores 1050 with a 3.4 GPA (far above on one, below on the other).
+ * Half of the fit therefore comes from how well each score matches on its own.
+ */
+function academicFit(z: { z: number; zSat: number | null; zGpa: number | null }): number {
+  if (z.zSat === null || z.zGpa === null) return academicFitFromZ(z.z);
+  return 0.5 * academicFitFromZ(z.z) + 0.25 * (academicFitFromZ(z.zSat) + academicFitFromZ(z.zGpa));
+}
+
 /** Admission outlook, 0–100: full marks from a solid target upward, lower for long shots. */
 function outlookFromLikelihood(likelihood: number): number {
   return 100 * Math.pow(Math.min(1, likelihood / OUTLOOK_FULL_AT), 0.6);
@@ -308,6 +359,30 @@ function orderDistance(order: string[], value: string, prefs: string[]): number 
   const v = order.indexOf(value);
   if (v < 0 || prefs.length === 0) return 0;
   return Math.min(...prefs.map(p => Math.abs(order.indexOf(p) - v)));
+}
+
+// ── Distance from home ──────────────────────────────────────────────────────
+// With everything else equal, students choose colleges nearer home: cheaper travel, and in-state grants and
+// residency perks the price estimate can't see. A target or safety in the student's home state gets a small
+// edge, and one elsewhere in their home region a smaller one when they left location open. It only settles
+// near-ties.
+
+const STATE_REGION: Record<string, string> = Object.fromEntries([
+  ['northeast', 'CT MA ME NH NY RI VT'],
+  ['mid-atlantic', 'DC DE MD NJ PA VA WV'],
+  ['south', 'AL AR FL GA KY LA MS NC OK SC TN TX'],
+  ['midwest', 'IA IL IN KS MI MN MO ND NE OH SD WI'],
+  ['west', 'AK AZ CA CO HI ID MT NM NV OR UT WA WY'],
+].flatMap(([region, states]) => states.split(' ').map(s => [s, region])));
+
+const HOME_STATE_EDGE = 2;
+const HOME_REGION_EDGE = 1;
+
+function nearHomeEdge(c: College, prefs: StudentPreferences): number {
+  const home = prefs.homeState;
+  if (!home || home === 'intl' || c.country !== 'United States') return 0;
+  if (c.state === home) return HOME_STATE_EDGE;
+  return prefs.regions.length === 0 && c.region === STATE_REGION[home] ? HOME_REGION_EDGE : 0;
 }
 
 // ── Priority ────────────────────────────────────────────────────────────────
@@ -392,7 +467,7 @@ export function calculateCollegeMatch(college: College, prefs: StudentPreference
   } else if (zInfo.zSat === null) {
     academicScore = Math.min(92, academicFitFromZ(zInfo.z)); // GPA-only comparison is less precise
   } else {
-    academicScore = academicFitFromZ(zInfo.z);
+    academicScore = academicFit(zInfo);
   }
   academicScore = Math.round(academicScore);
 
@@ -438,15 +513,21 @@ export function calculateCollegeMatch(college: College, prefs: StudentPreference
   // ── 2. Major (25%) ──
   let majorScore: number;
   let programTier: ProgramTier | null = null;
+  const majors = quizMajors(college);
   if (prefs.major === 'undecided') {
-    const breadth = new Set(college.popularMajors.map(m => m.category)).size;
+    const breadth = new Set(majors.map(m => m.category)).size;
     majorScore = clamp(64 + 4 * Math.min(breadth, 5) + (college.sizeTier === 'small' ? 0 : 4), 64, 88);
     if (breadth >= 4) reasons.push(M.breadth(breadth));
   } else {
-    programTier = effectiveProgramTier(college, prefs.major);
+    const inField = majors.filter(m => m.category === prefs.major);
+    if (inField.length > 0) {
+      const claimed = Math.max(...inField.map(m => TIER_RANK[m.rankTier] || 1));
+      programTier = RANK_TIER[Math.min(claimed, institutionalCeiling(college))];
+    }
+    const specific = inField.filter(m => !GENERIC_MAJOR_NAMES.has(m.name));
     const label = M.majorLabel(prefs.major);
-    // A college listing two or three programs in the field (say, CS and data science) is more focused on it.
-    const depthBonus = Math.min(6, 3 * (college.popularMajors.filter(m => m.category === prefs.major).length - 1));
+    // A college listing two or three named programs in the field (say, CS and data science) is more focused on it.
+    const depthBonus = clamp(3 * (specific.length - 1), 0, 6);
     if (programTier === 'top-5') {
       majorScore = Math.min(100, 98 + depthBonus);
       reasons.push(M.majorTop5(label));
@@ -457,11 +538,12 @@ export function calculateCollegeMatch(college: College, prefs: StudentPreference
       majorScore = 82 + depthBonus;
       reasons.push(M.majorTop15(label));
     } else if (programTier === 'strong') {
-      majorScore = 70 + depthBonus;
-      const named = college.popularMajors.find(m => m.category === prefs.major)?.name || label;
+      // A generic entry only shows the field is taught: more than an unlisted field, less than a named program.
+      majorScore = specific.length > 0 ? 70 + depthBonus : 64;
+      const named = (specific[0] || inField[0])?.name || label;
       reasons.push(M.majorPopular(named, label));
     } else {
-      majorScore = unlistedMajorScore(college, prefs.major);
+      majorScore = unlistedMajorScore(college, prefs.major, majors);
       cautions.push(majorScore <= 40 ? M.majorMaybeNot(label) : M.majorNotSignature(label));
     }
   }
@@ -527,6 +609,8 @@ export function calculateCollegeMatch(college: College, prefs: StudentPreference
   }
   if (!isSizeMatch) penalty += sizeDist === 1 ? 8 : 15;
   if (prefs.settings.length > 0 && settingDist >= 2) penalty += settingDist === 2 ? 4 : 7;
+  // Proximity helps choose between realistic options; it never decides which long shots to aim for.
+  if (academicTier !== 'Reach') penalty -= nearHomeEdge(college, prefs);
 
   // Stretch the raw score away from 100 so the list reads as a spread, not a wall of 90s.
   const preciseScore = clamp(100 - (100 - (matchParts - penalty)) * DISPLAY_STRETCH, 15, 99);
@@ -558,6 +642,7 @@ export function calculateCollegeMatch(college: College, prefs: StudentPreference
     estNetPrice,
     priceBasis,
     isSizeMatch,
+    isSettingMatch: prefs.settings.length === 0 || settingDist === 0,
     programTier,
     specialMission: special ? M.specialLabel(special.label) : null,
     teachingLanguage: language,
@@ -618,14 +703,16 @@ function assembleBalancedList(pool: CollegeMatchResult[], prefs: StudentPreferen
   const wantsInternational = prefs.regions.includes('international');
   // Anyone who didn't say they live outside the US is treated as US-based here (most visitors are).
   const livesInUs = prefs.homeState !== 'intl';
+  const isUsualDestination = (r: CollegeMatchResult) =>
+    wantsInternational || r.college.country === 'United States' || COMMON_DEGREE_DESTINATIONS.has(r.college.country);
   const isOpenToStudent = (r: CollegeMatchResult) =>
     !r.specialMission &&
     !(r.testPolicy === 'required' && prefs.sat === null) &&
     (wantsInternational || !r.teachingLanguage) &&
-    (wantsInternational || !livesInUs || r.college.country === 'United States' || COMMON_DEGREE_DESTINATIONS.has(r.college.country));
-  const fitsConstraints = (r: CollegeMatchResult) => !r.isOverBudget && r.isSizeMatch && isOpenToStudent(r);
-  const byTier = (tier: Tier) => pool.filter(r =>
-    r.academicTier === tier && fitsConstraints(r) && (tier !== 'Reach' || isRealisticReach(r, prefs)));
+    (!livesInUs || isUsualDestination(r));
+  // Budget and size are firm; the campus setting is preferred, then relaxed before either of them.
+  const fitsCore = (r: CollegeMatchResult) => !r.isOverBudget && r.isSizeMatch && isOpenToStudent(r);
+  const fitsConstraints = (r: CollegeMatchResult) => fitsCore(r) && r.isSettingMatch;
 
   const selected: CollegeMatchResult[] = [];
   const ids = new Set<string>();
@@ -636,23 +723,43 @@ function assembleBalancedList(pool: CollegeMatchResult[], prefs: StudentPreferen
     return true;
   };
 
-  for (const [tier, count] of plan) {
-    let added = 0;
-    for (const r of byTier(tier)) {
-      if (added >= count) break;
-      if (take(r)) added++;
-    }
+  // "Anywhere" means the US and abroad are both fine, not that most picks should be abroad: with location
+  // left open, at most one headline pick is outside the US (two for students who live outside the US), and
+  // students from outside the US see the usual degree destinations first too. Students who asked for
+  // international options see English-taught programs first. These preferences give way before the
+  // student's own budget and size choices do.
+  const maxAbroad = prefs.regions.length === 0 ? (livesInUs ? 1 : 2) : 5;
+  const preferred = (r: CollegeMatchResult) =>
+    isUsualDestination(r) && !r.teachingLanguage &&
+    (r.college.country === 'United States' || selected.filter(s => s.college.country !== 'United States').length < maxAbroad);
+
+  // A tier slot goes to the best-fitting college of that tier. A reach must be within realistic range,
+  // and a college where the student is far above the admitted class never counts as a target or reach:
+  // it is a safety in all but name, and filling a target slot with it crowds out a better fit.
+  const realistic = (r: CollegeMatchResult) =>
+    (r.academicTier === 'Safety' || !r.overqualified) && (r.academicTier !== 'Reach' || isRealisticReach(r, prefs));
+  const slotCandidate = (tier: Tier, fits: (r: CollegeMatchResult) => boolean) => pool.find(r =>
+    r.academicTier === tier && !ids.has(r.college.id) && fits(r) && preferred(r) && realistic(r));
+  // When the first reach is a long shot, the second goes to a more attainable reach if there is one,
+  // so a strong student sees a dream school and a reach they have a fair chance at.
+  const attainable = (r: CollegeMatchResult) => r.likelihood >= ATTAINABLE_REACH;
+  for (const [tier] of plan) {
+    const longShotTaken = tier === 'Reach' && selected.some(r => r.academicTier === 'Reach' && !attainable(r));
+    const pick = (longShotTaken && (slotCandidate(tier, r => fitsConstraints(r) && attainable(r)) || slotCandidate(tier, r => fitsCore(r) && attainable(r)))) ||
+      slotCandidate(tier, fitsConstraints) || slotCandidate(tier, fitsCore);
+    if (pick) take(pick);
   }
 
   // Backfill in order of how well each candidate respects the student's constraints: budget and
   // size come first, then realism. Near-impossible reaches (under ~5%) only fill a slot when nothing
   // else is left, and when nothing fits the budget the least over-budget colleges go first.
-  const realistic = (r: CollegeMatchResult) => r.academicTier !== 'Reach' || isRealisticReach(r, prefs);
   const notHopeless = (r: CollegeMatchResult) => r.academicTier !== 'Reach' || r.likelihood >= 0.05;
   const backfillPasses: Array<(r: CollegeMatchResult) => boolean> = [
-    r => fitsConstraints(r) && realistic(r),
-    r => fitsConstraints(r) && notHopeless(r),
-    r => !r.isOverBudget && isOpenToStudent(r) && realistic(r),
+    r => fitsConstraints(r) && preferred(r) && realistic(r),
+    r => fitsCore(r) && preferred(r) && realistic(r),
+    r => fitsCore(r) && preferred(r) && notHopeless(r),
+    r => fitsCore(r) && notHopeless(r),
+    r => !r.isOverBudget && isOpenToStudent(r) && preferred(r) && realistic(r),
     r => !r.isOverBudget && isOpenToStudent(r) && notHopeless(r),
     r => r.isSizeMatch && isOpenToStudent(r) && realistic(r),
     r => isOpenToStudent(r) && notHopeless(r),
@@ -661,7 +768,7 @@ function assembleBalancedList(pool: CollegeMatchResult[], prefs: StudentPreferen
   ];
   const cheapestFirst = [...pool].sort((x, y) => x.overBudgetAmount - y.overBudgetAmount || y.overallScore - x.overallScore);
   for (const [i, pass] of backfillPasses.entries()) {
-    for (const r of i >= 4 ? cheapestFirst : pool) {
+    for (const r of i >= 6 ? cheapestFirst : pool) {
       if (selected.length >= 5) break;
       if (pass(r)) take(r);
     }
