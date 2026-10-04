@@ -67486,6 +67486,1517 @@ export const COLLEGES: College[] = [
     "description": "Frostburg State University is an accredited public university located in Frostburg, MD, recognized for strong programs in wildlife and fisheries management.",
     "website": "https://frostburg.edu",
     "founded": 1898
+  },
+  {
+    "id": "risd",
+    "name": "Rhode Island School of Design",
+    "shortName": "RISD",
+    "slug": "risd",
+    "city": "Providence",
+    "state": "RI",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "urban",
+    "type": "private",
+    "undergradEnrollment": 2084,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 62688,
+      "outOfState": 62688,
+      "avgNetPrice": 50507
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": false,
+      "pctReceivingAid": 42
+    },
+    "academics": {
+      "acceptanceRate": 18.7,
+      "sat25": 1400,
+      "sat75": 1530,
+      "act25": 31,
+      "act75": 34,
+      "avgGpa": 0
+    },
+    "popularMajors": [
+      {
+        "name": "Illustration",
+        "category": "arts",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Industrial Design",
+        "category": "arts",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Graphic Design",
+        "category": "arts",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Architecture",
+        "category": "arts",
+        "rankTier": "top-10"
+      }
+    ],
+    "strengths": [
+      "career",
+      "diversity"
+    ],
+    "highlights": [
+      "Brown|RISD Dual Degree Program pairs a RISD BFA with a Brown AB or ScB",
+      "The RISD Museum, with more than 100,000 works, is part of the college",
+      "First-year Experimental and Foundation Studies before students choose a major"
+    ],
+    "description": "One of the oldest and most selective art and design colleges in the US, known for studio-based education in fine arts, design, and architecture.",
+    "website": "https://www.risd.edu",
+    "founded": 1877
+  },
+  {
+    "id": "pratt",
+    "name": "Pratt Institute",
+    "shortName": "Pratt",
+    "slug": "pratt",
+    "city": "Brooklyn",
+    "state": "NY",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "urban",
+    "type": "private",
+    "undergradEnrollment": 3910,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 61845,
+      "outOfState": 61845,
+      "avgNetPrice": 52659
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": false,
+      "pctReceivingAid": 87
+    },
+    "academics": {
+      "acceptanceRate": 73.3,
+      "sat25": 1150,
+      "sat75": 1390,
+      "act25": 26,
+      "act75": 31,
+      "avgGpa": 0
+    },
+    "popularMajors": [
+      {
+        "name": "Interior Design",
+        "category": "arts",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Industrial Design",
+        "category": "arts",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Architecture",
+        "category": "arts",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Communications Design",
+        "category": "arts",
+        "rankTier": "top-15"
+      }
+    ],
+    "strengths": [
+      "career",
+      "diversity"
+    ],
+    "highlights": [
+      "25-acre campus in Brooklyn's Clinton Hill with an outdoor sculpture park",
+      "A second campus in Manhattan",
+      "Schools of Architecture, Art, Design, and Liberal Arts and Sciences"
+    ],
+    "description": "Brooklyn art, design, and architecture school known for interior design, industrial design, and architecture, with a leafy campus minutes from Manhattan.",
+    "website": "https://www.pratt.edu",
+    "founded": 1887
+  },
+  {
+    "id": "sva",
+    "name": "School of Visual Arts",
+    "shortName": "SVA",
+    "slug": "sva",
+    "city": "New York",
+    "state": "NY",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "urban",
+    "type": "private",
+    "undergradEnrollment": 3244,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 51400,
+      "outOfState": 51400,
+      "avgNetPrice": 57914
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": false,
+      "pctReceivingAid": 72
+    },
+    "academics": {
+      "acceptanceRate": 92.6,
+      "sat25": 1190,
+      "sat75": 1490,
+      "act25": 0,
+      "act75": 0,
+      "avgGpa": 0
+    },
+    "popularMajors": [
+      {
+        "name": "Illustration & Cartooning",
+        "category": "arts",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Animation & Visual Effects",
+        "category": "arts",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Film & Photography",
+        "category": "arts",
+        "rankTier": "top-15"
+      },
+      {
+        "name": "Design & Advertising",
+        "category": "arts",
+        "rankTier": "top-15"
+      }
+    ],
+    "strengths": [
+      "career",
+      "diversity"
+    ],
+    "highlights": [
+      "Buildings across Manhattan's Gramercy, Flatiron, and Chelsea neighborhoods",
+      "Faculty made up largely of working artists, designers, and filmmakers",
+      "The SVA Theatre in Chelsea hosts screenings and film festivals"
+    ],
+    "description": "Manhattan art school known for illustration, cartooning, animation, and film, taught largely by working professionals in the New York creative industries.",
+    "website": "https://sva.edu",
+    "founded": 1947
+  },
+  {
+    "id": "new-school",
+    "name": "The New School (Parsons School of Design)",
+    "shortName": "The New School",
+    "slug": "new-school",
+    "city": "New York",
+    "state": "NY",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "urban",
+    "type": "private",
+    "undergradEnrollment": 6563,
+    "sizeTier": "medium",
+    "tuition": {
+      "inState": 58694,
+      "outOfState": 58694,
+      "avgNetPrice": 58741
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": false,
+      "pctReceivingAid": 92
+    },
+    "academics": {
+      "acceptanceRate": 63.5,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
+      "avgGpa": 0
+    },
+    "popularMajors": [
+      {
+        "name": "Fashion Design (Parsons)",
+        "category": "arts",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Communication & Graphic Design (Parsons)",
+        "category": "arts",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Liberal Arts (Eugene Lang College)",
+        "category": "humanities",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Music & Performing Arts",
+        "category": "arts",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "diversity"
+    ],
+    "highlights": [
+      "Parsons School of Design, founded in 1896, is one of its colleges",
+      "Eugene Lang College offers liberal arts degrees in Greenwich Village",
+      "A five-year BA/BFA dual degree combines Lang and Parsons"
+    ],
+    "description": "Greenwich Village university that includes Parsons School of Design, known for fashion and communication design, plus a liberal arts college and performing arts programs.",
+    "website": "https://www.newschool.edu",
+    "founded": 1919
+  },
+  {
+    "id": "fit-nyc",
+    "name": "Fashion Institute of Technology (SUNY)",
+    "shortName": "FIT",
+    "slug": "fit-nyc",
+    "city": "New York",
+    "state": "NY",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "urban",
+    "type": "public",
+    "undergradEnrollment": 7637,
+    "sizeTier": "medium",
+    "tuition": {
+      "inState": 6294,
+      "outOfState": 16874,
+      "avgNetPrice": 19095
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": false,
+      "pctReceivingAid": 73
+    },
+    "academics": {
+      "acceptanceRate": 60.2,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
+      "avgGpa": 0
+    },
+    "popularMajors": [
+      {
+        "name": "Fashion Design",
+        "category": "arts",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Fashion Business Management",
+        "category": "business",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Advertising & Marketing Communications",
+        "category": "business",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Illustration & Communication Design",
+        "category": "arts",
+        "rankTier": "top-15"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Part of the State University of New York, with lower tuition for New York residents",
+      "The Museum at FIT exhibits fashion history and is free to visit",
+      "Campus in Manhattan's Chelsea, next to the Garment District"
+    ],
+    "description": "Public SUNY college in Manhattan for fashion, design, and the business of fashion, with in-state tuition for New York residents.",
+    "website": "https://www.fitnyc.edu",
+    "founded": 1944
+  },
+  {
+    "id": "cooper-union",
+    "name": "The Cooper Union for the Advancement of Science and Art",
+    "shortName": "Cooper Union",
+    "slug": "cooper-union",
+    "city": "New York",
+    "state": "NY",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "urban",
+    "type": "private",
+    "undergradEnrollment": 842,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 46820,
+      "outOfState": 46820,
+      "avgNetPrice": 13269
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": false,
+      "pctReceivingAid": 100
+    },
+    "academics": {
+      "acceptanceRate": 20.7,
+      "sat25": 1300,
+      "sat75": 1500,
+      "act25": 28,
+      "act75": 34,
+      "avgGpa": 0
+    },
+    "popularMajors": [
+      {
+        "name": "Fine Arts (School of Art)",
+        "category": "arts",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Architecture (Irwin S. Chanin School)",
+        "category": "arts",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Mechanical, Electrical & Chemical Engineering",
+        "category": "engineering",
+        "rankTier": "top-15"
+      },
+      {
+        "name": "Civil Engineering",
+        "category": "engineering",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Every admitted undergraduate receives at least a half-tuition scholarship",
+      "Schools of Art, Architecture, and Engineering at Cooper Square in Manhattan's East Village",
+      "Abraham Lincoln gave his 1860 Cooper Union Address in its Great Hall"
+    ],
+    "description": "Small, highly selective college in the East Village with schools of art, architecture, and engineering, where every undergraduate gets at least a half-tuition scholarship.",
+    "website": "https://www.cooper.edu",
+    "founded": 1859
+  },
+  {
+    "id": "massart",
+    "name": "Massachusetts College of Art and Design",
+    "shortName": "MassArt",
+    "slug": "massart",
+    "city": "Boston",
+    "state": "MA",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "urban",
+    "type": "public",
+    "undergradEnrollment": 1831,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 15400,
+      "outOfState": 43400,
+      "avgNetPrice": 24100
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": false,
+      "pctReceivingAid": 100
+    },
+    "academics": {
+      "acceptanceRate": 76.3,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
+      "avgGpa": 0
+    },
+    "popularMajors": [
+      {
+        "name": "Illustration & Animation",
+        "category": "arts",
+        "rankTier": "top-15"
+      },
+      {
+        "name": "Industrial & Graphic Design",
+        "category": "arts",
+        "rankTier": "top-15"
+      },
+      {
+        "name": "Fine Arts (Painting, Sculpture, Photography)",
+        "category": "arts",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Art Education",
+        "category": "social-sciences",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "The only public, independent art and design college in the US",
+      "Founded in 1873 as the Massachusetts Normal Art School",
+      "Campus on Boston's Huntington Avenue, near the Museum of Fine Arts"
+    ],
+    "description": "Public art and design college in Boston with in-state tuition for Massachusetts residents and programs from illustration and animation to industrial design.",
+    "website": "https://massart.edu",
+    "founded": 1873
+  },
+  {
+    "id": "meca",
+    "name": "Maine College of Art & Design",
+    "shortName": "MECA&D",
+    "slug": "meca",
+    "city": "Portland",
+    "state": "ME",
+    "country": "United States",
+    "region": "northeast",
+    "setting": "urban",
+    "type": "private",
+    "undergradEnrollment": 415,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 42942,
+      "outOfState": 42942,
+      "avgNetPrice": 38338
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": false,
+      "pctReceivingAid": 100
+    },
+    "academics": {
+      "acceptanceRate": 76.1,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
+      "avgGpa": 0
+    },
+    "popularMajors": [
+      {
+        "name": "Illustration",
+        "category": "arts",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Graphic Design",
+        "category": "arts",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Ceramics & Woodworking",
+        "category": "arts",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Photography",
+        "category": "arts",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career"
+    ],
+    "highlights": [
+      "Campus in downtown Portland's Arts District, centered on the historic Porteous Building",
+      "One of the oldest art colleges in the US, founded in 1882",
+      "The Institute of Contemporary Art at MECA&D shows exhibitions on campus"
+    ],
+    "description": "Small art and design college in downtown Portland, Maine, offering BFA programs from illustration and graphic design to ceramics and woodworking.",
+    "website": "https://www.meca.edu",
+    "founded": 1882
+  },
+  {
+    "id": "mica",
+    "name": "Maryland Institute College of Art",
+    "shortName": "MICA",
+    "slug": "mica",
+    "city": "Baltimore",
+    "state": "MD",
+    "country": "United States",
+    "region": "mid-atlantic",
+    "setting": "urban",
+    "type": "private",
+    "undergradEnrollment": 1189,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 56800,
+      "outOfState": 56800,
+      "avgNetPrice": 42729
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": false,
+      "pctReceivingAid": 100
+    },
+    "academics": {
+      "acceptanceRate": 76.8,
+      "sat25": 1080,
+      "sat75": 1310,
+      "act25": 25,
+      "act75": 33,
+      "avgGpa": 0
+    },
+    "popularMajors": [
+      {
+        "name": "Illustration",
+        "category": "arts",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Graphic Design",
+        "category": "arts",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Painting & General Fine Arts",
+        "category": "arts",
+        "rankTier": "top-15"
+      },
+      {
+        "name": "Animation",
+        "category": "arts",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "diversity"
+    ],
+    "highlights": [
+      "Founded in 1826, one of the oldest art colleges in the US",
+      "Campus in Baltimore's Bolton Hill and Station North Arts District",
+      "A foundation year of studio and liberal arts courses before students choose a major"
+    ],
+    "description": "Baltimore art and design college known for illustration, graphic design, and painting, founded in 1826.",
+    "website": "https://www.mica.edu",
+    "founded": 1826
+  },
+  {
+    "id": "moore-art",
+    "name": "Moore College of Art & Design",
+    "shortName": "Moore",
+    "slug": "moore-art",
+    "city": "Philadelphia",
+    "state": "PA",
+    "country": "United States",
+    "region": "mid-atlantic",
+    "setting": "urban",
+    "type": "private",
+    "undergradEnrollment": 535,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 52812,
+      "outOfState": 52812,
+      "avgNetPrice": 43086
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": false,
+      "pctReceivingAid": 100
+    },
+    "academics": {
+      "acceptanceRate": 56.5,
+      "sat25": 1180,
+      "sat75": 1380,
+      "act25": 26,
+      "act75": 32,
+      "avgGpa": 0
+    },
+    "popularMajors": [
+      {
+        "name": "Illustration",
+        "category": "arts",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Fashion Design",
+        "category": "arts",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Interior Design",
+        "category": "arts",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Graphic Design",
+        "category": "arts",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career"
+    ],
+    "highlights": [
+      "Historically a college for women; undergraduate admission opens to all genders starting in 2027–28",
+      "Campus on Philadelphia's Logan Square, on the Benjamin Franklin Parkway",
+      "Founded in 1848 as the Philadelphia School of Design for Women"
+    ],
+    "description": "Small art and design college in Center City Philadelphia with BFA programs in illustration, fashion, interior, and graphic design.",
+    "website": "https://www.moore.edu",
+    "founded": 1848
+  },
+  {
+    "id": "saic",
+    "name": "School of the Art Institute of Chicago",
+    "shortName": "SAIC",
+    "slug": "saic",
+    "city": "Chicago",
+    "state": "IL",
+    "country": "United States",
+    "region": "midwest",
+    "setting": "urban",
+    "type": "private",
+    "undergradEnrollment": 2805,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 56420,
+      "outOfState": 56420,
+      "avgNetPrice": 49790
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": false,
+      "pctReceivingAid": 100
+    },
+    "academics": {
+      "acceptanceRate": 77.5,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
+      "avgGpa": 0
+    },
+    "popularMajors": [
+      {
+        "name": "Painting & Drawing",
+        "category": "arts",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Fashion Design",
+        "category": "arts",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Film, Video & New Media",
+        "category": "arts",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Art History & Visual Culture",
+        "category": "humanities",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "diversity"
+    ],
+    "highlights": [
+      "Linked to the Art Institute of Chicago museum, which students visit for free",
+      "Studio students build an interdisciplinary curriculum instead of declaring a single major",
+      "Campus in Chicago's Loop, next to Millennium Park"
+    ],
+    "description": "Chicago art school connected to the Art Institute of Chicago museum, known for an interdisciplinary studio curriculum in fine art, fashion, and film.",
+    "website": "https://www.saic.edu",
+    "founded": 1866
+  },
+  {
+    "id": "ccs-detroit",
+    "name": "College for Creative Studies",
+    "shortName": "CCS",
+    "slug": "ccs-detroit",
+    "city": "Detroit",
+    "state": "MI",
+    "country": "United States",
+    "region": "midwest",
+    "setting": "urban",
+    "type": "private",
+    "undergradEnrollment": 1230,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 53350,
+      "outOfState": 53350,
+      "avgNetPrice": 34617
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": false,
+      "pctReceivingAid": 98
+    },
+    "academics": {
+      "acceptanceRate": 91.9,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
+      "avgGpa": 0
+    },
+    "popularMajors": [
+      {
+        "name": "Transportation Design",
+        "category": "arts",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Product Design",
+        "category": "arts",
+        "rankTier": "top-15"
+      },
+      {
+        "name": "Entertainment Arts (Animation & Game Design)",
+        "category": "arts",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Communication Design",
+        "category": "arts",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career"
+    ],
+    "highlights": [
+      "Transportation Design program with close ties to the Detroit auto industry",
+      "Two Detroit campuses, including the Taubman Center in the former General Motors Argonaut Building",
+      "Founded in 1906 as the Society of Arts and Crafts"
+    ],
+    "description": "Detroit art and design college known for transportation and product design, with strong ties to the auto industry.",
+    "website": "https://www.ccsdetroit.edu",
+    "founded": 1906
+  },
+  {
+    "id": "cleveland-art",
+    "name": "Cleveland Institute of Art",
+    "shortName": "CIA",
+    "slug": "cleveland-art",
+    "city": "Cleveland",
+    "state": "OH",
+    "country": "United States",
+    "region": "midwest",
+    "setting": "urban",
+    "type": "private",
+    "undergradEnrollment": 539,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 49400,
+      "outOfState": 49400,
+      "avgNetPrice": 29208
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": false,
+      "pctReceivingAid": 99
+    },
+    "academics": {
+      "acceptanceRate": 61.4,
+      "sat25": 980,
+      "sat75": 1280,
+      "act25": 23,
+      "act75": 29,
+      "avgGpa": 0
+    },
+    "popularMajors": [
+      {
+        "name": "Industrial Design",
+        "category": "arts",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Game Design & Animation",
+        "category": "arts",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Illustration",
+        "category": "arts",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Biomedical Art",
+        "category": "arts",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career"
+    ],
+    "highlights": [
+      "Campus in Cleveland's University Circle, near the Cleveland Museum of Art",
+      "The Cleveland Cinematheque film theater is on campus",
+      "Founded in 1882 as the Western Reserve School of Design for Women"
+    ],
+    "description": "Cleveland art and design college in University Circle, with programs from industrial design and illustration to game design and biomedical art.",
+    "website": "https://www.cia.edu",
+    "founded": 1882
+  },
+  {
+    "id": "ccad",
+    "name": "Columbus College of Art & Design",
+    "shortName": "CCAD",
+    "slug": "ccad",
+    "city": "Columbus",
+    "state": "OH",
+    "country": "United States",
+    "region": "midwest",
+    "setting": "urban",
+    "type": "private",
+    "undergradEnrollment": 882,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 40825,
+      "outOfState": 40825,
+      "avgNetPrice": 29439
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": false,
+      "pctReceivingAid": 100
+    },
+    "academics": {
+      "acceptanceRate": 67.7,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
+      "avgGpa": 0
+    },
+    "popularMajors": [
+      {
+        "name": "Illustration",
+        "category": "arts",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Animation",
+        "category": "arts",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Fashion Design",
+        "category": "arts",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Industrial Design",
+        "category": "arts",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Campus in downtown Columbus next to the Columbus Museum of Art",
+      "Founded in 1879, one of the oldest private art and design colleges in the US",
+      "Beeler Gallery hosts exhibitions on campus"
+    ],
+    "description": "Downtown Columbus art and design college with BFA programs in illustration, animation, fashion, and industrial design.",
+    "website": "https://www.ccad.edu",
+    "founded": 1879
+  },
+  {
+    "id": "kcai",
+    "name": "Kansas City Art Institute",
+    "shortName": "KCAI",
+    "slug": "kcai",
+    "city": "Kansas City",
+    "state": "MO",
+    "country": "United States",
+    "region": "midwest",
+    "setting": "urban",
+    "type": "private",
+    "undergradEnrollment": 812,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 44550,
+      "outOfState": 44550,
+      "avgNetPrice": 27650
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": false,
+      "pctReceivingAid": 100
+    },
+    "academics": {
+      "acceptanceRate": 54.8,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
+      "avgGpa": 0
+    },
+    "popularMajors": [
+      {
+        "name": "Ceramics",
+        "category": "arts",
+        "rankTier": "top-15"
+      },
+      {
+        "name": "Illustration",
+        "category": "arts",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Animation",
+        "category": "arts",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Painting",
+        "category": "arts",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Campus next to the Nelson-Atkins Museum of Art",
+      "Known for its ceramics program",
+      "Founded in 1885"
+    ],
+    "description": "Kansas City art and design college beside the Nelson-Atkins Museum of Art, known for ceramics, illustration, and animation.",
+    "website": "https://www.kcai.edu",
+    "founded": 1885
+  },
+  {
+    "id": "mcad",
+    "name": "Minneapolis College of Art and Design",
+    "shortName": "MCAD",
+    "slug": "mcad",
+    "city": "Minneapolis",
+    "state": "MN",
+    "country": "United States",
+    "region": "midwest",
+    "setting": "urban",
+    "type": "private",
+    "undergradEnrollment": 705,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 45484,
+      "outOfState": 45484,
+      "avgNetPrice": 29926
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": false,
+      "pctReceivingAid": 100
+    },
+    "academics": {
+      "acceptanceRate": 48.5,
+      "sat25": 1130,
+      "sat75": 1340,
+      "act25": 21,
+      "act75": 29,
+      "avgGpa": 0
+    },
+    "popularMajors": [
+      {
+        "name": "Comic Art",
+        "category": "arts",
+        "rankTier": "top-15"
+      },
+      {
+        "name": "Animation",
+        "category": "arts",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Graphic Design",
+        "category": "arts",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Entrepreneurial Studies",
+        "category": "business",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Shares a campus with the Minneapolis Institute of Art",
+      "Offers a BFA in Comic Art",
+      "Founded in 1886"
+    ],
+    "description": "Minneapolis art and design college next to the Minneapolis Institute of Art, with programs in comic art, animation, design, and entrepreneurial studies.",
+    "website": "https://mcad.edu",
+    "founded": 1886
+  },
+  {
+    "id": "miad",
+    "name": "Milwaukee Institute of Art & Design",
+    "shortName": "MIAD",
+    "slug": "miad",
+    "city": "Milwaukee",
+    "state": "WI",
+    "country": "United States",
+    "region": "midwest",
+    "setting": "urban",
+    "type": "private",
+    "undergradEnrollment": 837,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 43743,
+      "outOfState": 43743,
+      "avgNetPrice": 26541
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": false,
+      "pctReceivingAid": 100
+    },
+    "academics": {
+      "acceptanceRate": 60.5,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
+      "avgGpa": 0
+    },
+    "popularMajors": [
+      {
+        "name": "Communication Design",
+        "category": "arts",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Illustration",
+        "category": "arts",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Industrial Design",
+        "category": "arts",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Interior Architecture & Design",
+        "category": "arts",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "Campus in a converted warehouse in Milwaukee's Historic Third Ward",
+      "Walking distance to Lake Michigan and the Milwaukee Art Museum",
+      "Founded in 1974"
+    ],
+    "description": "Milwaukee art and design college in the Historic Third Ward, with programs in communication, industrial, and interior design and illustration.",
+    "website": "https://www.miad.edu",
+    "founded": 1974
+  },
+  {
+    "id": "calarts",
+    "name": "California Institute of the Arts",
+    "shortName": "CalArts",
+    "slug": "calarts",
+    "city": "Valencia",
+    "state": "CA",
+    "country": "United States",
+    "region": "west",
+    "setting": "suburban",
+    "type": "private",
+    "undergradEnrollment": 860,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 58996,
+      "outOfState": 58996,
+      "avgNetPrice": 46080
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": false,
+      "pctReceivingAid": 59
+    },
+    "academics": {
+      "acceptanceRate": 32.3,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
+      "avgGpa": 0
+    },
+    "popularMajors": [
+      {
+        "name": "Character Animation",
+        "category": "arts",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Experimental Animation",
+        "category": "arts",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Film & Video",
+        "category": "arts",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Theater & Music",
+        "category": "arts",
+        "rankTier": "top-15"
+      }
+    ],
+    "strengths": [
+      "career",
+      "diversity"
+    ],
+    "highlights": [
+      "Founded with Walt Disney through the merger of two Los Angeles arts schools",
+      "Schools of Art, Critical Studies, Dance, Film/Video, Music, and Theater",
+      "Campus in Valencia, north of Los Angeles"
+    ],
+    "description": "Arts college north of Los Angeles known for character animation, film, theater, and music, founded with Walt Disney in 1961.",
+    "website": "https://www.calarts.edu",
+    "founded": 1961
+  },
+  {
+    "id": "artcenter",
+    "name": "ArtCenter College of Design",
+    "shortName": "ArtCenter",
+    "slug": "artcenter",
+    "city": "Pasadena",
+    "state": "CA",
+    "country": "United States",
+    "region": "west",
+    "setting": "urban",
+    "type": "private",
+    "undergradEnrollment": 2017,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 54170,
+      "outOfState": 54170,
+      "avgNetPrice": 48661
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": false,
+      "pctReceivingAid": 57
+    },
+    "academics": {
+      "acceptanceRate": 74.5,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
+      "avgGpa": 0
+    },
+    "popularMajors": [
+      {
+        "name": "Transportation Design",
+        "category": "arts",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Product Design",
+        "category": "arts",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Illustration",
+        "category": "arts",
+        "rankTier": "top-15"
+      },
+      {
+        "name": "Interaction & Graphic Design",
+        "category": "arts",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career"
+    ],
+    "highlights": [
+      "Two Pasadena campuses, including the hillside Ellwood Building",
+      "Known for transportation design graduates working across the auto industry",
+      "Trimester calendar lets students study year-round"
+    ],
+    "description": "Pasadena design college known for transportation and product design, with a year-round trimester calendar.",
+    "website": "https://www.artcenter.edu",
+    "founded": 1930
+  },
+  {
+    "id": "otis",
+    "name": "Otis College of Art and Design",
+    "shortName": "Otis",
+    "slug": "otis",
+    "city": "Los Angeles",
+    "state": "CA",
+    "country": "United States",
+    "region": "west",
+    "setting": "urban",
+    "type": "private",
+    "undergradEnrollment": 1223,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 56488,
+      "outOfState": 56488,
+      "avgNetPrice": 51248
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": false,
+      "pctReceivingAid": 98
+    },
+    "academics": {
+      "acceptanceRate": 81.8,
+      "sat25": 1270,
+      "sat75": 1400,
+      "act25": 0,
+      "act75": 0,
+      "avgGpa": 0
+    },
+    "popularMajors": [
+      {
+        "name": "Toy Design",
+        "category": "arts",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Fashion Design",
+        "category": "arts",
+        "rankTier": "top-15"
+      },
+      {
+        "name": "Digital Media (Animation & Game)",
+        "category": "arts",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Communication Arts",
+        "category": "arts",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career",
+      "diversity"
+    ],
+    "highlights": [
+      "Offers a BFA in Toy Design",
+      "Main campus in Los Angeles's Westchester neighborhood, near LAX",
+      "Founded in 1918, Los Angeles' first independent professional art school"
+    ],
+    "description": "Los Angeles art and design college known for toy design, fashion design, and digital media.",
+    "website": "https://www.otis.edu",
+    "founded": 1918
+  },
+  {
+    "id": "lcad",
+    "name": "Laguna College of Art + Design",
+    "shortName": "LCAD",
+    "slug": "lcad",
+    "city": "Laguna Beach",
+    "state": "CA",
+    "country": "United States",
+    "region": "west",
+    "setting": "rural",
+    "type": "private",
+    "undergradEnrollment": 746,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 37500,
+      "outOfState": 37500,
+      "avgNetPrice": 42505
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": false,
+      "pctReceivingAid": 99
+    },
+    "academics": {
+      "acceptanceRate": 94.3,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
+      "avgGpa": 0
+    },
+    "popularMajors": [
+      {
+        "name": "Animation",
+        "category": "arts",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Game Art",
+        "category": "arts",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Drawing & Painting",
+        "category": "arts",
+        "rankTier": "strong"
+      },
+      {
+        "name": "Illustration",
+        "category": "arts",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career"
+    ],
+    "highlights": [
+      "Campus in Laguna Canyon, in the coastal town of Laguna Beach",
+      "Founded in 1961 as the Laguna Beach School of Art",
+      "Known for representational drawing and painting"
+    ],
+    "description": "Small art and design college in Laguna Beach with programs in animation, game art, illustration, and drawing and painting.",
+    "website": "https://www.lcad.edu",
+    "founded": 1961
+  },
+  {
+    "id": "ringling",
+    "name": "Ringling College of Art and Design",
+    "shortName": "Ringling",
+    "slug": "ringling",
+    "city": "Sarasota",
+    "state": "FL",
+    "country": "United States",
+    "region": "south",
+    "setting": "urban",
+    "type": "private",
+    "undergradEnrollment": 1662,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 57900,
+      "outOfState": 57900,
+      "avgNetPrice": 57742
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": false,
+      "pctReceivingAid": 94
+    },
+    "academics": {
+      "acceptanceRate": 69.7,
+      "sat25": 0,
+      "sat75": 0,
+      "act25": 0,
+      "act75": 0,
+      "avgGpa": 0
+    },
+    "popularMajors": [
+      {
+        "name": "Computer Animation",
+        "category": "arts",
+        "rankTier": "top-5"
+      },
+      {
+        "name": "Film",
+        "category": "arts",
+        "rankTier": "top-15"
+      },
+      {
+        "name": "Illustration",
+        "category": "arts",
+        "rankTier": "top-15"
+      },
+      {
+        "name": "Game Art",
+        "category": "arts",
+        "rankTier": "strong"
+      }
+    ],
+    "strengths": [
+      "career"
+    ],
+    "highlights": [
+      "Campus in Sarasota on Florida's Gulf Coast",
+      "Known for its computer animation program and graduates at major animation studios",
+      "Founded in 1931"
+    ],
+    "description": "Sarasota art and design college known for computer animation, film, illustration, and game art.",
+    "website": "https://www.ringling.edu",
+    "founded": 1931
+  },
+  {
+    "id": "uncsa",
+    "name": "University of North Carolina School of the Arts",
+    "shortName": "UNCSA",
+    "slug": "uncsa",
+    "city": "Winston-Salem",
+    "state": "NC",
+    "country": "United States",
+    "region": "south",
+    "setting": "urban",
+    "type": "public",
+    "undergradEnrollment": 945,
+    "sizeTier": "small",
+    "tuition": {
+      "inState": 9477,
+      "outOfState": 27211,
+      "avgNetPrice": 14906
+    },
+    "financialAid": {
+      "meetsFullNeed": false,
+      "needBlind": false,
+      "pctReceivingAid": 83
+    },
+    "academics": {
+      "acceptanceRate": 30,
+      "sat25": 1140,
+      "sat75": 1370,
+      "act25": 22,
+      "act75": 29,
+      "avgGpa": 0
+    },
+    "popularMajors": [
+      {
+        "name": "Filmmaking",
+        "category": "arts",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Drama",
+        "category": "arts",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Design & Production",
+        "category": "arts",
+        "rankTier": "top-10"
+      },
+      {
+        "name": "Dance & Music",
+        "category": "arts",
+        "rankTier": "top-15"
+      }
+    ],
+    "strengths": [
+      "career",
+      "value"
+    ],
+    "highlights": [
+      "America's first public arts conservatory, part of the UNC System",
+      "Conservatories of Dance, Design & Production, Drama, Filmmaking, and Music",
+      "Lower tuition for North Carolina residents"
+    ],
+    "description": "Public arts conservatory in Winston-Salem for film, drama, dance, music, and design and production, with in-state tuition for North Carolina residents.",
+    "website": "https://www.uncsa.edu",
+    "founded": 1963
   }
 ];
 
