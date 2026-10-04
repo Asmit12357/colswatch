@@ -1,150 +1,85 @@
 ---
-// explore/gpa.astro - Dedicated comprehensive landing page for colleges by high school GPA
+// explore/gpa.astro - Colleges grouped by the average unweighted GPA of admitted students.
 import Layout from '../../layouts/Layout.astro';
 import CollegeBatchGrid from '../../components/CollegeBatchGrid.astro';
+import ExploreHeader from '../../components/ExploreHeader.astro';
 import { COLLEGES } from '../../data/colleges';
 
 const gpaBands = [
   {
     id: '3-8-plus',
-    label: '3.8 – 4.0+ GPA',
-    title: 'Top Colleges for 3.8 – 4.0+ High School GPA',
-    subtitle: 'Competitive admissions profile for Ivy League, top-25 national universities, elite liberal arts colleges, and state honors programs.',
-    totalCount: COLLEGES.filter(c => c.academics.avgGpa >= 3.8).length,
-    colleges: COLLEGES.filter(c => c.academics.avgGpa >= 3.8).slice(0, 36)
+    label: '3.8 – 4.0',
+    title: 'Colleges for a 3.8 – 4.0 GPA',
+    subtitle: 'Where admitted students average 3.8 or higher: the Ivy League, top national universities, elite liberal arts colleges, and the most competitive flagships.',
+    colleges: COLLEGES.filter(c => c.academics.avgGpa >= 3.8),
   },
   {
     id: '3-5-to-3-79',
-    label: '3.5 – 3.79 GPA',
-    title: 'Top Colleges for 3.5 – 3.79 High School GPA',
-    subtitle: 'Strong target range for premier public flagships, reputable private universities, and top undergraduate STEM and business institutes.',
-    totalCount: COLLEGES.filter(c => c.academics.avgGpa >= 3.5 && c.academics.avgGpa < 3.8).length,
-    colleges: COLLEGES.filter(c => c.academics.avgGpa >= 3.5 && c.academics.avgGpa < 3.8).slice(0, 36)
+    label: '3.5 – 3.79',
+    title: 'Colleges for a 3.5 – 3.79 GPA',
+    subtitle: 'Where admitted students average 3.5 to 3.79: strong public flagships, respected private universities, and many STEM and business schools.',
+    colleges: COLLEGES.filter(c => c.academics.avgGpa >= 3.5 && c.academics.avgGpa < 3.8),
   },
   {
     id: '3-0-to-3-49',
-    label: '3.0 – 3.49 GPA',
-    title: 'Top Colleges for 3.0 – 3.49 High School GPA',
-    subtitle: 'Accessible admission pathways at respected regional universities, mid-tier public flagships, and institutions offering generous merit aid.',
-    totalCount: COLLEGES.filter(c => c.academics.avgGpa >= 3.0 && c.academics.avgGpa < 3.5).length,
-    colleges: COLLEGES.filter(c => c.academics.avgGpa >= 3.0 && c.academics.avgGpa < 3.5).slice(0, 36)
-  }
+    label: '3.0 – 3.49',
+    title: 'Colleges for a 3.0 – 3.49 GPA',
+    subtitle: 'Where admitted students average 3.0 to 3.49: regional universities and colleges that welcome solid students, often with generous merit aid.',
+    colleges: COLLEGES.filter(c => c.academics.avgGpa >= 3.0 && c.academics.avgGpa < 3.5),
+  },
 ];
-
-const totalAnalyzed = COLLEGES.length;
 ---
 
-<Layout 
+<Layout
   title="Colleges by GPA: Find Match Colleges by High School GPA | EZ College Finder"
   description="Explore US and international colleges by high school GPA. Match your 3.8-4.0+, 3.5-3.79, or 3.0-3.49 GPA with target, reach, and safety universities."
   keywords="colleges by gpa, college finder by gpa, colleges for 3.5 gpa, colleges for 3.8 gpa, colleges for 3.0 gpa, high school gpa college match, unweighted gpa colleges"
 >
-  <div class="py-12 bg-canvas">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Breadcrumb Navigation -->
-      <nav class="mb-6 flex items-center gap-2 text-xs font-mono text-mute">
-        <a href="/" class="hover:text-ink transition-colors">Home</a>
-        <span>/</span>
-        <a href="/explore/majors/" class="hover:text-ink transition-colors">Explore</a>
-        <span>/</span>
-        <span class="text-ink font-medium">Colleges by GPA</span>
-      </nav>
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <ExploreHeader
+      crumbs={[{ href: '/', label: 'Home' }, { label: 'Colleges by GPA' }]}
+      title="Colleges by high school GPA"
+      intro="Find colleges where your GPA is typical. Each band groups colleges by the average unweighted GPA of the students they admit."
+      pills={gpaBands.map(b => ({ href: `#${b.id}`, label: `${b.label} GPA`, count: b.colleges.length }))}
+      pillsLabel="GPA bands"
+    />
 
-      <!-- Header -->
-      <div class="mb-12 text-center max-w-3xl mx-auto">
-        <h1 class="text-3xl sm:text-5xl font-semibold text-ink tracking-[-0.03em]">
-          Colleges by High School GPA
-        </h1>
-        <p class="text-sm sm:text-base text-body mt-3 leading-relaxed">
-          Your high school Grade Point Average reflects sustained academic discipline over four years. Explore universities where your GPA places you in the middle 50% of admitted applicants.
-        </p>
-
-        <!-- GPA Band Navigation Pills -->
-        <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mt-6">
-          {gpaBands.map(band => (
-            <a 
-              href={`#${band.id}`}
-              class="text-xs font-mono px-4 py-2 rounded-full border border-hairline bg-canvas-elevated hover:border-ink text-ink transition-all whisper-shadow flex items-center gap-1.5"
-            >
-              <span class="font-semibold">{band.label}</span>
-              <span class="text-mute text-[10px]">({band.totalCount})</span>
-            </a>
-          ))}
-        </div>
+    <div class="mt-10 grid gap-6 rounded-[24px] border border-hairline bg-canvas-elevated p-6 whisper-shadow md:grid-cols-3">
+      <div>
+        <h2 class="text-base font-semibold text-ink">Unweighted vs. weighted</h2>
+        <p class="mt-1.5 text-sm leading-relaxed text-body">Most selective colleges recalculate your GPA on an unweighted 4.0 scale across core subjects, so compare unweighted numbers.</p>
       </div>
-
-      <!-- Educational Guidance: GPA Admissions Primer -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16 p-6 rounded-xl bg-canvas-elevated border border-hairline whisper-shadow">
-        <div>
-          <div class="w-8 h-8 rounded-lg bg-link/10 text-link flex items-center justify-center font-mono font-bold text-xs mb-3">01</div>
-          <h3 class="text-sm font-semibold text-ink">Unweighted vs. Weighted GPA</h3>
-          <p class="text-xs text-mute mt-1.5 leading-relaxed">
-            Most selective colleges strip away high school weighting formulas and recalculate GPAs on a standard <strong>unweighted 4.0 scale</strong> across core academic subjects (English, Math, Science, Social Sciences, World Languages).
-          </p>
-        </div>
-        <div>
-          <div class="w-8 h-8 rounded-lg bg-link/10 text-link flex items-center justify-center font-mono font-bold text-xs mb-3">02</div>
-          <h3 class="text-sm font-semibold text-ink">Course Rigor Matters More</h3>
-          <p class="text-xs text-mute mt-1.5 leading-relaxed">
-            Admissions officers prioritize students who took challenging AP, IB, or Dual Enrollment classes. A 3.7 GPA with 8 AP courses is frequently viewed as more competitive than an unweighted 4.0 in basic standard courses.
-          </p>
-        </div>
-        <div>
-          <div class="w-8 h-8 rounded-lg bg-link/10 text-link flex items-center justify-center font-mono font-bold text-xs mb-3">03</div>
-          <h3 class="text-sm font-semibold text-ink">Upward Grade Trends</h3>
-          <p class="text-xs text-mute mt-1.5 leading-relaxed">
-            A rocky freshman year followed by straight A's in junior and senior years demonstrates intellectual maturity and resilience, helping borderline applicants secure admission at competitive institutions.
-          </p>
-        </div>
+      <div>
+        <h2 class="text-base font-semibold text-ink">Rigor counts</h2>
+        <p class="mt-1.5 text-sm leading-relaxed text-body">A 3.7 with eight AP or IB courses often reads stronger than a 4.0 in standard classes. Admissions officers look at what you took, not only your grades.</p>
       </div>
-
-      <!-- GPA Bands Sections -->
-      <div class="space-y-16">
-        {gpaBands.map(band => (
-          <section id={band.id} class="scroll-mt-20">
-            <div class="border-b border-hairline pb-4 mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-              <div>
-                <div class="flex items-center gap-2">
-                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-link/10 text-link border border-link/20">
-                    {band.label}
-                  </span>
-                  <h2 class="text-2xl font-semibold text-ink tracking-tight">{band.title}</h2>
-                </div>
-                <p class="text-xs text-mute mt-1">{band.subtitle}</p>
-              </div>
-              <div class="flex items-center gap-3">
-                <span class="text-xs font-mono text-mute">{band.totalCount} Matching Colleges</span>
-              </div>
-            </div>
-
-            <CollegeBatchGrid colleges={band.colleges} id={`gpa-grid-${band.id}`} />
-          </section>
-        ))}
+      <div>
+        <h2 class="text-base font-semibold text-ink">Trends matter</h2>
+        <p class="mt-1.5 text-sm leading-relaxed text-body">A rough freshman year followed by straight A's shows growth, and colleges notice the upward trend.</p>
       </div>
+    </div>
 
-      <!-- Quiz CTA Section -->
-      <div class="mt-16 p-8 sm:p-10 rounded-2xl bg-canvas-elevated border border-hairline text-center whisper-shadow max-w-3xl mx-auto">
-        <h3 class="text-xl sm:text-2xl font-semibold text-ink tracking-tight">
-          Calculate Your Exact GPA + SAT Match List
-        </h3>
-        <p class="text-xs sm:text-sm text-mute mt-2 max-w-lg mx-auto leading-relaxed">
-          GPA is only one component of your admissions portfolio. Take our free 7-question quiz to combine your GPA, SAT scores, budget, and intended major into a balanced list of Reach, Target, and Safety colleges.
-        </p>
-        <div class="flex flex-wrap items-center justify-center gap-3 mt-6">
-          <a 
-            href="/#matcher" 
-            class="inline-flex items-center px-6 py-3 rounded-full bg-ink text-canvas-elevated text-xs font-medium hover:bg-body transition-colors whisper-shadow"
-          >
-            <span>Take Free Matcher Quiz</span>
-            <span class="ml-1.5">&rarr;</span>
-          </a>
-          <a 
-            href="/colleges/" 
-            class="inline-flex items-center px-6 py-3 rounded-full bg-canvas border border-hairline text-ink text-xs font-medium hover:bg-hairline-soft transition-colors"
-          >
-            Browse All 1,000+ Colleges
-          </a>
-        </div>
+    <div class="mt-14 space-y-16">
+      {gpaBands.map(band => (
+        <section id={band.id} class="scroll-mt-20" aria-labelledby={`${band.id}-heading`}>
+          <div class="border-b border-hairline pb-4">
+            <h2 id={`${band.id}-heading`} class="text-2xl font-semibold tracking-tight text-ink">{band.title}</h2>
+            <p class="mt-1 max-w-[70ch] text-[15px] text-body">{band.subtitle}</p>
+            <p class="mt-2 text-sm font-medium text-mute">{band.colleges.length.toLocaleString('en-US')} colleges</p>
+          </div>
+          <div class="mt-6">
+            <CollegeBatchGrid colleges={band.colleges} batchSize={12} id={`gpa-grid-${band.id}`} />
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <div class="mt-16 rounded-[24px] border border-hairline bg-canvas-elevated p-8 text-center whisper-shadow">
+      <h2 class="text-xl font-semibold tracking-tight text-ink">Combine your GPA, scores, and budget</h2>
+      <p class="mx-auto mt-2 max-w-md text-[15px] leading-relaxed text-body">GPA is one part of your application. The match quiz builds a balanced list of reach, target, and safety colleges from all of it.</p>
+      <div class="mt-6 flex flex-wrap justify-center gap-3">
+        <a href="/#matcher" class="btn btn-primary">Take the quiz</a>
+        <a href="/colleges/" class="btn btn-secondary">Browse all colleges</a>
       </div>
     </div>
   </div>

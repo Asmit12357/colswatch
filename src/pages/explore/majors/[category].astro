@@ -1,29 +1,21 @@
 ---
-// explore/majors/[category].astro - Dedicated standalone page for each college major / field
+// explore/majors/[category].astro - One field of study: every college with the major, strongest programs first.
+// Program strength is the credibility-checked tier from the matching engine, not the raw claim.
 import Layout from '../../../layouts/Layout.astro';
 import CollegeBatchGrid from '../../../components/CollegeBatchGrid.astro';
+import ExploreHeader from '../../../components/ExploreHeader.astro';
 import { COLLEGES, MAJOR_CATEGORIES } from '../../../data/colleges';
+import { effectiveProgramTier } from '../../../data/matching';
 
 export async function getStaticPaths() {
-  const rankWeight: Record<string, number> = { 'top-5': 4, 'top-10': 3, 'top-15': 2, 'strong': 1 };
-
+  const RANK: Record<string, number> = { 'top-5': 4, 'top-10': 3, 'top-15': 2, strong: 1 };
   return MAJOR_CATEGORIES.map(cat => {
-    const categoryColleges = COLLEGES.filter(c =>
-      c.popularMajors.some(m => m.category === cat.id)
-    ).sort((a, b) => {
-      const rankA = Math.max(...a.popularMajors.filter(m => m.category === cat.id).map(m => rankWeight[m.rankTier] || 0));
-      const rankB = Math.max(...b.popularMajors.filter(m => m.category === cat.id).map(m => rankWeight[m.rankTier] || 0));
-      if (rankB !== rankA) return rankB - rankA;
-      return a.academics.acceptanceRate - b.academics.acceptanceRate;
-    });
-
-    return {
-      params: { category: cat.id },
-      props: {
-        categoryInfo: cat,
-        colleges: categoryColleges
-      }
-    };
+    const colleges = COLLEGES
+      .map((c, index) => ({ c, index, tier: effectiveProgramTier(c, cat.id) }))
+      .filter(x => x.tier !== null)
+      .sort((a, b) => RANK[b.tier!] - RANK[a.tier!] || a.c.academics.acceptanceRate - b.c.academics.acceptanceRate || a.index - b.index)
+      .map(x => x.c);
+    return { params: { category: cat.id }, props: { categoryInfo: cat, colleges } };
   });
 }
 
@@ -31,56 +23,56 @@ const { categoryInfo, colleges } = Astro.props;
 
 const CATEGORY_META: Record<string, { title: string; headline: string; subtitle: string; description: string; highlights: string[] }> = {
   'cs': {
-    title: 'Top Computer Science & AI Colleges (2026 Rankings) - EZ College Match',
+    title: 'Top Computer Science & AI Colleges (2026) | EZ College Finder',
     headline: 'Top Computer Science & AI Colleges',
     subtitle: 'Explore the nation’s premier institutions for computer science, artificial intelligence, software engineering, and machine learning research.',
     description: 'Comprehensive rankings and profiles for the best Computer Science & AI colleges. Discover programs with elite faculty, tech recruiter pipelines, cutting-edge labs, and high starting compensation.',
     highlights: ['Specialized concentrations in AI, Systems & Cybersecurity', 'High-impact recruiting from Silicon Valley & tech titans', 'Top undergraduate research grants and venture funding access']
   },
   'pre-med': {
-    title: 'Pre-Med Titans: Best Pre-Med & Biology Colleges - EZ College Match',
+    title: 'Pre-Med Titans: Best Pre-Med & Biology Colleges | EZ College Finder',
     headline: 'Pre-Med Titans & Health Science Colleges',
     subtitle: 'Elite pre-medical advising, high medical school acceptance rates, clinical hospital shadowing, and world-class biological sciences.',
     description: 'Discover the premier colleges for pre-med students and biological sciences. Compare medical school admit rates, clinical health systems, MCAT support, and undergraduate research.',
     highlights: ['Dedicated pre-health committee advising & MCAT prep', 'Direct affiliations with teaching hospitals and trauma centers', '80%+ medical school acceptance rates for recommended applicants']
   },
   'engineering': {
-    title: 'Top Engineering & Technology Colleges (2026 Rankings) - EZ College Match',
+    title: 'Top Engineering & Technology Colleges (2026) | EZ College Finder',
     headline: 'Top Engineering & Technology Colleges',
     subtitle: 'Cutting-edge maker spaces, ABET-accredited curricula, robotics laboratories, and unmatched industry co-op connections.',
     description: 'Explore leading engineering institutions with top programs in mechanical, electrical, aerospace, biomedical, civil, and computer engineering.',
     highlights: ['Hands-on capstone engineering design and wind tunnels', 'Strong employer partnerships with NASA, Boeing, Apple & Tesla', 'Co-op options providing 1-2 years of paid technical experience']
   },
   'business': {
-    title: 'Top Business, Finance & Economics Colleges - EZ College Match',
+    title: 'Top Business, Finance & Economics Colleges | EZ College Finder',
     headline: 'Top Business, Finance & Economics Colleges',
     subtitle: 'Premier undergraduate business schools (B-schools) featuring student-managed investment portfolios, Wall Street recruiting, and startup incubators.',
     description: 'Compare top undergraduate business and finance programs offering high starting salaries, consulting track pipelines, and global alumni networks.',
     highlights: ['Direct feeder programs to Wall Street & top management consulting', 'Multi-million dollar student-managed investment funds', 'Alumni mentorship networks across Fortune 500 leadership']
   },
   'natural-sciences': {
-    title: 'Top Math & Natural Sciences Colleges - EZ College Match',
+    title: 'Top Math & Natural Sciences Colleges | EZ College Finder',
     headline: 'Top Math & Natural Sciences Colleges',
     subtitle: 'World-renowned faculties in Physics, Mathematics, Chemistry, and Astronomy with direct undergraduate access to national laboratories.',
     description: 'Discover premier universities for mathematics and natural sciences with distinguished faculty, Nobel laureate mentors, and elite graduate school placement.',
     highlights: ['Direct research ties with CERN, national labs, and astronomical observatories', 'Accelerated BS/MS pathways in mathematics & quantitative fields', 'Outstanding placement into PhD doctoral fellowships']
   },
   'social-sciences': {
-    title: 'Top Social Sciences & Pre-Law Colleges - EZ College Match',
+    title: 'Top Social Sciences & Pre-Law Colleges | EZ College Finder',
     headline: 'Top Social Sciences & Pre-Law Colleges',
     subtitle: 'Leading departments in Economics, Political Science, International Relations, and Sociology with distinguished policy institutes.',
     description: 'Compare the best universities for social sciences and pre-law, featuring policy think tanks, Washington D.C. internships, and high law school placement.',
     highlights: ['Access to policy institutes, global study centers, and government internships', 'Strong pre-law committees with high T14 law school admissions', 'Interdisciplinary programs combining data analytics and policy']
   },
   'humanities': {
-    title: 'Top Humanities & Writing Colleges - EZ College Match',
+    title: 'Top Humanities & Writing Colleges | EZ College Finder',
     headline: 'Top Humanities & Writing Colleges',
     subtitle: 'Distinguished institutions for English Literature, Philosophy, History, and Creative Writing with renowned faculty and seminar-style learning.',
     description: 'Explore top liberal arts colleges and universities celebrated for humanities instruction, critical reasoning, literary archives, and publishing houses.',
     highlights: ['Close mentorship in small discussion seminars (sub-15 students)', 'Distinguished visiting authors, philosophers, and historians', 'Exceptional preparation for law, publishing, academia, and diplomacy']
   },
   'arts': {
-    title: 'Top Arts, Design & Media Colleges - EZ College Match',
+    title: 'Top Arts, Design & Media Colleges | EZ College Finder',
     headline: 'Top Arts, Design & Media Colleges',
     subtitle: 'Inspiring studio spaces, digital media laboratories, architecture studios, and performing arts centers with working industry professionals.',
     description: 'Discover leading universities and art programs for graphic design, architecture, digital media, cinema, and fine arts.',
@@ -89,109 +81,47 @@ const CATEGORY_META: Record<string, { title: string; headline: string; subtitle:
 };
 
 const meta = CATEGORY_META[categoryInfo.id] || {
-  title: `Best Colleges for ${categoryInfo.label} - EZ College Match`,
-  headline: `Top Colleges for ${categoryInfo.label}`,
-  subtitle: `Curated universities with elite faculty, exceptional department reputations, and top post-graduation career placement in ${categoryInfo.label}.`,
-  description: `Discover premier universities ranked for ${categoryInfo.label}.`,
-  highlights: ['Renowned faculty and curriculum', 'High graduate employment', 'Undergraduate research opportunities']
+  title: `Best Colleges for ${categoryInfo.label} | EZ College Finder`,
+  headline: `Top colleges for ${categoryInfo.label}`,
+  subtitle: `Colleges with strong departments and career outcomes in ${categoryInfo.label}.`,
+  description: `Discover universities with strong programs in ${categoryInfo.label}.`,
+  highlights: ['Strong faculty and curriculum', 'Good graduate outcomes', 'Undergraduate research opportunities'],
 };
 ---
 
-<Layout 
-  title={meta.title}
-  description={meta.description}
->
-  <div class="py-12 bg-canvas">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Breadcrumb Navigation -->
-      <nav class="mb-6 flex items-center gap-2 text-xs font-mono text-mute">
-        <a href="/" class="hover:text-ink transition-colors">Home</a>
-        <span>/</span>
-        <a href="/explore/majors/" class="hover:text-ink transition-colors">By Major</a>
-        <span>/</span>
-        <span class="text-ink font-medium">{categoryInfo.label}</span>
-      </nav>
+<Layout title={meta.title} description={meta.description}>
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <ExploreHeader
+      crumbs={[{ href: '/', label: 'Home' }, { href: '/explore/majors/', label: 'Colleges by major' }, { label: categoryInfo.label }]}
+      title={meta.headline}
+      intro={meta.subtitle}
+      stat={`${colleges.length.toLocaleString('en-US')} colleges, strongest programs first`}
+      pills={MAJOR_CATEGORIES.map(cat => ({ href: `/explore/majors/${cat.id}/`, label: cat.label, active: cat.id === categoryInfo.id }))}
+      pillsLabel="Fields of study"
+    />
 
-      <!-- Page Header (Clean, NO top eyebrow badge) -->
-      <div class="mb-10 text-center max-w-4xl mx-auto">
-        <h1 class="text-3xl sm:text-5xl font-semibold text-ink tracking-[-0.03em]">
-          {meta.headline}
-        </h1>
-        <p class="text-sm sm:text-base text-body mt-3 leading-relaxed max-w-2xl mx-auto">
-          {meta.subtitle}
-        </p>
+    <div class="mt-10 rounded-[24px] border border-hairline bg-canvas-elevated p-6 whisper-shadow">
+      <h2 class="text-base font-semibold text-ink">What sets strong {categoryInfo.label} programs apart</h2>
+      <ul class="mt-4 grid gap-4 md:grid-cols-3">
+        {meta.highlights.map(item => (
+          <li class="flex items-start gap-2.5 text-sm leading-relaxed text-body">
+            <svg class="mt-0.5 h-4 w-4 shrink-0 text-link" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>
+            {item}
+          </li>
+        ))}
+      </ul>
+    </div>
 
-        <!-- Stats & Info Bar -->
-        <div class="flex flex-wrap items-center justify-center gap-3 mt-6 text-xs font-mono">
-          <span class="px-3 py-1 rounded-full bg-canvas-elevated border border-hairline text-ink font-medium whisper-shadow">
-            {colleges.length} Top Programs Featured
-          </span>
-          <a 
-            href="/explore/majors/" 
-            class="px-3 py-1 rounded-full bg-canvas-elevated border border-hairline text-link hover:text-ink hover:border-ink transition-all whisper-shadow"
-          >
-            View All Majors Directory &rarr;
-          </a>
-        </div>
-
-        <!-- Quick Switcher to other major categories -->
-        <div class="mt-6 pt-5 border-t border-hairline/60">
-          <div class="flex flex-wrap items-center justify-center gap-1.5">
-            <span class="text-xs text-mute font-mono mr-1">Other Fields:</span>
-            {MAJOR_CATEGORIES.map(cat => (
-              <a 
-                href={`/explore/majors/${cat.id}/`}
-                class={`text-xs px-3 py-1 rounded-full border transition-all ${
-                  cat.id === categoryInfo.id 
-                    ? 'bg-ink text-canvas-elevated border-ink font-medium' 
-                    : 'bg-canvas-elevated border-hairline text-ink hover:border-ink whisper-shadow'
-                }`}
-              >
-                {cat.label}
-              </a>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <!-- Department Highlights Feature Box -->
-      <div class="mb-10 p-5 sm:p-6 rounded-lg bg-canvas-elevated border border-hairline whisper-shadow">
-        <h3 class="text-xs font-mono uppercase tracking-wider text-mute mb-3 font-semibold">
-          What Sets Top {categoryInfo.label} Programs Apart
-        </h3>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {meta.highlights.map((item, idx) => (
-            <div class="flex items-start gap-2.5 text-xs text-body leading-relaxed">
-              <span class="font-mono text-link font-bold text-sm shrink-0">0{idx + 1}.</span>
-              <span>{item}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <!-- Colleges Grid: ONLY colleges matching this major category! -->
+    <div class="mt-10">
       <CollegeBatchGrid colleges={colleges} id={`major-grid-${categoryInfo.id}`} />
+    </div>
 
-      <!-- Bottom Navigation Footer -->
-      <div class="mt-16 p-8 rounded-lg bg-canvas-elevated border border-hairline text-center whisper-shadow max-w-3xl mx-auto">
-        <h3 class="text-lg font-semibold text-ink tracking-tight">Looking for a Different Field of Study?</h3>
-        <p class="text-xs text-mute mt-1.5 max-w-md mx-auto leading-relaxed">
-          Explore colleges sorted across all academic disciplines, or use our interactive fit matcher to calibrate by GPA, SAT, and net cost.
-        </p>
-        <div class="flex flex-wrap items-center justify-center gap-3 mt-5">
-          <a 
-            href="/explore/majors/" 
-            class="inline-flex items-center px-5 py-2.5 rounded-full bg-ink text-canvas-elevated text-xs font-medium hover:bg-body transition-colors"
-          >
-            All Colleges by Major Directory
-          </a>
-          <a 
-            href="/#matcher" 
-            class="inline-flex items-center px-5 py-2.5 rounded-full bg-canvas border border-hairline text-ink text-xs font-medium hover:bg-hairline-soft transition-colors"
-          >
-            Take Free Fit Quiz &rarr;
-          </a>
-        </div>
+    <div class="mt-16 rounded-[24px] border border-hairline bg-canvas-elevated p-8 text-center whisper-shadow">
+      <h2 class="text-xl font-semibold tracking-tight text-ink">Find the right {categoryInfo.label} program for you</h2>
+      <p class="mx-auto mt-2 max-w-md text-[15px] leading-relaxed text-body">The match quiz weighs program strength alongside your scores, budget, and where you want to live.</p>
+      <div class="mt-6 flex flex-wrap justify-center gap-3">
+        <a href="/#matcher" class="btn btn-primary">Take the quiz</a>
+        <a href="/explore/majors/" class="btn btn-secondary">All majors</a>
       </div>
     </div>
   </div>

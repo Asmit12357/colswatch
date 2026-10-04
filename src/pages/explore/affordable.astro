@@ -1,92 +1,80 @@
 ---
-// explore/affordable.astro - Colleges with generous financial aid and low net prices
+// explore/affordable.astro - Low-cost colleges: US net price under $20k, full-need aid, and low tuition abroad.
 import Layout from '../../layouts/Layout.astro';
 import CollegeBatchGrid from '../../components/CollegeBatchGrid.astro';
+import ExploreHeader from '../../components/ExploreHeader.astro';
 import { COLLEGES } from '../../data/colleges';
+import { abroadPrice } from '../../data/matching';
 
-const lowNetPrice = COLLEGES.filter(c => c.tuition.avgNetPrice < 20000);
+const lowNetPrice = COLLEGES.filter(c => c.country === 'United States' && c.tuition.avgNetPrice < 20000);
 const fullNeedMet = COLLEGES.filter(c => c.financialAid.meetsFullNeed);
+const lowTuitionAbroad = COLLEGES.filter(c => c.country !== 'United States' && abroadPrice(c) < 12000);
+
+const sections = [
+  {
+    id: 'low-net-price',
+    short: 'Under $20k net price',
+    title: 'US colleges with an average net price under $20,000',
+    body: 'What aided students actually pay per year after grants, including housing. Public universities show in-state prices — students from other states usually pay more.',
+    colleges: lowNetPrice,
+  },
+  {
+    id: 'full-need',
+    short: 'Meets full need',
+    title: 'Colleges that meet 100% of demonstrated need',
+    body: 'These colleges promise to cover the gap between their cost and what your family can pay, as calculated by their aid office — often without loans.',
+    colleges: fullNeedMet,
+  },
+  {
+    id: 'low-tuition-abroad',
+    short: 'Low tuition abroad',
+    title: 'Universities abroad with international tuition under $12,000',
+    body: 'Prices are international tuition before living costs. Many of these universities teach undergraduate degrees mainly in the local language, so check for English-taught programs.',
+    colleges: lowTuitionAbroad,
+  },
+];
 ---
 
-<Layout 
-  title="Most Affordable Colleges & Best Financial Aid - EZ College Match"
-  description="Discover colleges with the lowest net prices, 100% demonstrated financial need coverage, and highest return on investment."
+<Layout
+  title="Most Affordable Colleges & Best Financial Aid | EZ College Finder"
+  description="Find colleges with low net prices, colleges that meet 100% of demonstrated financial need, and low-tuition universities abroad."
 >
-  <div class="py-12 bg-canvas">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Breadcrumb Navigation -->
-      <nav class="mb-6 flex items-center gap-2 text-xs font-mono text-mute">
-        <a href="/" class="hover:text-ink transition-colors">Home</a>
-        <span>/</span>
-        <a href="/explore/majors/" class="hover:text-ink transition-colors">Explore</a>
-        <span>/</span>
-        <span class="text-ink font-medium">Financial Aid &amp; Affordability</span>
-      </nav>
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <ExploreHeader
+      crumbs={[{ href: '/', label: 'Home' }, { label: 'Affordable colleges' }]}
+      title="Affordable colleges"
+      intro="Sticker prices rarely tell you what you'll pay. Start with colleges whose real prices are low, or whose aid covers what your family can't."
+      pills={sections.map(s => ({ href: `#${s.id}`, label: s.short, count: s.colleges.length }))}
+      pillsLabel="Sections"
+    />
 
-      <!-- Header (Clean, no top eyebrow badge) -->
-      <div class="mb-12 text-center max-w-3xl mx-auto">
-        <h1 class="text-3xl sm:text-5xl font-semibold text-ink tracking-[-0.03em]">
-          Affordable Colleges &amp; Best Financial Aid
-        </h1>
-        <p class="text-sm text-body mt-3 leading-relaxed">
-          Sticker prices rarely represent what students actually pay. Discover universities with average net prices under $20k and institutions that guarantee to meet 100% of your demonstrated financial need without loans.
-        </p>
-
-        <div class="flex flex-wrap items-center justify-center gap-3 mt-6 text-xs font-mono">
-          <span class="px-3 py-1 rounded-full bg-canvas-elevated border border-hairline text-ink font-medium whisper-shadow">
-            {lowNetPrice.length} Low Net Price Colleges
-          </span>
-          <span class="px-3 py-1 rounded-full bg-canvas-elevated border border-hairline text-ink font-medium whisper-shadow">
-            {fullNeedMet.length} 100% Need-Met Colleges
-          </span>
-        </div>
+    <div class="mt-10 grid gap-4 rounded-[24px] border border-hairline bg-canvas-elevated p-6 whisper-shadow md:grid-cols-3">
+      <div>
+        <h2 class="text-base font-semibold text-ink">Net price, not sticker price</h2>
+        <p class="mt-1.5 text-sm leading-relaxed text-body">Net price is what you pay after grants and scholarships you don't repay. Many private colleges cost less than public ones for families under $120k.</p>
       </div>
-
-      <!-- Financial Aid Primer Card -->
-      <div class="p-6 rounded-lg bg-canvas-elevated border border-hairline whisper-shadow mb-12 grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div>
-          <h3 class="text-sm font-semibold text-ink">Net Price vs Sticker Price</h3>
-          <p class="text-xs text-mute mt-1 leading-relaxed">
-            Net price is what you pay after scholarships and grants that do not need to be repaid. Many elite privates are cheaper than public colleges for families under $120k.
-          </p>
-        </div>
-        <div>
-          <h3 class="text-sm font-semibold text-ink">100% Demonstrated Need Met</h3>
-          <p class="text-xs text-mute mt-1 leading-relaxed">
-            These colleges pledge that if your family can only afford $5,000/yr, they will cover the remaining $60,000+ through institutional endowment grants.
-          </p>
-        </div>
-        <div>
-          <h3 class="text-sm font-semibold text-ink">No-Loan Financial Aid</h3>
-          <p class="text-xs text-mute mt-1 leading-relaxed">
-            Institutions like Princeton, Harvard, Williams, and Rice replace student loans with non-repayable grants, enabling students to graduate debt-free.
-          </p>
-        </div>
+      <div>
+        <h2 class="text-base font-semibold text-ink">Full-need colleges</h2>
+        <p class="mt-1.5 text-sm leading-relaxed text-body">If your family can only pay $5,000 a year, these colleges commit to covering the rest of your demonstrated need.</p>
       </div>
+      <div>
+        <h2 class="text-base font-semibold text-ink">Check your own number</h2>
+        <p class="mt-1.5 text-sm leading-relaxed text-body">Every US college has a net price calculator on its website. It takes ten minutes and is far more accurate than any average.</p>
+      </div>
+    </div>
 
-      <!-- Section: Under $20k Net Price -->
-      <section class="mb-16">
-        <div class="border-b border-hairline pb-4 mb-6 flex items-end justify-between">
-          <div>
-            <h2 class="text-2xl font-semibold text-ink tracking-tight">Average Net Price Under $20,000</h2>
-            <p class="text-xs text-mute mt-0.5">Institutions with the lowest actual out-of-pocket costs after grants and scholarships</p>
+    <div class="mt-14 space-y-16">
+      {sections.map(s => (
+        <section id={s.id} class="scroll-mt-20" aria-labelledby={`${s.id}-heading`}>
+          <div class="border-b border-hairline pb-4">
+            <h2 id={`${s.id}-heading`} class="text-2xl font-semibold tracking-tight text-ink">{s.title}</h2>
+            <p class="mt-1 max-w-[70ch] text-[15px] text-body">{s.body}</p>
           </div>
-          <span class="text-xs font-mono text-mute">{lowNetPrice.length} Colleges</span>
-        </div>
-        <CollegeBatchGrid colleges={lowNetPrice} id="low-net-price-grid" />
-      </section>
-
-      <!-- Section: Meets 100% Need -->
-      <section>
-        <div class="border-b border-hairline pb-4 mb-6 flex items-end justify-between">
-          <div>
-            <h2 class="text-2xl font-semibold text-ink tracking-tight">100% Demonstrated Need Met</h2>
-            <p class="text-xs text-mute mt-0.5">Colleges committed to covering 100% of calculated institutional financial need</p>
+          <div class="mt-6">
+            <CollegeBatchGrid colleges={s.colleges} batchSize={12} id={`${s.id}-grid`} />
           </div>
-          <span class="text-xs font-mono text-mute">{fullNeedMet.length} Colleges</span>
-        </div>
-        <CollegeBatchGrid colleges={fullNeedMet} id="full-need-met-grid" />
-      </section>
+        </section>
+      ))}
     </div>
   </div>
 </Layout>

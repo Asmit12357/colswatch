@@ -81,7 +81,9 @@ if (schema) {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
     <!-- Primary Meta Tags -->
     <title>{title}</title>
     <meta name="title" content={title} />
@@ -100,9 +102,13 @@ if (schema) {
     <meta property="og:description" content={description} />
     <meta property="og:image" content={fullOgImage} />
     <meta property="og:image:secure_url" content={fullOgImage} />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    {ogImage === '/og-image.png' && (
+      <>
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+      </>
+    )}
     <meta property="og:image:alt" content="EZ College Finder - Intelligent College Match & Search Tool" />
     <meta property="og:locale" content="en_US" />
 
@@ -116,8 +122,8 @@ if (schema) {
     <meta name="twitter:image" content={fullOgImage} />
     <meta name="twitter:image:alt" content="EZ College Finder - Intelligent College Match & Search Tool" />
 
-    <!-- Preload fonts / theme color -->
-    <meta name="theme-color" content="#fafafa" id="meta-theme-color" />
+    <!-- Browser UI color (updated by the theme toggle) -->
+    <meta name="theme-color" content="#f7f8fa" id="meta-theme-color" />
 
     <!-- JSON-LD Structured Data -->
     {baseSchemas.map((s) => (
@@ -127,19 +133,21 @@ if (schema) {
     <!-- Inline dark mode init to prevent FOUC -->
     <script is:inline>
       (function() {
-        const stored = localStorage.getItem('ez_theme');
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const isDark = stored === 'dark' || (!stored && prefersDark);
-        if (isDark) {
+        var stored = null;
+        try { stored = localStorage.getItem('ez_theme'); } catch (e) { /* storage blocked */ }
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (stored === 'dark' || (!stored && prefersDark)) {
           document.documentElement.classList.add('dark');
-          document.getElementById('meta-theme-color')?.setAttribute('content', '#0a0a0a');
+          var meta = document.getElementById('meta-theme-color');
+          if (meta) meta.setAttribute('content', '#0a0f1c');
         }
       })();
     </script>
   </head>
-  <body class="bg-canvas text-ink min-h-screen flex flex-col font-sans selection:bg-ink selection:text-canvas-elevated">
+  <body class="bg-canvas text-ink min-h-screen flex flex-col font-sans">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-canvas-elevated">Skip to content</a>
     <Header />
-    <main class="flex-1">
+    <main id="main" class="flex-1">
       <slot />
     </main>
     <CompareModal />

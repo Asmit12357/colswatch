@@ -1,179 +1,76 @@
 ---
-// about.astro - About EZ College Finder, Mission, Values & Methodology
+// about.astro - Mission, principles, and who the site is for.
 import Layout from '../layouts/Layout.astro';
-import { COLLEGES } from '../data/colleges';
 
-const totalColleges = COLLEGES.length;
+const principles = [
+  { title: 'No paid placement', body: 'Colleges can\'t pay to appear in your results or move up the list. When a college shows up as a reach, target, or safety, it\'s because your answers match its admitted students and price.' },
+  { title: 'Data from the source', body: 'Admit rates, test-score ranges, prices, and enrollment come from federal IPEDS and College Scorecard data, Common Data Sets, and published financial-aid figures.' },
+  { title: 'Your information stays yours', body: 'There\'s no account to create. We don\'t sell or share your details with recruiters, lenders, or advertisers.' },
+  { title: 'Real prices first', body: 'Sticker prices mislead. We lead with net prices after grants, flag colleges that meet full financial need, and price public universities for where you actually live.' },
+];
 ---
 
-<Layout 
+<Layout
   title="About Us: Our Mission & Approach | EZ College Finder"
-  description="Discover the story and mission behind EZ College Finder. We empower students with unbiased, transparent college fit matching grounded in verified data—with zero sponsored rankings."
+  description="The story and mission behind EZ College Finder: unbiased, transparent college matching grounded in verified data, with zero sponsored rankings."
 >
-  <div class="py-12 bg-canvas">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <!-- Header / Hero -->
-      <div class="mb-14 text-center">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-canvas-elevated border border-hairline whisper-shadow mb-4">
-          <span class="text-xs font-mono uppercase tracking-wider text-link font-semibold">OUR MISSION &bull; ZERO SPONSORSHIPS</span>
-        </div>
-        <h1 class="text-3xl sm:text-5xl font-semibold text-ink tracking-[-0.03em] leading-tight">
-          College search should be about fit,<br class="hidden sm:inline" />
-          <span class="bg-gradient-to-r from-[#007cf0] via-[#7928ca] to-[#eb367f] bg-clip-text text-transparent">
-            not prestige anxiety.
-          </span>
-        </h1>
-        <p class="text-sm sm:text-base text-body max-w-2xl mx-auto mt-4 leading-relaxed font-normal">
-          We started EZ College Finder because the college search process shouldn't feel like a second job. Our tools are free, unbiased, and actually helpful.
-        </p>
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <nav class="flex items-center gap-2 text-sm text-mute" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-ink">Home</a><span aria-hidden="true">/</span><span class="text-ink" aria-current="page">About</span>
+    </nav>
+    <h1 class="display-lg mt-5 max-w-[18ch] text-ink">College search should be about fit, not prestige anxiety.</h1>
+    <p class="mt-5 max-w-[58ch] text-lg leading-relaxed text-body">
+      We built EZ College Finder because the college search shouldn't feel like a second job. It's free, unbiased, and built to actually help.
+    </p>
+
+    <div class="relative mt-10 overflow-hidden rounded-[28px]">
+      <img src="/images/campus-life.jpg" alt="Students walking across a sunlit university campus" class="h-56 w-full object-cover photo-soft sm:h-80" loading="lazy" width="1200" height="600" />
+    </div>
+
+    <div class="prose-ez mt-12">
+      <h2 class="!mt-0">Why we built it</h2>
+      <p>We've all been there — staring at a spreadsheet of colleges at 2 AM, wondering if any of them are actually a good fit. The big college search sites don't help. They're designed to sell ads and harvest your email, not to help you find a school where you'll thrive.</p>
+      <p>Students deserve better. Where you go to college shouldn't be decided by which school bought the biggest ad. It should come down to what matters: Can you afford it? Is it strong in your major? Will you be happy there?</p>
+      <p>EZ College Finder compares your answers with data on <strong>1,000+ colleges and universities</strong> in the US and around the world, completely free — no paywalls and no sponsored placements.</p>
+    </div>
+
+    <section class="mt-16" aria-labelledby="principles-heading">
+      <h2 id="principles-heading" class="heading-md text-ink">What we stand by</h2>
+      <div class="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+        {principles.map(p => (
+          <div class="border-t-2 border-ink pt-4">
+            <h3 class="text-lg font-semibold tracking-tight text-ink">{p.title}</h3>
+            <p class="mt-2 text-[15px] leading-relaxed text-body">{p.body}</p>
+          </div>
+        ))}
       </div>
+    </section>
 
-      <!-- Campus Life Photo -->
-      <div class="relative mb-14 rounded-2xl overflow-hidden border border-hairline whisper-shadow group">
-        <img 
-          src="/images/campus-life.jpg" 
-          alt="Students walking across a sunlit university campus" 
-          class="w-full h-48 sm:h-64 lg:h-80 object-cover photo-soft transition-transform duration-700 group-hover:scale-[1.01]"
-          loading="lazy"
-          width="1200"
-          height="600"
-        />
-        <div class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-canvas-elevated/95 backdrop-blur-md border border-hairline text-[11px] font-mono text-body whisper-shadow">
-          Student-First &bull; Unbiased Discovery
+    <section class="mt-16" aria-labelledby="serve-heading">
+      <h2 id="serve-heading" class="heading-md text-ink">Who it's for</h2>
+      <dl class="mt-8 grid gap-6 sm:grid-cols-3">
+        <div>
+          <dt class="font-semibold text-ink">Students</dt>
+          <dd class="mt-1.5 text-[15px] leading-relaxed text-body">Find safety, target, and reach colleges that match your GPA, scores, budget, and interests.</dd>
         </div>
+        <div>
+          <dt class="font-semibold text-ink">Parents and families</dt>
+          <dd class="mt-1.5 text-[15px] leading-relaxed text-body">See realistic net prices and which colleges meet full financial need, without the marketing.</dd>
+        </div>
+        <div>
+          <dt class="font-semibold text-ink">School counselors</dt>
+          <dd class="mt-1.5 text-[15px] leading-relaxed text-body">Give students an unsponsored starting point for building balanced application lists.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <div class="mt-16 rounded-[28px] bg-[#0e1b3d] px-6 py-12 text-center dark:bg-[#111a33]">
+      <h2 class="text-2xl font-semibold tracking-tight text-white sm:text-3xl">Ready to find your fit?</h2>
+      <p class="mx-auto mt-3 max-w-md text-white/75">Take the free seven-question quiz and get a list with the reasons behind every pick.</p>
+      <div class="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+        <a href="/#matcher" class="btn bg-white text-[#0e1b3d] hover:bg-white/90">Take the quiz</a>
+        <a href="/colleges/" class="btn border border-white/25 text-white hover:bg-white/10">Browse all colleges</a>
       </div>
-
-      <!-- Main Story Card -->
-      <div class="mb-14 p-8 rounded-2xl bg-canvas-elevated border border-hairline whisper-shadow space-y-6 text-sm text-body leading-relaxed">
-        <h2 class="text-xl font-semibold text-ink tracking-tight">
-          Why We Built EZ College Finder
-        </h2>
-        <p>
-          We've all been there — staring at a spreadsheet of colleges at 2 AM, wondering if any of them are actually a good fit. The big college search sites don't help. They're designed to sell ads and harvest your email, not to help you find a school where you'll actually thrive.
-        </p>
-        <p>
-          We built EZ College Finder because we think students deserve better. Where you go to college shouldn't be decided by which school bought the biggest ad. It should come down to the stuff that matters: Can you afford it? Does it have a strong program in your major? Will you be happy there?
-        </p>
-        <p>
-          EZ College Finder analyzes verified data from over <strong class="text-ink">1,000+ institutions</strong> to deliver instant, personalized fit scores completely free—with no paywalls and no sponsored school promotions.
-        </p>
-      </div>
-
-      <!-- Core Principles / Values Grid -->
-      <section class="mb-16">
-        <div class="text-center mb-10">
-          <span class="text-xs font-mono uppercase tracking-wider text-link font-semibold">OUR CORE PILLARS</span>
-          <h2 class="text-2xl sm:text-3xl font-semibold text-ink tracking-tight mt-1">
-            Built on Principles of Transparency
-          </h2>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <!-- Pillar 1 -->
-          <div class="p-6 rounded-xl bg-canvas-elevated border border-hairline whisper-shadow space-y-3">
-            <div class="w-9 h-9 rounded-md bg-ink text-canvas-elevated flex items-center justify-center font-mono text-xs font-bold">
-              01
-            </div>
-            <h3 class="text-base font-semibold text-ink tracking-tight">100% Objective &amp; Unsponsored</h3>
-            <p class="text-xs sm:text-sm text-mute leading-relaxed">
-              We never accept paid sponsorships from universities to artificially boost their rankings. When a college appears in your Target, Safety, or Reach tiers, it is because your academic and budget parameters genuinely match its enrolled profile.
-            </p>
-          </div>
-
-          <!-- Pillar 2 -->
-          <div class="p-6 rounded-xl bg-canvas-elevated border border-hairline whisper-shadow space-y-3">
-            <div class="w-9 h-9 rounded-md bg-ink text-canvas-elevated flex items-center justify-center font-mono text-xs font-bold">
-              02
-            </div>
-            <h3 class="text-base font-semibold text-ink tracking-tight">Verified Institutional Data</h3>
-            <p class="text-xs sm:text-sm text-mute leading-relaxed">
-              Our data engine is compiled directly from official university Common Data Sets (CDS), the National Center for Education Statistics (IPEDS), and published institutional financial aid schedules.
-            </p>
-          </div>
-
-          <!-- Pillar 3 -->
-          <div class="p-6 rounded-xl bg-canvas-elevated border border-hairline whisper-shadow space-y-3">
-            <div class="w-9 h-9 rounded-md bg-ink text-canvas-elevated flex items-center justify-center font-mono text-xs font-bold">
-              03
-            </div>
-            <h3 class="text-base font-semibold text-ink tracking-tight">Radical Student Privacy</h3>
-            <p class="text-xs sm:text-sm text-mute leading-relaxed">
-              We never sell your email, phone number, or academic record to commercial marketing brokers or third-party recruiters. Your quiz answers and search parameters remain private.
-            </p>
-          </div>
-
-          <!-- Pillar 4 -->
-          <div class="p-6 rounded-xl bg-canvas-elevated border border-hairline whisper-shadow space-y-3">
-            <div class="w-9 h-9 rounded-md bg-ink text-canvas-elevated flex items-center justify-center font-mono text-xs font-bold">
-              04
-            </div>
-            <h3 class="text-base font-semibold text-ink tracking-tight">Financial Reality First</h3>
-            <p class="text-xs sm:text-sm text-mute leading-relaxed">
-              College sticker price is meaningless. We prioritize average net prices after grants, highlight colleges that meet 100% of demonstrated financial need, and highlight loan-free aid packages to help you graduate without crushing debt.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Study Scene -->
-      <div class="relative mb-16 rounded-2xl overflow-hidden border border-hairline whisper-shadow group">
-        <img 
-          src="/images/student-studying.jpg" 
-          alt="Student studying with books and laptop" 
-          class="w-full h-40 sm:h-56 object-cover photo-soft transition-transform duration-700 group-hover:scale-[1.01]"
-          loading="lazy"
-          width="800"
-          height="450"
-        />
-        <div class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-canvas-elevated/95 backdrop-blur-md border border-hairline text-[11px] font-mono text-body whisper-shadow">
-          Empowering Every Applicant
-        </div>
-      </div>
-
-      <!-- Who We Support -->
-      <div class="mb-16 p-8 rounded-2xl bg-canvas-elevated border border-hairline whisper-shadow">
-        <h3 class="text-lg font-semibold text-ink tracking-tight mb-4">
-          Who We Serve
-        </h3>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-xs sm:text-sm text-body">
-          <div class="border-l-2 border-link pl-4">
-            <h4 class="font-semibold text-ink mb-1">High School Students</h4>
-            <p class="text-mute leading-relaxed">Discover safety, target, and reach schools aligned with your genuine GPA, SAT/ACT, and passions.</p>
-          </div>
-          <div class="border-l-2 border-[#7928ca] pl-4">
-            <h4 class="font-semibold text-ink mb-1">Parents &amp; Families</h4>
-            <p class="text-mute leading-relaxed">Understand realistic net prices, financial aid eligibility, and return on investment without marketing gimmicks.</p>
-          </div>
-          <div class="border-l-2 border-[#eb367f] pl-4">
-            <h4 class="font-semibold text-ink mb-1">School Counselors</h4>
-            <p class="text-mute leading-relaxed">Equip students with an objective, unsponsored exploratory tool to build balanced college application lists.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- CTA Box -->
-      <div class="p-8 rounded-2xl bg-canvas-elevated border border-hairline text-center whisper-shadow">
-        <h3 class="text-2xl font-semibold text-ink tracking-tight mb-2">Ready to Find Your College Fit?</h3>
-        <p class="text-xs sm:text-sm text-mute mb-6 max-w-md mx-auto leading-relaxed">
-          Take our free 7-question matcher quiz and receive transparent recommendations tailored to you.
-        </p>
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-          <a 
-            href="/#matcher" 
-            class="inline-flex items-center justify-center bg-ink hover:bg-[#2d2d2d] text-canvas-elevated px-7 py-3 rounded-full text-xs font-medium tracking-tight whisper-shadow transition-all"
-          >
-            Launch Free Matcher &rarr;
-          </a>
-          <a 
-            href="/colleges/" 
-            class="inline-flex items-center justify-center bg-canvas-elevated hover:bg-hairline-soft text-ink border border-hairline px-6 py-3 rounded-full text-xs font-medium tracking-tight whisper-shadow transition-all"
-          >
-            Explore All Colleges
-          </a>
-        </div>
-      </div>
-
     </div>
   </div>
 </Layout>

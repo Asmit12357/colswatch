@@ -17,6 +17,7 @@ export interface College {
     avgNetPrice: number;
     tuitionNote?: string;
   };
+  tuitionNote?: string;
   financialAid: {
     meetsFullNeed: boolean;
     needBlind: boolean;
@@ -16968,7 +16969,7 @@ export const COLLEGES: College[] = [
       "Light rail connection directly linking campus to Uptown Charlotte"
     ],
     "description": "Urban research university in North Carolina fastest growing metro, celebrated for computing, data science, energy engineering, and finance pipelines.",
-    "website": "https://unc-charlotte.edu",
+    "website": "https://charlotte.edu",
     "founded": 1910
   },
   {
@@ -54398,7 +54399,7 @@ export const COLLEGES: College[] = [
     "slug": "kyoto-u",
     "city": "Kyoto",
     "state": "Kansai",
-    "country": "Kyoto",
+    "country": "Japan",
     "region": "international",
     "setting": "urban",
     "type": "public",
@@ -60803,67 +60804,6 @@ export const COLLEGES: College[] = [
     "founded": 1891
   },
   {
-    "id": "uncc",
-    "name": "University of North Carolina Charlotte",
-    "shortName": "Charlotte",
-    "slug": "uncc",
-    "city": "Charlotte",
-    "state": "NC",
-    "country": "United States",
-    "region": "south",
-    "setting": "urban",
-    "type": "public",
-    "undergradEnrollment": 24000,
-    "sizeTier": "large",
-    "tuition": {
-      "inState": 7200,
-      "outOfState": 21100,
-      "avgNetPrice": 15300
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": true,
-      "pctReceivingAid": 76
-    },
-    "academics": {
-      "acceptanceRate": 79,
-      "sat25": 1110,
-      "sat75": 1300,
-      "act25": 22,
-      "act75": 28,
-      "avgGpa": 3.65
-    },
-    "popularMajors": [
-      {
-        "name": "College of Computing & Informatics",
-        "category": "cs",
-        "rankTier": "top-15"
-      },
-      {
-        "name": "William States Lee College of Engineering",
-        "category": "engineering",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Belk College of Business & Fintech",
-        "category": "business",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "career",
-      "research"
-    ],
-    "highlights": [
-      "North Carolina's urban research university with direct light-rail connection to Uptown Charlotte",
-      "Largest computing college in the Carolinas and top feeder for Bank of America, Duke Energy, and Wells Fargo",
-      "Motorsports engineering program partnered directly with NASCAR teams in the Charlotte racing hub"
-    ],
-    "description": "UNC Charlotte is the Carolinas' urban research university, fueling major finance, tech, and engineering industries in the Queen City.",
-    "website": "https://charlotte.edu",
-    "founded": 1946
-  },
-  {
     "id": "winthrop",
     "name": "Winthrop University",
     "shortName": "Winthrop",
@@ -63035,11 +62975,6 @@ export const COLLEGES: College[] = [
     },
     "popularMajors": [
       {
-        "name": "Four-Year Integrated Internship Curriculum",
-        "category": "career",
-        "rankTier": "top-5"
-      },
-      {
         "name": "School of Nursing",
         "category": "pre-med",
         "rankTier": "strong"
@@ -63408,11 +63343,6 @@ export const COLLEGES: College[] = [
       {
         "name": "Sport Management & Athletics Marketing",
         "category": "business",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Connected Learning Curriculum",
-        "category": "career",
         "rankTier": "strong"
       }
     ],
@@ -64080,11 +64010,6 @@ export const COLLEGES: College[] = [
         "name": "Computer Forensics & Digital Investigation",
         "category": "cs",
         "rankTier": "top-5"
-      },
-      {
-        "name": "Upside-Down Curriculum & Creative Media",
-        "category": "career",
-        "rankTier": "strong"
       }
     ],
     "strengths": [
@@ -64254,11 +64179,6 @@ export const COLLEGES: College[] = [
       "avgGpa": 3.2
     },
     "popularMajors": [
-      {
-        "name": "Guaranteed Job Placement Program",
-        "category": "career",
-        "rankTier": "top-10"
-      },
       {
         "name": "Cybersecurity and Computer Science",
         "category": "cs",
@@ -65170,11 +65090,6 @@ export const COLLEGES: College[] = [
     },
     "popularMajors": [
       {
-        "name": "Three-Year Degree Programs & FlightPath",
-        "category": "career",
-        "rankTier": "top-10"
-      },
-      {
         "name": "Department of Nursing",
         "category": "pre-med",
         "rankTier": "strong"
@@ -65726,11 +65641,6 @@ export const COLLEGES: College[] = [
       {
         "name": "Evelyn L. Spiro School of Nursing",
         "category": "pre-med",
-        "rankTier": "strong"
-      },
-      {
-        "name": "Wagner Plan for Practical Liberal Arts",
-        "category": "career",
         "rankTier": "strong"
       }
     ],
@@ -66356,67 +66266,6 @@ export const COLLEGES: College[] = [
     "description": "University of Alaska Anchorage is an accredited public university located in Anchorage, AK, recognized for strong programs in school of nursing and alaska native health.",
     "website": "https://uaa.alaska.edu",
     "founded": 1954
-  },
-  {
-    "id": "cuny-baruch",
-    "name": "CUNY Bernard M Baruch College",
-    "shortName": "Baruch",
-    "slug": "cuny-baruch",
-    "city": "New York",
-    "state": "NY",
-    "country": "United States",
-    "region": "northeast",
-    "setting": "urban",
-    "type": "public",
-    "undergradEnrollment": 15800,
-    "sizeTier": "large",
-    "tuition": {
-      "inState": 7460,
-      "outOfState": 15400,
-      "avgNetPrice": 4200
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": true,
-      "pctReceivingAid": 85
-    },
-    "academics": {
-      "acceptanceRate": 43,
-      "sat25": 1180,
-      "sat75": 1390,
-      "act25": 25,
-      "act75": 31,
-      "avgGpa": 3.75
-    },
-    "popularMajors": [
-      {
-        "name": "Zicklin School of Business and Wall Street Placement",
-        "category": "business",
-        "rankTier": "top-5"
-      },
-      {
-        "name": "Financial Mathematics and Quantitative Modeling",
-        "category": "business",
-        "rankTier": "top-5"
-      },
-      {
-        "name": "Weissman School of Arts and Sciences",
-        "category": "social-sciences",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Cutting-edge research facilities and experiential learning opportunities in Zicklin School of Business and Wall Street Placement",
-      "Dedicated internship pipelines with regional industry leaders and government agencies",
-      "Prime location in New York, NY offering easy access to cultural attractions, dining, and outdoor recreation"
-    ],
-    "description": "CUNY Bernard M Baruch College is an accredited public university located in New York, NY, recognized for strong programs in zicklin school of business and wall street placement.",
-    "website": "https://baruch.cuny.edu",
-    "founded": 1919
   },
   {
     "id": "cuny-hunter",
@@ -67692,7 +67541,7 @@ export const REGIONS = [
   {
     "id": "mid-atlantic",
     "label": "Mid-Atlantic",
-    "description": "PA, NJ, MD, DC, VA"
+    "description": "PA, NJ, MD, DC, VA, DE, WV"
   },
   {
     "id": "south",
@@ -67707,7 +67556,7 @@ export const REGIONS = [
   {
     "id": "west",
     "label": "West Coast / Mountain",
-    "description": "CA, WA, OR, CO, UT, AZ"
+    "description": "CA, WA, OR, CO, UT, AZ, etc."
   },
   {
     "id": "international",

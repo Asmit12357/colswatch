@@ -1,82 +1,57 @@
+// scripts/generate-og-image.mjs - Renders public/og-image.png (1200x630) for social sharing.
+// Run with: node scripts/generate-og-image.mjs
 import sharp from 'sharp';
-import fs from 'node:fs';
+
+// The brand's range-chart motif: middle-50% bars cut by a "you" line at x = 870.
+const bars = [
+  { x: 905, w: 150, color: '#ff8a4c' },
+  { x: 885, w: 190, color: '#ff8a4c' },
+  { x: 800, w: 190, color: '#7392ff' },
+  { x: 760, w: 220, color: '#7392ff' },
+  { x: 705, w: 230, color: '#7392ff' },
+  { x: 640, w: 200, color: '#3dd68c' },
+  { x: 600, w: 180, color: '#3dd68c' },
+];
 
 const svg = `
 <svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#09090b"/>
-      <stop offset="50%" stop-color="#121216"/>
-      <stop offset="100%" stop-color="#18181b"/>
-    </linearGradient>
-    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#007cf0"/>
-      <stop offset="50%" stop-color="#7928ca"/>
-      <stop offset="100%" stop-color="#eb367f"/>
-    </linearGradient>
-    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="60" result="blur" />
-    </filter>
-  </defs>
+  <rect width="1200" height="630" fill="#0e1b3d"/>
+  <rect x="560" y="0" width="640" height="630" fill="#111f47"/>
 
-  <rect width="1200" height="630" fill="url(#grad)"/>
-
-  <!-- Subtle glow orbs in background -->
-  <circle cx="620" cy="190" r="240" fill="#7928ca" opacity="0.18" filter="url(#glow)"/>
-  <circle cx="950" cy="380" r="200" fill="#007cf0" opacity="0.15" filter="url(#glow)"/>
-
-  <!-- Grid overlay subtle pattern -->
-  <path d="M0 105 H1200 M0 210 H1200 M0 315 H1200 M0 420 H1200 M0 525 H1200" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>
-  <path d="M200 0 V630 M400 0 V630 M600 0 V630 M800 0 V630 M1000 0 V630" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>
-
-  <!-- Main Card Container with Hairline Border -->
-  <rect x="70" y="55" width="1060" height="520" rx="20" fill="#111114" fill-opacity="0.8" stroke="#27272a" stroke-width="1.5"/>
-
-  <!-- Eyebrow Badge -->
-  <rect x="120" y="105" width="340" height="34" rx="17" fill="#18181b" stroke="#3f3f46" stroke-width="1"/>
-  <circle cx="138" cy="122" r="4.5" fill="#007cf0"/>
-  <text x="154" y="127" fill="#a1a1aa" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" letter-spacing="1.5">EZ COLLEGE FINDER &#8226; 2026</text>
-  <!-- Main Headline -->
-  <text x="120" y="200" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="52" font-weight="800" letter-spacing="-1.5">
-    Find the college that
-  </text>
-  <text x="120" y="262" fill="url(#accent)" font-family="system-ui, -apple-system, sans-serif" font-size="52" font-weight="800" letter-spacing="-1.5">
-    actually fits you.
-  </text>
-
-  <!-- Subtitle -->
-  <text x="120" y="322" fill="#a1a1aa" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="400">
-    Match colleges by GPA, SAT score, intended major, budget &amp; true net price.
-  </text>
-  <text x="120" y="354" fill="#71717a" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="400">
-    Transparent Admissions Compatibility &#8226; 100% Free Quiz &#8226; No Sign-up Required
-  </text>
-
-  <!-- Feature Metric Badges -->
-  <g transform="translate(120, 420)">
-    <!-- Badge 1 -->
-    <rect x="0" y="0" width="280" height="76" rx="12" fill="#18181b" stroke="#27272a" stroke-width="1"/>
-    <text x="20" y="32" fill="#71717a" font-family="system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="1">ACADEMIC FIT</text>
-    <text x="20" y="56" fill="#ffffff" font-family="system-ui, sans-serif" font-size="16" font-weight="700">GPA &amp; SAT Calibrated</text>
-
-    <!-- Badge 2 -->
-    <rect x="300" y="0" width="280" height="76" rx="12" fill="#18181b" stroke="#27272a" stroke-width="1"/>
-    <text x="320" y="32" fill="#71717a" font-family="system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="1">FINANCIAL REALISM</text>
-    <text x="320" y="56" fill="#10b981" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Net Price &amp; Need Aid</text>
-
-    <!-- Badge 3 -->
-    <rect x="600" y="0" width="340" height="76" rx="12" fill="#18181b" stroke="#27272a" stroke-width="1"/>
-    <text x="620" y="32" fill="#71717a" font-family="system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="1">CURATED DATABASE</text>
-    <text x="620" y="56" fill="#ffffff" font-family="system-ui, sans-serif" font-size="16" font-weight="700">150+ Top US &amp; Global Colleges</text>
+  <g transform="translate(80 80)">
+    <rect width="44" height="44" rx="11" fill="#ffffff" fill-opacity="0.08"/>
+    <rect x="25" y="10" width="12" height="5.5" rx="2.75" fill="#ff8a4c"/>
+    <rect x="12" y="19.5" width="20" height="5.5" rx="2.75" fill="#7392ff"/>
+    <rect x="7" y="29" width="12" height="5.5" rx="2.75" fill="#3dd68c"/>
+    <rect x="20.5" y="6" width="3" height="32" rx="1.5" fill="#ffffff"/>
+    <text x="60" y="30" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="600">EZ College Finder</text>
   </g>
-</svg>
-`;
 
-async function run() {
-  await sharp(Buffer.from(svg))
-    .png({ quality: 95 })
-    .toFile('./public/og-image.png');
-  console.log('Generated public/og-image.png successfully');
-}
+  <text fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="62" font-weight="700" letter-spacing="-2">
+    <tspan x="80" y="250">Find the college</tspan>
+    <tspan x="80" y="325">that actually</tspan>
+    <tspan x="80" y="400">fits you.</tspan>
+  </text>
+  <text x="80" y="470" fill="#b0b9cc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24">Free 7-question match quiz</text>
+  <text x="80" y="506" fill="#b0b9cc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24">1,000+ colleges, real net prices</text>
 
-run().catch(console.error);
+  ${bars.map((b, i) => `<rect x="${b.x - 0}" y="${150 + i * 48}" width="${b.w}" height="18" rx="9" fill="${b.color}"/>`).join('\n  ')}
+  <rect x="868" y="120" width="4" height="372" rx="2" fill="#ffffff"/>
+  <rect x="838" y="88" width="64" height="26" rx="13" fill="#ffffff"/>
+  <text x="870" y="106" text-anchor="middle" fill="#0e1b3d" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700">You</text>
+
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600">
+    <rect x="610" y="530" width="104" height="34" rx="17" fill="#3a1d0f"/>
+    <circle cx="632" cy="547" r="5" fill="#ff8a4c"/>
+    <text x="645" y="553" fill="#ffa877">Reach</text>
+    <rect x="726" y="530" width="112" height="34" rx="17" fill="#18234a"/>
+    <circle cx="748" cy="547" r="5" fill="#7392ff"/>
+    <text x="761" y="553" fill="#9aafff">Target</text>
+    <rect x="850" y="530" width="112" height="34" rx="17" fill="#0f2e20"/>
+    <circle cx="872" cy="547" r="5" fill="#3dd68c"/>
+    <text x="885" y="553" fill="#6ae6a8">Safety</text>
+  </g>
+</svg>`;
+
+await sharp(Buffer.from(svg)).png().toFile('public/og-image.png');
+console.log('Wrote public/og-image.png');

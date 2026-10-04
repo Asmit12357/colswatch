@@ -11,6 +11,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "test:data": "node scripts/verify_repaired_data.mjs",
+    "test:matching": "node scripts/test_matching.mjs",
     "deploy": "astro build && wrangler pages deploy dist --project-name ezcollegefinder"
   },
   "dependencies": {

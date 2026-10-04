@@ -1,191 +1,133 @@
 ---
-// how-it-works.astro - Methodology, Fit Score Algorithm & Educational Guidance
+// how-it-works.astro - Plain-language methodology for the fit score, tiers, and prices.
+// Keep these numbers in sync with src/data/matching.ts and src/data/admissions.ts.
 import Layout from '../layouts/Layout.astro';
+
+const weights = [
+  { name: 'Academics', weight: 28, body: 'How your GPA and SAT (or ACT, converted with the official concordance) compare with the middle 50% of students the college admits, with grades and scores weighted equally. Colleges that publish only a weighted GPA average are compared on an estimated unweighted basis, and colleges that ignore test scores (the University of California and Cal State systems) are compared on GPA alone. The fit is best when you sit just above the middle of that range, as a true peer. It drops below it — and also if you are far above it, where classes may feel less challenging.' },
+  { name: 'Major', weight: 21, body: 'Whether the college is strong in your intended field. Program reputations in our data are checked against each college\'s selectivity and research profile, so a "top program" claim only counts when the college can back it up. Colleges list only their signature programs, so a field that is not listed still gets partial credit where it is commonly taught — less for specialized fields like engineering at small colleges.' },
+  { name: 'Admission outlook', weight: 20, body: 'How realistic admission looks, from the college’s admit rate and where your grades and scores sit in its admitted class. Solid targets and safeties get full marks; long-shot reaches score lower, so a dream school can still make your list without outranking colleges you are likely to get into.' },
+  { name: 'Cost', weight: 17, body: 'Your yearly budget compared with the college\'s average net price — what aided students actually pay after grants, including housing. The further under budget a college is, the better it scores. Colleges over budget lose points and only fill your list when nothing else fits.' },
+  { name: 'Campus', weight: 8, body: 'The setting (city, suburb, college town, rural) and size you prefer. Location works as a filter: your list stays inside the regions you pick unless they can\'t supply enough matches.' },
+  { name: 'Priority', weight: 6, body: 'Your top priority — career, research, athletics, diversity, or value — scored from observable signals such as selectivity, research intensity, campus size and setting, and cost.' },
+];
 ---
 
-<Layout 
+<Layout
   title="How It Works & College Finder Methodology | EZ College Finder"
-  description="Learn how our college finder tool calculates college match scores based on GPA, SAT percentiles, net price financial aid, and intended major compatibility."
+  description="Learn how our college finder calculates fit scores from GPA, SAT percentiles, net price, intended major, and campus preferences — and how reach, target, and safety are decided."
 >
-  <div class="py-12 bg-canvas">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Header -->
-      <div class="mb-12 text-center">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-canvas-elevated border border-hairline whisper-shadow mb-4">
-          <span class="text-xs font-mono uppercase tracking-wider text-link font-semibold">TRANSPARENT METHODOLOGY &bull; 5 SCORING DIMENSIONS</span>
-        </div>
-        <h1 class="text-3xl sm:text-5xl font-semibold text-ink tracking-[-0.03em]">
-          How EZ College Match Works
-        </h1>
-        <p class="text-sm sm:text-base text-body max-w-2xl mx-auto mt-3 leading-relaxed">
-          No black-box algorithms. No sponsored rankings. Just a transparent system that shows you exactly why each college made your list.
-        </p>
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <nav class="flex items-center gap-2 text-sm text-mute" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-ink">Home</a><span aria-hidden="true">/</span><span class="text-ink" aria-current="page">How it works</span>
+    </nav>
+    <h1 class="display-lg mt-5 text-ink">How EZ College Finder works</h1>
+    <p class="mt-4 max-w-[60ch] text-lg leading-relaxed text-body">
+      No sponsored rankings and no black box. Here is exactly how your answers become a list.
+    </p>
+
+    <div class="mt-10 rounded-[24px] border-2 border-ink bg-canvas-elevated p-6 sm:p-8">
+      <h2 class="text-xl font-semibold tracking-tight text-ink">A match score is not your chance of admission</h2>
+      <p class="mt-3 text-[15px] leading-relaxed text-body">
+        The match score (out of 100) combines how well a college fits what you told us — your academics, field, budget, campus, and priority — with how realistic admission looks. It is never a probability. A student with a 1550 SAT and a 3.98 GPA who wants to study computer science gets a 93 with the University of Illinois and a 71 with MIT, which admits about 4% of applicants: MIT still fits, but it is a long shot for everyone. The reach, target, and safety labels tell you which is which.
+      </p>
+    </div>
+
+    <section id="scoring" class="mt-16 scroll-mt-20" aria-labelledby="scoring-heading">
+      <h2 id="scoring-heading" class="heading-md text-ink">The six parts of the match score</h2>
+      <p class="mt-3 text-body">Each part is scored from 0 to 100, then weighted:</p>
+      <div class="mt-6 flex h-3 overflow-hidden rounded-full" aria-hidden="true">
+        <div class="bg-ink" style="flex:28"></div>
+        <div class="bg-link" style="flex:21"></div>
+        <div class="bg-violet" style="flex:20"></div>
+        <div class="bg-safety" style="flex:17"></div>
+        <div class="bg-reach" style="flex:8"></div>
+        <div class="bg-gold" style="flex:6"></div>
       </div>
+      <ol class="mt-8 space-y-6">
+        {weights.map(w => (
+          <li class="grid gap-2 border-t border-hairline pt-6 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-6">
+            <div>
+              <h3 class="text-lg font-semibold tracking-tight text-ink">{w.name}</h3>
+              <p class="text-2xl font-semibold tracking-tight tnum text-mute">{w.weight}%</p>
+            </div>
+            <p class="text-[15px] leading-relaxed text-body">{w.body}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-6 text-[15px] leading-relaxed text-body">
+        Breaking a hard preference costs extra: a college over your budget, the wrong size, or a very different setting loses additional points on top of its lower subscore.
+      </p>
+      <p class="mt-3 text-[15px] leading-relaxed text-body">
+        Scores are spread out on purpose. Only colleges that fit on nearly every count reach the 90s; most good matches land in the 70s and 80s, so the gaps between colleges mean something. Your five picks are chosen by fit, then shown in match-score order. Small differences below your best match are widened a little so they are easy to see — by at most five points, and the order never changes — and two picks never share the same number.
+      </p>
+    </section>
 
-      <!-- Visual Break -->
-      <div class="relative mb-12 rounded-2xl overflow-hidden border border-hairline whisper-shadow group">
-        <img 
-          src="/images/campus-quad.jpg" 
-          alt="Historic university campus buildings" 
-          class="w-full h-40 sm:h-56 object-cover photo-soft transition-transform duration-700 group-hover:scale-[1.01]"
-          loading="lazy"
-          width="1200"
-          height="500"
-        />
-        <div class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-canvas-elevated/95 backdrop-blur-md border border-hairline text-[11px] font-mono text-body whisper-shadow">
-          Holistic Admissions Compatibility
+    <section id="tiers" class="mt-16 scroll-mt-20" aria-labelledby="tiers-heading">
+      <h2 id="tiers-heading" class="heading-md text-ink">Reach, target, and safety</h2>
+      <p class="mt-3 text-body">We start from the college's admit rate and adjust it by how far your scores sit above or below its admitted middle 50%. Then:</p>
+      <dl class="mt-6 space-y-5">
+        <div>
+          <dt><span class="tier-badge tier-reach">Reach</span></dt>
+          <dd class="mt-2 text-[15px] leading-relaxed text-body">Admission is unlikely but possible. Every college that admits under 25% of applicants is a reach for everyone, whatever their scores.</dd>
         </div>
-      </div>
-
-      <!-- Critical Notice Callout -->
-      <div class="mb-12 p-6 rounded-lg bg-canvas-elevated border-2 border-[#171717] whisper-shadow">
-        <div class="flex items-start gap-4">
-          <div class="w-8 h-8 rounded-sm bg-ink text-white flex items-center justify-center font-mono text-sm shrink-0 mt-0.5">
-            !
-          </div>
-          <div>
-            <h2 class="text-lg font-semibold text-ink tracking-tight">
-              Fit Score vs. Admissions Acceptance Probability
-            </h2>
-            <p class="text-xs sm:text-sm text-body mt-2 leading-relaxed">
-              The <strong>EZ College Match Score</strong> represents <em>how well a university meets your personal, financial, academic, and environmental preferences</em>. It is an index of mutual compatibility.
-            </p>
-            <p class="text-xs sm:text-sm text-body mt-2 leading-relaxed">
-              <strong>It is NOT an admissions chance calculator.</strong> For example, an applicant with a 1550 SAT and a 3.98 GPA interested in Computer Science may have a <strong>97% Fit Score</strong> with MIT or Stanford, even though those universities have admission rates below 4% and reject thousands of highly qualified applicants each year.
-            </p>
-          </div>
+        <div>
+          <dt><span class="tier-badge tier-target">Target</span></dt>
+          <dd class="mt-2 text-[15px] leading-relaxed text-body">Your profile sits comfortably within the range the college admits.</dd>
         </div>
-      </div>
-
-      <!-- The 5 Scoring Dimensions -->
-      <section id="scoring" class="mb-16 scroll-mt-20">
-        <div class="border-b border-hairline pb-4 mb-8">
-          <span class="text-xs font-mono uppercase text-link font-semibold">WEIGHTED CRITERIA</span>
-          <h2 class="text-2xl sm:text-3xl font-semibold text-ink tracking-tight">
-            The 5 Dimensions of the Fit Score
-          </h2>
-          <p class="text-xs text-mute mt-1">Our algorithm combines 5 factors to determine your personalized match percentage.</p>
+        <div>
+          <dt><span class="tier-badge tier-safety">Safety</span></dt>
+          <dd class="mt-2 text-[15px] leading-relaxed text-body">You clearly exceed the typical admitted student, and the college admits at least half of its applicants. No college under 50% is ever called a safety.</dd>
         </div>
+      </dl>
+      <p class="mt-6 text-[15px] leading-relaxed text-body">
+        Your top five mixes the three: two reaches, two targets, and a safety for strong students, or one reach, two targets, and two safeties for everyone else. Reaches are only picked when your scores are within realistic range of the admitted class.
+      </p>
+    </section>
 
-        <div class="space-y-6">
-          <!-- Dimension 1 -->
-          <div class="p-6 rounded-lg bg-canvas-elevated border border-hairline whisper-shadow">
-            <div class="flex items-center justify-between gap-4 mb-2">
-              <h3 class="text-base font-semibold text-ink tracking-tight">1. Academic Compatibility (30% Weight)</h3>
-              <span class="text-xs font-mono text-link bg-link-soft px-2 py-0.5 rounded-[4px]">30%</span>
-            </div>
-            <p class="text-xs text-body leading-relaxed">
-              We compare your SAT or ACT score against the college's admitted 25th to 75th percentile middle-50% band, and your GPA against admitted averages. Scoring within or above the 25th percentile produces high academic alignment. For test-optional students, GPA rigor and course load drive the calculation without penalty.
-            </p>
-          </div>
+    <section id="aid" class="mt-16 scroll-mt-20" aria-labelledby="aid-heading">
+      <h2 id="aid-heading" class="heading-md text-ink">How prices are estimated</h2>
+      <ul class="mt-6 space-y-4 text-[15px] leading-relaxed text-body">
+        <li><strong class="font-medium text-ink">US private colleges:</strong> the average net price paid by aided students, from federal data. Colleges that meet 100% of demonstrated need are penalized less when they run over budget, because your own price may be lower.</li>
+        <li><strong class="font-medium text-ink">US public universities:</strong> the in-state average net price if you live in that state. If you don't, we add the published difference between out-of-state and in-state tuition.</li>
+        <li><strong class="font-medium text-ink">If you live outside the US:</strong> US colleges give international students little aid and no federal or state grants, so we estimate from published tuition plus about $14k a year in living costs. Colleges that meet 100% of need for admitted students keep their aided average.</li>
+        <li><strong class="font-medium text-ink">Universities abroad:</strong> international tuition, since that is what visiting students pay, plus an estimate of local living costs, so they compare fairly with US net prices, which already include housing.</li>
+      </ul>
+      <p class="mt-4 text-[15px] leading-relaxed text-body">These are estimates. Every US college has a net price calculator on its website — use it before you apply.</p>
+    </section>
 
-          <!-- Dimension 2 -->
-          <div class="p-6 rounded-lg bg-canvas-elevated border border-hairline whisper-shadow">
-            <div class="flex items-center justify-between gap-4 mb-2">
-              <h3 class="text-base font-semibold text-ink tracking-tight">2. Major & Departmental Excellence (25% Weight)</h3>
-              <span class="text-xs font-mono text-link bg-link-soft px-2 py-0.5 rounded-[4px]">25%</span>
-            </div>
-            <p class="text-xs text-body leading-relaxed">
-              General prestige is often misleading. We evaluate specific department tiering, faculty achievements, specialized labs, and employer recruitment in your chosen field of study (e.g. Computer Science, Pre-Med, Business, or Liberal Arts).
-            </p>
-          </div>
+    <section class="mt-16" aria-labelledby="notes-heading">
+      <h2 id="notes-heading" class="heading-md text-ink">What we flag for you</h2>
+      <ul class="mt-6 space-y-4 text-[15px] leading-relaxed text-body">
+        <li>Men's and women's colleges, military colleges, maritime academies, and colleges with religious requirements are labelled and kept out of your top five, because the quiz can't know whether you're eligible. They still appear when you show more matches.</li>
+        <li>If you choose test-optional, colleges that require SAT or ACT scores (such as MIT, Harvard, Yale, Georgetown, UT Austin, Georgia Tech, and Florida's public universities) are flagged and kept out of your top five.</li>
+        <li>Universities that teach mostly in a language other than English are flagged, and only reach your top five when you choose International as a location.</li>
+        <li>If you live in the US and leave your location open, top-five picks abroad come from common degree destinations — the UK, Ireland, Canada, Australia, New Zealand, Singapore, Hong Kong, and the Netherlands. Choose International to see every country.</li>
+      </ul>
+    </section>
 
-          <!-- Dimension 3 -->
-          <div id="aid" class="p-6 rounded-lg bg-canvas-elevated border border-hairline whisper-shadow scroll-mt-24">
-            <div class="flex items-center justify-between gap-4 mb-2">
-              <h3 class="text-base font-semibold text-ink tracking-tight">3. Budget & Financial Aid Commitments (20% Weight)</h3>
-              <span class="text-xs font-mono text-link bg-link-soft px-2 py-0.5 rounded-[4px]">20%</span>
-            </div>
-            <p class="text-xs text-body leading-relaxed">
-              We analyze estimated net prices after institutional grants, not inflated sticker prices. For students seeking financial aid, institutions that meet 100% of demonstrated financial need with no-loan packages receive top affordability ratings.
-            </p>
-          </div>
-
-          <!-- Dimension 4 -->
-          <div class="p-6 rounded-lg bg-canvas-elevated border border-hairline whisper-shadow">
-            <div class="flex items-center justify-between gap-4 mb-2">
-              <h3 class="text-base font-semibold text-ink tracking-tight">4. Campus Setting, Region & Size (15% Weight)</h3>
-              <span class="text-xs font-mono text-link bg-link-soft px-2 py-0.5 rounded-[4px]">15%</span>
-            </div>
-            <p class="text-xs text-body leading-relaxed">
-              Where you spend your four years defines your college experience. We evaluate geographic preferences, urban vs suburban vs college-town environments, and undergraduate size (small seminars vs large university scale).
-            </p>
-          </div>
-
-          <!-- Dimension 5 -->
-          <div class="p-6 rounded-lg bg-canvas-elevated border border-hairline whisper-shadow">
-            <div class="flex items-center justify-between gap-4 mb-2">
-              <h3 class="text-base font-semibold text-ink tracking-tight">5. Core Priority Multiplier (10% Weight)</h3>
-              <span class="text-xs font-mono text-link bg-link-soft px-2 py-0.5 rounded-[4px]">10%</span>
-            </div>
-            <p class="text-xs text-body leading-relaxed">
-              Whatever you declare matters most—corporate career placement, undergraduate research access, athletic spirit, diversity, or maximum ROI—receives a direct multiplier boost in your final ranking.
-            </p>
-          </div>
+    <section id="faq" class="mt-16 scroll-mt-20" aria-labelledby="faq-heading">
+      <h2 id="faq-heading" class="heading-md text-ink">Common questions</h2>
+      <div class="mt-6 divide-y divide-hairline border-y border-hairline">
+        <div class="py-5">
+          <h3 class="text-base font-semibold text-ink">Where does the data come from?</h3>
+          <p class="mt-2 text-[15px] leading-relaxed text-body">Admit rates, middle-50% test scores, tuition, net prices, and enrollment come from federal IPEDS and College Scorecard data, college Common Data Sets, and published university financial-aid figures.</p>
         </div>
-      </section>
-
-      <!-- Visual Break -->
-      <div class="relative mb-16 rounded-2xl overflow-hidden border border-hairline whisper-shadow group">
-        <img 
-          src="/images/graduation.jpg" 
-          alt="Graduates celebrating at commencement ceremony" 
-          class="w-full h-40 sm:h-52 object-cover photo-soft transition-transform duration-700 group-hover:scale-[1.01]"
-          loading="lazy"
-          width="800"
-          height="450"
-        />
-        <div class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-canvas-elevated/95 backdrop-blur-md border border-hairline text-[11px] font-mono text-body whisper-shadow">
-          Long-Term Student Success
+        <div class="py-5">
+          <h3 class="text-base font-semibold text-ink">How should I build my application list?</h3>
+          <p class="mt-2 text-[15px] leading-relaxed text-body">Aim for two or three safeties, three to five targets, and two or three reaches. Use "Show more matches" and the directory's "Where do I stand?" tool to fill each group.</p>
+        </div>
+        <div class="py-5">
+          <h3 class="text-base font-semibold text-ink">Is EZ College Finder free?</h3>
+          <p class="mt-2 text-[15px] leading-relaxed text-body">Yes. There's no sign-up, no paywall, and no paid placement: colleges can't buy a higher spot in your results.</p>
         </div>
       </div>
+    </section>
 
-      <!-- FAQ Section -->
-      <section id="faq" class="mb-16 scroll-mt-20">
-        <div class="border-b border-hairline pb-4 mb-8">
-          <span class="text-xs font-mono uppercase text-link font-semibold">COMMON QUESTIONS</span>
-          <h2 class="text-2xl sm:text-3xl font-semibold text-ink tracking-tight">
-            Frequently Asked Questions
-          </h2>
-        </div>
-
-        <div class="space-y-4">
-          <div class="p-5 rounded-md bg-canvas-elevated border border-hairline whisper-shadow">
-            <h4 class="text-sm font-semibold text-ink">Where is the college data sourced from?</h4>
-            <p class="text-xs text-body mt-1.5 leading-relaxed">
-              All data points—including 25th–75th percentile test scores, tuition costs, net prices, and undergraduate enrollments—are compiled from official Common Data Sets (CDS), the National Center for Education Statistics (IPEDS), and published university financial aid disclosures.
-            </p>
-          </div>
-
-          <div class="p-5 rounded-md bg-canvas-elevated border border-hairline whisper-shadow">
-            <h4 class="text-sm font-semibold text-ink">How should I construct my college application list?</h4>
-            <p class="text-xs text-body mt-1.5 leading-relaxed">
-              We recommend using your match results to select a balanced list: 2–3 Safety schools (high fit, admit rate > 35%, scores above 75th percentile), 4–5 Target schools (strong fit, scores in middle 50%), and 2–3 Reach schools (great fit, highly selective or scores below 25th percentile).
-            </p>
-          </div>
-
-          <div class="p-5 rounded-md bg-canvas-elevated border border-hairline whisper-shadow">
-            <h4 class="text-sm font-semibold text-ink">Is EZ College Match free?</h4>
-            <p class="text-xs text-body mt-1.5 leading-relaxed">
-              Yes, 100% free. We do not sell student data, we do not accept paid college sponsorships to boost school rankings, and there are no paywalls.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Bottom Launch CTA -->
-      <div class="p-8 rounded-[20px] bg-canvas-elevated border border-hairline text-center whisper-shadow">
-        <h3 class="text-2xl font-semibold text-ink tracking-tight mb-2">Ready to test your profile?</h3>
-        <p class="text-xs text-mute mb-6 max-w-md mx-auto">
-          Start our interactive questionnaire and find colleges that fit your genuine goals in less than 2 minutes.
-        </p>
-        <a 
-          href="/#matcher" 
-          class="inline-flex items-center justify-center bg-ink hover:bg-[#2d2d2d] text-white px-7 py-3 rounded-full text-xs font-medium tracking-tight whisper-shadow transition-all"
-        >
-          Launch College Matcher &rarr;
-        </a>
-      </div>
+    <div class="mt-16 rounded-[28px] bg-[#0e1b3d] px-6 py-12 text-center dark:bg-[#111a33]">
+      <h2 class="text-2xl font-semibold tracking-tight text-white sm:text-3xl">Ready to build your list?</h2>
+      <p class="mx-auto mt-3 max-w-md text-white/75">Seven questions, about two minutes.</p>
+      <a href="/#matcher" class="btn mt-6 bg-white text-[#0e1b3d] hover:bg-white/90">Take the quiz</a>
     </div>
   </div>
 </Layout>

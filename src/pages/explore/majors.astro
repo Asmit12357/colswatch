@@ -1,94 +1,56 @@
 ---
-// explore/majors.astro - Directory of colleges sorted by major department strengths
+// explore/majors.astro - Every field of study, with the strongest colleges for each.
 import Layout from '../../layouts/Layout.astro';
 import CollegeCard from '../../components/CollegeCard.astro';
+import ExploreHeader from '../../components/ExploreHeader.astro';
 import { COLLEGES, MAJOR_CATEGORIES } from '../../data/colleges';
+import { effectiveProgramTier } from '../../data/matching';
 
-const majorGroups = MAJOR_CATEGORIES.map(category => ({
-  ...category,
-  colleges: COLLEGES.filter(c => c.popularMajors.some(m => m.category === category.id))
-}));
+const RANK: Record<string, number> = { 'top-5': 4, 'top-10': 3, 'top-15': 2, strong: 1 };
+
+const majorGroups = MAJOR_CATEGORIES.map(category => {
+  const colleges = COLLEGES
+    .map((c, index) => ({ c, index, tier: effectiveProgramTier(c, category.id) }))
+    .filter(x => x.tier !== null)
+    .sort((a, b) => RANK[b.tier!] - RANK[a.tier!] || a.index - b.index)
+    .map(x => x.c);
+  return { ...category, colleges };
+});
 ---
 
-<Layout 
-  title="Best Colleges by Major & Field of Study - EZ College Match"
-  description="Discover premier universities ranked for Computer Science, Business, Engineering, Pre-Med, Natural Sciences, and Humanities."
+<Layout
+  title="Best Colleges by Major & Field of Study | EZ College Finder"
+  description="Discover strong universities for Computer Science, Business, Engineering, Pre-Med, Natural Sciences, Social Sciences, Humanities, and the Arts."
 >
-  <div class="py-12 bg-canvas">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Header (Clean, no top eyebrow badge) -->
-      <div class="mb-10 text-center max-w-3xl mx-auto">
-        <h1 class="text-3xl sm:text-5xl font-semibold text-ink tracking-[-0.03em]">
-          Best Colleges by Major &amp; Field
-        </h1>
-        <p class="text-sm text-body mt-3 leading-relaxed">
-          Prestige varies drastically by academic discipline. Explore universities known for top-tier faculty, cutting-edge labs, and high graduate salaries in your field of study. Jump to any field or visit its dedicated standalone page.
-        </p>
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <ExploreHeader
+      crumbs={[{ href: '/', label: 'Home' }, { label: 'Colleges by major' }]}
+      title="Colleges by major"
+      intro="A college's reputation varies a lot by department. Start from your field to see colleges with strong programs in it."
+      pills={majorGroups.map(g => ({ href: `/explore/majors/${g.id}/`, label: g.label, count: g.colleges.length }))}
+      pillsLabel="Fields of study"
+    />
 
-        <!-- Quick Major Filter Pills (links to dedicated pages) -->
-        <div class="flex flex-wrap items-center justify-center gap-2 mt-6">
-          {majorGroups.map(group => (
-            <a 
-              href={`/explore/majors/${group.id}/`}
-              class="text-xs px-3.5 py-1.5 rounded-full border border-hairline bg-canvas-elevated hover:border-ink text-ink transition-all whisper-shadow flex items-center gap-1.5 group"
-            >
-              <span>{group.label}</span>
-              <span class="text-mute font-mono text-[10px] group-hover:text-link">({group.colleges.length})</span>
-            </a>
-          ))}
-        </div>
-      </div>
-
-      <!-- Major Sections -->
-      <div class="space-y-16">
-        {majorGroups.map(group => (
-          <section id={group.id} class="scroll-mt-20">
-            <div class="border-b border-hairline pb-4 mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-              <div>
-                <h2 class="text-2xl font-semibold text-ink tracking-tight">{group.label}</h2>
-                <p class="text-xs text-mute mt-0.5">Renowned curriculum, distinguished professors, and industry pipelines</p>
-              </div>
-              <div class="flex items-center gap-3">
-                <span class="text-xs font-mono text-mute">{group.colleges.length} Top Programs</span>
-                <a 
-                  href={`/explore/majors/${group.id}/`} 
-                  class="text-xs font-mono text-link hover:underline font-medium inline-flex items-center gap-1"
-                >
-                  <span>View {group.label} Only</span>
-                  <span>&rarr;</span>
-                </a>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {group.colleges.slice(0, 6).map(college => (
-                <CollegeCard college={college} />
-              ))}
-            </div>
-
-            {group.colleges.length > 6 && (
-              <div class="mt-6 text-center">
-                <a 
-                  href={`/explore/majors/${group.id}/`}
-                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-hairline bg-canvas-elevated hover:bg-canvas hover:border-ink text-ink font-mono text-xs transition-colors shadow-xs"
-                >
-                  <span>Explore all {group.colleges.length} {group.label} colleges</span>
-                  <span>&rarr;</span>
-                </a>
-              </div>
-            )}
-          </section>
-        ))}
-      </div>
+    <div class="mt-12 space-y-16">
+      {majorGroups.map(group => (
+        <section id={group.id} class="scroll-mt-20" aria-labelledby={`${group.id}-heading`}>
+          <div class="flex flex-col gap-2 border-b border-hairline pb-4 sm:flex-row sm:items-end sm:justify-between">
+            <h2 id={`${group.id}-heading`} class="text-2xl font-semibold tracking-tight text-ink">{group.label}</h2>
+            <a href={`/explore/majors/${group.id}/`} class="shrink-0 text-sm font-medium text-link hover:underline">See all {group.colleges.length} colleges</a>
+          </div>
+          <div class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {group.colleges.slice(0, 3).map(college => <CollegeCard college={college} />)}
+          </div>
+        </section>
+      ))}
     </div>
   </div>
 
   <script>
-    // Handle old query params e.g. /explore/majors?m=cs -> redirect to dedicated page
+    // Old links such as /explore/majors/?m=cs go to the field's own page.
+    const VALID = ['cs', 'engineering', 'business', 'pre-med', 'natural-sciences', 'social-sciences', 'humanities', 'arts'];
     const params = new URLSearchParams(window.location.search);
     const m = params.get('m') || params.get('category');
-    if (m) {
-      window.location.replace(`/explore/majors/${m}/`);
-    }
+    if (m && VALID.includes(m)) window.location.replace(`/explore/majors/${m}/`);
   </script>
 </Layout>

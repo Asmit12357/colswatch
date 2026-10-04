@@ -1,0 +1,59 @@
+---
+// ExploreHeader.astro - Shared page header for the explore hubs: breadcrumb, title, intro, and quick links.
+interface Crumb {
+  href?: string;
+  label: string;
+}
+
+interface Pill {
+  href: string;
+  label: string;
+  count?: number;
+  active?: boolean;
+}
+
+interface Props {
+  crumbs: Crumb[];
+  title: string;
+  intro: string;
+  stat?: string;
+  pills?: Pill[];
+  pillsLabel?: string;
+}
+
+const { crumbs, title, intro, stat, pills = [], pillsLabel } = Astro.props;
+---
+
+<header class="max-w-4xl">
+  <nav class="flex flex-wrap items-center gap-2 text-sm text-mute" aria-label="Breadcrumb">
+    {crumbs.map((crumb, i) => (
+      <>
+        {i > 0 && <span aria-hidden="true">/</span>}
+        {crumb.href
+          ? <a href={crumb.href} class="hover:text-ink">{crumb.label}</a>
+          : <span class="text-ink" aria-current="page">{crumb.label}</span>}
+      </>
+    ))}
+  </nav>
+  <h1 class="display-lg mt-5 text-ink">{title}</h1>
+  <p class="mt-4 max-w-[62ch] text-lg leading-relaxed text-body">{intro}</p>
+  {stat && <p class="mt-3 text-sm font-medium text-mute">{stat}</p>}
+</header>
+
+{pills.length > 0 && (
+  <nav class="mt-6 flex flex-wrap items-center gap-2" aria-label={pillsLabel || 'Related pages'}>
+    {pills.map(p => (
+      <a
+        href={p.href}
+        class:list={[
+          'inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors',
+          p.active ? 'border-ink bg-ink text-canvas-elevated' : 'border-hairline bg-canvas-elevated text-ink hover:border-link hover:text-link',
+        ]}
+        aria-current={p.active ? 'page' : undefined}
+      >
+        {p.label}
+        {p.count !== undefined && <span class:list={['tnum text-[13px]', p.active ? 'text-canvas-elevated/70' : 'text-mute']}>{p.count}</span>}
+      </a>
+    ))}
+  </nav>
+)}

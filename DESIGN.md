@@ -57,7 +57,7 @@ typography:
   label-sm:
     fontFamily: Geist, Arial, sans-serif
     fontSize: 14px
-    fontWeight: 500 burada komikledin mi yani son DESIGN.md'leri? 
+    fontWeight: 500
     lineHeight: 20px
     letterSpacing: -0.28px
   mono-eyebrow:
@@ -232,6 +232,8 @@ components:
     padding: "{spacing.3xl} {spacing.lg}"
 
 ---
+
+> **How EZ College Finder applies this:** the site keeps Geist and the hairline-card structure below, with three deliberate changes. (1) Ink is Oxford navy `#0e1b3d` instead of neutral black, with cobalt `#2d5bff` for links and focus. (2) The hero has no mesh gradient; its one flourish is the interactive SAT range chart. (3) Reach / Target / Safety have fixed colors (orange, cobalt, green) used everywhere a tier appears, and the middle-50% range bar is the recurring visual device. Tokens live in `src/styles/global.css`; see GUIDANCE.md section 3.
 
 
 ## Overview

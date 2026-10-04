@@ -1,0 +1,163 @@
+---
+// SatRangeChart.astro - Homepage instrument: drag an SAT score and watch well-known colleges sort
+// themselves into reach / target / safety. Uses the same tier rules as the quiz.
+import { COLLEGES } from '../data/colleges';
+import { classifyTier } from '../data/admissions';
+
+const IDS = [
+  'mit', 'stanford', 'duke', 'carnegie-mellon', 'uc-berkeley', 'ucla', 'michigan', 'georgia-tech',
+  'uiuc', 'ut-austin', 'wisconsin', 'purdue', 'ohio-state', 'arizona-state', 'iowa-state', 'univ-alabama',
+];
+const MIN = 900;
+const MAX = 1600;
+const DEFAULT_SAT = 1350;
+
+const rows = IDS
+  .map(id => COLLEGES.find(c => c.id === id))
+  .filter((c): c is NonNullable<typeof c> => Boolean(c && c.academics.sat25 > 0))
+  .map(c => ({
+    id: c.id,
+    label: c.shortName || c.name,
+    name: c.name,
+    sat25: c.academics.sat25,
+    sat75: c.academics.sat75,
+    acceptanceRate: c.academics.acceptanceRate,
+    avgGpa: c.academics.avgGpa,
+  }))
+  .sort((a, b) => (b.sat25 + b.sat75) - (a.sat25 + a.sat75));
+
+const pct = (v: number) => Math.min(100, Math.max(0, ((v - MIN) / (MAX - MIN)) * 100));
+const initialTiers = rows.map(r => classifyTier(r, DEFAULT_SAT));
+const count = (t: string) => initialTiers.filter(x => x === t).length;
+const ticks = [1000, 1200, 1400, 1600];
+---
+
+<div class="sat-chart relative rounded-[28px] border border-hairline bg-canvas-elevated p-5 lifted-shadow sm:p-7" data-sat-chart data-min={MIN} data-max={MAX} data-rows={JSON.stringify(rows.map(({ id, sat25, sat75, acceptanceRate, avgGpa }) => ({ id, sat25, sat75, acceptanceRate, avgGpa })))}>
+  <div class="flex items-end justify-between gap-4">
+    <div>
+      <p class="text-sm font-medium text-body" id="sat-chart-title">Where does your SAT land?</p>
+      <p class="mt-0.5 text-[13px] text-mute">Middle 50% of admitted students at {rows.length} well-known colleges</p>
+    </div>
+    <output for="hero-sat" class="shrink-0 text-4xl font-semibold tracking-tight tnum text-ink sm:text-5xl" data-sat-value>{DEFAULT_SAT}</output>
+  </div>
+
+  <label for="hero-sat" class="sr-only">Your SAT score</label>
+  <input
+    id="hero-sat"
+    type="range"
+    min="800"
+    max="1600"
+    step="10"
+    value={DEFAULT_SAT}
+    class="slider mt-4"
+    style={`--fill:${((DEFAULT_SAT - 800) / 800) * 100}%`}
+    aria-describedby="sat-chart-summary"
+    data-sat-input
+  />
+
+  <div class="relative mt-8">
+    <ul class="grid grid-cols-[4.75rem_1fr] items-center gap-x-3 gap-y-[7px] sm:grid-cols-[6.5rem_1fr]" aria-labelledby="sat-chart-title">
+      {rows.map((r, i) => (
+        <li class="contents" data-row={r.id}>
+          <span class="truncate text-right text-[12px] font-medium text-body sm:text-[13px]" title={r.name}>{r.label}</span>
+          <span class="relative block h-2.5 rounded-full bg-sunken" aria-hidden="true">
+            <span
+              class="sat-chart__band absolute inset-y-0 rounded-full"
+              data-tier={initialTiers[i]}
+              style={`left:${pct(r.sat25).toFixed(2)}%;width:${Math.max(2, pct(r.sat75) - pct(r.sat25)).toFixed(2)}%;--i:${i}`}
+            ></span>
+          </span>
+          <span class="sr-only">{r.name}: middle 50% SAT {r.sat25} to {r.sat75}, <span data-row-tier>{initialTiers[i]}</span></span>
+        </li>
+      ))}
+    </ul>
+
+    <!-- "You" marker spans every row; it lives in the track column only -->
+    <div class="pointer-events-none absolute inset-y-0 left-[calc(4.75rem+0.75rem)] right-0 sm:left-[calc(6.5rem+0.75rem)]" aria-hidden="true">
+      <div class="sat-chart__you absolute -bottom-1.5 -top-1.5 w-0.5 -translate-x-1/2 rounded-full bg-ink" style={`left:${pct(DEFAULT_SAT)}%`} data-sat-line>
+        <span class="absolute -top-6 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink px-2 py-0.5 text-[11px] font-semibold text-canvas-elevated">You</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ml-[calc(4.75rem+0.75rem)] mt-2 flex justify-between text-[11px] text-faint tnum sm:ml-[calc(6.5rem+0.75rem)]" aria-hidden="true">
+    {ticks.map(t => <span>{t}</span>)}
+  </div>
+
+  <div class="mt-5 flex flex-wrap items-center gap-2 border-t border-hairline pt-4">
+    <span class="tier-badge tier-reach"><span data-count="Reach">{count('Reach')}</span> reach</span>
+    <span class="tier-badge tier-target"><span data-count="Target">{count('Target')}</span> target</span>
+    <span class="tier-badge tier-safety"><span data-count="Safety">{count('Safety')}</span> safety</span>
+    <p id="sat-chart-summary" class="sr-only" aria-live="polite" data-sat-summary>
+      With a {DEFAULT_SAT} SAT, {count('Reach')} of these colleges are reaches, {count('Target')} are targets and {count('Safety')} are safeties.
+    </p>
+  </div>
+  <p class="mt-3 text-[13px] leading-relaxed text-mute">
+    Colleges admitting under 25% of applicants are a reach for everyone. Your full list also weighs GPA, major, budget, and campus.
+  </p>
+</div>
+
+<style>
+  .sat-chart__band {
+    background: var(--color-hairline);
+    transform-origin: left center;
+    animation: bar-grow 0.7s var(--ease-out-quart) both;
+    animation-delay: calc(var(--i) * 28ms + 120ms);
+    transition: background-color 0.25s ease;
+  }
+  .sat-chart__band[data-tier="Reach"] { background: var(--color-reach); }
+  .sat-chart__band[data-tier="Target"] { background: var(--color-target); }
+  .sat-chart__band[data-tier="Safety"] { background: var(--color-safety); }
+  .sat-chart__you {
+    transition: left 0.12s ease-out;
+    box-shadow: 0 0 0 2px var(--color-canvas-elevated);
+  }
+</style>
+
+<script>
+  import { classifyTier, type Tier } from '../data/admissions';
+
+  document.querySelectorAll<HTMLElement>('[data-sat-chart]').forEach(chart => {
+    const min = Number(chart.dataset.min);
+    const max = Number(chart.dataset.max);
+    const rows: Array<{ id: string; sat25: number; sat75: number; acceptanceRate: number; avgGpa: number }> = JSON.parse(chart.dataset.rows || '[]');
+    const input = chart.querySelector<HTMLInputElement>('[data-sat-input]');
+    const valueEl = chart.querySelector<HTMLElement>('[data-sat-value]');
+    const line = chart.querySelector<HTMLElement>('[data-sat-line]');
+    const summary = chart.querySelector<HTMLElement>('[data-sat-summary]');
+    if (!input) return;
+
+    let summaryTimer = 0;
+
+    function update() {
+      const sat = Number(input!.value);
+      if (valueEl) valueEl.textContent = String(sat);
+      input!.style.setProperty('--fill', `${((sat - 800) / 800) * 100}%`);
+      if (line) line.style.left = `${Math.min(100, Math.max(0, ((sat - min) / (max - min)) * 100))}%`;
+
+      const counts: Record<Tier, number> = { Reach: 0, Target: 0, Safety: 0 };
+      rows.forEach(r => {
+        const tier = classifyTier(r, sat);
+        counts[tier]++;
+        const li = chart.querySelector(`[data-row="${r.id}"]`);
+        li?.querySelector<HTMLElement>('.sat-chart__band')?.setAttribute('data-tier', tier);
+        const tierText = li?.querySelector('[data-row-tier]');
+        if (tierText) tierText.textContent = tier;
+      });
+      (Object.keys(counts) as Tier[]).forEach(t => {
+        const el = chart.querySelector(`[data-count="${t}"]`);
+        if (el) el.textContent = String(counts[t]);
+      });
+
+      // Announce once the slider settles, not on every step
+      window.clearTimeout(summaryTimer);
+      summaryTimer = window.setTimeout(() => {
+        if (summary) summary.textContent = `With a ${sat} SAT, ${counts.Reach} of these colleges are reaches, ${counts.Target} are targets and ${counts.Safety} are safeties.`;
+      }, 400);
+
+      chart.dispatchEvent(new CustomEvent('ez_sat_change', { bubbles: true, detail: sat }));
+    }
+
+    input.addEventListener('input', update);
+  });
+</script>

@@ -29,6 +29,9 @@ Before making any changes, review this status matrix to **avoid regressing or re
 
 ## 2. Advanced Guidance: The Next Frontier ("The Rest")
 
+> [!NOTE]
+> **Status (October 2026):** The directory was simplified to **search + sort only** (Best known / Name A–Z / Lowest price / Most selective). The filter bar, "Where do I stand?" SAT box, and mobile filter drawer were removed on purpose to keep it simple — do not re-add them. Still implemented: URL sync for `?q=` (or legacy `?search=`) and `?sort=`, progressive loading, debounced search with Ivy/UC/CSU/SUNY/CUNY aliases, and "Compare" buttons on every card, quiz result, and profile page. Priorities 1 and 3 below are historical. Priority 5 (international badges) and a persistent saved-colleges list remain open. The dataset now has 1,000+ colleges; site copy says "1,000+" rather than an exact count.
+
 The initial fixes established data correctness and basic filter controls. The remaining engineering work focuses on **performance, mobile usability, link shareability, and international applicant experience**.
 
 ---
@@ -123,22 +126,34 @@ On mobile screens (< 768px), the 6 multi-select dropdowns, 2 SAT selectors, acce
 ## 3. Engineering Protocols & Code Quality Standards
 
 ### Design System & Theme Rules
-Follow [DESIGN.md](file:///C:/Users/Asmit/OneDrive/Desktop/ezcollegefinder.com/DESIGN.md) strictly:
-- **Canvas:** `bg-canvas` (`#09090b` dark or `#fafafa` light), `bg-canvas-elevated` (`#18181b` / `#ffffff`).
-- **Borders:** `border-hairline` (`rgba(255,255,255,0.08)` / `rgba(0,0,0,0.08)`).
-- **Typography:** `@fontsource/geist-sans` for interface, `@fontsource/geist-mono` for metrics, stats, and badges.
-- **Tailwind:** Tailwind CSS v4 is used with `@theme`. Do not create obsolete Tailwind v3 configuration files.
+DESIGN.md describes the Geist foundation; the EZ-specific tokens live in `src/styles/global.css`:
+- **Ink & canvas:** Oxford-navy ink `#0e1b3d` on cool paper `#f7f8fa` (dark: `#e9edf7` on `#0a0f1c`). Brand/link blue `#2d5bff`.
+- **Tier colors (never reuse for anything else):** Reach `bg-reach` / `text-reach-ink`, Target `bg-target`, Safety `bg-safety`, plus `*-soft` tints and the `.tier-badge .tier-reach|tier-target|tier-safety` classes.
+- **Signature device:** the middle-50% SAT range bar with a "you" marker — `rangeBarHtml()` in `src/lib/collegeCard.ts`. Use it wherever a college's SAT range appears.
+- **Typography:** Geist Sans everywhere; `.display-xl`, `.display-lg`, `.heading-md` for headings; the `tnum` utility for numbers. Sentence case, no uppercase mono eyebrows.
+- **Tailwind v4 cascade layers:** component classes (`.btn`, `.field`, `.option-card`, ...) live in `@layer components` so utilities such as `hidden` or `w-28` can override them. Never add unlayered component CSS. Shadows are `@utility` definitions so `hover:floating-shadow` works.
+
+### Architecture Notes
+- **One card renderer:** `renderCollegeCard()` (`src/lib/collegeCard.ts`) is used by `CollegeCard.astro` (server), the directory, and `CollegeBatchGrid` (load more). Change the card in one place only.
+- **Directory** (`src/pages/colleges/index.astro`) is search + sort only. Search ranks name matches above city/state matches.
+- **Directory data** is generated at build time by `src/pages/data/colleges.json.ts` from `src/data/colleges.ts` — do not hand-edit a static copy.
+- **Admissions math** (`src/data/admissions.ts`) is shared by the quiz, directory, profile pages, and homepage chart. Under 25% admit is always Reach; under 50% is never Safety.
+- **Matching** (`src/data/matching.ts`): picks are chosen by **fit** (academics/major/cost/campus/priority at 35/25/20/10/10, `fitScore`) within each reach/target/safety slot, then shown by **match score** (28/21/17/8/6 plus a 20% admission outlook that is full from ~65% likelihood up, `preciseScore` → `overallScore`). The raw score is stretched ×1.4, then `setDisplayScores()` widens small gaps below the best pick (≤ 5 extra points, order preserved) and splits any rounding tie among the five headline picks. `test:matching` checks median top-5 spread ≥ 12 and no ties. GPA and SAT are weighted equally in `academicZ()`. Testing policy lives in `testPolicy()` (`TEST_REQUIRED` set; California publics are test-blind and compared on GPA only) — update the set when colleges change policy. Weighted GPA averages above 4.0 are converted with `unweightedAvgGpa()` in `admissions.ts`. Students from outside the US are priced from published tuition + living costs unless a private college meets full need; prices abroad include a living-cost estimate. An unlisted major gets partial credit via `unlistedMajorScore()` because `popularMajors` only lists signature programs. Program-tier claims are capped by institutional selectivity; out-of-state and international prices are estimated; special-mission and non-English-taught colleges are flagged and kept out of the top five; US residents who leave location open only get common degree destinations abroad in their top five. Keep `/how-it-works/` in sync with any change.
+- **SEO copy:** the homepage text after the quiz (article, benchmark table, quick-start steps, FAQ) is SEO copy written by the owner. Restyle it freely but do not reword it.
+- **Bundle size:** the 1.3 MB dataset is only loaded with a dynamic `import()`. Never import `COLLEGES` statically from a client `<script>`.
 
 ### Development Commands
 - Start dev server: `astro dev --background`
 - Run data integrity test: `npm run test:data`
-- Run production build: `npm run build`
+- Run matching invariant tests: `npm run test:matching`
+- Run production build: `npm run build` (on Windows inside OneDrive, if the build fails with "options.recursive is no longer supported", delete `dist/` and rebuild)
 - Deploy to Cloudflare: `npm run deploy`
 
 ### Regression Checklist for Any New PR
 - [ ] `npm run test:data` exits with code 0 (0 duplicate IDs, 0 duplicate names, 0 templated entries).
-- [ ] `npm run build` compiles 36+ static routes without type errors or broken links.
-- [ ] Search works across university names, acronyms, and locations.
+- [ ] `npm run test:matching` exits with code 0.
+- [ ] `npm run build` succeeds and `node scripts/verify_internal_links.mjs` reports 0 broken links.
+- [ ] Search works across university names, acronyms, aliases (Ivy, UC, CSU, SUNY, CUNY), and locations.
 - [ ] Multi-select checkboxes function correctly without event propagation bugs.
-- [ ] "Where Do I Stand?" correctly calculates Reach/Target/Safety bands.
+- [ ] "Where Do I Stand?" uses `classifyTier()` from `src/data/admissions.ts`.
 - [ ] Accessibility: all interactive elements have visible focus rings and valid `aria-label` / `title` attributes.

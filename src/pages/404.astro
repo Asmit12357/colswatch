@@ -1,81 +1,36 @@
 ---
-// 404.astro - Custom 404 Page Not Found error page
+// 404.astro - Page not found.
 import Layout from '../layouts/Layout.astro';
+
+const destinations = [
+  { href: '/colleges/', title: 'Search all colleges', body: 'Search 1,000+ colleges by name, cost, or selectivity.' },
+  { href: '/explore/sat/', title: 'Colleges by SAT', body: 'Find colleges where your score is typical.' },
+  { href: '/explore/affordable/', title: 'Affordable colleges', body: 'Low net prices and full-need aid.' },
+];
 ---
 
-<Layout 
+<Layout
   title="404: Page Not Found | EZ College Finder"
-  description="The page you are looking for could not be found. Explore our 1,000+ college directory or take the free college match quiz."
+  description="This page doesn't exist. Search the college directory or take the free college match quiz."
   robots="noindex, nofollow"
 >
-  <div class="min-h-[70vh] flex items-center justify-center py-16 bg-canvas px-4 sm:px-6 lg:px-8">
-    <div class="max-w-2xl w-full text-center">
-      <!-- Large Display Code -->
-      <div class="text-7xl sm:text-9xl font-semibold font-mono tracking-tighter text-ink mb-4 select-none">
-        404
-      </div>
-
-      <!-- Heading -->
-      <h1 class="text-2xl sm:text-4xl font-semibold text-ink tracking-tight mb-3">
-        Lost in the college search?
-      </h1>
-
-      <!-- Description -->
-      <p class="text-sm sm:text-base text-body max-w-lg mx-auto mb-8 leading-relaxed">
-        The link you followed may be broken, or the page may have been moved. Don't worry—we can still help you discover colleges that fit your profile.
-      </p>
-
-      <!-- Primary Action Buttons -->
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-12">
-        <a 
-          href="/" 
-          class="w-full sm:w-auto inline-flex items-center justify-center bg-ink hover:bg-[#2d2d2d] text-canvas-elevated px-7 py-3 rounded-full text-sm font-medium tracking-tight whisper-shadow transition-all"
-        >
-          Return to Homepage &rarr;
-        </a>
-        <a 
-          href="/#matcher" 
-          class="w-full sm:w-auto inline-flex items-center justify-center bg-canvas-elevated hover:bg-hairline-soft text-ink border border-hairline px-6 py-3 rounded-full text-sm font-medium tracking-tight whisper-shadow transition-all"
-        >
-          Start Matcher Quiz
-        </a>
-      </div>
-
-      <!-- Helpful Discovery Shortcuts -->
-      <div class="pt-8 border-t border-hairline text-left">
-        <span class="block text-xs font-mono uppercase tracking-wider text-mute mb-4 text-center sm:text-left">
-          POPULAR DESTINATIONS
-        </span>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <a 
-            href="/colleges/" 
-            class="p-4 rounded-xl bg-canvas-elevated border border-hairline hover:border-ink transition-all whisper-shadow block group"
-          >
-            <span class="text-xs font-mono text-link block mb-1">Directory</span>
-            <span class="text-sm font-semibold text-ink block group-hover:text-link transition-colors">All 1,000+ Colleges</span>
-            <span class="text-xs text-mute mt-1 block">Filter by GPA, SAT &amp; budget</span>
-          </a>
-
-          <a 
-            href="/explore/sat/" 
-            class="p-4 rounded-xl bg-canvas-elevated border border-hairline hover:border-ink transition-all whisper-shadow block group"
-          >
-            <span class="text-xs font-mono text-link block mb-1">Scores</span>
-            <span class="text-sm font-semibold text-ink block group-hover:text-link transition-colors">Colleges by SAT</span>
-            <span class="text-xs text-mute mt-1 block">1200, 1300, 1400+ tiers</span>
-          </a>
-
-          <a 
-            href="/explore/affordable/" 
-            class="p-4 rounded-xl bg-canvas-elevated border border-hairline hover:border-ink transition-all whisper-shadow block group"
-          >
-            <span class="text-xs font-mono text-link block mb-1">Financial Aid</span>
-            <span class="text-sm font-semibold text-ink block group-hover:text-link transition-colors">Affordable Colleges</span>
-            <span class="text-xs text-mute mt-1 block">Low net prices &amp; full need</span>
-          </a>
-        </div>
-      </div>
-
+  <div class="mx-auto flex min-h-[65vh] max-w-3xl flex-col justify-center px-4 py-16 sm:px-6">
+    <p class="text-7xl font-semibold tracking-tight tnum text-faint sm:text-8xl">404</p>
+    <h1 class="mt-4 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">This page doesn't exist</h1>
+    <p class="mt-3 max-w-lg text-lg leading-relaxed text-body">The link may be broken, or the page may have moved. Here are good places to pick up your search.</p>
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+      <a href="/#matcher" class="btn btn-primary">Take the quiz</a>
+      <a href="/" class="btn btn-secondary">Go to the homepage</a>
     </div>
+    <ul class="mt-12 grid gap-3 border-t border-hairline pt-8 sm:grid-cols-3">
+      {destinations.map(d => (
+        <li>
+          <a href={d.href} class="group block h-full rounded-2xl border border-hairline bg-canvas-elevated p-4 transition-shadow hover:floating-shadow">
+            <span class="block font-semibold text-ink group-hover:text-link">{d.title}</span>
+            <span class="mt-1 block text-sm text-body">{d.body}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
   </div>
 </Layout>

@@ -1,108 +1,75 @@
 ---
-// Footer.astro - Adheres to DESIGN.md specs: Geist typography, hairline top border, #fafafa canvas
+// Footer.astro - Site footer: fit-score disclaimer, link groups, and data sources.
+import Logo from './Logo.astro';
+
+const groups = [
+  {
+    title: 'Explore',
+    links: [
+      { href: '/colleges/', label: 'All colleges' },
+      { href: '/explore/sat/', label: 'Colleges by SAT' },
+      { href: '/explore/gpa/', label: 'Colleges by GPA' },
+      { href: '/explore/affordable/', label: 'Affordable colleges' },
+      { href: '/explore/research/', label: 'Research universities' },
+      { href: '/explore/career/', label: 'Career outcomes' },
+    ],
+  },
+  {
+    title: 'Majors',
+    links: [
+      { href: '/explore/majors/cs/', label: 'Computer science' },
+      { href: '/explore/majors/engineering/', label: 'Engineering' },
+      { href: '/explore/majors/business/', label: 'Business' },
+      { href: '/explore/majors/pre-med/', label: 'Pre-med & health' },
+      { href: '/explore/majors/humanities/', label: 'Humanities' },
+      { href: '/explore/majors/', label: 'All majors' },
+    ],
+  },
+  {
+    title: 'About',
+    links: [
+      { href: '/how-it-works/', label: 'How matching works' },
+      { href: '/about/', label: 'About us' },
+      { href: '/#faq', label: 'FAQ' },
+      { href: '/contact/', label: 'Contact' },
+      { href: '/privacy/', label: 'Privacy' },
+      { href: '/terms/', label: 'Terms' },
+    ],
+  },
+];
 ---
 
-<footer class="bg-canvas border-t border-hairline pt-16 pb-12 mt-20 text-sm text-body">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <!-- Notice & Disclaimer Banner -->
-    <div class="mb-12 p-5 rounded-md bg-canvas-elevated border border-hairline whisper-shadow">
-      <div class="flex items-start gap-3">
-        <div class="p-1 rounded bg-hairline-soft text-ink mt-0.5 shrink-0">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-          </svg>
-        </div>
-        <div>
-          <h4 class="font-semibold text-ink text-sm tracking-tight mb-1">
-            Important Note: Fit Score vs. Admissions Probability
-          </h4>
-          <p class="text-xs text-mute leading-relaxed">
-            EZ College Match calculates an objective <strong>Fit Score</strong> reflecting how well a university matches your declared academic profile, budget, intended major, and lifestyle preferences. <strong>A high fit score does not imply guaranteed admission or estimate acceptance probability.</strong> Always consult official university admissions portals for formal application criteria and deadlines.
-          </p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Multi-Column Links -->
-    <div class="grid grid-cols-2 md:grid-cols-5 gap-8 mb-12">
-      <!-- Brand & Mission -->
-      <div class="col-span-2">
-        <a href="/" class="flex items-center gap-2.5 mb-3 group w-fit">
-          <div class="w-8 h-8 rounded-sm bg-[#171717] text-white dark:bg-[#ededed] dark:text-[#0a0a0a] flex items-center justify-center font-bold text-sm tracking-tight transition-opacity group-hover:opacity-90 shadow-xs">
-            EZ
-          </div>
-          <div class="flex flex-col">
-            <span class="font-semibold text-base text-ink tracking-tight">
-              EZ College Match
-            </span>
-            <span class="text-[11px] text-mute font-mono leading-none">ezcollegefinder.com</span>
-          </div>
+<footer class="mt-24 border-t border-hairline bg-canvas-elevated">
+  <div class="mx-auto max-w-7xl px-4 pb-10 pt-14 sm:px-6 lg:px-8">
+    <div class="grid gap-10 lg:grid-cols-[1.4fr_repeat(3,1fr)]">
+      <div class="max-w-sm">
+        <a href="/" class="inline-flex items-center gap-2.5" aria-label="EZ College Finder home">
+          <Logo size={32} class="rounded-lg dark:ring-1 dark:ring-white/15" />
+          <span class="text-[15px] font-semibold tracking-tight text-ink">EZ College Finder</span>
         </a>
-        <p class="text-xs text-mute leading-relaxed max-w-sm mb-4">
-          Helping students and families discover colleges that match their genuine academic, financial, and personal goals—eliminating the overwhelm of manual research.
+        <p class="mt-4 text-sm leading-relaxed text-body">
+          A free college matcher for students and families. No sign-up, no sponsored rankings, and no selling your data.
         </p>
-        <div class="flex items-center gap-3 text-xs text-mute font-mono">
-          <span>&copy; {new Date().getFullYear()} EZ College Match</span>
-          <span>&middot;</span>
-          <span>ezcollegefinder.com</span>
+        <p class="mt-4 rounded-xl bg-sunken p-3.5 text-[13px] leading-relaxed text-body">
+          A match score shows how well a college fits what you told us and how realistic admission looks. It is not your chance of admission — always check each college's official admissions site.
+        </p>
+      </div>
+
+      {groups.map(group => (
+        <div>
+          <h2 class="text-sm font-semibold text-ink">{group.title}</h2>
+          <ul class="mt-3 space-y-2.5">
+            {group.links.map(link => (
+              <li><a href={link.href} class="text-sm text-body transition-colors hover:text-ink">{link.label}</a></li>
+            ))}
+          </ul>
         </div>
-      </div>
-
-      <!-- Discovery Hubs -->
-      <div>
-        <h5 class="text-xs font-mono uppercase tracking-wider text-ink font-semibold mb-3">
-          Discovery Hubs
-        </h5>
-        <ul class="space-y-2 text-xs">
-          <li><a href="/colleges/" class="hover:text-ink transition-colors">College Directory</a></li>
-          <li><a href="/explore/sat/" class="hover:text-ink transition-colors">Colleges by SAT</a></li>
-          <li><a href="/explore/gpa/" class="hover:text-ink transition-colors">Colleges by GPA</a></li>
-          <li><a href="/explore/affordable/" class="hover:text-ink transition-colors">Affordable Colleges</a></li>
-          <li><a href="/explore/research/" class="hover:text-ink transition-colors">Top Research Hubs</a></li>
-          <li><a href="/explore/career/" class="hover:text-ink transition-colors">Career & Co-Op Leaders</a></li>
-        </ul>
-      </div>
-
-      <!-- By Major -->
-      <div>
-        <h5 class="text-xs font-mono uppercase tracking-wider text-ink font-semibold mb-3">
-          Top Majors
-        </h5>
-        <ul class="space-y-2 text-xs">
-          <li><a href="/explore/majors/cs/" class="hover:text-ink transition-colors">Computer Science &amp; AI</a></li>
-          <li><a href="/explore/majors/engineering/" class="hover:text-ink transition-colors">Engineering Programs</a></li>
-          <li><a href="/explore/majors/business/" class="hover:text-ink transition-colors">Business &amp; Finance</a></li>
-          <li><a href="/explore/majors/pre-med/" class="hover:text-ink transition-colors">Pre-Med &amp; Health</a></li>
-          <li><a href="/explore/majors/humanities/" class="hover:text-ink transition-colors">Liberal Arts &amp; Law</a></li>
-          <li><a href="/explore/majors/" class="text-link hover:underline font-mono">All Majors Directory &rarr;</a></li>
-        </ul>
-      </div>
-
-      <!-- About & Methodology -->
-      <div>
-        <h5 class="text-xs font-mono uppercase tracking-wider text-ink font-semibold mb-3">
-          About &amp; Guide
-        </h5>
-        <ul class="space-y-2 text-xs">
-          <li><a href="/about/" class="hover:text-ink transition-colors">About Us</a></li>
-          <li><a href="/how-it-works/" class="hover:text-ink transition-colors">How Matching Works</a></li>
-          <li><a href="/how-it-works/#scoring" class="hover:text-ink transition-colors">Fit Score Algorithm</a></li>
-          <li><a href="/how-it-works/#aid" class="hover:text-ink transition-colors">Financial Aid Guide</a></li>
-          <li><a href="/#faq" class="hover:text-ink transition-colors">Frequently Asked Questions</a></li>
-          <li><a href="/contact/" class="hover:text-ink transition-colors">Contact Us</a></li>
-        </ul>
-      </div>
+      ))}
     </div>
 
-    <!-- Bottom Bar -->
-    <div class="pt-8 border-t border-hairline flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-mute">
-      <p>Data compiled from IPEDS, Common Data Sets, and official university financial aid disclosures.</p>
-      <div class="flex flex-wrap items-center gap-4">
-        <a href="/about/" class="hover:text-ink">About Us</a>
-        <a href="/privacy/" class="hover:text-ink">Privacy Policy</a>
-        <a href="/terms/" class="hover:text-ink">Terms of Service</a>
-        <a href="/contact/" class="hover:text-ink">Contact</a>
-      </div>
+    <div class="mt-12 flex flex-col gap-2 border-t border-hairline pt-6 text-[13px] text-mute sm:flex-row sm:items-center sm:justify-between">
+      <p>&copy; {new Date().getFullYear()} EZ College Finder</p>
+      <p>Data from IPEDS, College Scorecard, Common Data Sets, and university financial-aid disclosures.</p>
     </div>
   </div>
 </footer>

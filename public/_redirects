@@ -1,0 +1,12 @@
+# Cloudflare Pages: permanent redirects for alias URLs (the matching Astro pages are a fallback).
+/about-us/ /about/ 301
+/contact-us/ /contact/ 301
+/privacy-policy/ /privacy/ 301
+/terms-and-conditions/ /terms/ 301
+/explore/aid/ /explore/affordable/ 301
+/explore/cs/ /explore/majors/cs/ 301
+/explore/business/ /explore/majors/business/ 301
+/explore/engineering/ /explore/majors/engineering/ 301
+/explore/pre-med/ /explore/majors/pre-med/ 301
+/colleges/cuny-baruch/ /colleges/baruch/ 301
+/colleges/uncc/ /colleges/unc-charlotte/ 301

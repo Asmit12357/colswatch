@@ -1,135 +1,59 @@
 ---
-// explore/sat.astro - Explore colleges by SAT score ranges and test-optional policies
+// explore/sat.astro - Colleges grouped by the SAT scores of the students they admit.
 import Layout from '../../layouts/Layout.astro';
 import CollegeCard from '../../components/CollegeCard.astro';
-import { COLLEGES } from '../../data/colleges';
-
-const tiers = [
-  {
-    id: '1500-plus',
-    title: 'SAT 1500+ (Ivy & Elite STEM)',
-    range: '1500–1600',
-    description: 'Top-tier institutions where the middle 50% SAT scores range from 1500 to 1580+.',
-    colleges: COLLEGES.filter(c => c.academics.sat75 >= 1550)
-  },
-  {
-    id: '1400-1490',
-    title: 'SAT 1400–1490 (Public Ivies & High Privates)',
-    range: '1400–1490',
-    description: 'Premier national universities offering top 15 academic departments and rich campus life.',
-    colleges: COLLEGES.filter(c => c.academics.sat75 >= 1480 && c.academics.sat75 < 1550)
-  },
-  {
-    id: '1250-1390',
-    title: 'SAT 1250–1390 (Top Flagships & Tech Leaders)',
-    range: '1250–1390',
-    description: 'Large state flagships and specialized institutions with high-impact programs and high ROI.',
-    colleges: COLLEGES.filter(c => c.academics.sat75 >= 1380 && c.academics.sat75 < 1480)
-  },
-  {
-    id: 'test-optional',
-    title: 'Test-Optional Friendly Champions',
-    range: 'Test-Optional',
-    description: 'Colleges that evaluate applicants holistically without requiring or penalizing non-submission of SAT/ACT.',
-    colleges: COLLEGES.filter(c => c.academics.acceptanceRate > 15 || c.id === 'bowdoin')
-  }
-];
+import ExploreHeader from '../../components/ExploreHeader.astro';
+import { SAT_TIERS } from '../../lib/satTiers';
 ---
 
-<Layout 
-  title="SAT College Finder: Match Colleges by SAT Scores & GPA | EZ College Match"
-  description="Explore colleges by SAT score range and middle-50% percentiles. Browse 1500+, 1400-1490, 1250-1390, and test-optional universities."
+<Layout
+  title="SAT College Finder: Match Colleges by SAT Scores & GPA | EZ College Finder"
+  description="Explore colleges by SAT score range and middle-50% percentiles. Browse colleges for 1500+, 1400-1490, 1250-1390, and 1000-1240 SAT scores, plus colleges where test scores matter less."
 >
-  <div class="py-12 bg-canvas">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Breadcrumb Navigation -->
-      <nav class="mb-6 flex items-center gap-2 text-xs font-mono text-mute">
-        <a href="/" class="hover:text-ink transition-colors">Home</a>
-        <span>/</span>
-        <a href="/explore/majors/" class="hover:text-ink transition-colors">Explore</a>
-        <span>/</span>
-        <span class="text-ink font-medium">SAT Score Ranges</span>
-      </nav>
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <ExploreHeader
+      crumbs={[{ href: '/', label: 'Home' }, { label: 'Colleges by SAT' }]}
+      title="Colleges by SAT score"
+      intro="Find colleges where your score is typical. Each bracket groups colleges by the midpoint of their admitted students' middle-50% SAT range."
+      pills={SAT_TIERS.map(t => ({ href: `/explore/sat/${t.id}/`, label: t.range, count: t.colleges.length }))}
+      pillsLabel="SAT brackets"
+    />
 
-      <!-- Header (Clean, no top eyebrow badge) -->
-      <div class="mb-10 text-center max-w-3xl mx-auto">
-        <h1 class="text-3xl sm:text-5xl font-semibold text-ink tracking-[-0.03em]">
-          Colleges by SAT Score Range
-        </h1>
-        <p class="text-sm text-body mt-3 leading-relaxed">
-          See which universities match your test score range. Explore full ranges below, or jump directly into a dedicated score tier page.
-        </p>
+    <p class="mt-6 text-sm text-body">
+      Prefer to search by GPA? See <a href="/explore/gpa/" class="font-medium text-link hover:underline">colleges by GPA</a>.
+    </p>
 
-        <!-- Quick Anchor Jump Bar -->
-        <div class="flex flex-wrap items-center justify-center gap-2 mt-6">
-          {tiers.map(t => (
-            <a 
-              href={`/explore/sat/${t.id}/`}
-              class="text-xs font-mono px-3 py-1.5 rounded-full border border-hairline bg-canvas-elevated text-ink hover:border-ink transition-all whisper-shadow flex items-center gap-1.5"
-            >
-              <span>{t.range}</span>
-              <span class="text-mute text-[10px]">({t.colleges.length})</span>
-            </a>
-          ))}
-        </div>
-      </div>
-
-      <!-- Tiers -->
-      <div class="space-y-16">
-        {tiers.map(tier => (
-          <section id={tier.id} class="scroll-mt-20">
-            <div class="border-b border-hairline pb-4 mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-              <div>
-                <h2 class="text-2xl font-semibold text-ink tracking-tight">{tier.title}</h2>
-                <p class="text-xs text-mute mt-0.5">{tier.description}</p>
-              </div>
-              <div class="flex items-center gap-3">
-                <span class="text-xs font-mono text-mute">{tier.colleges.length} Universities</span>
-                <a 
-                  href={`/explore/sat/${tier.id}/`} 
-                  class="text-xs font-mono text-link hover:underline font-medium inline-flex items-center gap-1"
-                >
-                  <span>View {tier.range} Only</span>
-                  <span>&rarr;</span>
-                </a>
-              </div>
+    <div class="mt-12 space-y-16">
+      {SAT_TIERS.map(tier => (
+        <section id={tier.id} class="scroll-mt-20" aria-labelledby={`${tier.id}-heading`}>
+          <div class="flex flex-col gap-2 border-b border-hairline pb-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 id={`${tier.id}-heading`} class="text-2xl font-semibold tracking-tight text-ink">{tier.title}</h2>
+              <p class="mt-1 max-w-[65ch] text-[15px] text-body">{tier.description}</p>
             </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {tier.colleges.slice(0, 6).map(college => (
-                <CollegeCard college={college} />
-              ))}
-            </div>
-
-            {tier.colleges.length > 6 && (
-              <div class="mt-6 text-center">
-                <a 
-                  href={`/explore/sat/${tier.id}/`}
-                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-hairline bg-canvas-elevated hover:bg-canvas hover:border-ink text-ink font-mono text-xs transition-colors shadow-xs"
-                >
-                  <span>Explore all {tier.colleges.length} {tier.range} colleges</span>
-                  <span>&rarr;</span>
-                </a>
-              </div>
-            )}
-          </section>
-        ))}
-      </div>
+            <a href={`/explore/sat/${tier.id}/`} class="shrink-0 text-sm font-medium text-link hover:underline">See all {tier.colleges.length}</a>
+          </div>
+          <div class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {tier.colleges.slice(0, 3).map(college => <CollegeCard college={college} />)}
+          </div>
+        </section>
+      ))}
     </div>
   </div>
 
   <script>
-    // Handle old query params e.g. /explore/sat?range=1400-1500
-    const params = new URLSearchParams(window.location.search);
-    const range = params.get('range');
+    // Old links such as /explore/sat/?range=1500-1600 go to the matching bracket page.
+    const range = new URLSearchParams(window.location.search).get('range');
     if (range) {
-      if (range.includes('1400') || range.includes('1500')) {
-        window.location.replace('/explore/sat/1400-1490/');
-      } else if (range.includes('1500') || range.includes('1600')) {
-        window.location.replace('/explore/sat/1500-plus/');
-      } else if (range.includes('1250') || range.includes('1300')) {
-        window.location.replace('/explore/sat/1250-1390/');
-      }
+      const nums = (range.match(/\d{3,4}/g) || []).map(Number);
+      const low = nums.length ? Math.min(...nums) : NaN;
+      const id = /optional/i.test(range) ? 'test-optional'
+        : low >= 1500 ? '1500-plus'
+        : low >= 1400 ? '1400-1490'
+        : low >= 1250 ? '1250-1390'
+        : low >= 400 ? '1000-1240'
+        : null;
+      if (id) window.location.replace(`/explore/sat/${id}/`);
     }
   </script>
 </Layout>

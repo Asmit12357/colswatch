@@ -1,659 +1,550 @@
 ---
-// Questionnaire.astro - Engaging, student-friendly 7-question college fit matcher
+// Questionnaire.astro - The seven-step fit quiz and its results.
+// The college dataset is only downloaded when a student starts the quiz (or opens a shared link).
 import { MAJOR_CATEGORIES, REGIONS, SETTINGS, SIZE_TIERS, PRIORITIES } from '../data/colleges';
 
-const MAJOR_CODES: Record<string, string> = {
-  cs: 'CS',
-  engineering: 'ENG',
-  business: 'BIZ',
-  'pre-med': 'MED',
-  'natural-sciences': 'SCI',
-  'social-sciences': 'SOC',
-  humanities: 'HUM',
-  arts: 'ART'
+const STEPS = [
+  { title: 'Grades & scores', heading: 'What are your grades and test scores?', hint: 'We compare you with the middle 50% of students each college admits.' },
+  { title: 'Field of study', heading: 'What do you want to study?', hint: 'Colleges with strong departments in your field rank higher.' },
+  { title: 'Location', heading: 'Where would you like to study?', hint: 'Pick as many as you like.' },
+  { title: 'Campus setting', heading: 'What kind of place feels like home?', hint: 'Pick as many as you like.' },
+  { title: 'Campus size', heading: 'How big a campus do you want?', hint: 'Pick as many as you like.' },
+  { title: 'Budget', heading: 'What can your family pay each year?', hint: 'We compare this with each college\'s average net price — what aided students pay after grants, including housing.' },
+  { title: 'Top priority', heading: 'What matters most to you?', hint: 'Your top priority feeds into your match score.' },
+];
+
+const ICONS: Record<string, string> = {
+  cs: 'M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5',
+  engineering: 'M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z',
+  business: 'M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z',
+  'pre-med': 'M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z',
+  'natural-sciences': 'M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5',
+  'social-sciences': 'M12 3v17.25m0 0c-1.472 0-2.882.265-4.185.75M12 20.25c1.472 0 2.882.265 4.185.75M18.75 4.97A48.416 48.416 0 0012 4.5c-2.291 0-4.545.16-6.75.47m13.5 0c1.01.143 2.01.317 3 .52m-3-.52l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.988 5.988 0 01-2.031.352 5.988 5.988 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L18.75 4.971zm-16.5.52c.99-.203 1.99-.377 3-.52m0 0l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.989 5.989 0 01-2.031.352 5.989 5.989 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L5.25 4.971z',
+  humanities: 'M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25',
+  arts: 'M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.395m3.42 3.42a15.995 15.995 0 004.764-4.648l3.876-5.814a1.151 1.151 0 00-1.597-1.597L14.146 6.32a15.996 15.996 0 00-4.649 4.763m3.42 3.42a6.776 6.776 0 00-3.42-3.42',
+  undecided: 'M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z',
+  urban: 'M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21',
+  suburban: 'M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25',
+  'college-town': 'M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5',
+  rural: 'M3 20.25l5.25-9 3.75 6 2.25-3.75 6.75 6.75H3zM15.75 6.75a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z',
+  small: 'M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z',
+  medium: 'M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z',
+  large: 'M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z',
+  career: 'M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v.894m7.5 0a48.667 48.667 0 00-7.5 0',
+  research: 'M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z',
+  sports: 'M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 002.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 012.916.52 6.003 6.003 0 01-5.395 4.972m0 0a6.726 6.726 0 01-2.749 1.35m0 0a6.772 6.772 0 01-3.044 0',
+  diversity: 'M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418',
+  value: 'M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z',
 };
+
+const US_STATES: Array<[string, string]> = [
+  ['AL', 'Alabama'], ['AK', 'Alaska'], ['AZ', 'Arizona'], ['AR', 'Arkansas'], ['CA', 'California'], ['CO', 'Colorado'],
+  ['CT', 'Connecticut'], ['DE', 'Delaware'], ['DC', 'District of Columbia'], ['FL', 'Florida'], ['GA', 'Georgia'],
+  ['HI', 'Hawaii'], ['ID', 'Idaho'], ['IL', 'Illinois'], ['IN', 'Indiana'], ['IA', 'Iowa'], ['KS', 'Kansas'],
+  ['KY', 'Kentucky'], ['LA', 'Louisiana'], ['ME', 'Maine'], ['MD', 'Maryland'], ['MA', 'Massachusetts'],
+  ['MI', 'Michigan'], ['MN', 'Minnesota'], ['MS', 'Mississippi'], ['MO', 'Missouri'], ['MT', 'Montana'],
+  ['NE', 'Nebraska'], ['NV', 'Nevada'], ['NH', 'New Hampshire'], ['NJ', 'New Jersey'], ['NM', 'New Mexico'],
+  ['NY', 'New York'], ['NC', 'North Carolina'], ['ND', 'North Dakota'], ['OH', 'Ohio'], ['OK', 'Oklahoma'],
+  ['OR', 'Oregon'], ['PA', 'Pennsylvania'], ['RI', 'Rhode Island'], ['SC', 'South Carolina'], ['SD', 'South Dakota'],
+  ['TN', 'Tennessee'], ['TX', 'Texas'], ['UT', 'Utah'], ['VT', 'Vermont'], ['VA', 'Virginia'], ['WA', 'Washington'],
+  ['WV', 'West Virginia'], ['WI', 'Wisconsin'], ['WY', 'Wyoming'],
+];
+
+const US_REGIONS = REGIONS.filter(r => r.id !== 'international');
+const INTL_REGION = REGIONS.find(r => r.id === 'international');
+
+const BUDGETS = [
+  { value: '25000', label: 'Under $25k', note: 'In-state publics, generous aid' },
+  { value: '45000', label: '$25k – $45k', note: 'Most flagships and many privates' },
+  { value: '65000', label: '$45k – $65k', note: 'Most private colleges' },
+  { value: '95000', label: 'No limit', note: 'Cost won\'t limit the list' },
+];
+
+const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>';
 ---
 
-<section id="matcher" class="py-16 scroll-mt-20">
-  <div class="max-w-4xl mx-auto px-4 sm:px-6">
-    <!-- Section Header -->
-    <div class="text-center mb-8">
-      <h2 class="text-3xl sm:text-4xl font-semibold text-ink tracking-[-0.03em]">
-        Discover Colleges That Fit Your Profile
-      </h2>
-      <p class="text-sm text-body max-w-xl mx-auto mt-2 leading-relaxed">
-        Answer 7 quick questions about your academics, budget, intended major, and preferences. Get an instant personalized match score and explanation for each school.
-      </p>
+<section id="matcher" class="scroll-mt-16 border-t border-hairline">
+  <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+    <div class="max-w-2xl">
+      <h2 class="display-lg text-ink">Build your college list</h2>
+      <p class="mt-4 text-lg leading-relaxed text-body">Seven quick questions, no sign-up. Your answers stay on your device unless you share a link to your results.</p>
     </div>
 
+    <div class="mt-10 grid items-start gap-6 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-10">
+      <!-- Step rail (desktop) -->
+      <nav class="hidden lg:block lg:sticky lg:top-24" aria-label="Quiz progress">
+        <ol class="relative space-y-1">
+          {STEPS.map((step, i) => (
+            <li>
+              <button type="button" class="stepper-item group flex w-full items-start gap-3 rounded-xl px-3 py-2.5 text-left transition-colors disabled:cursor-default" data-goto-step={i + 1} disabled={i > 0}>
+                <span class="stepper-num mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-hairline text-[12px] font-semibold tnum text-mute transition-colors" aria-hidden="true">{i + 1}</span>
+                <span class="min-w-0">
+                  <span class="block text-sm font-medium text-ink">{step.title}</span>
+                  <span class="block truncate text-[13px] text-mute" data-step-summary={i + 1}>{i === 0 ? 'In progress' : 'Not answered yet'}</span>
+                </span>
+              </button>
+            </li>
+          ))}
+        </ol>
+      </nav>
 
-
-    <!-- Main Questionnaire Box -->
-    <div class="bg-canvas-elevated border border-hairline rounded-[20px] p-4 sm:p-8 whisper-shadow floating-shadow">
-      <!-- Progress Bar & Step Counter -->
-      <div class="mb-6 sm:mb-8">
-        <div class="flex items-center justify-between text-xs font-mono text-mute mb-2">
-          <span>STEP <span id="current-step-num">1</span> OF 7</span>
-          <span id="step-title-preview" class="font-medium text-ink truncate mx-2">Academic Profile</span>
-          <span id="step-pct">0%</span>
-        </div>
-        <div class="w-full bg-hairline-soft h-1.5 rounded-full overflow-hidden">
-          <div id="progress-bar-fill" class="bg-ink h-full w-0 transition-all duration-300"></div>
-        </div>
-      </div>
-
-      <!-- Questionnaire Form -->
-      <form id="match-form" autocomplete="off">
-        <!-- Question 1: Academic Profile (SAT & GPA) -->
-        <div class="quiz-step" data-step="1">
-          <div class="mb-5 sm:mb-6">
-            <span class="text-xs font-mono uppercase text-link font-semibold">Step 1 of 7</span>
-            <h3 class="text-xl sm:text-2xl font-semibold text-ink tracking-tight mt-1">What is your academic profile?</h3>
-            <p class="text-xs text-mute mt-1">Colleges will be matched based on their 25th–75th percentile admit ranges.</p>
+      <div class="min-w-0 rounded-[24px] border border-hairline bg-canvas-elevated p-5 floating-shadow sm:p-8">
+        <!-- Compact progress (mobile and tablet) -->
+        <div class="mb-6 lg:hidden" aria-hidden="true">
+          <div class="flex items-center justify-between text-[13px]">
+            <span class="font-medium text-ink">Step <span data-step-num>1</span> of 7</span>
+            <span class="text-mute" data-step-name>{STEPS[0].title}</span>
           </div>
+          <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-sunken">
+            <div class="h-full w-[14%] rounded-full bg-link transition-[width] duration-300" data-progress></div>
+          </div>
+        </div>
 
-          <div class="space-y-4 sm:space-y-6">
-            <!-- GPA Container -->
-            <div class="p-3.5 sm:p-4 rounded-xl bg-canvas border border-hairline">
-              <div id="us-gpa-container">
-                <div class="flex items-center justify-between mb-2">
-                  <label for="gpa-input" class="text-xs sm:text-sm font-semibold text-ink">Unweighted GPA (4.0 scale)</label>
-                  <span id="gpa-display" class="font-mono text-sm sm:text-base font-bold text-ink px-2.5 py-0.5 rounded-sm bg-canvas-elevated border border-hairline">3.40</span>
-                </div>
-                <input 
-                  type="range" 
-                  id="gpa-input" 
-                  min="2.00" 
-                  max="4.00" 
-                  step="0.05" 
-                  value="3.40" 
-                  class="w-full h-2 bg-hairline rounded-lg appearance-none cursor-pointer"
-                />
-                <div class="relative w-full h-5 mt-1.5">
-                  <span class="absolute text-[10px] sm:text-[11px] font-mono text-mute" style="left: 0%; transform: translateX(0%);">2.00</span>
-                  <span class="absolute text-[10px] sm:text-[11px] font-mono text-mute" style="left: 50%; transform: translateX(-50%);">3.00</span>
-                  <span class="absolute text-[10px] sm:text-[11px] font-mono text-mute" style="left: 75%; transform: translateX(-50%);">3.50</span>
-                  <span class="absolute text-[10px] sm:text-[11px] font-mono text-mute" style="left: 100%; transform: translateX(-100%);">4.00</span>
-                </div>
-              </div>
+        <form id="match-form" novalidate autocomplete="off">
+          <!-- 1. Grades & scores -->
+          <fieldset class="quiz-step m-0 min-w-0 border-0 p-0" data-step="1" aria-labelledby="quiz-step-1-heading">
+            <h3 id="quiz-step-1-heading" class="quiz-heading text-2xl font-semibold tracking-tight text-ink sm:text-[28px]" tabindex="-1">{STEPS[0].heading}</h3>
+            <p class="mt-2 text-[15px] text-mute">{STEPS[0].hint}</p>
 
-              <!-- International / No GPA Toggle (Part 2F) -->
-              <div class="mt-4 pt-3 border-t border-hairline flex items-center justify-between">
-                <div>
-                  <span class="text-xs text-body font-medium">I don't have a US GPA (international transcript)</span>
-                  <p class="text-[11px] text-mute">Indian CBSE/ICSE %, 10-point CGPA, or non-GPA transcript</p>
+            <div class="mt-6 space-y-4">
+              <div class="rounded-2xl border border-hairline p-4 sm:p-5">
+                <div id="us-gpa-container">
+                  <div class="flex items-center justify-between gap-4">
+                    <label for="gpa-input" class="text-[15px] font-medium text-ink">Unweighted GPA</label>
+                    <output for="gpa-input" id="gpa-display" class="text-2xl font-semibold tracking-tight tnum text-ink">3.40</output>
+                  </div>
+                  <input type="range" id="gpa-input" min="2.00" max="4.00" step="0.05" value="3.40" class="slider mt-3" />
+                  <div class="flex justify-between text-[12px] text-faint tnum" aria-hidden="true"><span>2.0</span><span>2.5</span><span>3.0</span><span>3.5</span><span>4.0</span></div>
                 </div>
-                <label class="relative inline-flex items-center cursor-pointer shrink-0">
-                  <input type="checkbox" id="intl-gpa-toggle" class="sr-only peer">
-                  <div class="w-9 h-5 bg-hairline peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-canvas-elevated after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-ink"></div>
+
+                <label class="mt-4 flex cursor-pointer items-center justify-between gap-4 border-t border-hairline pt-4">
+                  <span>
+                    <span class="block text-sm font-medium text-ink">I don't have a US GPA</span>
+                    <span class="block text-[13px] text-mute">For CBSE/ICSE percentages, a 10-point CGPA, or other transcripts</span>
+                  </span>
+                  <input type="checkbox" id="intl-gpa-toggle" class="peer sr-only" />
+                  <span class="switch" aria-hidden="true"></span>
                 </label>
+
+                <div id="intl-gpa-details" class="mt-4 hidden space-y-3 rounded-xl bg-sunken p-4">
+                  <div class="grid gap-3 sm:grid-cols-2">
+                    <div>
+                      <label for="intl-grade-type" class="mb-1.5 block text-[13px] font-medium text-body">Grading system</label>
+                      <select id="intl-grade-type" class="field">
+                        <option value="percentage">Percentage (CBSE, ICSE, state board)</option>
+                        <option value="cgpa">10-point CGPA</option>
+                        <option value="none">No GPA — review me holistically</option>
+                      </select>
+                    </div>
+                    <div id="intl-input-row">
+                      <label id="intl-input-label" for="intl-grade-val" class="mb-1.5 block text-[13px] font-medium text-body">Your percentage</label>
+                      <input type="number" id="intl-grade-val" inputmode="decimal" min="40" max="100" step="0.5" value="85" class="field tnum" />
+                    </div>
+                  </div>
+                  <p class="text-[13px] text-body">Estimated US GPA: <strong class="font-semibold tnum text-ink" id="intl-estimated-gpa">3.70</strong></p>
+                  <p id="intl-grade-error" class="hidden text-[13px] text-error"></p>
+                  <p class="text-[12px] leading-relaxed text-mute">A rough guide only — most US colleges read international transcripts in their national context instead of converting them.</p>
+                </div>
               </div>
 
-              <!-- International Grade Inputs (swapped when toggled) -->
-              <div id="intl-gpa-details" class="hidden mt-3 pt-3 border-t border-hairline space-y-3">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <label for="intl-grade-type" class="text-xs font-semibold text-ink">International Format:</label>
-                  <select id="intl-grade-type" class="bg-canvas-elevated border border-hairline text-xs rounded px-2.5 py-1.5 text-ink font-mono cursor-pointer">
-                    <option value="percentage">Percentage (e.g. CBSE / State Board %)</option>
-                    <option value="cgpa">10-Point CGPA Scale</option>
-                    <option value="none">No GPA / Evaluate Holistically</option>
-                  </select>
-                </div>
-
-                <div id="intl-input-row" class="flex items-center gap-3">
-                  <div class="flex-1">
-                    <label id="intl-input-label" for="intl-grade-val" class="block text-xs text-mute font-mono uppercase mb-1">Your Percentage (%)</label>
-                    <input 
-                      type="number" 
-                      id="intl-grade-val" 
-                      placeholder="e.g. 88" 
-                      min="40" 
-                      max="100" 
-                      step="0.5" 
-                      value="85"
-                      class="w-full px-3 py-1.5 bg-canvas-elevated border border-hairline rounded font-mono text-sm text-ink focus:outline-none focus:border-ink"
-                    />
-                  </div>
-                  <div class="p-2 rounded bg-canvas-elevated border border-hairline text-center shrink-0">
-                    <span class="block text-[10px] font-mono text-mute uppercase">Estimated US GPA</span>
-                    <span id="intl-estimated-gpa" class="font-mono text-sm font-bold text-link">~3.70</span>
+              <div class="rounded-2xl border border-hairline p-4 sm:p-5">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <span class="text-[15px] font-medium text-ink" id="test-type-label">Test score</span>
+                  <div class="inline-flex rounded-full bg-sunken p-1" role="radiogroup" aria-labelledby="test-type-label">
+                    <label class="cursor-pointer">
+                      <input type="radio" name="test-type" value="sat" class="peer sr-only" checked />
+                      <span class="block rounded-full px-3.5 py-1.5 text-[13px] font-medium text-body transition-colors peer-checked:bg-canvas-elevated peer-checked:text-ink peer-checked:shadow-sm peer-focus-visible:outline-2 peer-focus-visible:outline-link">SAT</span>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="radio" name="test-type" value="act" class="peer sr-only" />
+                      <span class="block rounded-full px-3.5 py-1.5 text-[13px] font-medium text-body transition-colors peer-checked:bg-canvas-elevated peer-checked:text-ink peer-checked:shadow-sm peer-focus-visible:outline-2 peer-focus-visible:outline-link">ACT</span>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="radio" name="test-type" value="none" class="peer sr-only" />
+                      <span class="block rounded-full px-3.5 py-1.5 text-[13px] font-medium text-body transition-colors peer-checked:bg-canvas-elevated peer-checked:text-ink peer-checked:shadow-sm peer-focus-visible:outline-2 peer-focus-visible:outline-link">No test</span>
+                    </label>
                   </div>
                 </div>
 
-                <p class="text-[11px] text-mute italic leading-relaxed">
-                  *Disclaimer: Conversions are rough estimates for guidance only, not official credential evaluations. Most US universities evaluate international secondary transcripts directly in context without demanding a 4.0 GPA conversion.
+                <div id="sat-panel" class="mt-4">
+                  <div class="flex items-center justify-between gap-4">
+                    <label for="sat-input" class="text-sm text-body">SAT total</label>
+                    <output for="sat-input" id="sat-display" class="text-2xl font-semibold tracking-tight tnum text-ink">1150</output>
+                  </div>
+                  <input type="range" id="sat-input" min="800" max="1600" step="10" value="1150" class="slider mt-3" />
+                  <div class="flex justify-between text-[12px] text-faint tnum" aria-hidden="true"><span>800</span><span>1000</span><span>1200</span><span>1400</span><span>1600</span></div>
+                </div>
+
+                <div id="act-panel" class="mt-4 hidden">
+                  <div class="flex items-center justify-between gap-4">
+                    <label for="act-input" class="text-sm text-body">ACT composite</label>
+                    <span class="text-right">
+                      <output for="act-input" id="act-display" class="text-2xl font-semibold tracking-tight tnum text-ink">24</output>
+                      <span class="block text-[12px] text-mute">≈ SAT <span id="act-sat-equivalent" class="tnum">1180</span></span>
+                    </span>
+                  </div>
+                  <input type="range" id="act-input" min="12" max="36" step="1" value="24" class="slider mt-3" />
+                  <div class="flex justify-between text-[12px] text-faint tnum" aria-hidden="true"><span>12</span><span>18</span><span>24</span><span>30</span><span>36</span></div>
+                </div>
+
+                <p id="no-test-panel" class="mt-4 hidden rounded-xl bg-sunken p-3.5 text-[14px] leading-relaxed text-body">
+                  No problem — many colleges are test-optional. We'll match you on your GPA instead.
                 </p>
               </div>
             </div>
+          </fieldset>
 
-            <!-- SAT Score Slider -->
-            <div class="p-3.5 sm:p-4 rounded-xl bg-canvas border border-hairline">
-              <div class="flex items-center justify-between mb-2">
-                <div>
-                  <label for="sat-input" class="text-xs sm:text-sm font-semibold text-ink">SAT Score (or ACT equivalent)</label>
-                  <p class="text-[11px] text-mute">Or choose test-optional below</p>
-                </div>
-                <span id="sat-display" class="font-mono text-sm sm:text-base font-bold text-ink px-2.5 py-0.5 rounded-sm bg-canvas-elevated border border-hairline">1150</span>
-              </div>
-              <div id="sat-slider-wrap">
-                <input 
-                  type="range" 
-                  id="sat-input" 
-                  min="900" 
-                  max="1600" 
-                  step="10" 
-                  value="1150" 
-                  class="w-full h-2 bg-hairline rounded-lg appearance-none cursor-pointer"
-                />
-                <div class="relative w-full h-5 mt-1.5">
-                  <span class="absolute text-[10px] sm:text-[11px] font-mono text-mute" style="left: 0%; transform: translateX(0%);">900</span>
-                  <span class="absolute text-[10px] sm:text-[11px] font-mono text-mute" style="left: 28.57%; transform: translateX(-50%);">1100</span>
-                  <span class="absolute text-[10px] sm:text-[11px] font-mono text-mute" style="left: 57.14%; transform: translateX(-50%);">1300</span>
-                  <span class="absolute text-[10px] sm:text-[11px] font-mono text-mute" style="left: 85.71%; transform: translateX(-50%);">1500</span>
-                  <span class="absolute text-[10px] sm:text-[11px] font-mono text-mute" style="left: 100%; transform: translateX(-100%);">1600</span>
-                </div>
-              </div>
-
-              <!-- Test-optional toggle -->
-              <div class="mt-4 pt-3 border-t border-hairline flex items-center justify-between">
-                <span class="text-xs text-body">Applying Test-Optional / No SAT taken</span>
-                <label class="relative inline-flex items-center cursor-pointer">
-                  <input type="checkbox" id="test-optional-toggle" class="sr-only peer">
-                  <div class="w-9 h-5 bg-hairline peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-canvas-elevated after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-ink"></div>
+          <!-- 2. Field of study -->
+          <fieldset class="quiz-step m-0 min-w-0 border-0 p-0 hidden" data-step="2" aria-labelledby="quiz-step-2-heading">
+            <h3 id="quiz-step-2-heading" class="quiz-heading text-2xl font-semibold tracking-tight text-ink sm:text-[28px]" tabindex="-1">{STEPS[1].heading}</h3>
+            <p class="mt-2 text-[15px] text-mute">{STEPS[1].hint}</p>
+            <div class="mt-6 grid gap-2.5 sm:grid-cols-2" id="major-options">
+              {MAJOR_CATEGORIES.map(major => (
+                <label class="option-card items-center gap-3 p-3.5">
+                  <input type="radio" name="major" value={major.id} class="sr-only" />
+                  <span class="option-card__icon"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d={ICONS[major.id]} /></svg></span>
+                  <span class="min-w-0 flex-1 text-[15px] font-medium text-ink" data-label>{major.label}</span>
+                  <span class="option-card__check" aria-hidden="true" set:html={check} />
                 </label>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Question 2: Intended Major -->
-        <div class="quiz-step hidden" data-step="2">
-          <div class="mb-5 sm:mb-6">
-            <span class="text-xs font-mono uppercase text-link font-semibold">Step 2 of 7</span>
-            <h3 class="text-xl sm:text-2xl font-semibold text-ink tracking-tight mt-1">What is your intended field of study?</h3>
-            <p class="text-xs text-mute mt-1">We evaluate department rankings, research facilities, and program prestige.</p>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3" id="major-options">
-            {MAJOR_CATEGORIES.map(major => (
-              <label class="major-option-card flex items-center gap-3 p-3 sm:p-3.5 rounded-xl border border-hairline hover:border-ink bg-canvas hover:bg-canvas-elevated cursor-pointer transition-all">
-                <input type="radio" name="major" value={major.id} class="sr-only" />
-                <div class="w-8 h-8 rounded-sm bg-canvas-elevated border border-hairline flex items-center justify-center text-ink font-mono text-[11px] font-semibold shrink-0">
-                  {MAJOR_CODES[major.id] || 'GEN'}
-                </div>
-                <div class="flex-1 min-w-0">
-                  <div class="text-sm font-semibold text-ink truncate">{major.label}</div>
-                </div>
-                <div class="check-indicator w-4 h-4 rounded-full border border-hairline flex items-center justify-center shrink-0">
-                  <div class="major-dot w-2 h-2 rounded-full bg-ink hidden"></div>
-                </div>
-              </label>
-            ))}
-            <!-- Undecided option -->
-            <label class="major-option-card flex items-center gap-3 p-3 sm:p-3.5 rounded-xl border border-hairline hover:border-ink bg-canvas hover:bg-canvas-elevated cursor-pointer transition-all sm:col-span-2">
-              <input type="radio" name="major" value="undecided" class="sr-only" />
-              <div class="w-8 h-8 rounded-sm bg-canvas-elevated border border-hairline flex items-center justify-center text-ink font-mono text-[11px] font-semibold shrink-0">
-                ALL
-              </div>
-              <div class="flex-1 min-w-0">
-                <div class="text-sm font-semibold text-ink">Undecided / Exploring Broad Options</div>
-                <div class="text-xs text-mute">Matched across comprehensive universities with strong multidisciplinary advising</div>
-              </div>
-              <div class="check-indicator w-4 h-4 rounded-full border border-hairline flex items-center justify-center shrink-0">
-                <div class="major-dot w-2 h-2 rounded-full bg-ink hidden"></div>
-              </div>
-            </label>
-          </div>
-        </div>
-
-        <!-- Question 3: Preferred Location / Regions -->
-        <div class="quiz-step hidden" data-step="3">
-          <div class="mb-5 sm:mb-6">
-            <span class="text-xs font-mono uppercase text-link font-semibold">Step 3 of 7</span>
-            <h3 class="text-xl sm:text-2xl font-semibold text-ink tracking-tight mt-1">Which locations or regions do you prefer?</h3>
-            <p class="text-xs text-mute mt-1">Select one or more preferred regions you are interested in attending.</p>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3" id="region-options">
-            <label class="region-option-card flex items-start gap-3 p-3.5 sm:p-4 rounded-xl border border-hairline hover:border-ink bg-canvas hover:bg-canvas-elevated cursor-pointer transition-all sm:col-span-2">
-              <input type="checkbox" name="region" value="any" class="w-4 h-4 mt-0.5 accent-[#171717] rounded shrink-0" />
-              <div class="min-w-0">
-                <div class="text-sm font-semibold text-ink">Any Region / Open to All Locations</div>
-                <div class="text-xs text-mute mt-0.5">Explore the best matches nationwide across all US and international universities</div>
-              </div>
-            </label>
-            {REGIONS.map(region => (
-              <label class="region-option-card flex items-start gap-3 p-3.5 sm:p-4 rounded-xl border border-hairline hover:border-ink bg-canvas hover:bg-canvas-elevated cursor-pointer transition-all">
-                <input type="checkbox" name="region" value={region.id} class="w-4 h-4 mt-0.5 accent-[#171717] rounded shrink-0" />
-                <div class="min-w-0">
-                  <div class="text-sm font-semibold text-ink">{region.label}</div>
-                  <div class="text-xs text-mute mt-0.5">{region.description}</div>
-                </div>
-              </label>
-            ))}
-          </div>
-        </div>
-
-        <!-- Question 4: Campus Setting -->
-        <div class="quiz-step hidden" data-step="4">
-          <div class="mb-5 sm:mb-6">
-            <span class="text-xs font-mono uppercase text-link font-semibold">Step 4 of 7</span>
-            <h3 class="text-xl sm:text-2xl font-semibold text-ink tracking-tight mt-1">What campus environment feels like home?</h3>
-            <p class="text-xs text-mute mt-1">Select one or more campus settings that match your preferences.</p>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3" id="setting-options">
-            <label class="setting-option-card flex items-start gap-3 p-3.5 sm:p-4 rounded-xl border border-hairline hover:border-ink bg-canvas hover:bg-canvas-elevated cursor-pointer transition-all sm:col-span-2">
-              <input type="checkbox" name="setting" value="any" class="w-4 h-4 mt-0.5 accent-[#171717] rounded shrink-0" />
-              <div class="min-w-0">
-                <div class="text-sm font-semibold text-ink">Any Campus Setting / No Preference</div>
-                <div class="text-xs text-mute mt-0.5">Open to urban cities, classic college towns, suburbs, and scenic rural campuses</div>
-              </div>
-            </label>
-            {SETTINGS.map(setting => (
-              <label class="setting-option-card flex items-start gap-3 p-3.5 sm:p-4 rounded-xl border border-hairline hover:border-ink bg-canvas hover:bg-canvas-elevated cursor-pointer transition-all">
-                <input type="checkbox" name="setting" value={setting.id} class="w-4 h-4 mt-0.5 accent-[#171717] rounded shrink-0" />
-                <div class="min-w-0">
-                  <div class="text-sm font-semibold text-ink">{setting.label}</div>
-                  <div class="text-xs text-mute mt-0.5">{setting.description}</div>
-                </div>
-              </label>
-            ))}
-          </div>
-        </div>
-
-        <!-- Question 5: Campus Size -->
-        <div class="quiz-step hidden" data-step="5">
-          <div class="mb-5 sm:mb-6">
-            <span class="text-xs font-mono uppercase text-link font-semibold">Step 5 of 7</span>
-            <h3 class="text-xl sm:text-2xl font-semibold text-ink tracking-tight mt-1">What size campus do you prefer?</h3>
-            <p class="text-xs text-mute mt-1">Select one or more campus sizes you would consider.</p>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3" id="size-options">
-            <label class="size-option-card flex flex-col justify-between p-3.5 sm:p-4 rounded-xl border border-hairline hover:border-ink bg-canvas hover:bg-canvas-elevated cursor-pointer transition-all sm:col-span-3">
-              <div class="flex items-start justify-between gap-2 mb-1.5">
-                <div class="text-sm font-semibold text-ink">Any Campus Size / No Preference</div>
-                <input type="checkbox" name="size" value="any" class="w-4 h-4 accent-[#171717] rounded shrink-0" />
-              </div>
-              <div class="text-xs text-mute leading-relaxed">Consider colleges of all sizes from intimate liberal arts to large flagship universities</div>
-            </label>
-            {SIZE_TIERS.map(size => (
-              <label class="size-option-card flex flex-col justify-between p-3.5 sm:p-4 rounded-xl border border-hairline hover:border-ink bg-canvas hover:bg-canvas-elevated cursor-pointer transition-all">
-                <div class="flex items-start justify-between gap-2 mb-2">
-                  <div class="text-sm font-semibold text-ink">{size.label}</div>
-                  <input type="checkbox" name="size" value={size.id} class="w-4 h-4 accent-[#171717] rounded shrink-0" />
-                </div>
-                <div class="text-xs text-mute leading-relaxed">{size.description}</div>
-              </label>
-            ))}
-          </div>
-        </div>
-
-        <!-- Question 6: Tuition Budget -->
-        <div class="quiz-step hidden" data-step="6">
-          <div class="mb-5 sm:mb-6">
-            <span class="text-xs font-mono uppercase text-link font-semibold">Step 6 of 7</span>
-            <h3 class="text-xl sm:text-2xl font-semibold text-ink tracking-tight mt-1">What is your annual tuition budget?</h3>
-            <p class="text-xs text-mute mt-1">Estimated annual tuition and fees you expect to pay.</p>
-          </div>
-
-          <div class="space-y-4">
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3" id="budget-options">
-              <label class="budget-option-card p-3 sm:p-4 rounded-xl border border-hairline hover:border-ink bg-canvas hover:bg-canvas-elevated cursor-pointer text-center transition-all">
-                <input type="radio" name="budget" value="25000" class="sr-only" />
-                <div class="text-sm sm:text-base font-bold font-mono text-ink">&lt; $25k</div>
-                <div class="text-[10px] sm:text-[11px] text-mute mt-0.5">Affordable / In-State</div>
-              </label>
-              <label class="budget-option-card p-3 sm:p-4 rounded-xl border border-hairline hover:border-ink bg-canvas hover:bg-canvas-elevated cursor-pointer text-center transition-all">
-                <input type="radio" name="budget" value="45000" class="sr-only" />
-                <div class="text-sm sm:text-base font-bold font-mono text-ink">$25k – $45k</div>
-                <div class="text-[10px] sm:text-[11px] text-mute mt-0.5">Moderate / Flagship</div>
-              </label>
-              <label class="budget-option-card p-3 sm:p-4 rounded-xl border border-hairline hover:border-ink bg-canvas hover:bg-canvas-elevated cursor-pointer text-center transition-all">
-                <input type="radio" name="budget" value="65000" class="sr-only" />
-                <div class="text-sm sm:text-base font-bold font-mono text-ink">$45k – $65k</div>
-                <div class="text-[10px] sm:text-[11px] text-mute mt-0.5">Standard Private</div>
-              </label>
-              <label class="budget-option-card p-3 sm:p-4 rounded-xl border border-hairline hover:border-ink bg-canvas hover:bg-canvas-elevated cursor-pointer text-center transition-all">
-                <input type="radio" name="budget" value="95000" class="sr-only" />
-                <div class="text-sm sm:text-base font-bold font-mono text-ink">$65k+</div>
-                <div class="text-[10px] sm:text-[11px] text-mute mt-0.5">No Budget Limit</div>
+              ))}
+              <label class="option-card items-center gap-3 p-3.5 sm:col-span-2">
+                <input type="radio" name="major" value="undecided" class="sr-only" />
+                <span class="option-card__icon"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d={ICONS.undecided} /></svg></span>
+                <span class="min-w-0 flex-1">
+                  <span class="block text-[15px] font-medium text-ink" data-label>Undecided</span>
+                  <span class="block text-[13px] text-mute">Favors colleges that are strong across many fields</span>
+                </span>
+                <span class="option-card__check" aria-hidden="true" set:html={check} />
               </label>
             </div>
-          </div>
-        </div>
+          </fieldset>
 
-        <!-- Question 7: Priority / What Matters Most -->
-        <div class="quiz-step hidden" data-step="7">
-          <div class="mb-5 sm:mb-6">
-            <span class="text-xs font-mono uppercase text-link font-semibold">Step 7 of 7</span>
-            <h3 class="text-xl sm:text-2xl font-semibold text-ink tracking-tight mt-1">What matters most to you?</h3>
-            <p class="text-xs text-mute mt-1">This preference will receive an extra multiplier boost in your fit score rankings.</p>
-          </div>
-
-          <div class="space-y-2.5 sm:space-y-3" id="priority-options">
-            {PRIORITIES.map((priority) => (
-              <label class="priority-option-card flex items-start gap-3 p-3.5 sm:p-4 rounded-xl border border-hairline hover:border-ink bg-canvas hover:bg-canvas-elevated cursor-pointer transition-all">
-                <input type="radio" name="priority" value={priority.id} class="sr-only" />
-                <div class="w-5 h-5 rounded-full border border-hairline flex items-center justify-center shrink-0 mt-0.5">
-                  <div class="priority-dot w-2.5 h-2.5 rounded-full bg-ink hidden"></div>
-                </div>
-                <div class="min-w-0">
-                  <div class="text-sm font-semibold text-ink">{priority.label}</div>
-                  <div class="text-xs text-mute mt-0.5">{priority.description}</div>
-                </div>
+          <!-- 3. Location -->
+          <fieldset class="quiz-step m-0 min-w-0 border-0 p-0 hidden" data-step="3" aria-labelledby="quiz-step-3-heading">
+            <h3 id="quiz-step-3-heading" class="quiz-heading text-2xl font-semibold tracking-tight text-ink sm:text-[28px]" tabindex="-1">{STEPS[2].heading}</h3>
+            <p class="mt-2 text-[15px] text-mute">{STEPS[2].hint}</p>
+            <div class="mt-6 grid gap-2.5 sm:grid-cols-2" id="region-options">
+              <label class="option-card items-start gap-3 p-4" data-multi>
+                <input type="checkbox" name="region" value="any" class="sr-only" />
+                <span class="min-w-0 flex-1">
+                  <span class="block text-[15px] font-medium text-ink" data-label>Anywhere</span>
+                  <span class="block text-[13px] text-mute">US and international universities</span>
+                </span>
+                <span class="option-card__check mt-0.5" aria-hidden="true" set:html={check} />
               </label>
-            ))}
+              <label class="option-card items-start gap-3 p-4" data-multi>
+                <input type="checkbox" name="region" value="us" class="sr-only" />
+                <span class="min-w-0 flex-1">
+                  <span class="block text-[15px] font-medium text-ink" data-label>Anywhere in the US</span>
+                  <span class="block text-[13px] text-mute">All five US regions</span>
+                </span>
+                <span class="option-card__check mt-0.5" aria-hidden="true" set:html={check} />
+              </label>
+              {US_REGIONS.map(region => (
+                <label class="option-card items-start gap-3 p-4" data-multi>
+                  <input type="checkbox" name="region" value={region.id} class="sr-only" />
+                  <span class="min-w-0 flex-1">
+                    <span class="block text-[15px] font-medium text-ink" data-label>{region.label}</span>
+                    <span class="block text-[13px] text-mute">{region.description}</span>
+                  </span>
+                  <span class="option-card__check mt-0.5" aria-hidden="true" set:html={check} />
+                </label>
+              ))}
+              {INTL_REGION && (
+                <label class="option-card items-start gap-3 p-4" data-multi>
+                  <input type="checkbox" name="region" value="international" class="sr-only" />
+                  <span class="min-w-0 flex-1">
+                    <span class="block text-[15px] font-medium text-ink" data-label>International</span>
+                    <span class="block text-[13px] text-mute">Canada, the UK, Europe, and Asia-Pacific</span>
+                  </span>
+                  <span class="option-card__check mt-0.5" aria-hidden="true" set:html={check} />
+                </label>
+              )}
+            </div>
+          </fieldset>
+
+          <!-- 4. Campus setting -->
+          <fieldset class="quiz-step m-0 min-w-0 border-0 p-0 hidden" data-step="4" aria-labelledby="quiz-step-4-heading">
+            <h3 id="quiz-step-4-heading" class="quiz-heading text-2xl font-semibold tracking-tight text-ink sm:text-[28px]" tabindex="-1">{STEPS[3].heading}</h3>
+            <p class="mt-2 text-[15px] text-mute">{STEPS[3].hint}</p>
+            <div class="mt-6 grid gap-2.5 sm:grid-cols-2" id="setting-options">
+              <label class="option-card items-center gap-3 p-4 sm:col-span-2" data-multi>
+                <input type="checkbox" name="setting" value="any" class="sr-only" />
+                <span class="min-w-0 flex-1">
+                  <span class="block text-[15px] font-medium text-ink" data-label>No preference</span>
+                  <span class="block text-[13px] text-mute">Cities, suburbs, college towns, and rural campuses</span>
+                </span>
+                <span class="option-card__check" aria-hidden="true" set:html={check} />
+              </label>
+              {SETTINGS.map(setting => (
+                <label class="option-card items-center gap-3 p-4" data-multi>
+                  <input type="checkbox" name="setting" value={setting.id} class="sr-only" />
+                  <span class="option-card__icon"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d={ICONS[setting.id]} /></svg></span>
+                  <span class="min-w-0 flex-1">
+                    <span class="block text-[15px] font-medium text-ink" data-label>{setting.label}</span>
+                    <span class="block text-[13px] text-mute">{setting.description}</span>
+                  </span>
+                  <span class="option-card__check" aria-hidden="true" set:html={check} />
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <!-- 5. Campus size -->
+          <fieldset class="quiz-step m-0 min-w-0 border-0 p-0 hidden" data-step="5" aria-labelledby="quiz-step-5-heading">
+            <h3 id="quiz-step-5-heading" class="quiz-heading text-2xl font-semibold tracking-tight text-ink sm:text-[28px]" tabindex="-1">{STEPS[4].heading}</h3>
+            <p class="mt-2 text-[15px] text-mute">{STEPS[4].hint}</p>
+            <div class="mt-6 grid gap-2.5 sm:grid-cols-3" id="size-options">
+              <label class="option-card items-center gap-3 p-4 sm:col-span-3" data-multi>
+                <input type="checkbox" name="size" value="any" class="sr-only" />
+                <span class="min-w-0 flex-1">
+                  <span class="block text-[15px] font-medium text-ink" data-label>No preference</span>
+                  <span class="block text-[13px] text-mute">From small liberal arts colleges to big flagships</span>
+                </span>
+                <span class="option-card__check" aria-hidden="true" set:html={check} />
+              </label>
+              {SIZE_TIERS.map(size => (
+                <label class="option-card flex-col items-start gap-3 p-4" data-multi>
+                  <input type="checkbox" name="size" value={size.id} class="sr-only" />
+                  <span class="flex w-full items-center justify-between">
+                    <span class="option-card__icon"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d={ICONS[size.id]} /></svg></span>
+                    <span class="option-card__check" aria-hidden="true" set:html={check} />
+                  </span>
+                  <span>
+                    <span class="block text-[15px] font-medium text-ink" data-label>{size.label}</span>
+                    <span class="mt-0.5 block text-[13px] text-mute">{size.description}</span>
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <!-- 6. Budget and home -->
+          <fieldset class="quiz-step m-0 min-w-0 border-0 p-0 hidden" data-step="6" aria-labelledby="quiz-step-6-heading">
+            <h3 id="quiz-step-6-heading" class="quiz-heading text-2xl font-semibold tracking-tight text-ink sm:text-[28px]" tabindex="-1">{STEPS[5].heading}</h3>
+            <p class="mt-2 text-[15px] text-mute">{STEPS[5].hint}</p>
+
+            <div class="mt-6 grid gap-2.5 sm:grid-cols-2" id="budget-options">
+              {BUDGETS.map(b => (
+                <label class="option-card items-center gap-3 p-4">
+                  <input type="radio" name="budget" value={b.value} class="sr-only" />
+                  <span class="min-w-0 flex-1">
+                    <span class="block text-lg font-semibold tracking-tight tnum text-ink" data-label>{b.label}</span>
+                    <span class="block text-[13px] text-mute">{b.note}</span>
+                  </span>
+                  <span class="option-card__check" aria-hidden="true" set:html={check} />
+                </label>
+              ))}
+            </div>
+
+            <div class="mt-6 rounded-2xl border border-hairline p-4 sm:p-5">
+              <label for="home-state" class="block text-[15px] font-medium text-ink">Where do you live?</label>
+              <p class="mt-0.5 text-[13px] text-mute">Public universities charge much more to students from other states and countries.</p>
+              <select id="home-state" class="field mt-3 sm:max-w-sm">
+                <option value="">Choose your state…</option>
+                <option value="intl">Outside the US</option>
+                <optgroup label="US states">
+                  {US_STATES.map(([code, name]) => <option value={code}>{name}</option>)}
+                </optgroup>
+                <option value="skip">I'd rather not say</option>
+              </select>
+            </div>
+          </fieldset>
+
+          <!-- 7. Priority -->
+          <fieldset class="quiz-step m-0 min-w-0 border-0 p-0 hidden" data-step="7" aria-labelledby="quiz-step-7-heading">
+            <h3 id="quiz-step-7-heading" class="quiz-heading text-2xl font-semibold tracking-tight text-ink sm:text-[28px]" tabindex="-1">{STEPS[6].heading}</h3>
+            <p class="mt-2 text-[15px] text-mute">{STEPS[6].hint}</p>
+            <div class="mt-6 grid gap-2.5" id="priority-options">
+              {PRIORITIES.map(priority => (
+                <label class="option-card items-center gap-3 p-4">
+                  <input type="radio" name="priority" value={priority.id} class="sr-only" />
+                  <span class="option-card__icon"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d={ICONS[priority.id]} /></svg></span>
+                  <span class="min-w-0 flex-1">
+                    <span class="block text-[15px] font-medium text-ink" data-label>{priority.label}</span>
+                    <span class="block text-[13px] text-mute">{priority.description}</span>
+                  </span>
+                  <span class="option-card__check" aria-hidden="true" set:html={check} />
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div id="step-validation-error" class="mt-6 hidden items-start gap-2 rounded-xl bg-error-soft p-3.5 text-sm font-medium text-error" role="alert">
+            <svg class="mt-0.5 h-4 w-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3.75m0 3.75h.008M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span id="step-validation-msg"></span>
           </div>
-        </div>
 
-
-        <!-- Validation Error Message -->
-        <div id="step-validation-error" class="hidden mt-6 p-3 rounded-md bg-error-soft border border-error/30 text-xs text-error font-medium flex items-center gap-2">
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z"/>
-          </svg>
-          <span id="step-validation-msg">Please answer this question before continuing.</span>
-        </div>
-
-        <!-- Navigation Buttons -->
-        <div class="mt-4 pt-6 border-t border-hairline flex items-center justify-between gap-2">
-          <button 
-            type="button" 
-            id="prev-step-btn" 
-            class="invisible text-xs font-medium text-body hover:text-ink px-3 sm:px-4 py-2 rounded-sm border border-hairline hover:bg-hairline-soft transition-colors cursor-pointer shrink-0"
-          >
-            &larr; Back
-          </button>
-
-          <div class="flex items-center gap-2">
-            <button 
-              type="button" 
-              id="next-step-btn" 
-              class="text-xs font-medium bg-[#171717] text-white hover:bg-[#2d2d2d] dark:bg-[#ededed] dark:text-[#0a0a0a] dark:hover:bg-[#d4d4d4] px-4 sm:px-6 py-2.5 rounded-full transition-all cursor-pointer whisper-shadow flex items-center gap-1.5"
-            >
-              <span>Next Question</span>
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-              </svg>
-            </button>
-
-            <button 
-              type="submit" 
-              id="calculate-btn" 
-              class="hidden text-xs font-semibold text-white bg-link hover:bg-[#0761d1] px-4 sm:px-6 py-2.5 rounded-full transition-all cursor-pointer whisper-shadow flex items-center gap-1.5"
-            >
-              <span>Calculate My Fits</span>
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-              </svg>
-            </button>
+          <div class="mt-8 flex items-center justify-between gap-3 border-t border-hairline pt-6">
+            <button type="button" id="prev-step-btn" class="btn btn-secondary btn-sm invisible">Back</button>
+            <div class="flex items-center gap-3">
+              <span class="hidden text-[13px] text-mute sm:inline" aria-hidden="true">Press Enter to continue</span>
+              <button type="button" id="next-step-btn" class="btn btn-primary">Continue</button>
+              <button type="submit" id="calculate-btn" class="btn btn-accent hidden">See my matches</button>
+            </div>
           </div>
-        </div>
-      </form>
+        </form>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- Ranked Results Container -->
-<section id="results-section" class="py-12 bg-canvas border-t border-hairline hidden scroll-mt-20">
-  <div class="max-w-5xl mx-auto px-4 sm:px-6">
-    <!-- Results Header with Summary and Sort Controls -->
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-6 border-b border-hairline">
-      <div>
-        <div class="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-link font-semibold mb-1">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-          </svg>
-          <span>Personalized College Matches</span>
-        </div>
-        <h2 class="text-2xl sm:text-3xl font-semibold text-ink tracking-tight">
-          Your 5 Best Fit Colleges
-        </h2>
-        <p class="text-xs text-mute mt-1">
-          The 5 best-fit colleges tailored to your academic profile, budget, major, and priorities. Click through directly to each university's official portal.
-        </p>
+<!-- Results -->
+<section id="results-section" class="hidden scroll-mt-16 border-t border-hairline bg-canvas-elevated" aria-labelledby="results-heading">
+  <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <div class="max-w-2xl">
+        <h2 id="results-heading" class="display-lg text-ink" tabindex="-1">Your college list</h2>
+        <p class="mt-3 text-lg leading-relaxed text-body" id="results-intro"></p>
       </div>
-
-      <!-- Controls & Share -->
-      <div class="flex flex-wrap items-center gap-3">
-        <button 
-          id="share-results-btn"
-          class="inline-flex items-center gap-1.5 text-xs font-mono text-ink bg-canvas-elevated border border-hairline px-3 py-1.5 rounded-sm hover:border-ink transition-all whisper-shadow cursor-pointer"
-        >
-          <svg class="w-3.5 h-3.5 text-mute" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
-          </svg>
-          <span id="share-btn-text">Share Results</span>
-        </button>
-
-        <div class="flex items-center gap-2 text-xs">
-          <label for="results-sort" class="text-mute font-mono">Sort by:</label>
-          <select 
-            id="results-sort" 
-            class="bg-canvas-elevated border border-hairline text-ink text-xs rounded-sm px-2.5 py-1.5 font-mono cursor-pointer"
-          >
-            <option value="fit">Highest Fit Score</option>
-            <option value="tuition-asc">Lowest Net Price</option>
-            <option value="acceptance-asc">Lowest Acceptance Rate</option>
-            <option value="size-desc">Largest Undergraduate Size</option>
-          </select>
-        </div>
+      <div class="flex shrink-0 flex-wrap gap-2">
+        <button type="button" id="retake-quiz-btn" class="btn btn-secondary btn-sm">Edit answers</button>
+        <button type="button" id="share-results-btn" class="btn btn-secondary btn-sm"><span id="share-btn-text">Copy link to results</span></button>
       </div>
     </div>
 
-    <!-- Region Notice Banner (populated via JS when region is relaxed) -->
-    <div id="region-notice" class="mb-4 hidden">
-      <!-- Populated via JavaScript -->
-    </div>
+    <div id="criteria-tags" class="mt-6 flex flex-wrap gap-2"></div>
+    <div id="results-notices" class="mt-4 space-y-2"></div>
 
-    <!-- Active Criteria Tag Bar -->
-    <div id="criteria-tags" class="flex flex-wrap items-center gap-2 mb-6 text-xs text-body">
-      <!-- Populated via JavaScript -->
-    </div>
+    <div class="mt-8 rounded-2xl border border-hairline bg-canvas p-4 sm:p-5" id="list-balance"></div>
 
-    <!-- Result Cards List (Flashcard Stack) -->
-    <div id="results-cards-list" class="space-y-6">
-      <!-- Populated via JavaScript -->
+    <ol id="results-cards-list" class="mt-8 space-y-5"></ol>
+
+    <div class="mt-8 flex flex-col items-center gap-2">
+      <button type="button" id="show-more-btn" class="btn btn-secondary hidden">Show 5 more matches</button>
+      <p class="max-w-xl text-center text-[13px] leading-relaxed text-mute">
+        Match scores combine how well a college fits your answers with how realistic admission looks. They are not your chance of admission. Prices are estimates; use each college's net price calculator before you apply.
+      </p>
     </div>
   </div>
 </section>
+
+<style>
+  .stepper-item:not(:disabled):hover {
+    background: var(--color-sunken);
+  }
+  .stepper-item[aria-current="step"] {
+    background: var(--color-sunken);
+  }
+  .stepper-item[aria-current="step"] .stepper-num {
+    border-color: var(--color-link);
+    background: var(--color-link);
+    color: #fff;
+  }
+  .stepper-item[data-done="true"] .stepper-num {
+    border-color: var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-canvas-elevated);
+  }
+</style>
 
 <script>
-  import { COLLEGES } from '../data/colleges';
-  import { rankColleges, type StudentPreferences, type MatchMetadata } from '../data/matching';
-  import { getCollegeImageUrl } from '../data/collegeImages';
+  import type { College } from '../data/colleges';
+  import type { StudentPreferences, CollegeMatchResult, MatchMetadata } from '../data/matching';
+  import { actToSat, clamp } from '../data/admissions';
+  import { escapeHtml, rangeBarHtml, tierBadgeHtml, locationLabel, settingLabel, FALLBACK_IMAGE } from '../lib/collegeCard';
+
+  const TOTAL_STEPS = 7;
+  const NO_BUDGET_LIMIT = 95000; // matches NO_BUDGET_LIMIT in matching.ts
+  const US_REGION_IDS = ['northeast', 'mid-atlantic', 'south', 'midwest', 'west'];
+  const STEP_TITLES = ['Grades & scores', 'Field of study', 'Location', 'Campus setting', 'Campus size', 'Budget', 'Top priority'];
 
   let currentStep = 1;
-  const totalSteps = 7;
+  let furthestStep = 1;
+  let satTouched = false;
+  let rankedResults: CollegeMatchResult[] = [];
+  let shownCount = 5;
+  let lastPrefs: StudentPreferences | null = null;
 
-  const stepTitles = [
-    'Academic Profile',
-    'Intended Major',
-    'Preferred Regions',
-    'Campus Setting',
-    'Campus Size',
-    'Tuition Budget',
-    'Core Priority'
-  ];
-
-  function updateStepUI() {
-    // Update step counter & progress
-    const stepNumEl = document.getElementById('current-step-num');
-    const titlePreviewEl = document.getElementById('step-title-preview');
-    const pctEl = document.getElementById('step-pct');
-    const barEl = document.getElementById('progress-bar-fill');
-    const prevBtn = document.getElementById('prev-step-btn');
-    const nextBtn = document.getElementById('next-step-btn');
-    const calcBtn = document.getElementById('calculate-btn');
-
-    if (stepNumEl) stepNumEl.textContent = currentStep.toString();
-    if (titlePreviewEl) titlePreviewEl.textContent = stepTitles[currentStep - 1];
-    
-    const pct = Math.round(((currentStep - 1) / totalSteps) * 100);
-    if (pctEl) pctEl.textContent = `${pct}%`;
-    if (barEl) barEl.style.width = `${pct}%`;
-
-    // Show/hide steps
-    document.querySelectorAll('.quiz-step').forEach(step => {
-      const s = parseInt(step.getAttribute('data-step') || '1', 10);
-      if (s === currentStep) {
-        step.classList.remove('hidden');
-      } else {
-        step.classList.add('hidden');
-      }
-    });
-
-    // Toggle Back button visibility
-    if (prevBtn) {
-      if (currentStep === 1) {
-        prevBtn.classList.add('invisible');
-      } else {
-        prevBtn.classList.remove('invisible');
-      }
+  // ── Lazy engine: the dataset, matcher, and image map download only when needed ──
+  interface Engine {
+    colleges: College[];
+    rankColleges: typeof import('../data/matching').rankColleges;
+  }
+  let enginePromise: Promise<Engine> | null = null;
+  let imageUrlFor: (id: string) => string = () => FALLBACK_IMAGE;
+  function loadEngine(): Promise<Engine> {
+    if (!enginePromise) {
+      enginePromise = Promise.all([import('../data/colleges'), import('../data/matching'), import('../data/collegeImages')])
+        .then(([data, matching, images]) => {
+          imageUrlFor = images.getCollegeImageUrl;
+          return { colleges: data.COLLEGES, rankColleges: matching.rankColleges };
+        })
+        .catch(err => {
+          enginePromise = null;
+          throw err;
+        });
     }
-
-    // Toggle Next / Calculate button
-    if (currentStep === totalSteps) {
-      nextBtn?.classList.add('hidden');
-      calcBtn?.classList.remove('hidden');
-    } else {
-      nextBtn?.classList.remove('hidden');
-      calcBtn?.classList.add('hidden');
-    }
-
-    // Hide validation error when step changes
-    const validationError = document.getElementById('step-validation-error');
-    if (validationError) validationError.classList.add('hidden');
+    return enginePromise;
   }
 
-  // Step validation — ensure user answers each question before proceeding
-  function validateCurrentStep(): { valid: boolean; message: string } {
-    switch (currentStep) {
-      case 1:
-        // GPA and SAT sliders always have valid numeric values
-        return { valid: true, message: '' };
-      case 2: {
-        const majorChecked = document.querySelector('input[name="major"]:checked');
-        return majorChecked
-          ? { valid: true, message: '' }
-          : { valid: false, message: 'Please select your intended field of study to continue.' };
-      }
-      case 3: {
-        const regionsChecked = document.querySelectorAll('input[name="region"]:checked');
-        return regionsChecked.length > 0
-          ? { valid: true, message: '' }
-          : { valid: false, message: 'Please select at least one preferred region, or choose "Any Region".' };
-      }
-      case 4: {
-        const settingsChecked = document.querySelectorAll('input[name="setting"]:checked');
-        return settingsChecked.length > 0
-          ? { valid: true, message: '' }
-          : { valid: false, message: 'Please select at least one campus environment, or choose "Any Campus Setting".' };
-      }
-      case 5: {
-        const sizesChecked = document.querySelectorAll('input[name="size"]:checked');
-        return sizesChecked.length > 0
-          ? { valid: true, message: '' }
-          : { valid: false, message: 'Please select at least one campus size, or choose "Any Campus Size".' };
-      }
-      case 6: {
-        const budgetChecked = document.querySelector('input[name="budget"]:checked');
-        return budgetChecked
-          ? { valid: true, message: '' }
-          : { valid: false, message: 'Please select your annual tuition budget to continue.' };
-      }
-      case 7: {
-        const priorityChecked = document.querySelector('input[name="priority"]:checked');
-        return priorityChecked
-          ? { valid: true, message: '' }
-          : { valid: false, message: 'Please select what matters most to you before calculating matches.' };
-      }
-      default:
-        return { valid: true, message: '' };
-    }
+  const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T | null;
+  const form = $<HTMLFormElement>('match-form');
+  const gpaInput = $<HTMLInputElement>('gpa-input');
+  const gpaDisplay = $('gpa-display');
+  const satInput = $<HTMLInputElement>('sat-input');
+  const satDisplay = $('sat-display');
+  const actInput = $<HTMLInputElement>('act-input');
+  const actDisplay = $('act-display');
+  const actSatEq = $('act-sat-equivalent');
+  const intlToggle = $<HTMLInputElement>('intl-gpa-toggle');
+  const intlDetails = $('intl-gpa-details');
+  const usGpaContainer = $('us-gpa-container');
+  const intlType = $<HTMLSelectElement>('intl-grade-type');
+  const intlVal = $<HTMLInputElement>('intl-grade-val');
+  const intlLabel = $('intl-input-label');
+  const intlRow = $('intl-input-row');
+  const intlEstimate = $('intl-estimated-gpa');
+  const intlError = $('intl-grade-error');
+  const homeSelect = $<HTMLSelectElement>('home-state');
+
+  // ── Sliders ──────────────────────────────────────────────────────────────
+  function paintSlider(input: HTMLInputElement | null) {
+    if (!input) return;
+    const min = Number(input.min), max = Number(input.max), val = Number(input.value);
+    input.style.setProperty('--fill', `${((val - min) / (max - min)) * 100}%`);
   }
 
-  function showValidationError(message: string) {
-    const errorEl = document.getElementById('step-validation-error');
-    const msgEl = document.getElementById('step-validation-msg');
-    if (errorEl && msgEl) {
-      msgEl.textContent = message;
-      errorEl.classList.remove('hidden');
-      errorEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
+  function syncScoreDisplays() {
+    if (gpaInput && gpaDisplay) gpaDisplay.textContent = Number(gpaInput.value).toFixed(2);
+    if (satInput && satDisplay) satDisplay.textContent = satInput.value;
+    if (actInput && actDisplay) actDisplay.textContent = actInput.value;
+    if (actInput && actSatEq) actSatEq.textContent = String(actToSat(Number(actInput.value)));
+    [gpaInput, satInput, actInput].forEach(paintSlider);
   }
 
-  function hideValidationError() {
-    const errorEl = document.getElementById('step-validation-error');
-    if (errorEl) errorEl.classList.add('hidden');
+  gpaInput?.addEventListener('input', () => { syncScoreDisplays(); updateSummaries(); });
+  satInput?.addEventListener('input', () => { satTouched = true; syncScoreDisplays(); updateSummaries(); });
+  actInput?.addEventListener('input', () => { syncScoreDisplays(); updateSummaries(); });
+
+  function testType(): 'sat' | 'act' | 'none' {
+    return ((document.querySelector('input[name="test-type"]:checked') as HTMLInputElement | null)?.value || 'sat') as 'sat' | 'act' | 'none';
   }
 
-  // Next & Prev step handlers
-  document.getElementById('next-step-btn')?.addEventListener('click', () => {
-    const { valid, message } = validateCurrentStep();
-    if (!valid) {
-      showValidationError(message);
-      return;
-    }
-    hideValidationError();
-    if (currentStep < totalSteps) {
-      currentStep++;
-      updateStepUI();
-    }
+  function updateTestPanels() {
+    const t = testType();
+    $('sat-panel')?.classList.toggle('hidden', t !== 'sat');
+    $('act-panel')?.classList.toggle('hidden', t !== 'act');
+    $('no-test-panel')?.classList.toggle('hidden', t !== 'none');
+    updateSummaries();
+  }
+  document.querySelectorAll('input[name="test-type"]').forEach(r => r.addEventListener('change', updateTestPanels));
+
+  // Mirror the homepage chart's SAT until the student moves the quiz slider themselves
+  document.addEventListener('ez_sat_change', (e) => {
+    const sat = (e as CustomEvent<number>).detail;
+    if (satTouched || !satInput || typeof sat !== 'number') return;
+    satInput.value = String(clamp(sat, 800, 1600));
+    syncScoreDisplays();
+    updateSummaries();
   });
 
-  document.getElementById('prev-step-btn')?.addEventListener('click', () => {
-    if (currentStep > 1) {
-      currentStep--;
-      updateStepUI();
-    }
-  });
-
-  // Slider Displays
-  const gpaInput = document.getElementById('gpa-input') as HTMLInputElement;
-  const gpaDisplay = document.getElementById('gpa-display');
-  gpaInput?.addEventListener('input', () => {
-    if (gpaDisplay) gpaDisplay.textContent = parseFloat(gpaInput.value).toFixed(2);
-  });
-
-  const satInput = document.getElementById('sat-input') as HTMLInputElement;
-  const satDisplay = document.getElementById('sat-display');
-  satInput?.addEventListener('input', () => {
-    if (satDisplay) satDisplay.textContent = satInput.value;
-  });
-
-  const testOptionalToggle = document.getElementById('test-optional-toggle') as HTMLInputElement;
-  const satSliderWrap = document.getElementById('sat-slider-wrap');
-  testOptionalToggle?.addEventListener('change', () => {
-    if (testOptionalToggle.checked) {
-      satSliderWrap?.classList.add('opacity-40', 'pointer-events-none');
-      if (satDisplay) satDisplay.textContent = 'Test-Optional';
-    } else {
-      satSliderWrap?.classList.remove('opacity-40', 'pointer-events-none');
-      if (satDisplay) satDisplay.textContent = satInput?.value || '900';
-    }
-  });
-
-  // International Transcript / No US GPA Handlers (Part 2F)
-  const intlGpaToggle = document.getElementById('intl-gpa-toggle') as HTMLInputElement;
-  const usGpaContainer = document.getElementById('us-gpa-container');
-  const intlGpaDetails = document.getElementById('intl-gpa-details');
-  const intlGradeType = document.getElementById('intl-grade-type') as HTMLSelectElement;
-  const intlGradeVal = document.getElementById('intl-grade-val') as HTMLInputElement;
-  const intlInputLabel = document.getElementById('intl-input-label');
-  const intlInputRow = document.getElementById('intl-input-row');
-  const intlEstimatedGpa = document.getElementById('intl-estimated-gpa');
-
-  function calculateEstimatedGpa(): number | null {
-    if (!intlGpaToggle?.checked) return parseFloat(gpaInput?.value || '2.00');
-    const type = intlGradeType?.value || 'percentage';
+  // ── International grades ─────────────────────────────────────────────────
+  function estimatedIntlGpa(): number | null {
+    const type = intlType?.value || 'percentage';
     if (type === 'none') return null;
-
-    const val = parseFloat(intlGradeVal?.value || '85');
-    if (isNaN(val)) return 3.5;
-
+    const val = parseFloat(intlVal?.value || '');
+    if (Number.isNaN(val)) return null;
     if (type === 'percentage') {
       if (val >= 95) return 4.0;
       if (val >= 90) return 3.9;
@@ -663,755 +554,679 @@ const MAJOR_CODES: Record<string, string> = {
       if (val >= 70) return 3.0;
       if (val >= 60) return 2.7;
       return 2.4;
-    } else if (type === 'cgpa') {
-      if (val >= 9.5) return 4.0;
-      if (val >= 9.0) return 3.85;
-      if (val >= 8.5) return 3.7;
-      if (val >= 8.0) return 3.4;
-      if (val >= 7.5) return 3.1;
-      if (val >= 7.0) return 2.8;
-      return 2.5;
     }
-    return 3.5;
+    if (val >= 9.5) return 4.0;
+    if (val >= 9.0) return 3.85;
+    if (val >= 8.5) return 3.7;
+    if (val >= 8.0) return 3.4;
+    if (val >= 7.5) return 3.1;
+    if (val >= 7.0) return 2.8;
+    return 2.5;
   }
 
-  function updateIntlGpaUI() {
-    if (!intlGpaToggle) return;
-    if (intlGpaToggle.checked) {
-      usGpaContainer?.classList.add('opacity-40', 'pointer-events-none');
-      intlGpaDetails?.classList.remove('hidden');
-    } else {
-      usGpaContainer?.classList.remove('opacity-40', 'pointer-events-none');
-      intlGpaDetails?.classList.add('hidden');
-    }
+  function intlGradeProblem(): string | null {
+    if (!intlToggle?.checked) return null;
+    const type = intlType?.value || 'percentage';
+    if (type === 'none') return null;
+    const val = parseFloat(intlVal?.value || '');
+    if (Number.isNaN(val)) return type === 'percentage' ? 'Enter your percentage.' : 'Enter your CGPA.';
+    if (type === 'percentage' && (val < 33 || val > 100)) return 'Enter a percentage between 33 and 100.';
+    if (type === 'cgpa' && (val < 4 || val > 10)) return 'Enter a CGPA between 4 and 10.';
+    return null;
+  }
 
-    const type = intlGradeType?.value || 'percentage';
-    if (type === 'none') {
-      intlInputRow?.classList.add('hidden');
-    } else {
-      intlInputRow?.classList.remove('hidden');
+  function updateIntlUI() {
+    const on = !!intlToggle?.checked;
+    intlDetails?.classList.toggle('hidden', !on);
+    usGpaContainer?.classList.toggle('opacity-40', on);
+    if (gpaInput) gpaInput.disabled = on;
+
+    const type = intlType?.value || 'percentage';
+    intlRow?.classList.toggle('hidden', type === 'none');
+    if (intlVal && intlLabel) {
       if (type === 'percentage') {
-        if (intlInputLabel) intlInputLabel.textContent = 'Your Percentage (%)';
-        if (intlGradeVal) {
-          intlGradeVal.placeholder = 'e.g. 88';
-          intlGradeVal.min = '40';
-          intlGradeVal.max = '100';
-          intlGradeVal.step = '0.5';
-          if (parseFloat(intlGradeVal.value) <= 10) intlGradeVal.value = '85';
-        }
+        intlLabel.textContent = 'Your percentage';
+        intlVal.min = '33'; intlVal.max = '100'; intlVal.step = '0.5';
+        if (parseFloat(intlVal.value) <= 10) intlVal.value = '85';
       } else if (type === 'cgpa') {
-        if (intlInputLabel) intlInputLabel.textContent = 'Your 10-Point CGPA';
-        if (intlGradeVal) {
-          intlGradeVal.placeholder = 'e.g. 8.8';
-          intlGradeVal.min = '4.0';
-          intlGradeVal.max = '10.0';
-          intlGradeVal.step = '0.1';
-          if (parseFloat(intlGradeVal.value) > 10) intlGradeVal.value = '8.5';
-        }
+        intlLabel.textContent = 'Your CGPA (out of 10)';
+        intlVal.min = '4'; intlVal.max = '10'; intlVal.step = '0.1';
+        if (parseFloat(intlVal.value) > 10) intlVal.value = '8.5';
       }
     }
-
-    const est = calculateEstimatedGpa();
-    if (intlEstimatedGpa) {
-      intlEstimatedGpa.textContent = est !== null ? `~${est.toFixed(2)}` : 'Holistic (N/A)';
+    const problem = on ? intlGradeProblem() : null;
+    if (intlError) {
+      intlError.textContent = problem || '';
+      intlError.classList.toggle('hidden', !problem);
     }
+    const est = estimatedIntlGpa();
+    if (intlEstimate) intlEstimate.textContent = type === 'none' ? 'not used — holistic review' : est !== null && !problem ? `about ${est.toFixed(2)}` : '—';
+    updateSummaries();
   }
+  intlToggle?.addEventListener('change', updateIntlUI);
+  intlType?.addEventListener('change', updateIntlUI);
+  intlVal?.addEventListener('input', updateIntlUI);
 
-  intlGpaToggle?.addEventListener('change', updateIntlGpaUI);
-  intlGradeType?.addEventListener('change', updateIntlGpaUI);
-  intlGradeVal?.addEventListener('input', updateIntlGpaUI);
-
-  // Radio button visual styling
-  function setupRadioOptionStyles(containerId: string, dotSelector: string) {
-    const container = document.getElementById(containerId);
-    if (!container) return;
-    const cards = container.querySelectorAll('label');
-    cards.forEach(card => {
-      card.addEventListener('click', () => {
-        hideValidationError();
-        const radio = card.querySelector('input[type="radio"]') as HTMLInputElement;
-        if (radio) radio.checked = true;
-        cards.forEach(c => {
-          c.classList.remove('border-ink', 'bg-canvas-elevated');
-          c.classList.add('border-hairline', 'bg-canvas');
-          const dot = c.querySelector(dotSelector);
-          dot?.classList.add('hidden');
-        });
-        card.classList.add('border-ink', 'bg-canvas-elevated');
-        card.classList.remove('border-hairline', 'bg-canvas');
-        const activeDot = card.querySelector(dotSelector);
-        activeDot?.classList.remove('hidden');
-      });
-    });
-  }
-
-  setupRadioOptionStyles('major-options', '.major-dot');
-  setupRadioOptionStyles('priority-options', '.priority-dot');
-
-  // Budget cards style
-  const budgetCards = document.querySelectorAll('.budget-option-card');
-  budgetCards.forEach(card => {
-    card.addEventListener('click', () => {
-      hideValidationError();
-      const radio = card.querySelector('input[type="radio"]') as HTMLInputElement;
-      if (radio) radio.checked = true;
-      budgetCards.forEach(c => {
-        c.classList.remove('border-ink', 'bg-canvas-elevated');
-        c.classList.add('border-hairline', 'bg-canvas');
-      });
-      card.classList.add('border-ink', 'bg-canvas-elevated');
-      card.classList.remove('border-hairline', 'bg-canvas');
-    });
-  });
-
-  // Checkbox option styling
-  function setupCheckboxGroup(name: string) {
-    const checkboxes = document.querySelectorAll<HTMLInputElement>(`input[name="${name}"]`);
-    checkboxes.forEach(cb => {
-      cb.addEventListener('change', () => {
-        hideValidationError();
-        if (cb.value === 'any' && cb.checked) {
-          // If 'any' is selected, uncheck all specific options
-          checkboxes.forEach(other => {
-            if (other !== cb && other.checked) {
-              other.checked = false;
-              updateCheckboxCardStyle(other);
-            }
-          });
-        } else if (cb.value !== 'any' && cb.checked) {
-          // If a specific option is selected, uncheck 'any'
-          const anyCb = document.querySelector<HTMLInputElement>(`input[name="${name}"][value="any"]`);
-          if (anyCb && anyCb.checked) {
-            anyCb.checked = false;
-            updateCheckboxCardStyle(anyCb);
-          }
+  // ── Multi-select groups with an exclusive "any" option ───────────────────
+  function setupMultiGroup(name: string) {
+    const boxes = Array.from(document.querySelectorAll<HTMLInputElement>(`input[name="${name}"]`));
+    boxes.forEach(cb => cb.addEventListener('change', () => {
+      if (!cb.checked) return;
+      if (cb.value === 'any') {
+        boxes.forEach(o => { if (o !== cb) o.checked = false; });
+      } else {
+        boxes.forEach(o => { if (o.value === 'any') o.checked = false; });
+        if (name === 'region') {
+          // "Anywhere in the US" and individual US regions replace each other
+          if (cb.value === 'us') boxes.forEach(o => { if (US_REGION_IDS.includes(o.value)) o.checked = false; });
+          if (US_REGION_IDS.includes(cb.value)) boxes.forEach(o => { if (o.value === 'us') o.checked = false; });
         }
-        updateCheckboxCardStyle(cb);
-      });
-    });
+      }
+    }));
   }
+  setupMultiGroup('region');
+  setupMultiGroup('setting');
+  setupMultiGroup('size');
 
-  function updateCheckboxCardStyle(cb: HTMLInputElement) {
-    const card = cb.closest('label');
-    if (!card) return;
-    if (cb.checked) {
-      card.classList.add('border-ink', 'bg-canvas-elevated');
-      card.classList.remove('border-hairline', 'bg-canvas');
-    } else {
-      card.classList.remove('border-ink', 'bg-canvas-elevated');
-      card.classList.add('border-hairline', 'bg-canvas');
-    }
-  }
+  // ── Reading answers ──────────────────────────────────────────────────────
+  const checkedValues = (name: string) => Array.from(document.querySelectorAll<HTMLInputElement>(`input[name="${name}"]:checked`)).map(i => i.value);
+  const checkedValue = (name: string) => (document.querySelector(`input[name="${name}"]:checked`) as HTMLInputElement | null)?.value || '';
+  const labelFor = (name: string, value: string) =>
+    document.querySelector(`input[name="${name}"][value="${CSS.escape(value)}"]`)?.closest('label')?.querySelector('[data-label]')?.textContent?.trim() || value;
 
-  setupCheckboxGroup('region');
-  setupCheckboxGroup('setting');
-  setupCheckboxGroup('size');
-
-  // Dismiss validation errors whenever user interacts with any form element
-  document.getElementById('match-form')?.addEventListener('change', () => {
-    hideValidationError();
-  });
-
-  // Reset all form inputs so NO answer is pre-selected on page load
-  function resetAllFormInputs() {
-    const form = document.getElementById('match-form') as HTMLFormElement;
-    if (form) form.reset();
-
-    // Explicitly uncheck every radio and checkbox
-    document.querySelectorAll<HTMLInputElement>('#match-form input[type="radio"], #match-form input[type="checkbox"]').forEach(input => {
-      input.checked = false;
+  function expandRegions(values: string[]): string[] {
+    const out = new Set<string>();
+    values.forEach(v => {
+      if (v === 'any') return;
+      if (v === 'us') US_REGION_IDS.forEach(r => out.add(r));
+      else out.add(v);
     });
-
-    // Reset visual card states
-    document.querySelectorAll('#match-form label').forEach(card => {
-      card.classList.remove('border-ink', 'bg-canvas-elevated');
-      card.classList.add('border-hairline', 'bg-canvas');
-    });
-
-    // Hide all active radio dots
-    document.querySelectorAll('.major-dot, .priority-dot').forEach(dot => {
-      dot.classList.add('hidden');
-    });
-
-    // Reset GPA / SAT baseline displays to typical national medians
-    if (gpaInput) gpaInput.value = '3.40';
-    if (gpaDisplay) gpaDisplay.textContent = '3.40';
-    if (satInput) satInput.value = '1150';
-    if (satDisplay) satDisplay.textContent = '1150';
-    if (testOptionalToggle) testOptionalToggle.checked = false;
-    satSliderWrap?.classList.remove('opacity-40', 'pointer-events-none');
-    if (intlGpaToggle) intlGpaToggle.checked = false;
-    updateIntlGpaUI();
+    return [...out];
   }
 
   function getFormPreferences(): StudentPreferences {
-    const isTestOpt = (document.getElementById('test-optional-toggle') as HTMLInputElement)?.checked;
-    const sat = isTestOpt ? null : parseInt((document.getElementById('sat-input') as HTMLInputElement)?.value || '1150', 10);
-    
-    const hasIntlGpa = (document.getElementById('intl-gpa-toggle') as HTMLInputElement)?.checked;
-    const intlType = (document.getElementById('intl-grade-type') as HTMLSelectElement)?.value || 'percentage';
-    const intlVal = parseFloat((document.getElementById('intl-grade-val') as HTMLInputElement)?.value || '85');
+    const t = testType();
+    const act = Number(actInput?.value || 24);
+    const sat = t === 'sat' ? Number(satInput?.value || 1150) : t === 'act' ? actToSat(act) : null;
 
-    let gpa: number | null = null;
+    let gpa: number | null;
     let hasNoGpa = false;
-    let internationalGradeType: 'percentage' | 'cgpa' | 'none' | undefined = undefined;
-    let internationalGradeVal: number | undefined = undefined;
-
-    if (hasIntlGpa) {
-      if (intlType === 'none') {
+    let internationalGradeType: StudentPreferences['internationalGradeType'];
+    let internationalGradeVal: number | undefined;
+    if (intlToggle?.checked) {
+      internationalGradeType = (intlType?.value || 'percentage') as StudentPreferences['internationalGradeType'];
+      if (internationalGradeType === 'none') {
         hasNoGpa = true;
         gpa = null;
-        internationalGradeType = 'none';
       } else {
-        gpa = calculateEstimatedGpa();
-        internationalGradeType = intlType as 'percentage' | 'cgpa';
-        internationalGradeVal = isNaN(intlVal) ? 85 : intlVal;
+        gpa = estimatedIntlGpa();
+        internationalGradeVal = parseFloat(intlVal?.value || '');
       }
     } else {
-      gpa = parseFloat((document.getElementById('gpa-input') as HTMLInputElement)?.value || '3.40');
+      gpa = Number(gpaInput?.value || 3.4);
     }
 
-    const major = (document.querySelector('input[name="major"]:checked') as HTMLInputElement)?.value || 'undecided';
-
-    const regions = Array.from(document.querySelectorAll<HTMLInputElement>('input[name="region"]:checked'))
-      .map(cb => cb.value)
-      .filter(v => v !== 'any');
-    const settings = Array.from(document.querySelectorAll<HTMLInputElement>('input[name="setting"]:checked'))
-      .map(cb => cb.value)
-      .filter(v => v !== 'any');
-    const sizeTiers = Array.from(document.querySelectorAll<HTMLInputElement>('input[name="size"]:checked'))
-      .map(cb => cb.value)
-      .filter(v => v !== 'any');
-
-    const maxBudget = parseInt((document.querySelector('input[name="budget"]:checked') as HTMLInputElement)?.value || '65000', 10);
-    const priority = ((document.querySelector('input[name="priority"]:checked') as HTMLInputElement)?.value || 'career') as StudentPreferences['priority'];
-
+    const home = homeSelect?.value || '';
     return {
       sat,
       gpa,
       hasNoGpa,
       internationalGradeType,
       internationalGradeVal,
-      major,
-      regions,
-      settings,
-      sizeTiers,
-      maxBudget,
-      priority,
+      testType: t === 'act' ? 'act' : 'sat',
+      actScore: t === 'act' ? act : undefined,
+      major: checkedValue('major') || 'undecided',
+      regions: expandRegions(checkedValues('region')),
+      settings: checkedValues('setting').filter(v => v !== 'any'),
+      sizeTiers: checkedValues('size').filter(v => v !== 'any'),
+      maxBudget: parseInt(checkedValue('budget') || '65000', 10),
+      homeState: home && home !== 'skip' ? home : null,
+      priority: (checkedValue('priority') || 'career') as StudentPreferences['priority'],
     };
   }
 
-  let latestResults: any[] = [];
-  let currentTop5: any[] = [];
-
-  function calculateAndRenderMatches(prefs?: StudentPreferences) {
-    const currentPrefs = prefs || getFormPreferences();
-    const { results: ranked, meta } = rankColleges(currentPrefs, COLLEGES);
-    latestResults = ranked;
-    currentTop5 = ranked.slice(0, 5);
-
-    // Set questionnaire progress bar to 100% completed
-    const pctEl = document.getElementById('step-pct');
-    const barEl = document.getElementById('progress-bar-fill');
-    if (pctEl) pctEl.textContent = '100%';
-    if (barEl) barEl.style.width = '100%';
-
-    // Render Region Notice (if region was relaxed)
-    const noticeContainer = document.getElementById('region-notice');
-    if (noticeContainer) {
-      if (meta.regionNotice) {
-        noticeContainer.innerHTML = `
-          <div class="flex items-start gap-2.5 p-3.5 rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 text-xs text-amber-800 dark:text-amber-200">
-            <svg class="w-4 h-4 shrink-0 mt-0.5 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-            </svg>
-            <span class="leading-relaxed">${meta.regionNotice}</span>
-          </div>
-        `;
-        noticeContainer.classList.remove('hidden');
-      } else {
-        noticeContainer.innerHTML = '';
-        noticeContainer.classList.add('hidden');
+  // ── Step summaries (desktop rail) ────────────────────────────────────────
+  function stepSummary(step: number): string {
+    switch (step) {
+      case 1: {
+        const t = testType();
+        const gpaText = intlToggle?.checked
+          ? (intlType?.value === 'none' ? 'Holistic review' : `${intlVal?.value || '—'}${intlType?.value === 'percentage' ? '%' : ' CGPA'}`)
+          : `${Number(gpaInput?.value || 0).toFixed(2)} GPA`;
+        const testText = t === 'sat' ? `SAT ${satInput?.value}` : t === 'act' ? `ACT ${actInput?.value}` : 'Test-optional';
+        return `${gpaText}, ${testText}`;
       }
-    }
-
-    // Render Criteria Tags
-    const tagsContainer = document.getElementById('criteria-tags');
-    if (tagsContainer) {
-      const gpaTag = currentPrefs.hasNoGpa || currentPrefs.gpa === null
-        ? 'Transcript: International (Holistic)'
-        : currentPrefs.internationalGradeType && currentPrefs.internationalGradeVal
-          ? `Intl: ${currentPrefs.internationalGradeVal}${currentPrefs.internationalGradeType === 'percentage' ? '%' : ' CGPA'} (Est. ${currentPrefs.gpa.toFixed(2)} GPA)`
-          : `GPA: ${currentPrefs.gpa.toFixed(2)}`;
-
-      const majorLabels: Record<string, string> = {
-        cs: 'Computer Science & AI',
-        engineering: 'Engineering',
-        business: 'Business & Finance',
-        'pre-med': 'Pre-Med & Health',
-        'natural-sciences': 'Natural Sciences',
-        'social-sciences': 'Social Sciences',
-        humanities: 'Humanities',
-        arts: 'Arts & Design',
-        undecided: 'Undecided / Broad'
-      };
-
-      const regionLabels: Record<string, string> = {
-        northeast: 'Northeast',
-        west: 'West Coast',
-        south: 'South',
-        midwest: 'Midwest',
-        'mid-atlantic': 'Mid-Atlantic',
-        international: 'Global'
-      };
-
-      const priorityLabels: Record<string, string> = {
-        career: 'Career ROI',
-        research: 'Research',
-        sports: 'Athletics & Spirit',
-        diversity: 'Campus Diversity',
-        value: 'Best Value'
-      };
-
-      const budgetTag = currentPrefs.maxBudget >= 95000 
-        ? 'Budget: No Limit ($65k+)' 
-        : `Max Budget: $${(currentPrefs.maxBudget / 1000).toFixed(0)}k/yr`;
-
-      const tags: string[] = [
-        gpaTag,
-        currentPrefs.sat ? `SAT: ${currentPrefs.sat}` : 'Test-Optional',
-        `Major: ${majorLabels[currentPrefs.major] || currentPrefs.major}`,
-        budgetTag,
-        `Priority: ${priorityLabels[currentPrefs.priority] || currentPrefs.priority}`,
-      ];
-
-      if (currentPrefs.regions.length > 0) {
-        const formattedRegions = currentPrefs.regions.map(r => regionLabels[r] || r).join(', ');
-        tags.push(`Regions: ${formattedRegions}`);
-      } else {
-        tags.push('Regions: Any (Open)');
+      case 2: { const v = checkedValue('major'); return v ? labelFor('major', v) : ''; }
+      case 3: { const v = checkedValues('region'); return v.map(x => labelFor('region', x)).join(', '); }
+      case 4: { const v = checkedValues('setting'); return v.map(x => labelFor('setting', x)).join(', '); }
+      case 5: { const v = checkedValues('size'); return v.map(x => labelFor('size', x).replace(/\s*\(.*\)/, '')).join(', '); }
+      case 6: {
+        const b = checkedValue('budget');
+        const home = homeSelect?.selectedOptions[0];
+        const parts = [b ? labelFor('budget', b) : '', home && home.value && home.value !== 'skip' ? home.textContent || '' : ''];
+        return parts.filter(Boolean).join(', ');
       }
-
-      tagsContainer.innerHTML = tags.map(t => `
-        <span class="inline-flex items-center px-2.5 py-1 rounded-sm bg-canvas-elevated border border-hairline font-mono text-[11px] text-ink">
-          ${t}
-        </span>
-      `).join('');
+      case 7: { const v = checkedValue('priority'); return v ? labelFor('priority', v) : ''; }
+      default: return '';
     }
-
-    renderCards(currentTop5);
-
-    // Show results section and scroll smoothly
-    const resultsSec = document.getElementById('results-section');
-    if (resultsSec) {
-      resultsSec.classList.remove('hidden');
-      resultsSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    // Save in URL params for sharing
-    updateUrlParams(currentPrefs);
   }
 
-  function renderCards(cardsToRender: any[]) {
-    const list = document.getElementById('results-cards-list');
-    if (!list) return;
-
-    // Display the matching colleges (strictly the 5 best fit colleges)
-    const top5 = cardsToRender.slice(0, 5);
-
-    list.innerHTML = top5.map((item, index) => {
-      const { college, overallScore, subscores, academicTier, reasons, regionFiltered, isOverBudget, overBudgetAmount, isSizeMatch } = item;
-      const rank = index + 1;
-      const imageUrl = getCollegeImageUrl(college.id);
-      const isTopMatch = rank === 1;
-      const rankBadge = rank === 1 ? '🥇 #1 Best Fit' : rank === 2 ? '🥈 #2 Top Fit' : rank === 3 ? '🥉 #3 Great Fit' : `#${rank} Fit Match`;
-      const locationText = `${college.city}, ${college.country && college.country !== 'United States' ? college.country : college.state}`;
-      const outsideRegionBadge = regionFiltered ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-medium bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">Outside your region</span>' : '';
-      const overBudgetBadge = isOverBudget ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide bg-rose-600 text-white shadow-xs border border-rose-400/40">Over Budget</span>' : '';
-      const sizeMismatchBadge = isSizeMatch === false ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-medium bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">Size: ${college.sizeTier}</span>` : '';
-
-      return `
-        <div 
-          class="flashcard-match group relative bg-canvas-elevated border ${isTopMatch ? 'border-ink shadow-md ring-1 ring-black/5' : 'border-hairline'} hover:border-ink rounded-2xl overflow-hidden transition-all duration-300 whisper-shadow hover:floating-shadow flex flex-col"
-          data-id="${college.id}"
-        >
-          <!-- Flashcard Visual Banner with Campus Photography -->
-          <div class="relative h-48 sm:h-64 w-full overflow-hidden bg-ink">
-            <img 
-              src="${imageUrl}" 
-              alt="${college.name} campus" 
-              class="w-full h-full object-cover opacity-90 transition-transform duration-700 ease-out group-hover:scale-105" 
-              loading="lazy"
-              referrerpolicy="no-referrer"
-              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=960&q=80'"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-black/20"></div>
-
-            <!-- Top Overlay Badges: Rank & Match Percentage -->
-            <div class="absolute top-3 left-3 right-3 sm:top-4 sm:left-4 sm:right-4 flex items-center justify-between gap-1.5 z-10">
-              <span class="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full font-mono text-[11px] sm:text-xs font-bold tracking-tight shadow-md backdrop-blur-md ${
-                isTopMatch ? 'bg-amber-400 text-amber-950 ring-2 ring-amber-300/60' : 'bg-black/60 text-white border border-white/20'
-              }">
-                ${rankBadge}
-              </span>
-
-              <div class="flex items-center gap-1.5">
-                ${overBudgetBadge}
-                <div class="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full font-mono text-[11px] sm:text-xs font-bold tracking-tight shadow-md backdrop-blur-md bg-ink/90 text-white border border-white/20 shrink-0">
-                  <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                  <span>${overallScore}% MATCH</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Bottom Overlay: College Name, Location, Tier -->
-            <div class="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 text-white z-10">
-              <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-1 text-[11px] sm:text-xs font-mono">
-                <span class="flex items-center gap-1 opacity-90 text-white/90">
-                  <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-white/80 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-                  </svg>
-                  <span>${locationText}</span>
-                </span>
-                <span class="opacity-50">&bull;</span>
-                <span class="capitalize opacity-90 truncate max-w-[140px] sm:max-w-none">${college.setting.replace('-', ' ')} &middot; ${college.type}</span>
-                ${outsideRegionBadge}
-                ${sizeMismatchBadge}
-                <span class="opacity-50">&bull;</span>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wide ${
-                  academicTier === 'Safety' ? 'bg-emerald-500/90 text-white' :
-                  academicTier === 'Target' ? 'bg-blue-500/90 text-white' :
-                  'bg-amber-500/90 text-white'
-                }">${academicTier}</span>
-              </div>
-
-              <h3 class="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-white drop-shadow-sm line-clamp-2">
-                <a href="${college.website}" target="_blank" rel="noopener noreferrer" class="hover:underline inline-flex items-center gap-1.5 sm:gap-2">
-                  <span>${college.name}</span>
-                  <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 opacity-75 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
-                  </svg>
-                </a>
-              </h3>
-            </div>
-          </div>
-
-          <!-- Flashcard Body Content -->
-          <div class="p-4 sm:p-6 md:p-7 space-y-4 sm:space-y-6 flex-1 flex flex-col justify-between">
-            <div class="space-y-4 sm:space-y-6">
-              <!-- Brief Description -->
-              <p class="text-xs text-mute leading-relaxed">
-                ${college.description}
-              </p>
-
-              <!-- Key Metrics Strip -->
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5 p-2.5 sm:p-3.5 rounded-xl bg-canvas border border-hairline text-center">
-                <div class="p-1">
-                  <div class="text-[10px] font-mono uppercase text-mute">SAT Middle 50%</div>
-                  <div class="text-xs font-mono font-bold text-ink mt-0.5">${college.academics.sat25 === 0 ? (college.country && college.country !== 'United States' ? 'SAT Not Published' : 'Test-Optional') : `${college.academics.sat25}–${college.academics.sat75}`}</div>
-                </div>
-                <div class="p-1 relative group/tip ${isOverBudget ? 'bg-rose-50/70 dark:bg-rose-950/30 rounded-lg border border-rose-200/60 dark:border-rose-900/60' : ''}">
-                  <div class="text-[10px] font-mono uppercase text-mute flex items-center justify-center gap-0.5">
-                    <span>Avg. Net Price</span>
-                    <svg class="w-3 h-3 text-mute/60 cursor-help" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                    </svg>
-                  </div>
-                  <div class="text-xs font-mono font-bold ${isOverBudget ? 'text-rose-600 dark:text-rose-400' : 'text-link'} mt-0.5">$${college.tuition.avgNetPrice.toLocaleString()}/yr</div>
-                  ${isOverBudget ? `<div class="text-[9px] font-bold text-rose-600 dark:text-rose-400 leading-tight mt-0.5">Over budget (+$${(overBudgetAmount || 0).toLocaleString()})</div>` : ''}
-                  <div class="text-[9px] text-mute mt-0.5 leading-snug">${college.tuition.tuitionNote || (college.type === 'public' ? 'Avg. for aided in-state students. Out-of-state / intl. students pay more.' : 'Avg. for aided students (IPEDS). Actual cost varies by family income.')}</div>
-                </div>
-                <div class="p-1">
-                  <div class="text-[10px] font-mono uppercase text-mute">Admit Rate</div>
-                  <div class="text-xs font-mono font-bold text-ink mt-0.5">${college.academics.acceptanceRate}%</div>
-                </div>
-                <div class="p-1 ${isSizeMatch === false ? 'bg-amber-50/70 dark:bg-amber-950/30 rounded-lg border border-amber-200/60 dark:border-amber-900/60' : ''}">
-                  <div class="text-[10px] font-mono uppercase text-mute">Undergrads</div>
-                  <div class="text-xs font-mono font-bold text-ink mt-0.5">${college.undergradEnrollment.toLocaleString()}</div>
-                  ${isSizeMatch === false ? `<div class="text-[9px] font-medium text-amber-700 dark:text-amber-300 leading-tight mt-0.5">Size mismatch</div>` : ''}
-                </div>
-              </div>
-
-              <!-- Features That Led to Match -->
-              <div>
-                <div class="text-xs font-mono uppercase tracking-wider text-ink font-semibold mb-2 flex items-center gap-1.5">
-                  <svg class="w-3.5 h-3.5 text-link shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                  </svg>
-                  <span>Features That Led To This Match</span>
-                </div>
-                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-body">
-                  ${reasons.map((r: string) => `
-                    <li class="flex items-start gap-2 bg-canvas border border-hairline/80 p-2.5 rounded-lg">
-                      <span class="text-link mt-0.5 shrink-0 font-bold">&check;</span>
-                      <span class="leading-relaxed text-ink">${r}</span>
-                    </li>
-                  `).join('')}
-                </ul>
-              </div>
-
-              <!-- Subscore Category Fit Meters -->
-              <div>
-                <div class="text-[10px] font-mono uppercase tracking-wider text-mute mb-2">Fit Breakdown by Category</div>
-                <div class="grid grid-cols-3 sm:grid-cols-5 gap-1.5 sm:gap-2 text-center">
-                  <div class="p-2 rounded-lg bg-canvas border border-hairline">
-                    <div class="text-[9px] font-mono uppercase text-mute truncate">Academic</div>
-                    <div class="text-xs font-mono font-bold text-ink mt-0.5">${subscores.academic}%</div>
-                  </div>
-                  <div class="p-2 rounded-lg bg-canvas border border-hairline">
-                    <div class="text-[9px] font-mono uppercase text-mute truncate">Major</div>
-                    <div class="text-xs font-mono font-bold text-ink mt-0.5">${subscores.major}%</div>
-                  </div>
-                  <div class="p-2 rounded-lg bg-canvas border border-hairline">
-                    <div class="text-[9px] font-mono uppercase text-mute truncate">Budget</div>
-                    <div class="text-xs font-mono font-bold text-ink mt-0.5">${subscores.budget}%</div>
-                  </div>
-                  <div class="p-2 rounded-lg bg-canvas border border-hairline">
-                    <div class="text-[9px] font-mono uppercase text-mute truncate">Campus</div>
-                    <div class="text-xs font-mono font-bold text-ink mt-0.5">${subscores.environment}%</div>
-                  </div>
-                  <div class="p-2 rounded-lg bg-canvas border border-hairline col-span-3 sm:col-span-1">
-                    <div class="text-[9px] font-mono uppercase text-mute truncate">Priority</div>
-                    <div class="text-xs font-mono font-bold text-ink mt-0.5">${subscores.priority}%</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Card Actions & Direct Outbound Hyperlink -->
-            <div class="mt-5 pt-4 border-t border-hairline flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-              <a 
-                href="/colleges/${college.id}/"
-                class="inline-flex items-center gap-1.5 text-xs font-mono text-mute hover:text-ink transition-colors"
-              >
-                <span>View Full Profile &rarr;</span>
-              </a>
-
-              <a 
-                href="${college.website}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 text-xs font-semibold text-white bg-[#171717] hover:bg-black dark:bg-[#ededed] dark:text-[#0a0a0a] dark:hover:bg-[#d4d4d4] px-5 py-2.5 rounded-lg shadow-xs hover:shadow transition-all"
-              >
-                <span>Visit Official Website</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
-                </svg>
-              </a>
-            </div>
-          </div>
-        </div>
-      `;
-    }).join('');
+  function updateSummaries() {
+    for (let step = 1; step <= TOTAL_STEPS; step++) {
+      const el = document.querySelector(`[data-step-summary="${step}"]`);
+      if (!el) continue;
+      const text = stepSummary(step);
+      el.textContent = text || (step <= furthestStep ? 'In progress' : 'Not answered yet');
+    }
   }
 
-  // Sorting strictly reorders the same 5 matched colleges without replacing them
-  document.getElementById('results-sort')?.addEventListener('change', (e) => {
-    const sortBy = (e.target as HTMLSelectElement).value;
-    let sorted = [...currentTop5];
-    if (sortBy === 'fit') {
-      sorted.sort((a, b) => b.overallScore - a.overallScore);
-    } else if (sortBy === 'tuition-asc') {
-      sorted.sort((a, b) => a.college.tuition.avgNetPrice - b.college.tuition.avgNetPrice);
-    } else if (sortBy === 'acceptance-asc') {
-      sorted.sort((a, b) => a.college.academics.acceptanceRate - b.college.academics.acceptanceRate);
-    } else if (sortBy === 'size-desc') {
-      sorted.sort((a, b) => b.college.undergradEnrollment - a.college.undergradEnrollment);
+  // ── Step navigation ──────────────────────────────────────────────────────
+  function validateStep(step: number): string | null {
+    switch (step) {
+      case 1: return intlGradeProblem();
+      case 2: return checkedValue('major') ? null : 'Choose a field of study, or pick Undecided.';
+      case 3: return checkedValues('region').length ? null : 'Choose at least one location, or pick Anywhere.';
+      case 4: return checkedValues('setting').length ? null : 'Choose at least one setting, or pick No preference.';
+      case 5: return checkedValues('size').length ? null : 'Choose at least one size, or pick No preference.';
+      case 6:
+        if (!checkedValue('budget')) return 'Choose a yearly budget.';
+        if (!homeSelect?.value) return 'Tell us where you live, or choose "I\'d rather not say".';
+        return null;
+      case 7: return checkedValue('priority') ? null : 'Choose what matters most to you.';
+      default: return null;
     }
-    renderCards(sorted);
-  });
-
-  // URL Query Parameters Serialization for Sharable Links
-  function updateUrlParams(prefs?: StudentPreferences) {
-    const p = prefs || getFormPreferences();
-    const params = new URLSearchParams();
-
-    if (p.hasNoGpa) {
-      params.set('intl', 'none');
-    } else if (p.internationalGradeType && p.internationalGradeVal) {
-      params.set('intl', p.internationalGradeType);
-      params.set('intlVal', p.internationalGradeVal.toString());
-      if (p.gpa !== null) params.set('gpa', p.gpa.toFixed(2));
-    } else if (p.gpa !== null) {
-      params.set('gpa', p.gpa.toFixed(2));
-    }
-
-    if (p.sat !== null) {
-      params.set('sat', p.sat.toString());
-    } else {
-      params.set('sat', 'test-optional');
-    }
-    if (p.major) params.set('major', p.major);
-    if (p.regions && p.regions.length > 0) params.set('regions', p.regions.join(','));
-    if (p.settings && p.settings.length > 0) params.set('settings', p.settings.join(','));
-    if (p.sizeTiers && p.sizeTiers.length > 0) params.set('sizes', p.sizeTiers.join(','));
-    if (p.maxBudget) params.set('budget', p.maxBudget.toString());
-    if (p.priority) params.set('priority', p.priority);
-
-    const newUrl = `${window.location.pathname}?${params.toString()}#results-section`;
-    window.history.replaceState({}, '', newUrl);
   }
 
-  // Hydrate quiz form from URL parameters (supports shared links)
-  function hydrateFromUrl(): boolean {
-    const params = new URLSearchParams(window.location.search);
-    const gpaParam = params.get('gpa');
-    const satParam = params.get('sat');
-    const intlParam = params.get('intl');
-    const intlValParam = params.get('intlVal');
-    const majorParam = params.get('major');
-    const regionsParam = params.get('regions');
-    const settingsParam = params.get('settings');
-    const sizesParam = params.get('sizes');
-    const budgetParam = params.get('budget');
-    const priorityParam = params.get('priority');
-
-    if (!majorParam && !gpaParam && !satParam && !intlParam) {
-      return false;
-    }
-
-    if (intlParam && intlGpaToggle) {
-      intlGpaToggle.checked = true;
-      if (intlGradeType) intlGradeType.value = intlParam;
-      if (intlValParam && intlGradeVal) intlGradeVal.value = intlValParam;
-      updateIntlGpaUI();
-    } else if (gpaParam && gpaInput && gpaDisplay) {
-      if (intlGpaToggle) intlGpaToggle.checked = false;
-      updateIntlGpaUI();
-      gpaInput.value = gpaParam;
-      gpaDisplay.textContent = parseFloat(gpaParam).toFixed(2);
-    }
-
-    if (satParam) {
-      if (satParam === 'test-optional' && testOptionalToggle) {
-        testOptionalToggle.checked = true;
-        satSliderWrap?.classList.add('opacity-40', 'pointer-events-none');
-        if (satDisplay) satDisplay.textContent = 'Test-Optional';
-      } else if (satInput && satDisplay) {
-        satInput.value = satParam;
-        satDisplay.textContent = satParam;
-      }
-    }
-
-    if (majorParam) {
-      const radio = document.querySelector<HTMLInputElement>(`input[name="major"][value="${majorParam}"]`);
-      if (radio) {
-        radio.checked = true;
-        const card = radio.closest('label');
-        card?.classList.add('border-ink', 'bg-canvas-elevated');
-        card?.classList.remove('border-hairline', 'bg-canvas');
-        card?.querySelector('.major-dot')?.classList.remove('hidden');
-      }
-    }
-
-    if (regionsParam) {
-      const regList = regionsParam.split(',');
-      regList.forEach(r => {
-        const cb = document.querySelector<HTMLInputElement>(`input[name="region"][value="${r}"]`);
-        if (cb) {
-          cb.checked = true;
-          updateCheckboxCardStyle(cb);
-        }
-      });
-    }
-
-    if (settingsParam) {
-      const setList = settingsParam.split(',');
-      setList.forEach(s => {
-        const cb = document.querySelector<HTMLInputElement>(`input[name="setting"][value="${s}"]`);
-        if (cb) {
-          cb.checked = true;
-          updateCheckboxCardStyle(cb);
-        }
-      });
-    }
-
-    if (sizesParam) {
-      const szList = sizesParam.split(',');
-      szList.forEach(sz => {
-        const cb = document.querySelector<HTMLInputElement>(`input[name="size"][value="${sz}"]`);
-        if (cb) {
-          cb.checked = true;
-          updateCheckboxCardStyle(cb);
-        }
-      });
-    }
-
-    if (budgetParam) {
-      const radio = document.querySelector<HTMLInputElement>(`input[name="budget"][value="${budgetParam}"]`);
-      if (radio) {
-        radio.checked = true;
-        const card = radio.closest('label');
-        card?.classList.add('border-ink', 'bg-canvas-elevated');
-        card?.classList.remove('border-hairline', 'bg-canvas');
-      }
-    }
-
-    if (priorityParam) {
-      const radio = document.querySelector<HTMLInputElement>(`input[name="priority"][value="${priorityParam}"]`);
-      if (radio) {
-        radio.checked = true;
-        const card = radio.closest('label');
-        card?.classList.add('border-ink', 'bg-canvas-elevated');
-        card?.classList.remove('border-hairline', 'bg-canvas');
-        card?.querySelector('.priority-dot')?.classList.remove('hidden');
-      }
-    }
-
-    return true;
+  function showError(message: string | null) {
+    const box = $('step-validation-error');
+    const msg = $('step-validation-msg');
+    if (!box || !msg) return;
+    msg.textContent = message || '';
+    box.classList.toggle('hidden', !message);
+    box.classList.toggle('flex', !!message);
   }
 
-  // Form Submit - strictly validate all questions before calculating
-  document.getElementById('match-form')?.addEventListener('submit', (e) => {
+  function renderStep(focus = true) {
+    document.querySelectorAll<HTMLElement>('.quiz-step').forEach(stepEl => {
+      const active = Number(stepEl.dataset.step) === currentStep;
+      stepEl.classList.toggle('hidden', !active);
+      if (active) {
+        stepEl.classList.remove('animate-rise');
+        void stepEl.offsetWidth; // restart the entrance animation
+        stepEl.classList.add('animate-rise');
+      }
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-goto-step]').forEach(btn => {
+      const step = Number(btn.dataset.gotoStep);
+      btn.disabled = step > furthestStep;
+      btn.dataset.done = String(step < furthestStep && step !== currentStep && !validateStep(step));
+      if (step === currentStep) btn.setAttribute('aria-current', 'step');
+      else btn.removeAttribute('aria-current');
+    });
+
+    const numEl = document.querySelector('[data-step-num]');
+    const nameEl = document.querySelector('[data-step-name]');
+    const bar = document.querySelector<HTMLElement>('[data-progress]');
+    if (numEl) numEl.textContent = String(currentStep);
+    if (nameEl) nameEl.textContent = STEP_TITLES[currentStep - 1];
+    if (bar) bar.style.width = `${(currentStep / TOTAL_STEPS) * 100}%`;
+
+    $('prev-step-btn')?.classList.toggle('invisible', currentStep === 1);
+    $('next-step-btn')?.classList.toggle('hidden', currentStep === TOTAL_STEPS);
+    $('calculate-btn')?.classList.toggle('hidden', currentStep !== TOTAL_STEPS);
+    showError(null);
+    updateSummaries();
+
+    if (focus) {
+      const heading = document.querySelector<HTMLElement>(`.quiz-step[data-step="${currentStep}"] .quiz-heading`);
+      heading?.focus({ preventScroll: true });
+      const panel = form?.parentElement;
+      if (panel && panel.getBoundingClientRect().top < 0) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function goTo(step: number, focus = true) {
+    currentStep = clamp(step, 1, TOTAL_STEPS);
+    furthestStep = Math.max(furthestStep, currentStep);
+    renderStep(focus);
+  }
+
+  function next() {
+    const problem = validateStep(currentStep);
+    if (problem) {
+      showError(problem);
+      return;
+    }
+    loadEngine().catch(() => { /* retried on submit */ }); // warm the data while the student answers
+    if (currentStep < TOTAL_STEPS) goTo(currentStep + 1);
+  }
+
+  $('next-step-btn')?.addEventListener('click', next);
+  $('prev-step-btn')?.addEventListener('click', () => goTo(currentStep - 1));
+  document.querySelectorAll<HTMLButtonElement>('[data-goto-step]').forEach(btn =>
+    btn.addEventListener('click', () => goTo(Number(btn.dataset.gotoStep))));
+  form?.addEventListener('change', () => { showError(null); updateSummaries(); });
+
+  // Enter moves forward; on the last step it submits
+  form?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    for (let step = 1; step <= totalSteps; step++) {
-      currentStep = step;
-      const check = validateCurrentStep();
-      if (!check.valid) {
-        updateStepUI();
-        showValidationError(check.message);
+    if (currentStep < TOTAL_STEPS) {
+      next();
+      return;
+    }
+    for (let step = 1; step <= TOTAL_STEPS; step++) {
+      const problem = validateStep(step);
+      if (problem) {
+        goTo(step);
+        showError(problem);
         return;
       }
     }
-    currentStep = 7;
-    updateStepUI();
-    calculateAndRenderMatches();
+    await calculateAndRender(getFormPreferences(), true);
   });
 
-  // Share Results Button (copies complete URL with quiz answers)
-  document.getElementById('share-results-btn')?.addEventListener('click', () => {
-    updateUrlParams();
-    const textEl = document.getElementById('share-btn-text');
-    const showCopied = () => {
-      if (textEl) {
-        textEl.textContent = 'Link Copied!';
-        setTimeout(() => {
-          textEl.textContent = 'Share Results';
-        }, 2000);
-      }
-    };
+  // ── Results ──────────────────────────────────────────────────────────────
+  const MAJOR_NAMES: Record<string, string> = {
+    cs: 'Computer Science', engineering: 'Engineering', business: 'Business', 'pre-med': 'Pre-Med & Health',
+    'natural-sciences': 'Natural Sciences', 'social-sciences': 'Social Sciences', humanities: 'Humanities',
+    arts: 'Arts & Design', undecided: 'Undecided',
+  };
+  const PRIORITY_NAMES: Record<string, string> = { career: 'Career', research: 'Research', sports: 'Athletics', diversity: 'Diversity', value: 'Value' };
+  const REGION_NAMES: Record<string, string> = { northeast: 'Northeast', 'mid-atlantic': 'Mid-Atlantic', south: 'South', midwest: 'Midwest', west: 'West', international: 'International' };
+  const BASIS_TEXT: Record<string, string> = {
+    'in-state': 'In-state price',
+    'out-of-state': 'Out-of-state estimate',
+    international: 'International-student estimate',
+    abroad: 'International tuition plus estimated living costs',
+    standard: 'Average for aided students',
+  };
 
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(window.location.href)
-        .then(showCopied)
-        .catch(() => {
-          window.prompt('Copy your college matches link:', window.location.href);
-          showCopied();
-        });
-    } else {
-      window.prompt('Copy your college matches link:', window.location.href);
-      showCopied();
+  const money = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
+  const shortMoney = (n: number) => (n >= 1000 ? `$${Math.round(n / 1000)}k` : money(n));
+
+  function profileChips(p: StudentPreferences): string[] {
+    const chips: string[] = [];
+    if (p.hasNoGpa) chips.push('Holistic transcript');
+    else if (p.internationalGradeType && p.internationalGradeVal !== undefined && p.gpa !== null) {
+      chips.push(`${p.internationalGradeVal}${p.internationalGradeType === 'percentage' ? '%' : ' CGPA'} (≈ ${p.gpa.toFixed(2)} GPA)`);
+    } else if (p.gpa !== null) chips.push(`${p.gpa.toFixed(2)} GPA`);
+    if (p.testType === 'act' && p.actScore) chips.push(`ACT ${p.actScore} (≈ SAT ${p.sat})`);
+    else chips.push(p.sat !== null ? `SAT ${p.sat}` : 'Test-optional');
+    chips.push(MAJOR_NAMES[p.major] || p.major);
+    const allUs = US_REGION_IDS.every(r => p.regions.includes(r));
+    if (p.regions.length === 0) chips.push('Anywhere');
+    else if (allUs) chips.push(p.regions.includes('international') ? 'US + International' : 'Anywhere in the US');
+    else chips.push(p.regions.map(r => REGION_NAMES[r] || r).join(', '));
+    chips.push(p.maxBudget >= NO_BUDGET_LIMIT ? 'No budget limit' : `Up to ${shortMoney(p.maxBudget)}/yr`);
+    if (p.homeState === 'intl') chips.push('Lives outside the US');
+    else if (p.homeState) chips.push(`Lives in ${p.homeState}`);
+    chips.push(`Priority: ${PRIORITY_NAMES[p.priority] || p.priority}`);
+    return chips;
+  }
+
+  function fitRing(score: number): string {
+    const r = 26;
+    const c = 2 * Math.PI * r;
+    return `
+      <div class="relative h-[68px] w-[68px] shrink-0" role="img" aria-label="${score}% match">
+        <svg class="h-full w-full -rotate-90" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="${r}" fill="none" stroke="var(--color-sunken)" stroke-width="6"/>
+          <circle cx="32" cy="32" r="${r}" fill="none" stroke="var(--color-link)" stroke-width="6" stroke-linecap="round"
+            stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c * (1 - score / 100)).toFixed(1)}"/>
+        </svg>
+        <span class="absolute inset-0 flex items-center justify-center leading-none" aria-hidden="true">
+          <span class="text-lg font-semibold tnum text-ink">${score}<span class="text-xs font-medium text-mute">%</span></span>
+        </span>
+      </div>`;
+  }
+
+  function budgetBar(r: CollegeMatchResult, p: StudentPreferences): string {
+    if (p.maxBudget >= NO_BUDGET_LIMIT) {
+      return `<p class="mt-2 text-[13px] text-mute">${BASIS_TEXT[r.priceBasis]}</p>`;
+    }
+    const ratio = r.estNetPrice / p.maxBudget;
+    const fill = Math.min(100, ratio * 100);
+    return `
+      <div class="mt-2 h-2 overflow-hidden rounded-full bg-sunken" role="img" aria-label="${r.isOverBudget ? 'Over' : 'Within'} your ${shortMoney(p.maxBudget)} budget">
+        <div class="h-full rounded-full ${r.isOverBudget ? 'bg-error' : 'bg-safety'}" style="width:${fill.toFixed(1)}%"></div>
+      </div>
+      <p class="mt-2 text-[13px] ${r.isOverBudget ? 'font-medium text-error' : 'text-mute'}">
+        ${r.isOverBudget ? `${money(r.overBudgetAmount)} over your ${shortMoney(p.maxBudget)} budget` : `Fits your ${shortMoney(p.maxBudget)} budget`} · ${BASIS_TEXT[r.priceBasis]}
+      </p>`;
+  }
+
+  const POSITION_TEXT: Record<string, string> = {
+    below: 'below the middle 50%',
+    'lower-half': 'in the lower half',
+    'upper-half': 'in the upper half',
+    above: 'above the middle 50%',
+  };
+
+  function scoreBar(label: string, value: number): string {
+    return `
+      <div>
+        <div class="flex justify-between text-[13px]"><span class="text-body">${label}</span><span class="font-medium tnum text-ink">${value}</span></div>
+        <div class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-sunken"><div class="h-full rounded-full bg-ink/70" style="width:${value}%"></div></div>
+      </div>`;
+  }
+
+  function resultCard(r: CollegeMatchResult, rank: number, p: StudentPreferences): string {
+    const c = r.college;
+    const a = c.academics;
+    const isTop = rank === 1;
+    const badges = [
+      tierBadgeHtml(r.academicTier),
+      r.specialMission ? `<span class="inline-flex rounded-full bg-warning-soft px-2.5 py-0.5 text-xs font-medium text-warning-deep">${escapeHtml(r.specialMission)}</span>` : '',
+      r.regionFiltered ? `<span class="inline-flex rounded-full bg-sunken px-2.5 py-0.5 text-xs font-medium text-body">Outside your regions</span>` : '',
+    ].join('');
+    // Test-blind colleges (UC, CSU) ignore the SAT, so their old ranges aren't shown
+    const showSat = r.testPolicy !== 'blind' && a.sat25 > 0;
+    const satLine = p.sat !== null && showSat
+      ? `<p class="mt-2 text-[13px] ${r.satPosition === 'below' ? 'font-medium text-reach-ink' : 'text-mute'}">Your ${p.sat}${p.testType === 'act' ? ' (from ACT)' : ''} is ${POSITION_TEXT[r.satPosition || 'lower-half']}${r.overqualified ? ' — classes may feel less challenging' : r.satPosition === 'below' ? ' — strong essays and activities matter more here' : ''}</p>`
+      : `<p class="mt-2 text-[13px] text-mute">${escapeHtml(r.academicNote || (a.avgGpa ? `Average admitted GPA ${a.avgGpa.toFixed(2)}` : 'Admissions are holistic'))}</p>`;
+
+    return `
+      <li class="grid overflow-hidden rounded-[24px] border ${isTop ? 'border-ink/40 lifted-shadow' : 'border-hairline whisper-shadow'} bg-canvas-elevated md:grid-cols-[15rem_minmax(0,1fr)] lg:grid-cols-[18rem_minmax(0,1fr)] animate-rise" style="animation-delay:${Math.min(rank - 1, 4) * 70}ms">
+        <div class="relative h-44 bg-sunken md:h-auto">
+          <img src="${escapeHtml(imageUrlFor(c.id))}" alt="" class="absolute inset-0 h-full w-full object-cover photo-soft" loading="${rank <= 2 ? 'eager' : 'lazy'}" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}'" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent md:bg-gradient-to-r md:from-transparent md:to-transparent"></div>
+          <span class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full ${isTop ? 'bg-gold text-[#3a2a00]' : 'bg-black/60 text-white backdrop-blur-md'} px-3 py-1 text-[13px] font-semibold">
+            ${isTop ? 'Best match' : `#${rank}`}
+          </span>
+        </div>
+
+        <div class="min-w-0 p-5 sm:p-6">
+          <div class="flex items-start justify-between gap-4">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">${badges}</div>
+              <h3 class="mt-2 text-xl font-semibold leading-snug tracking-tight text-ink sm:text-2xl">
+                <a href="/colleges/${encodeURIComponent(c.id)}/" class="hover:text-link">${escapeHtml(c.name)}</a>
+              </h3>
+              <p class="mt-1 text-sm text-mute">${escapeHtml(locationLabel(c))}, <span class="capitalize">${escapeHtml(c.type)}</span>, ${escapeHtml(settingLabel(c.setting).toLowerCase())}, ${c.undergradEnrollment.toLocaleString('en-US')} undergrads</p>
+            </div>
+            ${fitRing(r.overallScore)}
+          </div>
+
+          <div class="mt-5 grid gap-5 sm:grid-cols-2">
+            <div>
+              <div class="flex items-baseline justify-between text-sm">
+                <span class="text-mute">SAT middle 50%</span>
+                <span class="font-medium tnum text-ink">${showSat ? `${a.sat25}–${a.sat75}` : r.testPolicy === 'blind' ? 'Not considered' : 'Not published'}</span>
+              </div>
+              <div class="mt-2">${r.testPolicy === 'blind' ? '<p class="text-[13px] text-mute">Admission rests on grades and coursework; scores are ignored.</p>' : rangeBarHtml(a.sat25, a.sat75, { you: p.sat, tier: r.academicTier })}</div>
+              ${satLine}
+            </div>
+            <div>
+              <div class="flex items-baseline justify-between text-sm">
+                <span class="text-mute">Est. net price</span>
+                <span class="font-medium tnum text-ink">${money(r.estNetPrice)}/yr</span>
+              </div>
+              ${budgetBar(r, p)}
+            </div>
+          </div>
+
+          <div class="mt-5 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
+            ${r.reasons.map(text => `
+              <p class="flex items-start gap-2 leading-relaxed text-body">
+                <svg class="mt-1 h-3.5 w-3.5 shrink-0 text-safety" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>
+                <span>${escapeHtml(text)}</span>
+              </p>`).join('')}
+            ${r.cautions.map(text => `
+              <p class="flex items-start gap-2 leading-relaxed text-body">
+                <svg class="mt-1 h-3.5 w-3.5 shrink-0 text-reach" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495zM10 5a.75.75 0 01.75.75v3.5a.75.75 0 01-1.5 0v-3.5A.75.75 0 0110 5zm0 9a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd"/></svg>
+                <span>${escapeHtml(text)}</span>
+              </p>`).join('')}
+          </div>
+
+          <details class="group mt-5 rounded-xl bg-canvas px-4 py-3">
+            <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-medium text-ink [&::-webkit-details-marker]:hidden">
+              How this score adds up
+              <svg class="h-4 w-4 text-mute transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <div class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              ${scoreBar('Academics (28%)', r.subscores.academic)}
+              ${scoreBar('Major (21%)', r.subscores.major)}
+              ${scoreBar('Admission outlook (20%)', r.subscores.outlook)}
+              ${scoreBar('Cost (17%)', r.subscores.budget)}
+              ${scoreBar('Campus (8%)', r.subscores.environment)}
+              ${scoreBar('Priority (6%)', r.subscores.priority)}
+            </div>
+          </details>
+
+          <div class="mt-5 flex flex-wrap items-center gap-2 border-t border-hairline pt-4">
+            <a href="/colleges/${encodeURIComponent(c.id)}/" class="btn btn-primary btn-sm">View profile</a>
+            <button type="button" data-compare-add="${escapeHtml(c.id)}" class="btn btn-secondary btn-sm">Add to compare</button>
+            <a href="${escapeHtml(c.website)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm text-body hover:text-ink">
+              Official site
+              <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              <span class="sr-only">(opens in a new tab)</span>
+            </a>
+          </div>
+        </div>
+      </li>`;
+  }
+
+  function renderBalance(top: CollegeMatchResult[], p: StudentPreferences) {
+    const el = $('list-balance');
+    if (!el) return;
+    const counts = { Reach: 0, Target: 0, Safety: 0 };
+    top.forEach(r => counts[r.academicTier]++);
+    const TIER_BG = { Reach: 'bg-reach', Target: 'bg-target', Safety: 'bg-safety' } as const;
+    const segments = (['Reach', 'Target', 'Safety'] as const).filter(t => counts[t] > 0).map(t => `
+      <div class="flex h-full items-center justify-center ${TIER_BG[t]} text-[12px] font-semibold text-white" style="flex:${counts[t]}">${counts[t]} ${t.toLowerCase()}</div>`).join('');
+    let advice = 'A balanced list mixes reaches, targets, and safeties so you have strong options in every outcome.';
+    if (counts.Safety === 0) advice = 'No safety made your top five with these answers — widening your location or budget will usually add one.';
+    else if (counts.Reach === 0) advice = 'No reach made your top five — your profile is a strong fit for most of these colleges.';
+    else if (p.sat !== null && p.sat >= 1400) advice = 'With strong scores, your list leans toward selective colleges while keeping a safety in reserve.';
+    el.innerHTML = `
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
+        <div class="flex h-9 flex-1 overflow-hidden rounded-full">${segments}</div>
+        <p class="text-sm leading-relaxed text-body sm:max-w-md">${advice}</p>
+      </div>`;
+  }
+
+  function renderNotices(meta: MatchMetadata, p: StudentPreferences) {
+    const el = $('results-notices');
+    if (!el) return;
+    const notices: string[] = [];
+    if (meta.regionNotice) notices.push(meta.regionNotice);
+    const overBudget = rankedResults.slice(0, 5).filter(r => r.isOverBudget).length;
+    if (overBudget > 0 && p.maxBudget < NO_BUDGET_LIMIT) {
+      notices.push(`Few colleges fit a ${shortMoney(p.maxBudget)} budget together with your other answers, so ${overBudget === 1 ? 'one of your top picks is' : `${overBudget} of your top picks are`} over budget. A higher budget or more regions will widen your options.`);
+    }
+    const top5 = rankedResults.slice(0, 5);
+    if (top5.length === 5 && top5.every(r => r.academicTier === 'Reach')) {
+      notices.push('Every college that fits all your answers is a reach for you. Widening your budget, size, or regions will add safer options to your list.');
+    }
+    if (p.homeState === 'intl') notices.push('US colleges give international students little financial aid, so US prices here are estimated from published tuition plus living costs. Colleges that meet full financial need for admitted students can cost much less.');
+    if (!p.homeState) notices.push('You didn\'t share where you live, so public universities show in-state prices. Students from other states usually pay much more.');
+    el.innerHTML = notices.map(n => `
+      <p class="flex items-start gap-2.5 rounded-xl bg-warning-soft px-4 py-3 text-sm leading-relaxed text-warning-deep">
+        <svg class="mt-0.5 h-4 w-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/></svg>
+        <span>${escapeHtml(n)}</span>
+      </p>`).join('');
+  }
+
+  function renderCards(p: StudentPreferences) {
+    const list = $('results-cards-list');
+    if (!list) return;
+    const cards = rankedResults.slice(0, shownCount).map((r, i) => resultCard(r, i + 1, p));
+    // The top five balance reaches, targets, and safeties; everything after is ranked by match score alone,
+    // so a college below the divider can outscore one of the five.
+    if (cards.length > 5) {
+      cards.splice(5, 0, `
+        <li class="list-none border-t border-hairline pt-6">
+          <h3 class="text-lg font-semibold tracking-tight text-ink">More matches</h3>
+          <p class="mt-1 text-sm text-body">Ranked by match score. Your top five are balanced across reach, target, and safety, so some colleges here score higher than a pick above.</p>
+        </li>`);
+    }
+    list.innerHTML = cards.join('');
+    const more = $('show-more-btn');
+    if (more) more.classList.toggle('hidden', shownCount >= Math.min(rankedResults.length, 20));
+  }
+
+  async function calculateAndRender(prefs: StudentPreferences, scroll: boolean) {
+    const btn = $<HTMLButtonElement>('calculate-btn');
+    const originalLabel = btn?.textContent || 'See my matches';
+    if (btn) { btn.disabled = true; btn.textContent = 'Finding your matches…'; }
+    let engine: Engine;
+    try {
+      engine = await loadEngine();
+    } catch {
+      showError('We couldn\'t load the college data. Check your connection and try again.');
+      if (btn) { btn.disabled = false; btn.textContent = originalLabel; }
+      return;
+    }
+    if (btn) { btn.disabled = false; btn.textContent = originalLabel; }
+
+    const { results, meta } = engine.rankColleges(prefs, engine.colleges);
+    rankedResults = results;
+    shownCount = 5;
+    lastPrefs = prefs;
+
+    const intro = $('results-intro');
+    if (intro) intro.textContent = 'Five colleges balanced across reach, target, and safety, ordered by how well they fit your answers.';
+    const tags = $('criteria-tags');
+    if (tags) tags.innerHTML = profileChips(prefs).map(t => `<span class="rounded-full border border-hairline bg-canvas px-3 py-1 text-[13px] text-body">${escapeHtml(t)}</span>`).join('');
+
+    renderNotices(meta, prefs);
+    renderBalance(results.slice(0, 5), prefs);
+    renderCards(prefs);
+
+    const section = $('results-section');
+    section?.classList.remove('hidden');
+    if (scroll && section) {
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      $('results-heading')?.focus({ preventScroll: true });
+    }
+    updateUrlParams(prefs);
+  }
+
+  $('show-more-btn')?.addEventListener('click', () => {
+    if (!lastPrefs) return;
+    shownCount = Math.min(shownCount + 5, 20);
+    renderCards(lastPrefs);
+  });
+
+  // ── Shareable URLs ───────────────────────────────────────────────────────
+  function updateUrlParams(p: StudentPreferences) {
+    const params = new URLSearchParams();
+    if (p.hasNoGpa) params.set('intl', 'none');
+    else if (p.internationalGradeType && p.internationalGradeVal !== undefined) {
+      params.set('intl', p.internationalGradeType);
+      params.set('intlVal', String(p.internationalGradeVal));
+    } else if (p.gpa !== null) params.set('gpa', p.gpa.toFixed(2));
+
+    if (p.testType === 'act' && p.actScore) params.set('act', String(p.actScore));
+    else params.set('sat', p.sat !== null ? String(p.sat) : 'test-optional');
+    params.set('major', p.major);
+    params.set('regions', p.regions.length ? p.regions.join(',') : 'any');
+    params.set('settings', p.settings.length ? p.settings.join(',') : 'any');
+    params.set('sizes', p.sizeTiers.length ? p.sizeTiers.join(',') : 'any');
+    params.set('budget', String(p.maxBudget));
+    params.set('home', p.homeState || 'skip');
+    params.set('priority', p.priority);
+    window.history.replaceState({}, '', `${window.location.pathname}?${params.toString()}#results-section`);
+  }
+
+  function setRadio(name: string, value: string | null) {
+    if (!value) return false;
+    const input = document.querySelector<HTMLInputElement>(`input[name="${name}"][value="${CSS.escape(value)}"]`);
+    if (input) input.checked = true;
+    return !!input;
+  }
+
+  function setChecks(name: string, raw: string | null) {
+    const values = (raw || 'any').split(',').filter(Boolean);
+    document.querySelectorAll<HTMLInputElement>(`input[name="${name}"]`).forEach(cb => { cb.checked = false; });
+    if (name === 'region' && US_REGION_IDS.every(r => values.includes(r))) {
+      setRadio('region', 'us');
+      values.filter(v => !US_REGION_IDS.includes(v)).forEach(v => setRadio('region', v));
+      return;
+    }
+    values.forEach(v => setRadio(name, v));
+    if (!document.querySelector(`input[name="${name}"]:checked`)) setRadio(name, 'any');
+  }
+
+  function hydrateFromUrl(): boolean {
+    const params = new URLSearchParams(window.location.search);
+    if (!params.has('major') && !params.has('sat') && !params.has('act') && !params.has('gpa') && !params.has('intl')) return false;
+
+    const intl = params.get('intl');
+    if (intl && intlToggle && intlType) {
+      intlToggle.checked = true;
+      intlType.value = ['percentage', 'cgpa', 'none'].includes(intl) ? intl : 'percentage';
+      const v = params.get('intlVal');
+      if (v && intlVal) intlVal.value = v;
+    } else if (params.get('gpa') && gpaInput) {
+      const g = parseFloat(params.get('gpa') || '');
+      if (!Number.isNaN(g)) gpaInput.value = String(clamp(g, 2, 4));
+    }
+
+    const sat = params.get('sat');
+    const act = params.get('act');
+    if (act && actInput) {
+      setRadio('test-type', 'act');
+      const n = parseInt(act, 10);
+      if (!Number.isNaN(n)) actInput.value = String(clamp(n, 12, 36));
+    } else if (sat === 'test-optional') {
+      setRadio('test-type', 'none');
+    } else if (sat && satInput) {
+      const n = parseInt(sat, 10);
+      if (!Number.isNaN(n)) { satInput.value = String(clamp(Math.round(n / 10) * 10, 800, 1600)); satTouched = true; }
+    }
+
+    if (!setRadio('major', params.get('major'))) setRadio('major', 'undecided');
+    setChecks('region', params.get('regions'));
+    setChecks('setting', params.get('settings'));
+    setChecks('size', params.get('sizes'));
+    if (!setRadio('budget', params.get('budget'))) setRadio('budget', '65000');
+    if (homeSelect) {
+      const home = params.get('home');
+      homeSelect.value = home && Array.from(homeSelect.options).some(o => o.value === home) ? home : 'skip';
+    }
+    if (!setRadio('priority', params.get('priority'))) setRadio('priority', 'career');
+    return true;
+  }
+
+  // ── Results actions ──────────────────────────────────────────────────────
+  $('share-results-btn')?.addEventListener('click', async () => {
+    const text = $('share-btn-text');
+    const url = window.location.href;
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(url);
+      copied = true;
+    } catch {
+      window.prompt('Copy this link to your results:', url);
+    }
+    if (text && copied) {
+      text.textContent = 'Link copied';
+      window.setTimeout(() => { text.textContent = 'Copy link to results'; }, 2000);
     }
   });
 
-  // Init - hydrate from URL if query params present, otherwise reset to clean state
+  $('retake-quiz-btn')?.addEventListener('click', () => {
+    furthestStep = TOTAL_STEPS;
+    goTo(1, false);
+    $('matcher')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.querySelector<HTMLElement>('.quiz-step[data-step="1"] .quiz-heading')?.focus({ preventScroll: true });
+  });
+
+  // ── Init ─────────────────────────────────────────────────────────────────
   if (hydrateFromUrl()) {
-    currentStep = 7;
-    updateStepUI();
-    calculateAndRenderMatches();
+    syncScoreDisplays();
+    updateTestPanels();
+    updateIntlUI();
+    furthestStep = TOTAL_STEPS;
+    goTo(TOTAL_STEPS, false);
+    calculateAndRender(getFormPreferences(), window.location.hash === '#results-section');
   } else {
-    resetAllFormInputs();
-    updateStepUI();
+    form?.reset();
+    syncScoreDisplays();
+    updateTestPanels();
+    updateIntlUI();
+    renderStep(false);
   }
 </script>

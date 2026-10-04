@@ -1,8 +1,9 @@
 ---
-// CollegeBatchGrid.astro - High-performance progressive grid for explore pages
+// CollegeBatchGrid.astro - Progressive grid for explore pages. The first batch is server-rendered;
+// later batches are rendered client-side from the shared /data/colleges.json (fetched once, on demand),
+// so the page only ships the remaining college IDs instead of their full records.
 import CollegeCard from './CollegeCard.astro';
 import type { College } from '../data/colleges';
-import { getCollegeImageUrl } from '../data/collegeImages';
 
 interface Props {
   colleges: College[];
@@ -12,223 +13,98 @@ interface Props {
 
 const { colleges, batchSize = 24, id = 'batch-grid' } = Astro.props;
 const initialColleges = colleges.slice(0, batchSize);
-const remainingColleges = colleges.slice(batchSize).map(c => ({
-  id: c.id,
-  name: c.name,
-  city: c.city,
-  state: c.state,
-  country: c.country || 'United States',
-  type: c.type,
-  setting: c.setting,
-  acceptanceRate: c.academics.acceptanceRate,
-  sat25: c.academics.sat25,
-  sat75: c.academics.sat75,
-  netPrice: c.tuition.avgNetPrice,
-  description: c.description,
-  highlights: c.highlights.slice(0, 2),
-  tuitionNote: c.tuitionNote || '',
-  website: c.website,
-  imageUrl: getCollegeImageUrl(c.id)
-}));
+const remainingIds = colleges.slice(batchSize).map(c => c.id);
 ---
 
-<div id={id} class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-  {initialColleges.map(c => (
-    <CollegeCard college={c} />
-  ))}
+<div data-batch-grid data-batch-size={batchSize} data-remaining-ids={remainingIds.join(',')}>
+  <div id={id} data-batch-cards class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    {initialColleges.map(c => <CollegeCard college={c} />)}
+  </div>
+
+  {remainingIds.length > 0 && (
+    <div class="mt-10 flex flex-col items-center gap-3" data-batch-controls>
+      <button type="button" data-batch-load class="btn btn-secondary">
+        Show more colleges
+        <span class="text-mute" data-batch-count>({remainingIds.length.toLocaleString('en-US')} more)</span>
+      </button>
+      <p class="hidden text-[13px] text-error" data-batch-error>Couldn't load more colleges. Check your connection and try again.</p>
+      <div class="h-6 w-full" aria-hidden="true" data-batch-sentinel></div>
+    </div>
+  )}
 </div>
 
-{remainingColleges.length > 0 && (
-  <div id={`${id}-load-container`} class="mt-10 text-center">
-    <button 
-      id={`${id}-load-btn`}
-      type="button"
-      class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-canvas-elevated hover:bg-canvas border border-hairline hover:border-ink text-ink font-mono text-xs transition-colors shadow-xs cursor-pointer"
-    >
-      <span>Load More Colleges</span>
-      <span id={`${id}-remaining-count`} class="text-mute">({remainingColleges.length} remaining)</span>
-    </button>
-    <div id={`${id}-sentinel`} class="h-8 w-full" aria-hidden="true"></div>
-  </div>
+<script>
+  import { renderCollegeCard, type CollegeCardItem } from '../lib/collegeCard';
 
-  <script type="application/json" id={`${id}-data`} set:html={JSON.stringify(remainingColleges)}>
-  </script>
+  let datasetPromise: Promise<Map<string, CollegeCardItem>> | null = null;
 
-  <script define:vars={{ id, batchSize }}>
-    (() => {
-      const dataEl = document.getElementById(`${id}-data`);
-      if (!dataEl) return;
-      let remaining = [];
+  function loadDataset(): Promise<Map<string, CollegeCardItem>> {
+    if (!datasetPromise) {
+      datasetPromise = fetch('/data/colleges.json')
+        .then(res => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.json() as Promise<CollegeCardItem[]>;
+        })
+        .then(items => new Map(items.map(item => [item.id, item])))
+        .catch(err => {
+          datasetPromise = null; // allow a retry
+          throw err;
+        });
+    }
+    return datasetPromise;
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-batch-grid]').forEach(root => {
+    const ids = (root.dataset.remainingIds || '').split(',').filter(Boolean);
+    if (ids.length === 0) return;
+
+    const batchSize = parseInt(root.dataset.batchSize || '24', 10);
+    const cards = root.querySelector<HTMLElement>('[data-batch-cards]');
+    const controls = root.querySelector<HTMLElement>('[data-batch-controls]');
+    const button = root.querySelector<HTMLButtonElement>('[data-batch-load]');
+    const count = root.querySelector<HTMLElement>('[data-batch-count]');
+    const error = root.querySelector<HTMLElement>('[data-batch-error]');
+    const sentinel = root.querySelector<HTMLElement>('[data-batch-sentinel]');
+    let next = 0;
+    let busy = false;
+
+    async function loadMore() {
+      if (busy || next >= ids.length || !cards) return;
+      busy = true;
+      button?.setAttribute('aria-busy', 'true');
       try {
-        remaining = JSON.parse(dataEl.textContent || '[]');
-      } catch (e) {
-        return;
-      }
-      if (!remaining.length) return;
-
-      const grid = document.getElementById(id);
-      const container = document.getElementById(`${id}-load-container`);
-      const btn = document.getElementById(`${id}-load-btn`);
-      const count = document.getElementById(`${id}-remaining-count`);
-      const sentinel = document.getElementById(`${id}-sentinel`);
-
-      let currentIndex = 0;
-
-      function escapeHtml(str) {
-        if (!str) return '';
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
-
-      function renderCard(c) {
-        const isNonUs = c.country && c.country !== 'United States';
-        const satDisplay = (!c.sat25 || c.sat25 === 0) 
-          ? (isNonUs ? 'SAT Not Published' : 'Test-Optional') 
-          : `${c.sat25}–${c.sat75}`;
-        const priceDisplay = c.netPrice === 0 ? '$0/yr' : c.netPrice < 1000 ? `$${c.netPrice}/yr` : `$${(c.netPrice / 1000).toFixed(0)}k/yr`;
-        const locationDisplay = escapeHtml(`${c.city}, ${c.country && c.country !== 'United States' ? c.country : c.state}`);
-
-        const highlightsHtml = (c.highlights || []).slice(0, 2).map(h => `
-          <div class="flex items-center gap-2 text-xs text-body">
-            <span class="text-link">&bull;</span>
-            <span class="truncate">${escapeHtml(h)}</span>
-          </div>
-        `).join('');
-
-        const tuitionNoteHtml = c.tuitionNote ? `
-          <div class="mt-3 p-2 rounded-md bg-canvas border border-hairline text-[11px] text-body leading-snug flex items-start gap-1.5">
-            <span class="font-mono text-[9px] font-semibold uppercase text-link shrink-0 px-1 py-0.5 rounded bg-link/10">Tuition Note</span>
-            <span class="text-mute line-clamp-2">${escapeHtml(c.tuitionNote)}</span>
-          </div>
-        ` : '';
-
-        return `
-<div class="bg-canvas-elevated border border-hairline hover:border-ink rounded-xl overflow-hidden transition-all duration-200 whisper-shadow hover:floating-shadow flex flex-col justify-between group">
-  <div>
-    <div class="relative h-44 sm:h-48 w-full overflow-hidden bg-hairline-soft">
-      <img 
-        src="${escapeHtml(c.imageUrl)}" 
-        alt="${escapeHtml(c.name)} campus" 
-        class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-        loading="lazy"
-        referrerpolicy="no-referrer"
-        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=960&q=80'"
-      />
-      <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
-      
-      <div class="absolute top-3 left-3 right-3 flex items-center justify-between z-10 gap-1.5">
-        <div class="flex items-center gap-1.5 flex-wrap">
-          <span class="text-[10px] font-mono font-medium px-2.5 py-0.5 rounded-full capitalize bg-black/60 backdrop-blur-md border border-white/20 text-white shadow-xs">
-            ${escapeHtml(c.type)}
-          </span>
-          <span class="text-[10px] font-mono font-medium px-2.5 py-0.5 rounded-full capitalize bg-black/60 backdrop-blur-md border border-white/20 text-white shadow-xs">
-            ${escapeHtml(c.setting)}
-          </span>
-        </div>
-      </div>
-
-      <div class="absolute bottom-2.5 left-3 right-3 z-10 text-white flex items-center justify-between text-xs font-mono">
-        <span class="truncate text-white/95 font-medium drop-shadow-sm flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5 text-white/80 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-          </svg>
-          <span class="truncate">${locationDisplay}</span>
-        </span>
-      </div>
-    </div>
-
-    <div class="p-5">
-      <h3 class="text-lg font-semibold text-ink tracking-tight hover:text-link transition-colors mb-2">
-        <a href="/colleges/${escapeHtml(c.id)}/">${escapeHtml(c.name)}</a>
-      </h3>
-
-      <p class="text-xs text-mute line-clamp-2 leading-relaxed mb-4">
-        ${escapeHtml(c.description)}
-      </p>
-
-      <div class="space-y-1.5 mb-2">
-        ${highlightsHtml}
-      </div>
-
-      ${tuitionNoteHtml}
-    </div>
-  </div>
-
-  <div class="px-5 pb-5">
-    <div class="grid grid-cols-3 gap-2 py-3 border-y border-hairline text-center mb-3">
-      <div class="p-1.5 rounded-sm bg-canvas">
-        <div class="text-[10px] font-mono text-mute uppercase">Acceptance</div>
-        <div class="text-xs font-mono font-bold text-ink mt-0.5">${c.acceptanceRate}%</div>
-      </div>
-      <div class="p-1.5 rounded-sm bg-canvas">
-        <div class="text-[10px] font-mono text-mute uppercase">SAT Range</div>
-        <div class="text-xs font-mono font-bold text-ink mt-0.5">${satDisplay}</div>
-      </div>
-      <div class="p-1.5 rounded-sm bg-canvas">
-        <div class="text-[10px] font-mono text-mute uppercase">Net Price*</div>
-        <div class="text-xs font-mono font-bold text-link mt-0.5">${priceDisplay}</div>
-        <div class="text-[8px] text-mute mt-0.5 leading-tight">Avg. aided students</div>
-      </div>
-    </div>
-
-    <div class="flex items-center justify-between pt-1">
-      <a 
-        href="/colleges/${escapeHtml(c.id)}/" 
-        class="text-xs font-mono font-medium text-ink hover:text-link flex items-center gap-1 transition-colors"
-      >
-        <span>View Profile</span>
-        <span>&rarr;</span>
-      </a>
-
-      <a 
-        href="${escapeHtml(c.website)}" 
-        target="_blank" 
-        rel="noopener noreferrer" 
-        class="inline-flex items-center gap-1 text-xs font-medium text-mute hover:text-ink py-1 transition-colors"
-      >
-        <span>Official Site</span>
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
-        </svg>
-      </a>
-    </div>
-  </div>
-</div>`;
-      }
-
-      function loadNextBatch() {
-        if (currentIndex >= remaining.length || !grid) return;
-        const nextBatch = remaining.slice(currentIndex, currentIndex + batchSize);
-        currentIndex += nextBatch.length;
-
-        const html = nextBatch.map(renderCard).join('');
-        grid.insertAdjacentHTML('beforeend', html);
-
-        const left = remaining.length - currentIndex;
+        const dataset = await loadDataset();
+        const slice = ids.slice(next, next + batchSize);
+        next += slice.length;
+        cards.insertAdjacentHTML('beforeend', slice
+          .map(id => dataset.get(id))
+          .filter((item): item is CollegeCardItem => Boolean(item))
+          .map(item => renderCollegeCard(item))
+          .join(''));
+        error?.classList.add('hidden');
+        const left = ids.length - next;
         if (left > 0) {
-          if (count) count.textContent = `(${left} remaining)`;
+          if (count) count.textContent = `(${left.toLocaleString('en-US')} more)`;
         } else {
-          if (container) container.classList.add('hidden');
+          controls?.remove();
+          observer?.disconnect();
         }
+      } catch {
+        error?.classList.remove('hidden');
+      } finally {
+        busy = false;
+        button?.removeAttribute('aria-busy');
       }
+    }
 
-      btn?.addEventListener('click', loadNextBatch);
+    button?.addEventListener('click', loadMore);
 
-      if ('IntersectionObserver' in window && sentinel) {
-        const obs = new IntersectionObserver((entries) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting && currentIndex < remaining.length) {
-              loadNextBatch();
-            }
-          });
-        }, { rootMargin: '300px' });
-        obs.observe(sentinel);
-      }
-    })();
-  </script>
-)}
+    // Auto-load as the reader nears the end, but only after they've started scrolling the grid.
+    const observer = 'IntersectionObserver' in window && sentinel
+      ? new IntersectionObserver(entries => {
+          if (entries.some(e => e.isIntersecting) && window.scrollY > 0) loadMore();
+        }, { rootMargin: '400px' })
+      : null;
+    if (observer && sentinel) observer.observe(sentinel);
+  });
+</script>
