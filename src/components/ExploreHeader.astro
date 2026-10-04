@@ -48,7 +48,7 @@ const dict = getDict(langFromUrl(Astro.url));
       <a
         href={p.href}
         class:list={[
-          'inline-flex max-w-full items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors',
+          'inline-flex max-w-full items-center [overflow-wrap:anywhere] gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors',
           p.active ? 'border-ink bg-ink text-canvas-elevated' : 'border-hairline bg-canvas-elevated text-ink hover:border-link hover:text-link',
         ]}
         aria-current={p.active ? 'page' : undefined}

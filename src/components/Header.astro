@@ -27,10 +27,10 @@ const languages = LOCALES.map(code => ({
 ---
 
 <header class="sticky top-0 z-50 border-b border-hairline bg-canvas/85 backdrop-blur-lg">
-  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 min-[400px]:gap-4 sm:px-6 lg:px-8">
     <a href={l('/')} class="flex min-w-0 shrink-0 items-center gap-2.5" aria-label={t.homeAria}>
       <Logo size={32} />
-      <span class="whitespace-nowrap text-[15px] font-semibold tracking-tight text-ink">EZ College Finder</span>
+      <span class="whitespace-nowrap text-[14px] font-semibold tracking-tight text-ink min-[360px]:text-[15px]">EZ College Finder</span>
     </a>
 
     <nav class="hidden items-center gap-1 lg:flex" aria-label={t.navAria}>
@@ -49,11 +49,11 @@ const languages = LOCALES.map(code => ({
       ))}
     </nav>
 
-    <div class="flex shrink-0 items-center gap-2">
+    <div class="flex shrink-0 items-center gap-0.5 min-[400px]:gap-2">
       <details class="lang-menu relative" data-lang-menu>
         <summary class="flex h-9 cursor-pointer list-none items-center gap-1.5 rounded-full px-2.5 text-[13px] font-semibold uppercase text-body transition-colors hover:bg-sunken hover:text-ink [&::-webkit-details-marker]:hidden" aria-label={t.language} title={t.language}>
           <svg class="h-[18px] w-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 21a9 9 0 100-18 9 9 0 000 18zm0 0c2.5-2.4 3.75-5.4 3.75-9S14.5 5.4 12 3m0 18c-2.5-2.4-3.75-5.4-3.75-9S9.5 5.4 12 3M3.6 9h16.8M3.6 15h16.8"/></svg>
-          <span aria-hidden="true">{lang}</span>
+          <span class="hidden min-[400px]:inline" aria-hidden="true">{lang}</span>
         </summary>
         <ul class="absolute right-0 top-full z-50 mt-2 w-44 overflow-hidden rounded-xl border border-hairline bg-canvas-elevated py-1 floating-shadow">
           {languages.map(item => (

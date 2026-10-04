@@ -247,6 +247,14 @@ p {
     transform: translateY(1px);
   }
 
+  /* Longer translations: let labels wrap inside a button on phones instead of running off the screen */
+  @media (max-width: 639px) {
+    .btn {
+      white-space: normal;
+      text-align: center;
+    }
+  }
+
   .btn-sm {
     font-size: 0.8125rem;
     padding: 0.5rem 0.95rem;
@@ -494,6 +502,7 @@ p {
   /* Quiz option cards: the hidden input drives the selected state */
   .option-card {
     position: relative;
+    min-width: 0;
     display: flex;
     cursor: pointer;
     border-radius: 14px;
@@ -671,4 +680,13 @@ img[loading="lazy"] {
 html:lang(ko) body {
   word-break: keep-all;
   overflow-wrap: break-word;
+}
+
+/* Translated text can contain long words (German compounds, Portuguese terms): break them rather than
+   letting a grid or flex item grow wider than a narrow screen */
+html:not(:lang(en)) :is(h1, h2, h3, h4, p, li, dt, dd, summary, label, .tier-badge) {
+  overflow-wrap: anywhere;
+}
+html:lang(de) body {
+  hyphens: auto;
 }
