@@ -1,0 +1,40 @@
+---
+// ExploreResearchView.astro - Research-intensive universities, ranked the same way the quiz scores "Research".
+// Rendered at /explore/research/ (English) and /<lang>/explore/research/.
+import Layout from '../layouts/Layout.astro';
+import CollegeBatchGrid from '../components/CollegeBatchGrid.astro';
+import ExploreHeader from '../components/ExploreHeader.astro';
+import { COLLEGES } from '../data/colleges';
+import { priorityStrength } from '../data/matching';
+import { getDict, langFromUrl, localizeHref, fmt, formatNumber } from '../i18n';
+
+const lang = langFromUrl(Astro.url);
+const dict = getDict(lang);
+const t = dict.explore.research;
+const href = (path: string) => localizeHref(path, lang);
+
+const researchColleges = COLLEGES
+  .map((college, index) => ({ college, index, score: priorityStrength(college, 'research') }))
+  .filter(x => x.score >= 80)
+  .sort((a, b) => b.score - a.score || a.index - b.index)
+  .map(x => x.college);
+---
+
+<Layout title={dict.meta.research.title} description={dict.meta.research.description}>
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <ExploreHeader
+      crumbs={[{ href: href('/'), label: dict.common.home }, { label: t.crumb }]}
+      title={t.title}
+      intro={t.intro}
+      stat={fmt(dict.common.collegesCount, { n: formatNumber(researchColleges.length, lang) })}
+      pills={[
+        { href: href('/explore/career/'), label: t.pills.career },
+        { href: '/explore/majors/natural-sciences/', label: t.pills.naturalSciences },
+        { href: '/explore/majors/engineering/', label: t.pills.engineering },
+      ]}
+    />
+    <div class="mt-10">
+      <CollegeBatchGrid colleges={researchColleges} id="research-grid" />
+    </div>
+  </div>
+</Layout>

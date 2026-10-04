@@ -4,6 +4,7 @@
 import type { College } from '../data/colleges';
 import { renderCollegeCard } from '../lib/collegeCard';
 import { toCardItem } from '../lib/collegeData';
+import { cardLabels, langFromUrl } from '../i18n';
 
 interface Props {
   college: College;
@@ -11,7 +12,7 @@ interface Props {
 }
 
 const { college, eager = false } = Astro.props;
-const html = renderCollegeCard(toCardItem(college), { eager });
+const html = renderCollegeCard(toCardItem(college), { eager, labels: cardLabels(langFromUrl(Astro.url)) });
 ---
 
 <Fragment set:html={html} />

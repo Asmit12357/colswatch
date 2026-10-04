@@ -2,6 +2,19 @@
 // CompareModal.astro - Side-by-side comparison of up to four colleges.
 // Open it with any element carrying [data-open-compare], add a college with [data-compare-add="id"],
 // or dispatch the window event "ez_open_compare". Selections persist in localStorage.
+import { getDict, langFromUrl, fmt, LOCALE_META } from '../i18n';
+
+const lang = langFromUrl(Astro.url);
+const dict = getDict(lang);
+const t = dict.compare;
+// Everything the script writes into the dialog, in this page's language
+const clientText = JSON.stringify({
+  t,
+  settings: dict.names.settings,
+  types: dict.names.types,
+  tag: LOCALE_META[lang].tag,
+  showDataText: dict.card.showDataText,
+});
 ---
 
 <div
@@ -10,14 +23,15 @@
   role="dialog"
   aria-modal="true"
   aria-labelledby="compare-modal-title"
+  data-i18n={clientText}
 >
   <div class="flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-t-[24px] border border-hairline bg-canvas-elevated lifted-shadow sm:rounded-[24px]">
     <div class="flex items-start justify-between gap-4 border-b border-hairline px-5 py-4 sm:px-7">
       <div class="min-w-0">
-        <h2 id="compare-modal-title" class="text-xl font-semibold tracking-tight text-ink sm:text-2xl">Compare colleges</h2>
-        <p id="compare-count-badge" class="mt-0.5 text-sm text-mute">Add up to 4 colleges</p>
+        <h2 id="compare-modal-title" class="text-xl font-semibold tracking-tight text-ink sm:text-2xl">{t.title}</h2>
+        <p id="compare-count-badge" class="mt-0.5 text-sm text-mute">{fmt(t.addUpTo, { max: 4 })}</p>
       </div>
-      <button id="close-compare-modal-btn" type="button" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-mute transition-colors hover:bg-sunken hover:text-ink" aria-label="Close comparison">
+      <button id="close-compare-modal-btn" type="button" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-mute transition-colors hover:bg-sunken hover:text-ink" aria-label={t.close}>
         <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
     </div>
@@ -26,11 +40,11 @@
     <div class="relative z-20 border-b border-hairline bg-canvas px-5 py-4 sm:px-7">
       <div class="relative">
         <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-mute" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-        <label for="compare-search-input" class="sr-only">Search for a college to compare</label>
+        <label for="compare-search-input" class="sr-only">{t.searchLabel}</label>
         <input
           type="text"
           id="compare-search-input"
-          placeholder="Search by name, city, or state…"
+          placeholder={t.searchPlaceholder}
           class="field pl-10"
           autocomplete="off"
           role="combobox"
@@ -43,7 +57,7 @@
       <p id="compare-limit-msg" class="mt-2 hidden text-[13px] font-medium text-error" role="status"></p>
       <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
         <div id="compare-chips-container" class="flex flex-wrap items-center gap-2"></div>
-        <button id="compare-clear-all-btn" type="button" class="hidden rounded-full px-3 py-1 text-[13px] font-medium text-mute transition-colors hover:bg-sunken hover:text-error">Clear all</button>
+        <button id="compare-clear-all-btn" type="button" class="hidden rounded-full px-3 py-1 text-[13px] font-medium text-mute transition-colors hover:bg-sunken hover:text-error">{t.clearAll}</button>
       </div>
     </div>
 
@@ -75,6 +89,16 @@
   let priceAbroad: (c: College) => number = c => c.tuition.avgNetPrice;
 
   const overlay = document.getElementById('compare-modal-overlay');
+  const text = JSON.parse(overlay?.dataset.i18n || '{}');
+  const T: Record<string, any> = text.t;
+  const tag: string = text.tag || 'en';
+  const fill = (template: string, values: Record<string, string | number>) =>
+    template.replace(/\{(\w+)\}/g, (m, k) => (k in values ? String(values[k]) : m));
+  const moneyFormat = new Intl.NumberFormat(tag, { style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 0 });
+  const money = (n: number) => moneyFormat.format(n);
+  const num = (n: number) => new Intl.NumberFormat(tag).format(n);
+  const twoDecimals = new Intl.NumberFormat(tag, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const gpaText = (g: number) => twoDecimals.format(g);
   const searchInput = document.getElementById('compare-search-input') as HTMLInputElement | null;
   const dropdown = document.getElementById('compare-search-dropdown');
 
@@ -126,7 +150,7 @@
     const ids = currentIds();
     if (ids.includes(id)) return;
     if (ids.length >= MAX_COMPARE) {
-      showLimit(`You can compare up to ${MAX_COMPARE} colleges. Remove one to add another.`);
+      showLimit(fill(T.limit, { max: MAX_COMPARE }));
       return;
     }
     showLimit('');
@@ -154,12 +178,12 @@
     document.body.style.overflow = 'hidden';
     const content = document.getElementById('compare-content-container');
     if (!allColleges.length && content) {
-      content.innerHTML = '<p class="py-16 text-center text-sm text-mute">Loading colleges…</p>';
+      content.innerHTML = `<p class="py-16 text-center text-sm text-mute">${escapeHtml(T.loading)}</p>`;
     }
     try {
       await loadColleges();
     } catch {
-      if (content) content.innerHTML = '<p class="py-16 text-center text-sm text-error">Couldn\'t load college data. Check your connection and try again.</p>';
+      if (content) content.innerHTML = `<p class="py-16 text-center text-sm text-error">${escapeHtml(T.loadError)}</p>`;
       return;
     }
     render();
@@ -177,13 +201,13 @@
   }
 
   function priceOf(c: College): { value: string; note: string } {
-    if (c.country !== 'United States') return { value: `$${priceAbroad(c).toLocaleString('en-US')}`, note: 'International tuition' };
-    return { value: `$${c.tuition.avgNetPrice.toLocaleString('en-US')}`, note: 'Average net price' };
+    if (c.country !== 'United States') return { value: money(priceAbroad(c)), note: T.intlTuition };
+    return { value: money(c.tuition.avgNetPrice), note: T.avgNetPrice };
   }
 
   function satOf(c: College): string {
-    if (testPolicy(c) === 'blind') return 'Not considered';
-    return c.academics.sat25 > 0 ? `${c.academics.sat25}–${c.academics.sat75}` : 'Not published';
+    if (testPolicy(c) === 'blind') return T.notConsidered;
+    return c.academics.sat25 > 0 ? `${c.academics.sat25}–${c.academics.sat75}` : T.notPublished;
   }
 
   function render() {
@@ -191,7 +215,7 @@
     const colleges = ids.map(id => allColleges.find(c => c.id === id)).filter((c): c is College => Boolean(c));
 
     const badge = document.getElementById('compare-count-badge');
-    if (badge) badge.textContent = colleges.length ? `${colleges.length} of ${MAX_COMPARE} selected` : `Add up to ${MAX_COMPARE} colleges`;
+    if (badge) badge.textContent = colleges.length ? fill(T.selected, { n: colleges.length, max: MAX_COMPARE }) : fill(T.addUpTo, { max: MAX_COMPARE });
 
     const chips = document.getElementById('compare-chips-container');
     if (chips) {
@@ -199,7 +223,7 @@
         <span class="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-canvas-elevated py-1 pl-1 pr-2 text-[13px] font-medium text-ink">
           <img src="${escapeHtml(imageUrlFor(c.id))}" alt="" class="h-5 w-5 rounded-full object-cover" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}'" />
           ${escapeHtml(c.shortName || c.name)}
-          <button type="button" class="ml-0.5 rounded-full p-0.5 text-mute hover:text-error" data-remove-compare="${escapeHtml(c.id)}" aria-label="Remove ${escapeHtml(c.name)}">
+          <button type="button" class="ml-0.5 rounded-full p-0.5 text-mute hover:text-error" data-remove-compare="${escapeHtml(c.id)}" aria-label="${escapeHtml(fill(T.remove, { name: c.name }))}">
             <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
           </button>
         </span>`).join('');
@@ -212,8 +236,8 @@
     if (colleges.length === 0) {
       content.innerHTML = `
         <div class="mx-auto max-w-xl py-10 text-center">
-          <h3 class="text-xl font-semibold tracking-tight text-ink">Search above to add colleges</h3>
-          <p class="mt-2 text-sm leading-relaxed text-mute">Compare admit rates, SAT ranges, prices, and aid side by side. Or start with a popular matchup:</p>
+          <h3 class="text-xl font-semibold tracking-tight text-ink">${escapeHtml(T.emptyHeading)}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-mute">${escapeHtml(T.emptyBody)}</p>
           <div class="mt-6 grid gap-2 sm:grid-cols-2">
             ${POPULAR_PRESETS.map((p, i) => `
               <button type="button" class="rounded-xl border border-hairline bg-canvas px-4 py-3 text-left text-sm font-medium text-ink transition-colors hover:border-link" data-preset="${i}">${p.label}</button>`).join('')}
@@ -223,55 +247,58 @@
     }
 
     const rows: Array<[string, (c: College) => string]> = [
-      ['Admit rate', c => `<span class="text-base font-semibold tnum text-ink">${c.academics.acceptanceRate}%</span>`],
-      ['SAT middle 50%', c => `<span class="font-medium tnum text-ink">${satOf(c)}</span>`],
-      ['Average GPA', c => {
+      [T.rows.admitRate, c => `<span class="text-base font-semibold tnum text-ink">${c.academics.acceptanceRate}%</span>`],
+      [T.rows.sat, c => `<span class="font-medium tnum text-ink">${satOf(c)}</span>`],
+      [T.rows.gpa, c => {
         const g = c.academics.avgGpa;
         if (!g) return '<span class="tnum text-ink">—</span>';
         // Some colleges only publish a weighted average above 4.0; show the unweighted estimate too.
         return g > 4
-          ? `<span class="tnum text-ink">${g.toFixed(2)}</span><span class="block text-[12px] text-mute">weighted (~${unweightedAvgGpa(g).toFixed(2)} unweighted)</span>`
-          : `<span class="tnum text-ink">${g.toFixed(2)}</span>`;
+          ? `<span class="tnum text-ink">${gpaText(g)}</span><span class="block text-[12px] text-mute">${escapeHtml(fill(T.weighted, { gpa: gpaText(unweightedAvgGpa(g)) }))}</span>`
+          : `<span class="tnum text-ink">${gpaText(g)}</span>`;
       }],
-      ['Yearly price', c => { const p = priceOf(c); return `<span class="text-base font-semibold tnum text-ink">${p.value}</span><span class="block text-[12px] text-mute">${p.note}</span>${(c.tuitionNote || c.tuition.tuitionNote) ? `<span class="mt-1 block text-[12px] leading-snug text-mute">${escapeHtml(c.tuitionNote || c.tuition.tuitionNote)}</span>` : ''}`; }],
-      ['Published tuition', c => `<span class="tnum text-body">${c.country !== 'United States' ? 'Domestic' : 'In-state'} $${c.tuition.inState.toLocaleString('en-US')}</span><span class="block tnum text-body">${c.country !== 'United States' ? 'International' : 'Out-of-state'} $${c.tuition.outOfState.toLocaleString('en-US')}</span>`],
-      ['Financial aid', c => [
-        c.financialAid.meetsFullNeed ? '<span class="mr-1 inline-block rounded-full bg-safety-soft px-2 py-0.5 text-[12px] font-medium text-safety-ink">Meets full need</span>' : '',
-        c.financialAid.needBlind ? '<span class="inline-block rounded-full bg-target-soft px-2 py-0.5 text-[12px] font-medium text-target-ink">Need-blind</span>' : '',
-        !c.financialAid.meetsFullNeed && !c.financialAid.needBlind ? `<span class="text-body">${c.financialAid.pctReceivingAid}% receive aid</span>` : '',
+      [T.rows.price, c => { const p = priceOf(c); return `<span class="text-base font-semibold tnum text-ink">${p.value}</span><span class="block text-[12px] text-mute">${escapeHtml(p.note)}</span>${text.showDataText && (c.tuitionNote || c.tuition.tuitionNote) ? `<span class="mt-1 block text-[12px] leading-snug text-mute">${escapeHtml(c.tuitionNote || c.tuition.tuitionNote)}</span>` : ''}`; }],
+      [T.rows.tuition, c => `<span class="tnum text-body">${escapeHtml(c.country !== 'United States' ? T.domestic : T.inState)} ${money(c.tuition.inState)}</span><span class="block tnum text-body">${escapeHtml(c.country !== 'United States' ? T.international : T.outOfState)} ${money(c.tuition.outOfState)}</span>`],
+      [T.rows.aid, c => [
+        c.financialAid.meetsFullNeed ? '<span class="mr-1 inline-block rounded-full bg-safety-soft px-2 py-0.5 text-[12px] font-medium text-safety-ink">' + escapeHtml(T.fullNeed) + '</span>' : '',
+        c.financialAid.needBlind ? '<span class="inline-block rounded-full bg-target-soft px-2 py-0.5 text-[12px] font-medium text-target-ink">' + escapeHtml(T.needBlind) + '</span>' : '',
+        !c.financialAid.meetsFullNeed && !c.financialAid.needBlind ? `<span class="text-body">${escapeHtml(fill(T.receiveAid, { pct: c.financialAid.pctReceivingAid }))}</span>` : '',
       ].join('')],
-      ['Undergraduates', c => `<span class="tnum text-ink">${c.undergradEnrollment.toLocaleString('en-US')}</span> <span class="text-mute">(${c.sizeTier})</span>`],
-      ['Campus', c => `<span class="capitalize text-ink">${escapeHtml(c.type)}</span><span class="text-body">, ${escapeHtml(settingLabel(c.setting).toLowerCase())}</span>`],
-      ['Highlights', c => `<ul class="space-y-1.5">${c.highlights.slice(0, 3).map(h => `<li class="leading-snug text-body">${escapeHtml(h)}</li>`).join('')}</ul>`],
+      [T.rows.undergrads, c => `<span class="tnum text-ink">${num(c.undergradEnrollment)}</span> <span class="text-mute">(${escapeHtml(T.sizes[c.sizeTier] || c.sizeTier)})</span>`],
+      [T.rows.campus, c => {
+        const setting = settingLabel(c.setting, text.settings);
+        return `<span class="capitalize text-ink">${escapeHtml(text.types?.[c.type] || c.type)}</span><span class="text-body">, ${escapeHtml(T.lowercaseSetting ? setting.toLowerCase() : setting)}</span>`;
+      }],
+      ...(T.showHighlights ? [[T.rows.highlights, (c: College) => `<ul class="space-y-1.5">${c.highlights.slice(0, 3).map(h => `<li class="leading-snug text-body">${escapeHtml(h)}</li>`).join('')}</ul>`]] as Array<[string, (c: College) => string]> : []),
     ];
 
     const cell = 'p-3 sm:p-4 align-top text-sm';
     const stickyCol = 'sticky left-0 z-10 bg-canvas-elevated';
     content.innerHTML = `
-      <p class="mb-2 text-[13px] text-mute sm:hidden">Swipe sideways to see every college.</p>
+      <p class="mb-2 text-[13px] text-mute sm:hidden">${escapeHtml(T.swipe)}</p>
       <div class="overflow-x-auto rounded-2xl border border-hairline">
         <table class="w-full border-collapse text-left">
           <thead>
             <tr class="border-b border-hairline">
-              <th scope="col" class="${cell} ${stickyCol} w-32 min-w-[8rem] font-medium text-mute sm:w-40">College</th>
+              <th scope="col" class="${cell} ${stickyCol} w-32 min-w-[8rem] font-medium text-mute sm:w-40">${escapeHtml(T.college)}</th>
               ${colleges.map(c => `
                 <th scope="col" class="${cell} min-w-[13rem] font-normal">
                   <div class="relative mb-3 h-24 overflow-hidden rounded-xl bg-sunken sm:h-28">
                     <img src="${escapeHtml(imageUrlFor(c.id))}" alt="" class="h-full w-full object-cover photo-soft" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}'" />
-                    <button type="button" data-remove-compare="${escapeHtml(c.id)}" class="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black" aria-label="Remove ${escapeHtml(c.name)}">
+                    <button type="button" data-remove-compare="${escapeHtml(c.id)}" class="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black" aria-label="${escapeHtml(fill(T.remove, { name: c.name }))}">
                       <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
                     </button>
                   </div>
                   <a href="/colleges/${encodeURIComponent(c.id)}/" class="block text-base font-semibold leading-snug tracking-tight text-ink hover:text-link">${escapeHtml(c.name)}</a>
-                  <span class="mt-0.5 block text-[13px] text-mute">${escapeHtml(locationLabel(c))}</span>
-                  <a href="${escapeHtml(c.website)}" target="_blank" rel="noopener noreferrer" class="mt-1.5 inline-block text-[13px] font-medium text-link hover:underline">Official site<span class="sr-only"> (opens in a new tab)</span></a>
+                  <span class="mt-0.5 block text-[13px] text-mute">${escapeHtml(locationLabel(c, tag))}</span>
+                  <a href="${escapeHtml(c.website)}" target="_blank" rel="noopener noreferrer" class="mt-1.5 inline-block text-[13px] font-medium text-link hover:underline">${escapeHtml(T.officialSite)}<span class="sr-only">${escapeHtml(T.newTab)}</span></a>
                 </th>`).join('')}
             </tr>
           </thead>
           <tbody class="divide-y divide-hairline">
             ${rows.map(([label, fn]) => `
               <tr>
-                <th scope="row" class="${cell} ${stickyCol} font-medium text-mute">${label}</th>
+                <th scope="row" class="${cell} ${stickyCol} font-medium text-mute">${escapeHtml(label)}</th>
                 ${colleges.map(c => `<td class="${cell}">${fn(c)}</td>`).join('')}
               </tr>`).join('')}
           </tbody>
@@ -311,12 +338,12 @@
               <img src="${escapeHtml(imageUrlFor(c.id))}" alt="" class="h-9 w-9 shrink-0 rounded-lg object-cover" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}'" />
               <span class="min-w-0 flex-1">
                 <span class="block truncate text-sm font-medium text-ink">${escapeHtml(c.name)}</span>
-                <span class="block truncate text-[12px] text-mute">${escapeHtml(locationLabel(c))} · Admit ${c.academics.acceptanceRate}% · SAT ${satOf(c)}</span>
+                <span class="block truncate text-[12px] text-mute">${escapeHtml(locationLabel(c, tag))} · ${escapeHtml(fill(T.searchMeta, { rate: c.academics.acceptanceRate, sat: satOf(c) }))}</span>
               </span>
-              <span class="shrink-0 text-[13px] font-medium ${added ? 'text-safety-ink' : 'text-link'}">${added ? 'Added' : 'Add'}</span>
+              <span class="shrink-0 text-[13px] font-medium ${added ? 'text-safety-ink' : 'text-link'}">${escapeHtml(added ? T.added : T.add)}</span>
             </button>`;
         }).join('')
-      : `<p class="px-4 py-5 text-center text-sm text-mute">No colleges match "${escapeHtml(searchInput.value.trim())}".</p>`;
+      : `<p class="px-4 py-5 text-center text-sm text-mute">${escapeHtml(fill(T.noMatch, { query: searchInput.value.trim() }))}</p>`;
     dropdown.classList.remove('hidden');
     searchInput.setAttribute('aria-expanded', 'true');
   }

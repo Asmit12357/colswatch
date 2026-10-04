@@ -1,0 +1,62 @@
+---
+// ExploreSatView.astro - Colleges grouped by the SAT scores of the students they admit.
+// Rendered at /explore/sat/ (English) and /<lang>/explore/sat/. The bracket pages stay English-only.
+import Layout from '../layouts/Layout.astro';
+import CollegeCard from '../components/CollegeCard.astro';
+import ExploreHeader from '../components/ExploreHeader.astro';
+import { SAT_TIERS } from '../lib/satTiers';
+import { getDict, langFromUrl, localizeHref, fmt } from '../i18n';
+
+const lang = langFromUrl(Astro.url);
+const dict = getDict(lang);
+const t = dict.explore.sat;
+const href = (path: string) => localizeHref(path, lang);
+const tiers = SAT_TIERS.map(tier => ({ ...tier, ...(t.tiers[tier.id] ?? {}) }));
+---
+
+<Layout title={dict.meta.sat.title} description={dict.meta.sat.description}>
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <ExploreHeader
+      crumbs={[{ href: href('/'), label: dict.common.home }, { label: t.crumb }]}
+      title={t.title}
+      intro={t.intro}
+      pills={tiers.map(tier => ({ href: `/explore/sat/${tier.id}/`, label: tier.range, count: tier.colleges.length }))}
+      pillsLabel={t.pillsLabel}
+    />
+
+    <p class="mt-6 text-sm text-body" set:html={fmt(t.noteHtml, { gpaHref: href('/explore/gpa/') })} />
+
+    <div class="mt-12 space-y-16">
+      {tiers.map(tier => (
+        <section id={tier.id} class="scroll-mt-20" aria-labelledby={`${tier.id}-heading`}>
+          <div class="flex flex-col gap-2 border-b border-hairline pb-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 id={`${tier.id}-heading`} class="text-2xl font-semibold tracking-tight text-ink">{tier.title}</h2>
+              <p class="mt-1 max-w-[65ch] text-[15px] text-body">{tier.description}</p>
+            </div>
+            <a href={`/explore/sat/${tier.id}/`} class="shrink-0 text-sm font-medium text-link hover:underline">{fmt(t.seeAll, { n: tier.colleges.length })}</a>
+          </div>
+          <div class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {tier.colleges.slice(0, 3).map(college => <CollegeCard college={college} />)}
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+
+  <script>
+    // Old links such as /explore/sat/?range=1500-1600 go to the matching bracket page.
+    const range = new URLSearchParams(window.location.search).get('range');
+    if (range) {
+      const nums = (range.match(/\d{3,4}/g) || []).map(Number);
+      const low = nums.length ? Math.min(...nums) : NaN;
+      const id = /optional/i.test(range) ? 'test-optional'
+        : low >= 1500 ? '1500-plus'
+        : low >= 1400 ? '1400-1490'
+        : low >= 1250 ? '1250-1390'
+        : low >= 400 ? '1000-1240'
+        : null;
+      if (id) window.location.replace(`/explore/sat/${id}/`);
+    }
+  </script>
+</Layout>

@@ -1,39 +1,44 @@
 ---
 // Footer.astro - Site footer: fit-score disclaimer, link groups, and data sources.
 import Logo from './Logo.astro';
+import { getDict, langFromUrl, localizeHref } from '../i18n';
+
+const lang = langFromUrl(Astro.url);
+const t = getDict(lang).footer;
+const l = (href: string) => localizeHref(href, lang);
 
 const groups = [
   {
-    title: 'Explore',
+    title: t.explore,
     links: [
-      { href: '/colleges/', label: 'All colleges' },
-      { href: '/explore/sat/', label: 'Colleges by SAT' },
-      { href: '/explore/gpa/', label: 'Colleges by GPA' },
-      { href: '/explore/affordable/', label: 'Affordable colleges' },
-      { href: '/explore/research/', label: 'Research universities' },
-      { href: '/explore/career/', label: 'Career outcomes' },
+      { href: l('/colleges/'), label: t.allColleges },
+      { href: l('/explore/sat/'), label: t.collegesBySat },
+      { href: l('/explore/gpa/'), label: t.collegesByGpa },
+      { href: l('/explore/affordable/'), label: t.affordableColleges },
+      { href: l('/explore/research/'), label: t.researchUniversities },
+      { href: l('/explore/career/'), label: t.careerOutcomes },
     ],
   },
   {
-    title: 'Majors',
+    title: t.majors,
     links: [
-      { href: '/explore/majors/cs/', label: 'Computer science' },
-      { href: '/explore/majors/engineering/', label: 'Engineering' },
-      { href: '/explore/majors/business/', label: 'Business' },
-      { href: '/explore/majors/pre-med/', label: 'Pre-med & health' },
-      { href: '/explore/majors/humanities/', label: 'Humanities' },
-      { href: '/explore/majors/', label: 'All majors' },
+      { href: '/explore/majors/cs/', label: t.computerScience },
+      { href: '/explore/majors/engineering/', label: t.engineering },
+      { href: '/explore/majors/business/', label: t.business },
+      { href: '/explore/majors/pre-med/', label: t.preMed },
+      { href: '/explore/majors/humanities/', label: t.humanities },
+      { href: l('/explore/majors/'), label: t.allMajors },
     ],
   },
   {
-    title: 'About',
+    title: t.about,
     links: [
-      { href: '/how-it-works/', label: 'How matching works' },
-      { href: '/about/', label: 'About us' },
-      { href: '/#faq', label: 'FAQ' },
-      { href: '/contact/', label: 'Contact' },
-      { href: '/privacy/', label: 'Privacy' },
-      { href: '/terms/', label: 'Terms' },
+      { href: l('/how-it-works/'), label: t.howMatchingWorks },
+      { href: l('/about/'), label: t.aboutUs },
+      { href: l('/#faq'), label: t.faq },
+      { href: l('/contact/'), label: t.contact },
+      { href: '/privacy/', label: t.privacy },
+      { href: '/terms/', label: t.terms },
     ],
   },
 ];
@@ -43,15 +48,15 @@ const groups = [
   <div class="mx-auto max-w-7xl px-4 pb-10 pt-14 sm:px-6 lg:px-8">
     <div class="grid gap-10 lg:grid-cols-[1.4fr_repeat(3,1fr)]">
       <div class="max-w-sm">
-        <a href="/" class="inline-flex items-center gap-2.5" aria-label="EZ College Finder home">
+        <a href={l('/')} class="inline-flex items-center gap-2.5" aria-label={getDict(lang).header.homeAria}>
           <Logo size={32} />
           <span class="text-[15px] font-semibold tracking-tight text-ink">EZ College Finder</span>
         </a>
         <p class="mt-4 text-sm leading-relaxed text-body">
-          A free college matcher for students and families. No sign-up, no sponsored rankings, and no selling your data.
+          {t.tagline}
         </p>
         <p class="mt-4 rounded-xl bg-sunken p-3.5 text-[13px] leading-relaxed text-body">
-          A match score shows how well a college fits what you told us and how realistic admission looks. It is not your chance of admission — always check each college's official admissions site.
+          {t.disclaimer}
         </p>
       </div>
 
@@ -69,7 +74,7 @@ const groups = [
 
     <div class="mt-12 flex flex-col gap-2 border-t border-hairline pt-6 text-[13px] text-mute sm:flex-row sm:items-center sm:justify-between">
       <p>&copy; {new Date().getFullYear()} EZ College Finder</p>
-      <p>Data from IPEDS, College Scorecard, Common Data Sets, and university financial-aid disclosures.</p>
+      <p>{t.dataSources}</p>
     </div>
   </div>
 </footer>

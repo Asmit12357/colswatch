@@ -1,0 +1,60 @@
+---
+// ExploreAffordableView.astro - Low-cost colleges: US net price under $20k, full-need aid, and low tuition abroad.
+// Rendered at /explore/affordable/ (English) and /<lang>/explore/affordable/.
+import Layout from '../layouts/Layout.astro';
+import CollegeBatchGrid from '../components/CollegeBatchGrid.astro';
+import ExploreHeader from '../components/ExploreHeader.astro';
+import { COLLEGES } from '../data/colleges';
+import { abroadPrice } from '../data/matching';
+import { getDict, langFromUrl, localizeHref } from '../i18n';
+
+const lang = langFromUrl(Astro.url);
+const dict = getDict(lang);
+const t = dict.explore.affordable;
+const href = (path: string) => localizeHref(path, lang);
+
+const lowNetPrice = COLLEGES.filter(c => c.country === 'United States' && c.tuition.avgNetPrice < 20000);
+const fullNeedMet = COLLEGES.filter(c => c.financialAid.meetsFullNeed);
+const lowTuitionAbroad = COLLEGES.filter(c => c.country !== 'United States' && abroadPrice(c) < 12000);
+
+const sections = [
+  { id: 'low-net-price', colleges: lowNetPrice },
+  { id: 'full-need', colleges: fullNeedMet },
+  { id: 'low-tuition-abroad', colleges: lowTuitionAbroad },
+].map(s => ({ ...s, ...t.sections[s.id] }));
+---
+
+<Layout title={dict.meta.affordable.title} description={dict.meta.affordable.description}>
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <ExploreHeader
+      crumbs={[{ href: href('/'), label: dict.common.home }, { label: t.crumb }]}
+      title={t.title}
+      intro={t.intro}
+      pills={sections.map(s => ({ href: `#${s.id}`, label: s.short, count: s.colleges.length }))}
+      pillsLabel={t.pillsLabel}
+    />
+
+    <div class="mt-10 grid gap-4 rounded-[24px] border border-hairline bg-canvas-elevated p-6 whisper-shadow md:grid-cols-3">
+      {t.tips.map(tip => (
+        <div>
+          <h2 class="text-base font-semibold text-ink">{tip.title}</h2>
+          <p class="mt-1.5 text-sm leading-relaxed text-body">{tip.body}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-14 space-y-16">
+      {sections.map(s => (
+        <section id={s.id} class="scroll-mt-20" aria-labelledby={`${s.id}-heading`}>
+          <div class="border-b border-hairline pb-4">
+            <h2 id={`${s.id}-heading`} class="text-2xl font-semibold tracking-tight text-ink">{s.title}</h2>
+            <p class="mt-1 max-w-[70ch] text-[15px] text-body">{s.body}</p>
+          </div>
+          <div class="mt-6">
+            <CollegeBatchGrid colleges={s.colleges} batchSize={12} id={`${s.id}-grid`} />
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+</Layout>

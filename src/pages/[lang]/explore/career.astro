@@ -1,0 +1,11 @@
+---
+// /<lang>/explore/career - the ExploreCareerView in every language except English (English lives at the site root).
+import View from '../../../views/ExploreCareerView.astro';
+import { OTHER_LOCALES } from '../../../i18n';
+
+export function getStaticPaths() {
+  return OTHER_LOCALES.map(lang => ({ params: { lang } }));
+}
+---
+
+<View />

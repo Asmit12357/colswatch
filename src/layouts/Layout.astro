@@ -3,6 +3,7 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CompareModal from '../components/CompareModal.astro';
+import { getDict, langFromUrl, htmlLang, splitPath, isTranslatedRoute, routeUrl, LOCALES, LOCALE_META, DEFAULT_LOCALE } from '../i18n';
 import '../styles/global.css';
 
 interface Props {
@@ -16,11 +17,14 @@ interface Props {
   schema?: Record<string, any> | Array<Record<string, any>>;
 }
 
+const lang = langFromUrl(Astro.url);
+const t = getDict(lang);
+
 const { 
-  title = "College Finder - Free College Match Quiz & Search Tool | EZ College Finder", 
-  description = "Free college finder tool and interactive college match quiz. Match with top US and international universities based on your GPA, SAT scores, budget, and intended major.",
+  title = t.meta.defaultTitle, 
+  description = t.meta.defaultDescription,
   canonical,
-  keywords = "college finder, college finder quiz, college finder website, college finder based on gpa and sat, college finder for me, college match quiz, free college match quiz, college match quiz online, college match quiz free, college match test, college match, sat college, college finder test, college finder tool, college finder quiz free, college finder websites, college finder app, college finder free, online college finder, international college finder, free college finder, college finder search, college finder based on gpa, college finder by gpa, college finder sat, sat college finder, community college finder",
+  keywords = t.meta.defaultKeywords,
   ogType = "website",
   ogImage = "/og-image.png",
   robots = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
@@ -35,6 +39,12 @@ if (canonicalUrl && !canonicalUrl.endsWith('/')) {
   canonicalUrl = `${canonicalUrl}/`;
 }
 const fullOgImage = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage.startsWith('/') ? '' : '/'}${ogImage}`;
+
+// hreflang: pages that exist in every language list all versions (plus x-default → English)
+const { route } = splitPath(rawPath);
+const alternates = isTranslatedRoute(route)
+  ? LOCALES.map(l => ({ hreflang: LOCALE_META[l].tag, href: `${siteUrl}${routeUrl(route, l)}`, og: LOCALE_META[l].og, lang: l }))
+  : [];
 
 // Base Structured Data
 const baseSchemas: Array<Record<string, any>> = [
@@ -76,7 +86,7 @@ if (schema) {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={htmlLang(lang)}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -93,6 +103,8 @@ if (schema) {
     <meta name="author" content="EZ College Finder" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    {alternates.map(a => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+    {alternates.length > 0 && <link rel="alternate" hreflang="x-default" href={`${siteUrl}${routeUrl(route, DEFAULT_LOCALE)}`} />}
 
     <!-- Open Graph / Facebook / WhatsApp -->
     <meta property="og:site_name" content="EZ College Finder" />
@@ -109,8 +121,9 @@ if (schema) {
         <meta property="og:image:height" content="630" />
       </>
     )}
-    <meta property="og:image:alt" content="EZ College Finder - Intelligent College Match & Search Tool" />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:image:alt" content={t.meta.ogImageAlt} />
+    <meta property="og:locale" content={LOCALE_META[lang].og} />
+    {alternates.filter(a => a.lang !== lang).map(a => <meta property="og:locale:alternate" content={a.og} />)}
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -120,7 +133,7 @@ if (schema) {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={fullOgImage} />
-    <meta name="twitter:image:alt" content="EZ College Finder - Intelligent College Match & Search Tool" />
+    <meta name="twitter:image:alt" content={t.meta.ogImageAlt} />
 
     <!-- Browser UI color (updated by the theme toggle) -->
     <meta name="theme-color" content="#f7f8fa" id="meta-theme-color" />
@@ -145,7 +158,7 @@ if (schema) {
     </script>
   </head>
   <body class="bg-canvas text-ink min-h-screen flex flex-col font-sans">
-    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-canvas-elevated">Skip to content</a>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-canvas-elevated">{t.layout.skipToContent}</a>
     <Header />
     <main id="main" class="flex-1">
       <slot />

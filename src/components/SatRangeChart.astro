@@ -3,6 +3,10 @@
 // themselves into reach / target / safety. Uses the same tier rules as the quiz.
 import { COLLEGES } from '../data/colleges';
 import { classifyTier } from '../data/admissions';
+import { getDict, langFromUrl, fmt } from '../i18n';
+
+const t = getDict(langFromUrl(Astro.url)).chart;
+const tierNames = getDict(langFromUrl(Astro.url)).names.tiers;
 
 const IDS = [
   // UC campuses are test-blind (they ignore the SAT), so the public flagships here are ones that use it.
@@ -33,16 +37,16 @@ const count = (t: string) => initialTiers.filter(x => x === t).length;
 const ticks = [1000, 1200, 1400, 1600];
 ---
 
-<div class="sat-chart relative rounded-[28px] border border-hairline bg-canvas-elevated p-5 lifted-shadow sm:p-7" data-sat-chart data-min={MIN} data-max={MAX} data-rows={JSON.stringify(rows.map(({ id, sat25, sat75, acceptanceRate, avgGpa }) => ({ id, sat25, sat75, acceptanceRate, avgGpa })))}>
+<div class="sat-chart relative rounded-[28px] border border-hairline bg-canvas-elevated p-5 lifted-shadow sm:p-7" data-sat-chart data-min={MIN} data-max={MAX} data-rows={JSON.stringify(rows.map(({ id, sat25, sat75, acceptanceRate, avgGpa }) => ({ id, sat25, sat75, acceptanceRate, avgGpa })))} data-summary={t.summary} data-tier-names={JSON.stringify(tierNames)}>
   <div class="flex items-end justify-between gap-4">
     <div>
-      <p class="text-sm font-medium text-body" id="sat-chart-title">Where does your SAT land?</p>
-      <p class="mt-0.5 text-[13px] text-mute">Middle 50% of admitted students at {rows.length} well-known colleges</p>
+      <p class="text-sm font-medium text-body" id="sat-chart-title">{t.title}</p>
+      <p class="mt-0.5 text-[13px] text-mute">{fmt(t.subtitle, { n: rows.length })}</p>
     </div>
     <output for="hero-sat" class="shrink-0 text-4xl font-semibold tracking-tight tnum text-ink sm:text-5xl" data-sat-value>{DEFAULT_SAT}</output>
   </div>
 
-  <label for="hero-sat" class="sr-only">Your SAT score</label>
+  <label for="hero-sat" class="sr-only">{t.sliderLabel}</label>
   <input
     id="hero-sat"
     type="range"
@@ -68,7 +72,7 @@ const ticks = [1000, 1200, 1400, 1600];
               style={`left:${pct(r.sat25).toFixed(2)}%;width:${Math.max(2, pct(r.sat75) - pct(r.sat25)).toFixed(2)}%;--i:${i}`}
             ></span>
           </span>
-          <span class="sr-only">{r.name}: middle 50% SAT {r.sat25} to {r.sat75}, <span data-row-tier>{initialTiers[i]}</span></span>
+          <span class="sr-only">{fmt(t.rowSr, { name: r.name, low: r.sat25, high: r.sat75 })}<span data-row-tier>{tierNames[initialTiers[i]]}</span></span>
         </li>
       ))}
     </ul>
@@ -76,7 +80,7 @@ const ticks = [1000, 1200, 1400, 1600];
     <!-- "You" marker spans every row; it lives in the track column only -->
     <div class="pointer-events-none absolute inset-y-0 left-[calc(4.75rem+0.75rem)] right-0 sm:left-[calc(6.5rem+0.75rem)]" aria-hidden="true">
       <div class="sat-chart__you absolute -bottom-1.5 -top-1.5 w-0.5 -translate-x-1/2 rounded-full bg-ink" style={`left:${pct(DEFAULT_SAT)}%`} data-sat-line>
-        <span class="absolute -top-6 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink px-2 py-0.5 text-[11px] font-semibold text-canvas-elevated">You</span>
+        <span class="absolute -top-6 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink px-2 py-0.5 text-[11px] font-semibold text-canvas-elevated">{t.you}</span>
       </div>
     </div>
   </div>
@@ -86,15 +90,15 @@ const ticks = [1000, 1200, 1400, 1600];
   </div>
 
   <div class="mt-5 flex flex-wrap items-center gap-2 border-t border-hairline pt-4">
-    <span class="tier-badge tier-reach"><span data-count="Reach">{count('Reach')}</span> reach</span>
-    <span class="tier-badge tier-target"><span data-count="Target">{count('Target')}</span> target</span>
-    <span class="tier-badge tier-safety"><span data-count="Safety">{count('Safety')}</span> safety</span>
+    <span class="tier-badge tier-reach"><span data-count="Reach">{count('Reach')}</span> {t.reach}</span>
+    <span class="tier-badge tier-target"><span data-count="Target">{count('Target')}</span> {t.target}</span>
+    <span class="tier-badge tier-safety"><span data-count="Safety">{count('Safety')}</span> {t.safety}</span>
     <p id="sat-chart-summary" class="sr-only" aria-live="polite" data-sat-summary>
-      With a {DEFAULT_SAT} SAT, {count('Reach')} of these colleges are reaches, {count('Target')} are targets and {count('Safety')} are safeties.
+      {fmt(t.summary, { sat: DEFAULT_SAT, reach: count('Reach'), target: count('Target'), safety: count('Safety') })}
     </p>
   </div>
   <p class="mt-3 text-[13px] leading-relaxed text-mute">
-    Colleges admitting under 25% of applicants are a reach for everyone. Your full list also weighs GPA, major, budget, and campus.
+    {t.footnote}
   </p>
 </div>
 
@@ -126,6 +130,8 @@ const ticks = [1000, 1200, 1400, 1600];
     const valueEl = chart.querySelector<HTMLElement>('[data-sat-value]');
     const line = chart.querySelector<HTMLElement>('[data-sat-line]');
     const summary = chart.querySelector<HTMLElement>('[data-sat-summary]');
+    const summaryTemplate = chart.dataset.summary || '';
+    const tierNames: Record<string, string> = JSON.parse(chart.dataset.tierNames || '{}');
     if (!input) return;
 
     let summaryTimer = 0;
@@ -143,7 +149,7 @@ const ticks = [1000, 1200, 1400, 1600];
         const li = chart.querySelector(`[data-row="${r.id}"]`);
         li?.querySelector<HTMLElement>('.sat-chart__band')?.setAttribute('data-tier', tier);
         const tierText = li?.querySelector('[data-row-tier]');
-        if (tierText) tierText.textContent = tier;
+        if (tierText) tierText.textContent = tierNames[tier] || tier;
       });
       (Object.keys(counts) as Tier[]).forEach(t => {
         const el = chart.querySelector(`[data-count="${t}"]`);
@@ -153,7 +159,9 @@ const ticks = [1000, 1200, 1400, 1600];
       // Announce once the slider settles, not on every step
       window.clearTimeout(summaryTimer);
       summaryTimer = window.setTimeout(() => {
-        if (summary) summary.textContent = `With a ${sat} SAT, ${counts.Reach} of these colleges are reaches, ${counts.Target} are targets and ${counts.Safety} are safeties.`;
+        if (summary) summary.textContent = summaryTemplate
+          .replace('{sat}', String(sat)).replace('{reach}', String(counts.Reach))
+          .replace('{target}', String(counts.Target)).replace('{safety}', String(counts.Safety));
       }, 400);
 
       chart.dispatchEvent(new CustomEvent('ez_sat_change', { bubbles: true, detail: sat }));

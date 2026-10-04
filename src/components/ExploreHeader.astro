@@ -1,5 +1,6 @@
 ---
 // ExploreHeader.astro - Shared page header for the explore hubs: breadcrumb, title, intro, and quick links.
+import { getDict, langFromUrl } from '../i18n';
 interface Crumb {
   href?: string;
   label: string;
@@ -22,10 +23,11 @@ interface Props {
 }
 
 const { crumbs, title, intro, stat, pills = [], pillsLabel } = Astro.props;
+const dict = getDict(langFromUrl(Astro.url));
 ---
 
 <header class="max-w-4xl">
-  <nav class="flex flex-wrap items-center gap-2 text-sm text-mute" aria-label="Breadcrumb">
+  <nav class="flex flex-wrap items-center gap-2 text-sm text-mute" aria-label={dict.common.breadcrumbAria}>
     {crumbs.map((crumb, i) => (
       <>
         {i > 0 && <span aria-hidden="true">/</span>}
@@ -41,12 +43,12 @@ const { crumbs, title, intro, stat, pills = [], pillsLabel } = Astro.props;
 </header>
 
 {pills.length > 0 && (
-  <nav class="mt-6 flex flex-wrap items-center gap-2" aria-label={pillsLabel || 'Related pages'}>
+  <nav class="mt-6 flex flex-wrap items-center gap-2" aria-label={pillsLabel || dict.common.relatedPages}>
     {pills.map(p => (
       <a
         href={p.href}
         class:list={[
-          'inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors',
+          'inline-flex max-w-full items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors',
           p.active ? 'border-ink bg-ink text-canvas-elevated' : 'border-hairline bg-canvas-elevated text-ink hover:border-link hover:text-link',
         ]}
         aria-current={p.active ? 'page' : undefined}

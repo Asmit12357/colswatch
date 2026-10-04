@@ -1,0 +1,268 @@
+---
+// HomeView.astro - Homepage: interactive SAT chart hero, field shortcuts, the fit quiz, guide, and FAQ.
+// Rendered at / (English) and /<lang>/ for every other language; all text comes from the page's dictionary.
+import Layout from '../layouts/Layout.astro';
+import Questionnaire from '../components/Questionnaire.astro';
+import SatRangeChart from '../components/SatRangeChart.astro';
+import { COLLEGES, MAJOR_CATEGORIES } from '../data/colleges';
+import { getDict, langFromUrl, fmt, localizeHref, DEFAULT_LOCALE, LOCALE_META } from '../i18n';
+
+const lang = langFromUrl(Astro.url);
+const dict = getDict(lang);
+const t = dict.home;
+const a = t.article;
+const href = (path: string) => localizeHref(path, lang);
+
+const fieldCounts = MAJOR_CATEGORIES.map(m => ({
+  id: m.id,
+  label: dict.names.majors[m.id] ?? m.label,
+  count: COLLEGES.filter(c => c.popularMajors.some(p => p.category === m.id)).length,
+}));
+
+const faqs = t.faqs;
+
+const faqSchema: Record<string, any> = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map((faq) => ({
+    "@type": "Question",
+    "name": faq.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": `<p>${faq.answer}</p>`
+    }
+  }))
+};
+
+const webAppSchema: Record<string, any> = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "EZ College Finder",
+  "url": lang === DEFAULT_LOCALE ? "https://ezcollegefinder.com" : `https://ezcollegefinder.com/${lang}/`,
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": t.webAppDescription
+};
+if (lang !== DEFAULT_LOCALE) {
+  faqSchema.inLanguage = LOCALE_META[lang].tag;
+  webAppSchema.inLanguage = LOCALE_META[lang].tag;
+}
+
+const tableRows = [
+  { gpa: '3.90–4.00', badge: 'tier-badge tier-reach' },
+  { gpa: '3.65–3.90', badge: 'tier-badge tier-target' },
+  { gpa: '3.30–3.70', badge: 'tier-badge tier-target' },
+  { gpa: '3.20+', badge: 'inline-flex rounded-full bg-sunken px-2 py-0.5 text-xs font-medium text-body' },
+].map((row, i) => ({ ...row, ...a.tableRows[i] }));
+---
+
+<Layout
+  title={dict.meta.home.title}
+  description={dict.meta.home.description}
+  keywords={dict.meta.home.keywords}
+  schema={[faqSchema, webAppSchema]}
+>
+  <!-- Hero: the product's core idea, demonstrated live -->
+  <section class="border-b border-hairline">
+    <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 pb-16 pt-12 sm:px-6 sm:pt-16 lg:grid-cols-[1fr_1.05fr] lg:gap-14 lg:px-8 lg:pb-24 lg:pt-20">
+      <div class="animate-rise">
+        <h1 class="display-xl max-w-[12ch] text-ink">{t.heroTitle}</h1>
+        <p class="mt-6 max-w-[44ch] text-lg leading-relaxed text-body">
+          {t.heroBody}
+        </p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href="#matcher" class="btn btn-primary" data-hero-quiz>{t.heroQuiz}</a>
+          <a href={href('/colleges/')} class="btn btn-secondary">{t.heroBrowse}</a>
+        </div>
+        <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-body">
+          {t.heroBullets.map(item => (
+            <li class="flex items-center gap-2">
+              <svg class="h-4 w-4 text-safety" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <SatRangeChart />
+    </div>
+  </section>
+
+  <!-- Field shortcuts with live counts -->
+  <section class="border-b border-hairline bg-canvas-elevated">
+    <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+        <h2 class="text-xl font-semibold tracking-tight text-ink">{t.fieldsHeading}</h2>
+        <a href={href('/explore/majors/')} class="text-sm font-medium text-link hover:underline">{t.seeAllMajors}</a>
+      </div>
+      <div class="mt-5 grid grid-cols-1 gap-2.5 min-[480px]:grid-cols-2 lg:grid-cols-4">
+        {fieldCounts.map(f => (
+          <a href={`/explore/majors/${f.id}/`} class="group flex items-center justify-between gap-3 rounded-xl border border-hairline bg-canvas px-4 py-3.5 transition-colors hover:border-link">
+            <span class="text-[15px] font-medium text-ink">{f.label}</span>
+            <span class="shrink-0 text-[13px] tnum text-mute transition-colors group-hover:text-link">{fmt(dict.common.collegesCount, { n: f.count })}</span>
+          </a>
+        ))}
+      </div>
+      <div class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+        <a href={href('/explore/affordable/')} class="font-medium text-body hover:text-ink">{t.quickLinks.affordable}</a>
+        <a href={href('/explore/gpa/')} class="font-medium text-body hover:text-ink">{t.quickLinks.gpa}</a>
+        <a href={href('/explore/sat/')} class="font-medium text-body hover:text-ink">{t.quickLinks.sat}</a>
+        <a href={href('/explore/research/')} class="font-medium text-body hover:text-ink">{t.quickLinks.research}</a>
+        <a href={href('/explore/career/')} class="font-medium text-body hover:text-ink">{t.quickLinks.career}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- The quiz and its results -->
+  <Questionnaire />
+
+  <!-- Editorial guide -->
+  <section class="border-t border-hairline" id="college-finder-guide">
+    <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <!-- How to read your results: full-width strip above the guide -->
+      <div class="rounded-2xl border border-hairline bg-canvas-elevated p-6 whisper-shadow sm:p-7">
+        <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+          <h2 class="text-base font-semibold text-ink">{t.readHeading}</h2>
+          <a href={href('/how-it-works/')} class="text-sm font-medium text-link hover:underline">{t.readLink}</a>
+        </div>
+        <dl class="mt-5 grid gap-5 text-sm leading-relaxed md:grid-cols-3 md:gap-8">
+          <div>
+            <dt><span class="tier-badge tier-reach">{dict.names.tiers.Reach}</span></dt>
+            <dd class="mt-1.5 text-body">{t.readReach}</dd>
+          </div>
+          <div>
+            <dt><span class="tier-badge tier-target">{dict.names.tiers.Target}</span></dt>
+            <dd class="mt-1.5 text-body">{t.readTarget}</dd>
+          </div>
+          <div>
+            <dt><span class="tier-badge tier-safety">{dict.names.tiers.Safety}</span></dt>
+            <dd class="mt-1.5 text-body">{t.readSafety}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <article class="prose-ez prose-center mt-14 min-w-0 !max-w-none">
+        <h2 class="!mt-0">{a.h1}</h2>
+        <p set:html={a.p1Html} />
+        <p set:html={a.p2Html} />
+
+        <ul class="wide !mt-8 grid list-none gap-3 p-0 sm:grid-cols-3">
+          {a.highlights.map(item => (
+            <li class="rounded-xl border border-hairline bg-canvas-elevated p-4">
+              <span class="text-[13px] font-medium text-link">{item.label}</span>
+              <span class="mt-1 block text-[15px] font-semibold leading-snug text-ink">{item.title}</span>
+              <span class="mt-1.5 block text-sm leading-relaxed text-body">{item.body}</span>
+            </li>
+          ))}
+        </ul>
+
+        <h2>{a.h2}</h2>
+        <p set:html={a.p3Html} />
+
+        <figure class="wide !mt-6 overflow-hidden rounded-xl border border-hairline bg-canvas-elevated">
+          <figcaption class="flex flex-col gap-0.5 border-b border-hairline px-4 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+            <span class="text-sm font-semibold text-ink">{a.tableCaption}</span>
+            <span class="text-[13px] text-mute">{a.tableSubcaption}</span>
+          </figcaption>
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[34rem] border-collapse text-left text-sm leading-snug">
+              <thead>
+                <tr class="border-b border-hairline text-[13px] text-mute">
+                  {a.tableHeaders.map(h => <th scope="col" class="px-4 py-2.5 font-medium">{h}</th>)}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-hairline">
+                {tableRows.map(row => (
+                  <tr>
+                    <th scope="row" class="whitespace-nowrap px-4 py-3 font-semibold tnum text-ink">{row.sat}</th>
+                    <td class="whitespace-nowrap px-4 py-3 tnum text-body">{row.gpa}</td>
+                    <td class="px-4 py-3"><span class={`${row.badge} whitespace-nowrap`}>{row.profile}</span></td>
+                    <td class="px-4 py-3 text-ink">{row.campuses}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </figure>
+
+        <p set:html={a.p4Html} />
+        <p set:html={a.p5Html} />
+
+        <h2>{a.h3}</h2>
+        <p set:html={a.p6Html} />
+
+        <h2>{a.h4}</h2>
+        <p set:html={a.p7Html} />
+        <p set:html={a.p8Html} />
+        <p set:html={a.p9Html} />
+
+        <ul class="wide !mt-6 grid list-none gap-3 p-0 sm:grid-cols-2">
+          {a.pathways.map(item => (
+            <li class="rounded-xl border border-hairline bg-canvas-elevated p-5">
+              <span class="text-[13px] font-medium text-link">{item.label}</span>
+              <span class="mt-1 block text-base font-semibold leading-snug text-ink">{item.title}</span>
+              <span class="mt-1.5 block text-sm leading-relaxed text-body">{item.body}</span>
+            </li>
+          ))}
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- How to take the quiz: a real sequence, so it is numbered -->
+  <section class="border-t border-hairline bg-canvas-elevated">
+    <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <p class="text-sm font-medium text-link">{t.quickStart.label}</p>
+      <h3 class="heading-md mt-1 max-w-[22ch] text-ink">{t.quickStart.heading}</h3>
+      <p class="mt-3 max-w-[60ch] text-body" set:html={t.quickStart.introHtml} />
+      <ol class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        {t.quickStart.steps.map((step, i) => (
+          <li class="flex flex-col border-t-2 border-ink pt-4">
+            <span class="text-sm font-semibold tnum text-link">{fmt(t.quickStart.step, { n: i + 1 })}</span>
+            <div class="mt-1 text-lg font-semibold tracking-tight text-ink">{step.title}</div>
+            <p class="mt-1.5 text-[15px] leading-relaxed text-body" set:html={step.bodyHtml} />
+            <p class="mt-auto pt-3 text-[13px] text-mute">{step.note}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="scroll-mt-20 border-t border-hairline">
+    <div class="mx-auto grid max-w-7xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[20rem_minmax(0,1fr)] lg:px-8">
+      <div>
+        <h2 class="heading-md text-ink">{t.faqHeading}</h2>
+        <p class="mt-3 text-body">{t.faqIntro}</p>
+      </div>
+      <div class="divide-y divide-hairline border-y border-hairline">
+        {faqs.map((faq, index) => (
+          <details class="group py-1" open={index === 0}>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-left text-base font-medium text-ink [&::-webkit-details-marker]:hidden">
+              <span>{faq.question}</span>
+              <svg class="h-5 w-5 shrink-0 text-mute transition-transform duration-200 group-open:rotate-45" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14m-7-7h14"/>
+              </svg>
+            </summary>
+            <p class="max-w-[70ch] pb-5 text-[15px] leading-relaxed text-body">{faq.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing call to action -->
+  <section class="px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-7xl overflow-hidden rounded-[28px] bg-[#0e1b3d] px-6 py-16 text-center sm:px-12 sm:py-20 dark:bg-[#111a33]">
+      <h2 class="display-lg mx-auto max-w-[18ch] text-white">{t.ctaHeading}</h2>
+      <p class="mx-auto mt-4 max-w-[46ch] text-lg text-white/75">{t.ctaBody}</p>
+      <a href="#matcher" class="btn mt-8 bg-white text-[#0e1b3d] hover:bg-white/90">{dict.common.takeQuiz}</a>
+    </div>
+  </section>
+</Layout>

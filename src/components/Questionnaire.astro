@@ -2,16 +2,13 @@
 // Questionnaire.astro - The seven-step fit quiz and its results.
 // The college dataset is only downloaded when a student starts the quiz (or opens a shared link).
 import { MAJOR_CATEGORIES, REGIONS, SETTINGS, SIZE_TIERS, PRIORITIES } from '../data/colleges';
+import { getDict, langFromUrl, fmt, cardLabels, LOCALE_META } from '../i18n';
 
-const STEPS = [
-  { title: 'Grades & scores', heading: 'What are your grades and test scores?', hint: 'We compare you with the middle 50% of students each college admits.' },
-  { title: 'Field of study', heading: 'What do you want to study?', hint: 'Colleges with strong departments in your field rank higher.' },
-  { title: 'Location', heading: 'Where would you like to study?', hint: 'Pick as many as you like.' },
-  { title: 'Campus setting', heading: 'What kind of place feels like home?', hint: 'Pick as many as you like.' },
-  { title: 'Campus size', heading: 'How big a campus do you want?', hint: 'Pick as many as you like.' },
-  { title: 'Budget', heading: 'What can your family pay each year?', hint: 'We compare this with each college\'s average net price — what aided students pay after grants, including housing.' },
-  { title: 'Top priority', heading: 'What matters most to you?', hint: 'Your top priority feeds into your match score.' },
-];
+const lang = langFromUrl(Astro.url);
+const dict = getDict(lang);
+const tq = dict.quiz;
+
+const STEPS = tq.steps;
 
 const ICONS: Record<string, string> = {
   cs: 'M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5',
@@ -53,26 +50,30 @@ const US_STATES: Array<[string, string]> = [
 const US_REGIONS = REGIONS.filter(r => r.id !== 'international');
 const INTL_REGION = REGIONS.find(r => r.id === 'international');
 
-const BUDGETS = [
-  { value: '25000', label: 'Under $25k', note: 'In-state publics, generous aid' },
-  { value: '45000', label: '$25k – $45k', note: 'Most flagships and many privates' },
-  { value: '65000', label: '$45k – $65k', note: 'Most private colleges' },
-  { value: '95000', label: 'No limit', note: 'Cost won\'t limit the list' },
-];
+const BUDGETS = tq.budgets;
 
 const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>';
+
+// Everything the quiz script writes into the page, in this page's language
+const clientText = JSON.stringify({
+  q: dict.quizClient,
+  labels: cardLabels(lang),
+  lang,
+  tag: LOCALE_META[lang].tag,
+  lowercaseSetting: dict.compare.lowercaseSetting,
+});
 ---
 
-<section id="matcher" class="scroll-mt-16 border-t border-hairline">
+<section id="matcher" class="scroll-mt-16 border-t border-hairline" data-i18n={clientText}>
   <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
     <div class="max-w-2xl">
-      <h2 class="display-lg text-ink">Build your college list</h2>
-      <p class="mt-4 text-lg leading-relaxed text-body">Seven quick questions, no sign-up. Your answers stay on your device unless you share a link to your results.</p>
+      <h2 class="display-lg text-ink">{tq.heading}</h2>
+      <p class="mt-4 text-lg leading-relaxed text-body">{tq.intro}</p>
     </div>
 
     <div class="mt-10 grid items-start gap-6 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-10">
       <!-- Step rail (desktop) -->
-      <nav class="hidden lg:block lg:sticky lg:top-24" aria-label="Quiz progress">
+      <nav class="hidden lg:block lg:sticky lg:top-24" aria-label={tq.progressAria}>
         <ol class="relative space-y-1">
           {STEPS.map((step, i) => (
             <li>
@@ -80,7 +81,7 @@ const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria
                 <span class="stepper-num mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-hairline text-[12px] font-semibold tnum text-mute transition-colors" aria-hidden="true">{i + 1}</span>
                 <span class="min-w-0">
                   <span class="block text-sm font-medium text-ink">{step.title}</span>
-                  <span class="block truncate text-[13px] text-mute" data-step-summary={i + 1}>{i === 0 ? 'In progress' : 'Not answered yet'}</span>
+                  <span class="block truncate text-[13px] text-mute" data-step-summary={i + 1}>{i === 0 ? tq.inProgress : tq.notAnswered}</span>
                 </span>
               </button>
             </li>
@@ -92,7 +93,7 @@ const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria
         <!-- Compact progress (mobile and tablet) -->
         <div class="mb-6 lg:hidden" aria-hidden="true">
           <div class="flex items-center justify-between text-[13px]">
-            <span class="font-medium text-ink">Step <span data-step-num>1</span> of 7</span>
+            <span class="font-medium text-ink" set:html={fmt(tq.stepOf, { n: '<span data-step-num>1</span>' })} />
             <span class="text-mute" data-step-name>{STEPS[0].title}</span>
           </div>
           <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-sunken">
@@ -110,7 +111,7 @@ const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria
               <div class="rounded-2xl border border-hairline p-4 sm:p-5">
                 <div id="us-gpa-container">
                   <div class="flex items-center justify-between gap-4">
-                    <label for="gpa-input" class="text-[15px] font-medium text-ink">Unweighted GPA</label>
+                    <label for="gpa-input" class="text-[15px] font-medium text-ink">{tq.gpaLabel}</label>
                     <output for="gpa-input" id="gpa-display" class="text-2xl font-semibold tracking-tight tnum text-ink">3.40</output>
                   </div>
                   <input type="range" id="gpa-input" min="2.00" max="4.00" step="0.05" value="3.40" class="slider mt-3" />
@@ -119,8 +120,8 @@ const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria
 
                 <label class="mt-4 flex cursor-pointer items-center justify-between gap-4 border-t border-hairline pt-4">
                   <span>
-                    <span class="block text-sm font-medium text-ink">I don't have a US GPA</span>
-                    <span class="block text-[13px] text-mute">For CBSE/ICSE percentages, a 10-point CGPA, or other transcripts</span>
+                    <span class="block text-sm font-medium text-ink">{tq.noUsGpa}</span>
+                    <span class="block text-[13px] text-mute">{tq.noUsGpaHint}</span>
                   </span>
                   <input type="checkbox" id="intl-gpa-toggle" class="peer sr-only" />
                   <span class="switch" aria-hidden="true"></span>
@@ -129,27 +130,27 @@ const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria
                 <div id="intl-gpa-details" class="mt-4 hidden space-y-3 rounded-xl bg-sunken p-4">
                   <div class="grid gap-3 sm:grid-cols-2">
                     <div>
-                      <label for="intl-grade-type" class="mb-1.5 block text-[13px] font-medium text-body">Grading system</label>
+                      <label for="intl-grade-type" class="mb-1.5 block text-[13px] font-medium text-body">{tq.gradingSystem}</label>
                       <select id="intl-grade-type" class="field">
-                        <option value="percentage">Percentage (CBSE, ICSE, state board)</option>
-                        <option value="cgpa">10-point CGPA</option>
-                        <option value="none">No GPA — review me holistically</option>
+                        <option value="percentage">{tq.gradePercentage}</option>
+                        <option value="cgpa">{tq.gradeCgpa}</option>
+                        <option value="none">{tq.gradeNone}</option>
                       </select>
                     </div>
                     <div id="intl-input-row">
-                      <label id="intl-input-label" for="intl-grade-val" class="mb-1.5 block text-[13px] font-medium text-body">Your percentage</label>
+                      <label id="intl-input-label" for="intl-grade-val" class="mb-1.5 block text-[13px] font-medium text-body">{tq.yourPercentage}</label>
                       <input type="number" id="intl-grade-val" inputmode="decimal" min="40" max="100" step="0.5" value="85" class="field tnum" />
                     </div>
                   </div>
-                  <p class="text-[13px] text-body">Estimated US GPA: <strong class="font-semibold tnum text-ink" id="intl-estimated-gpa">3.70</strong></p>
+                  <p class="text-[13px] text-body">{tq.estimatedGpa} <strong class="font-semibold tnum text-ink" id="intl-estimated-gpa">3.70</strong></p>
                   <p id="intl-grade-error" class="hidden text-[13px] text-error"></p>
-                  <p class="text-[12px] leading-relaxed text-mute">A rough guide only — most US colleges read international transcripts in their national context instead of converting them.</p>
+                  <p class="text-[12px] leading-relaxed text-mute">{tq.intlDisclaimer}</p>
                 </div>
               </div>
 
               <div class="rounded-2xl border border-hairline p-4 sm:p-5">
                 <div class="flex flex-wrap items-center justify-between gap-3">
-                  <span class="text-[15px] font-medium text-ink" id="test-type-label">Test score</span>
+                  <span class="text-[15px] font-medium text-ink" id="test-type-label">{tq.testScore}</span>
                   <div class="inline-flex rounded-full bg-sunken p-1" role="radiogroup" aria-labelledby="test-type-label">
                     <label class="cursor-pointer">
                       <input type="radio" name="test-type" value="sat" class="peer sr-only" checked />
@@ -161,14 +162,14 @@ const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria
                     </label>
                     <label class="cursor-pointer">
                       <input type="radio" name="test-type" value="none" class="peer sr-only" />
-                      <span class="block rounded-full px-3.5 py-1.5 text-[13px] font-medium text-body transition-colors peer-checked:bg-canvas-elevated peer-checked:text-ink peer-checked:shadow-sm peer-focus-visible:outline-2 peer-focus-visible:outline-link">No test</span>
+                      <span class="block rounded-full px-3.5 py-1.5 text-[13px] font-medium text-body transition-colors peer-checked:bg-canvas-elevated peer-checked:text-ink peer-checked:shadow-sm peer-focus-visible:outline-2 peer-focus-visible:outline-link">{tq.noTest}</span>
                     </label>
                   </div>
                 </div>
 
                 <div id="sat-panel" class="mt-4">
                   <div class="flex items-center justify-between gap-4">
-                    <label for="sat-input" class="text-sm text-body">SAT total</label>
+                    <label for="sat-input" class="text-sm text-body">{tq.satTotal}</label>
                     <output for="sat-input" id="sat-display" class="text-2xl font-semibold tracking-tight tnum text-ink">1150</output>
                   </div>
                   <input type="range" id="sat-input" min="800" max="1600" step="10" value="1150" class="slider mt-3" />
@@ -177,10 +178,10 @@ const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria
 
                 <div id="act-panel" class="mt-4 hidden">
                   <div class="flex items-center justify-between gap-4">
-                    <label for="act-input" class="text-sm text-body">ACT composite</label>
+                    <label for="act-input" class="text-sm text-body">{tq.actComposite}</label>
                     <span class="text-right">
                       <output for="act-input" id="act-display" class="text-2xl font-semibold tracking-tight tnum text-ink">24</output>
-                      <span class="block text-[12px] text-mute">≈ SAT <span id="act-sat-equivalent" class="tnum">1180</span></span>
+                      <span class="block text-[12px] text-mute">{tq.approxSat} <span id="act-sat-equivalent" class="tnum">1180</span></span>
                     </span>
                   </div>
                   <input type="range" id="act-input" min="12" max="36" step="1" value="24" class="slider mt-3" />
@@ -188,7 +189,7 @@ const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria
                 </div>
 
                 <p id="no-test-panel" class="mt-4 hidden rounded-xl bg-sunken p-3.5 text-[14px] leading-relaxed text-body">
-                  No problem — many colleges are test-optional. We'll match you on your GPA instead.
+                  {tq.noTestNote}
                 </p>
               </div>
             </div>
@@ -203,7 +204,7 @@ const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria
                 <label class="option-card items-center gap-3 p-3.5">
                   <input type="radio" name="major" value={major.id} class="sr-only" />
                   <span class="option-card__icon"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d={ICONS[major.id]} /></svg></span>
-                  <span class="min-w-0 flex-1 text-[15px] font-medium text-ink" data-label>{major.label}</span>
+                  <span class="min-w-0 flex-1 text-[15px] font-medium text-ink" data-label>{dict.names.majors[major.id] ?? major.label}</span>
                   <span class="option-card__check" aria-hidden="true" set:html={check} />
                 </label>
               ))}
@@ -211,8 +212,8 @@ const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria
                 <input type="radio" name="major" value="undecided" class="sr-only" />
                 <span class="option-card__icon"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d={ICONS.undecided} /></svg></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block text-[15px] font-medium text-ink" data-label>Undecided</span>
-                  <span class="block text-[13px] text-mute">Favors colleges that are strong across many fields</span>
+                  <span class="block text-[15px] font-medium text-ink" data-label>{tq.undecided}</span>
+                  <span class="block text-[13px] text-mute">{tq.undecidedHint}</span>
                 </span>
                 <span class="option-card__check" aria-hidden="true" set:html={check} />
               </label>
@@ -227,16 +228,16 @@ const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria
               <label class="option-card items-start gap-3 p-4" data-multi>
                 <input type="checkbox" name="region" value="any" class="sr-only" />
                 <span class="min-w-0 flex-1">
-                  <span class="block text-[15px] font-medium text-ink" data-label>Anywhere</span>
-                  <span class="block text-[13px] text-mute">US and international universities</span>
+                  <span class="block text-[15px] font-medium text-ink" data-label>{tq.anywhere}</span>
+                  <span class="block text-[13px] text-mute">{tq.anywhereHint}</span>
                 </span>
                 <span class="option-card__check mt-0.5" aria-hidden="true" set:html={check} />
               </label>
               <label class="option-card items-start gap-3 p-4" data-multi>
                 <input type="checkbox" name="region" value="us" class="sr-only" />
                 <span class="min-w-0 flex-1">
-                  <span class="block text-[15px] font-medium text-ink" data-label>Anywhere in the US</span>
-                  <span class="block text-[13px] text-mute">All five US regions</span>
+                  <span class="block text-[15px] font-medium text-ink" data-label>{tq.anywhereUs}</span>
+                  <span class="block text-[13px] text-mute">{tq.anywhereUsHint}</span>
                 </span>
                 <span class="option-card__check mt-0.5" aria-hidden="true" set:html={check} />
               </label>
@@ -244,8 +245,8 @@ const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria
                 <label class="option-card items-start gap-3 p-4" data-multi>
                   <input type="checkbox" name="region" value={region.id} class="sr-only" />
                   <span class="min-w-0 flex-1">
-                    <span class="block text-[15px] font-medium text-ink" data-label>{region.label}</span>
-                    <span class="block text-[13px] text-mute">{region.description}</span>
+                    <span class="block text-[15px] font-medium text-ink" data-label>{tq.regions[region.id]?.label ?? region.label}</span>
+                    <span class="block text-[13px] text-mute">{tq.regions[region.id]?.description ?? region.description}</span>
                   </span>
                   <span class="option-card__check mt-0.5" aria-hidden="true" set:html={check} />
                 </label>
@@ -254,8 +255,8 @@ const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria
                 <label class="option-card items-start gap-3 p-4" data-multi>
                   <input type="checkbox" name="region" value="international" class="sr-only" />
                   <span class="min-w-0 flex-1">
-                    <span class="block text-[15px] font-medium text-ink" data-label>International</span>
-                    <span class="block text-[13px] text-mute">Canada, the UK, Europe, and Asia-Pacific</span>
+                    <span class="block text-[15px] font-medium text-ink" data-label>{tq.international}</span>
+                    <span class="block text-[13px] text-mute">{tq.internationalHint}</span>
                   </span>
                   <span class="option-card__check mt-0.5" aria-hidden="true" set:html={check} />
                 </label>
@@ -271,8 +272,8 @@ const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria
               <label class="option-card items-center gap-3 p-4 sm:col-span-2" data-multi>
                 <input type="checkbox" name="setting" value="any" class="sr-only" />
                 <span class="min-w-0 flex-1">
-                  <span class="block text-[15px] font-medium text-ink" data-label>No preference</span>
-                  <span class="block text-[13px] text-mute">Cities, suburbs, college towns, and rural campuses</span>
+                  <span class="block text-[15px] font-medium text-ink" data-label>{tq.noPreference}</span>
+                  <span class="block text-[13px] text-mute">{tq.settingAnyHint}</span>
                 </span>
                 <span class="option-card__check" aria-hidden="true" set:html={check} />
               </label>
@@ -281,8 +282,8 @@ const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria
                   <input type="checkbox" name="setting" value={setting.id} class="sr-only" />
                   <span class="option-card__icon"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d={ICONS[setting.id]} /></svg></span>
                   <span class="min-w-0 flex-1">
-                    <span class="block text-[15px] font-medium text-ink" data-label>{setting.label}</span>
-                    <span class="block text-[13px] text-mute">{setting.description}</span>
+                    <span class="block text-[15px] font-medium text-ink" data-label>{tq.settingOptions[setting.id]?.label ?? setting.label}</span>
+                    <span class="block text-[13px] text-mute">{tq.settingOptions[setting.id]?.description ?? setting.description}</span>
                   </span>
                   <span class="option-card__check" aria-hidden="true" set:html={check} />
                 </label>
@@ -298,8 +299,8 @@ const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria
               <label class="option-card items-center gap-3 p-4 sm:col-span-3" data-multi>
                 <input type="checkbox" name="size" value="any" class="sr-only" />
                 <span class="min-w-0 flex-1">
-                  <span class="block text-[15px] font-medium text-ink" data-label>No preference</span>
-                  <span class="block text-[13px] text-mute">From small liberal arts colleges to big flagships</span>
+                  <span class="block text-[15px] font-medium text-ink" data-label>{tq.noPreference}</span>
+                  <span class="block text-[13px] text-mute">{tq.sizeAnyHint}</span>
                 </span>
                 <span class="option-card__check" aria-hidden="true" set:html={check} />
               </label>
@@ -311,8 +312,8 @@ const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria
                     <span class="option-card__check" aria-hidden="true" set:html={check} />
                   </span>
                   <span>
-                    <span class="block text-[15px] font-medium text-ink" data-label>{size.label}</span>
-                    <span class="mt-0.5 block text-[13px] text-mute">{size.description}</span>
+                    <span class="block text-[15px] font-medium text-ink" data-label>{tq.sizeOptions[size.id]?.label ?? size.label}</span>
+                    <span class="mt-0.5 block text-[13px] text-mute">{tq.sizeOptions[size.id]?.description ?? size.description}</span>
                   </span>
                 </label>
               ))}
@@ -338,15 +339,15 @@ const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria
             </div>
 
             <div class="mt-6 rounded-2xl border border-hairline p-4 sm:p-5">
-              <label for="home-state" class="block text-[15px] font-medium text-ink">Where do you live?</label>
-              <p class="mt-0.5 text-[13px] text-mute">Public universities charge much more to students from other states and countries.</p>
+              <label for="home-state" class="block text-[15px] font-medium text-ink">{tq.homeLabel}</label>
+              <p class="mt-0.5 text-[13px] text-mute">{tq.homeHint}</p>
               <select id="home-state" class="field mt-3 sm:max-w-sm">
-                <option value="">Choose your state…</option>
-                <option value="intl">Outside the US</option>
-                <optgroup label="US states">
+                <option value="">{tq.homeChoose}</option>
+                <option value="intl">{tq.homeOutside}</option>
+                <optgroup label={tq.homeStates}>
                   {US_STATES.map(([code, name]) => <option value={code}>{name}</option>)}
                 </optgroup>
-                <option value="skip">I'd rather not say</option>
+                <option value="skip">{tq.homeSkip}</option>
               </select>
             </div>
           </fieldset>
@@ -361,8 +362,8 @@ const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria
                   <input type="radio" name="priority" value={priority.id} class="sr-only" />
                   <span class="option-card__icon"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d={ICONS[priority.id]} /></svg></span>
                   <span class="min-w-0 flex-1">
-                    <span class="block text-[15px] font-medium text-ink" data-label>{priority.label}</span>
-                    <span class="block text-[13px] text-mute">{priority.description}</span>
+                    <span class="block text-[15px] font-medium text-ink" data-label>{tq.priorityOptions[priority.id]?.label ?? priority.label}</span>
+                    <span class="block text-[13px] text-mute">{tq.priorityOptions[priority.id]?.description ?? priority.description}</span>
                   </span>
                   <span class="option-card__check" aria-hidden="true" set:html={check} />
                 </label>
@@ -376,11 +377,11 @@ const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria
           </div>
 
           <div class="mt-8 flex items-center justify-between gap-3 border-t border-hairline pt-6">
-            <button type="button" id="prev-step-btn" class="btn btn-secondary btn-sm invisible">Back</button>
+            <button type="button" id="prev-step-btn" class="btn btn-secondary btn-sm invisible">{tq.back}</button>
             <div class="flex items-center gap-3">
-              <span class="hidden text-[13px] text-mute sm:inline" aria-hidden="true">Press Enter to continue</span>
-              <button type="button" id="next-step-btn" class="btn btn-primary">Continue</button>
-              <button type="submit" id="calculate-btn" class="btn btn-accent hidden">See my matches</button>
+              <span class="hidden text-[13px] text-mute sm:inline" aria-hidden="true">{tq.pressEnter}</span>
+              <button type="button" id="next-step-btn" class="btn btn-primary">{tq.continue}</button>
+              <button type="submit" id="calculate-btn" class="btn btn-accent hidden">{tq.seeMatches}</button>
             </div>
           </div>
         </form>
@@ -394,12 +395,12 @@ const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria
   <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
     <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
       <div class="max-w-2xl">
-        <h2 id="results-heading" class="display-lg text-ink" tabindex="-1">Your college list</h2>
+        <h2 id="results-heading" class="display-lg text-ink" tabindex="-1">{tq.resultsHeading}</h2>
         <p class="mt-3 text-lg leading-relaxed text-body" id="results-intro"></p>
       </div>
       <div class="flex shrink-0 flex-wrap gap-2">
-        <button type="button" id="retake-quiz-btn" class="btn btn-secondary btn-sm">Edit answers</button>
-        <button type="button" id="share-results-btn" class="btn btn-secondary btn-sm"><span id="share-btn-text">Copy link to results</span></button>
+        <button type="button" id="retake-quiz-btn" class="btn btn-secondary btn-sm">{tq.editAnswers}</button>
+        <button type="button" id="share-results-btn" class="btn btn-secondary btn-sm"><span id="share-btn-text">{tq.copyLink}</span></button>
       </div>
     </div>
 
@@ -411,9 +412,9 @@ const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria
     <ol id="results-cards-list" class="mt-8 space-y-5"></ol>
 
     <div class="mt-8 flex flex-col items-center gap-2">
-      <button type="button" id="show-more-btn" class="btn btn-secondary hidden">Show 5 more matches</button>
+      <button type="button" id="show-more-btn" class="btn btn-secondary hidden">{tq.showFiveMore}</button>
       <p class="max-w-xl text-center text-[13px] leading-relaxed text-mute">
-        Match scores combine how well a college fits your answers with how realistic admission looks. They are not your chance of admission. Prices are estimates; use each college's net price calculator before you apply.
+        {tq.resultsFootnote}
       </p>
     </div>
   </div>
@@ -442,12 +443,24 @@ const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria
   import type { College } from '../data/colleges';
   import type { StudentPreferences, CollegeMatchResult, MatchMetadata } from '../data/matching';
   import { actToSat, clamp } from '../data/admissions';
-  import { escapeHtml, rangeBarHtml, tierBadgeHtml, locationLabel, settingLabel, FALLBACK_IMAGE } from '../lib/collegeCard';
+  import type { MatchMessages } from '../data/matchMessages';
+  import { escapeHtml, rangeBarHtml, tierBadgeHtml, locationLabel, settingLabel, FALLBACK_IMAGE, type CardLabels } from '../lib/collegeCard';
 
   const TOTAL_STEPS = 7;
   const NO_BUDGET_LIMIT = 95000; // matches NO_BUDGET_LIMIT in matching.ts
   const US_REGION_IDS = ['northeast', 'mid-atlantic', 'south', 'midwest', 'west'];
-  const STEP_TITLES = ['Grades & scores', 'Field of study', 'Location', 'Campus setting', 'Campus size', 'Budget', 'Top priority'];
+  // Every string the quiz writes comes from the page's dictionary (see quizClient in src/i18n/locales/en.ts)
+  const I18N = JSON.parse(document.getElementById('matcher')?.dataset.i18n || '{}');
+  const Q: Record<string, any> = I18N.q;
+  const LABELS: CardLabels | undefined = I18N.labels;
+  const LANG: string = I18N.lang || 'en';
+  const TAG: string = I18N.tag || 'en';
+  const fmt = (template: string, values: Record<string, string | number | null | undefined>) =>
+    template.replace(/\{(\w+)\}/g, (m, k) => (k in values ? String(values[k] ?? '') : m));
+  // Decimal mark of the page's language ("3.80" → "3,80" in French)
+  const DECIMAL = new Intl.NumberFormat(TAG).format(1.1).charAt(1);
+  const dec = (text: string) => text.replace('.', DECIMAL);
+  const STEP_TITLES: string[] = Q.stepTitles;
 
   let currentStep = 1;
   let furthestStep = 1;
@@ -463,11 +476,24 @@ const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria
   }
   let enginePromise: Promise<Engine> | null = null;
   let imageUrlFor: (id: string) => string = () => FALLBACK_IMAGE;
+  // The sentences inside results (reasons, cautions, notices), one small chunk per language
+  const MATCH_MESSAGES: Record<string, () => Promise<MatchMessages>> = {
+    en: () => import('../data/matchMessages').then(m => m.EN_MESSAGES),
+    es: () => import('../i18n/match/es').then(m => m.messages),
+    ja: () => import('../i18n/match/ja').then(m => m.messages),
+    fr: () => import('../i18n/match/fr').then(m => m.messages),
+    de: () => import('../i18n/match/de').then(m => m.messages),
+    pt: () => import('../i18n/match/pt').then(m => m.messages),
+    ko: () => import('../i18n/match/ko').then(m => m.messages),
+    it: () => import('../i18n/match/it').then(m => m.messages),
+  };
+  let messages!: MatchMessages;
   function loadEngine(): Promise<Engine> {
     if (!enginePromise) {
-      enginePromise = Promise.all([import('../data/colleges'), import('../data/matching'), import('../data/collegeImages')])
-        .then(([data, matching, images]) => {
+      enginePromise = Promise.all([import('../data/colleges'), import('../data/matching'), import('../data/collegeImages'), (MATCH_MESSAGES[LANG] || MATCH_MESSAGES.en)()])
+        .then(([data, matching, images, m]) => {
           imageUrlFor = images.getCollegeImageUrl;
+          messages = m;
           return { colleges: data.COLLEGES, rankColleges: matching.rankColleges };
         })
         .catch(err => {
@@ -506,7 +532,7 @@ const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria
   }
 
   function syncScoreDisplays() {
-    if (gpaInput && gpaDisplay) gpaDisplay.textContent = Number(gpaInput.value).toFixed(2);
+    if (gpaInput && gpaDisplay) gpaDisplay.textContent = dec(Number(gpaInput.value).toFixed(2));
     if (satInput && satDisplay) satDisplay.textContent = satInput.value;
     if (actInput && actDisplay) actDisplay.textContent = actInput.value;
     if (actInput && actSatEq) actSatEq.textContent = String(actToSat(Number(actInput.value)));
@@ -569,9 +595,9 @@ const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria
     const type = intlType?.value || 'percentage';
     if (type === 'none') return null;
     const val = parseFloat(intlVal?.value || '');
-    if (Number.isNaN(val)) return type === 'percentage' ? 'Enter your percentage.' : 'Enter your CGPA.';
-    if (type === 'percentage' && (val < 33 || val > 100)) return 'Enter a percentage between 33 and 100.';
-    if (type === 'cgpa' && (val < 4 || val > 10)) return 'Enter a CGPA between 4 and 10.';
+    if (Number.isNaN(val)) return type === 'percentage' ? Q.errPercentageMissing : Q.errCgpaMissing;
+    if (type === 'percentage' && (val < 33 || val > 100)) return Q.errPercentageRange;
+    if (type === 'cgpa' && (val < 4 || val > 10)) return Q.errCgpaRange;
     return null;
   }
 
@@ -585,11 +611,11 @@ const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria
     intlRow?.classList.toggle('hidden', type === 'none');
     if (intlVal && intlLabel) {
       if (type === 'percentage') {
-        intlLabel.textContent = 'Your percentage';
+        intlLabel.textContent = Q.yourPercentage;
         intlVal.min = '33'; intlVal.max = '100'; intlVal.step = '0.5';
         if (parseFloat(intlVal.value) <= 10) intlVal.value = '85';
       } else if (type === 'cgpa') {
-        intlLabel.textContent = 'Your CGPA (out of 10)';
+        intlLabel.textContent = Q.yourCgpa;
         intlVal.min = '4'; intlVal.max = '10'; intlVal.step = '0.1';
         if (parseFloat(intlVal.value) > 10) intlVal.value = '8.5';
       }
@@ -600,7 +626,7 @@ const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria
       intlError.classList.toggle('hidden', !problem);
     }
     const est = estimatedIntlGpa();
-    if (intlEstimate) intlEstimate.textContent = type === 'none' ? 'not used — holistic review' : est !== null && !problem ? `about ${est.toFixed(2)}` : '—';
+    if (intlEstimate) intlEstimate.textContent = type === 'none' ? Q.holisticEstimate : est !== null && !problem ? fmt(Q.aboutGpa, { gpa: dec(est.toFixed(2)) }) : '—';
     updateSummaries();
   }
   intlToggle?.addEventListener('change', updateIntlUI);
@@ -691,9 +717,10 @@ const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria
       case 1: {
         const t = testType();
         const gpaText = intlToggle?.checked
-          ? (intlType?.value === 'none' ? 'Holistic review' : `${intlVal?.value || '—'}${intlType?.value === 'percentage' ? '%' : ' CGPA'}`)
-          : `${Number(gpaInput?.value || 0).toFixed(2)} GPA`;
-        const testText = t === 'sat' ? `SAT ${satInput?.value}` : t === 'act' ? `ACT ${actInput?.value}` : 'Test-optional';
+          ? (intlType?.value === 'none' ? Q.summaryHolistic
+            : intlType?.value === 'percentage' ? `${intlVal?.value || '—'}%` : fmt(Q.summaryCgpa, { v: intlVal?.value || '—' }))
+          : fmt(Q.summaryGpa, { gpa: dec(Number(gpaInput?.value || 0).toFixed(2)) });
+        const testText = t === 'sat' ? `SAT ${satInput?.value}` : t === 'act' ? `ACT ${actInput?.value}` : Q.summaryTestOptional;
         return `${gpaText}, ${testText}`;
       }
       case 2: { const v = checkedValue('major'); return v ? labelFor('major', v) : ''; }
@@ -716,7 +743,7 @@ const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria
       const el = document.querySelector(`[data-step-summary="${step}"]`);
       if (!el) continue;
       const text = stepSummary(step);
-      el.textContent = text || (step <= furthestStep ? 'In progress' : 'Not answered yet');
+      el.textContent = text || (step <= furthestStep ? Q.inProgress : Q.notAnswered);
     }
   }
 
@@ -724,15 +751,15 @@ const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria
   function validateStep(step: number): string | null {
     switch (step) {
       case 1: return intlGradeProblem();
-      case 2: return checkedValue('major') ? null : 'Choose a field of study, or pick Undecided.';
-      case 3: return checkedValues('region').length ? null : 'Choose at least one location, or pick Anywhere.';
-      case 4: return checkedValues('setting').length ? null : 'Choose at least one setting, or pick No preference.';
-      case 5: return checkedValues('size').length ? null : 'Choose at least one size, or pick No preference.';
+      case 2: return checkedValue('major') ? null : Q.errMajor;
+      case 3: return checkedValues('region').length ? null : Q.errRegion;
+      case 4: return checkedValues('setting').length ? null : Q.errSetting;
+      case 5: return checkedValues('size').length ? null : Q.errSize;
       case 6:
-        if (!checkedValue('budget')) return 'Choose a yearly budget.';
-        if (!homeSelect?.value) return 'Tell us where you live, or choose "I\'d rather not say".';
+        if (!checkedValue('budget')) return Q.errBudget;
+        if (!homeSelect?.value) return Q.errHome;
         return null;
-      case 7: return checkedValue('priority') ? null : 'Choose what matters most to you.';
+      case 7: return checkedValue('priority') ? null : Q.errPriority;
       default: return null;
     }
   }
@@ -827,41 +854,36 @@ const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria
   });
 
   // ── Results ──────────────────────────────────────────────────────────────
-  const MAJOR_NAMES: Record<string, string> = {
-    cs: 'Computer Science', engineering: 'Engineering', business: 'Business', 'pre-med': 'Pre-Med & Health',
-    'natural-sciences': 'Natural Sciences', 'social-sciences': 'Social Sciences', humanities: 'Humanities',
-    arts: 'Arts & Design', undecided: 'Undecided',
-  };
-  const PRIORITY_NAMES: Record<string, string> = { career: 'Career', research: 'Research', sports: 'Athletics', diversity: 'Diversity', value: 'Value' };
-  const REGION_NAMES: Record<string, string> = { northeast: 'Northeast', 'mid-atlantic': 'Mid-Atlantic', south: 'South', midwest: 'Midwest', west: 'West', international: 'International' };
-  const BASIS_TEXT: Record<string, string> = {
-    'in-state': 'In-state price',
-    'out-of-state': 'Out-of-state estimate',
-    international: 'International-student estimate',
-    abroad: 'International tuition plus estimated living costs',
-    standard: 'Average for aided students',
-  };
+  const MAJOR_NAMES: Record<string, string> = Q.majorNames;
+  const PRIORITY_NAMES: Record<string, string> = Q.priorityNames;
+  const REGION_NAMES: Record<string, string> = Q.regionNames;
+  const BASIS_TEXT: Record<string, string> = Q.basis;
 
-  const money = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
-  const shortMoney = (n: number) => (n >= 1000 ? `$${Math.round(n / 1000)}k` : money(n));
+  // Formatting follows the page's language (messages load with the engine, before any result renders)
+  const money = (n: number) => messages.money(n);
+  const shortMoney = (n: number) => messages.shortMoney(n);
+  const settingText = (setting: string) => {
+    const label = settingLabel(setting, LABELS?.settings);
+    return I18N.lowercaseSetting === false ? label : label.toLowerCase();
+  };
 
   function profileChips(p: StudentPreferences): string[] {
     const chips: string[] = [];
-    if (p.hasNoGpa) chips.push('Holistic transcript');
+    if (p.hasNoGpa) chips.push(Q.chipHolistic);
     else if (p.internationalGradeType && p.internationalGradeVal !== undefined && p.gpa !== null) {
-      chips.push(`${p.internationalGradeVal}${p.internationalGradeType === 'percentage' ? '%' : ' CGPA'} (≈ ${p.gpa.toFixed(2)} GPA)`);
-    } else if (p.gpa !== null) chips.push(`${p.gpa.toFixed(2)} GPA`);
-    if (p.testType === 'act' && p.actScore) chips.push(`ACT ${p.actScore} (≈ SAT ${p.sat})`);
-    else chips.push(p.sat !== null ? `SAT ${p.sat}` : 'Test-optional');
+      chips.push(fmt(Q.chipIntlGrade, { v: `${p.internationalGradeVal}${p.internationalGradeType === 'percentage' ? '%' : ' CGPA'}`, gpa: dec(p.gpa.toFixed(2)) }));
+    } else if (p.gpa !== null) chips.push(fmt(Q.chipGpa, { gpa: dec(p.gpa.toFixed(2)) }));
+    if (p.testType === 'act' && p.actScore) chips.push(fmt(Q.chipAct, { act: p.actScore, sat: p.sat }));
+    else chips.push(p.sat !== null ? fmt(Q.chipSat, { sat: p.sat }) : Q.chipTestOptional);
     chips.push(MAJOR_NAMES[p.major] || p.major);
     const allUs = US_REGION_IDS.every(r => p.regions.includes(r));
-    if (p.regions.length === 0) chips.push('Anywhere');
-    else if (allUs) chips.push(p.regions.includes('international') ? 'US + International' : 'Anywhere in the US');
+    if (p.regions.length === 0) chips.push(Q.chipAnywhere);
+    else if (allUs) chips.push(p.regions.includes('international') ? Q.chipUsIntl : Q.chipAnywhereUs);
     else chips.push(p.regions.map(r => REGION_NAMES[r] || r).join(', '));
-    chips.push(p.maxBudget >= NO_BUDGET_LIMIT ? 'No budget limit' : `Up to ${shortMoney(p.maxBudget)}/yr`);
-    if (p.homeState === 'intl') chips.push('Lives outside the US');
-    else if (p.homeState) chips.push(`Lives in ${p.homeState}`);
-    chips.push(`Priority: ${PRIORITY_NAMES[p.priority] || p.priority}`);
+    chips.push(p.maxBudget >= NO_BUDGET_LIMIT ? Q.chipNoBudget : fmt(Q.chipUpTo, { budget: shortMoney(p.maxBudget) }));
+    if (p.homeState === 'intl') chips.push(Q.chipOutsideUs);
+    else if (p.homeState) chips.push(fmt(Q.chipLivesIn, { state: p.homeState }));
+    chips.push(fmt(Q.chipPriority, { priority: PRIORITY_NAMES[p.priority] || p.priority }));
     return chips;
   }
 
@@ -869,7 +891,7 @@ const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria
     const r = 26;
     const c = 2 * Math.PI * r;
     return `
-      <div class="relative h-[68px] w-[68px] shrink-0" role="img" aria-label="${score}% match">
+      <div class="relative h-[68px] w-[68px] shrink-0" role="img" aria-label="${escapeHtml(fmt(Q.matchAria, { score }))}">
         <svg class="h-full w-full -rotate-90" viewBox="0 0 64 64" aria-hidden="true">
           <circle cx="32" cy="32" r="${r}" fill="none" stroke="var(--color-sunken)" stroke-width="6"/>
           <circle cx="32" cy="32" r="${r}" fill="none" stroke="var(--color-link)" stroke-width="6" stroke-linecap="round"
@@ -888,20 +910,15 @@ const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria
     const ratio = r.estNetPrice / p.maxBudget;
     const fill = Math.min(100, ratio * 100);
     return `
-      <div class="mt-2 h-2 overflow-hidden rounded-full bg-sunken" role="img" aria-label="${r.isOverBudget ? 'Over' : 'Within'} your ${shortMoney(p.maxBudget)} budget">
+      <div class="mt-2 h-2 overflow-hidden rounded-full bg-sunken" role="img" aria-label="${escapeHtml(fmt(Q.budgetAria, { state: r.isOverBudget ? Q.overBudget : Q.withinBudget, budget: shortMoney(p.maxBudget) }))}">
         <div class="h-full rounded-full ${r.isOverBudget ? 'bg-error' : 'bg-safety'}" style="width:${fill.toFixed(1)}%"></div>
       </div>
       <p class="mt-2 text-[13px] ${r.isOverBudget ? 'font-medium text-error' : 'text-mute'}">
-        ${r.isOverBudget ? `${money(r.overBudgetAmount)} over your ${shortMoney(p.maxBudget)} budget` : `Fits your ${shortMoney(p.maxBudget)} budget`} · ${BASIS_TEXT[r.priceBasis]}
+        ${r.isOverBudget ? fmt(Q.overBy, { amount: money(r.overBudgetAmount), budget: shortMoney(p.maxBudget) }) : fmt(Q.fits, { budget: shortMoney(p.maxBudget) })} · ${BASIS_TEXT[r.priceBasis]}
       </p>`;
   }
 
-  const POSITION_TEXT: Record<string, string> = {
-    below: 'below the middle 50%',
-    'lower-half': 'in the lower half',
-    'upper-half': 'in the upper half',
-    above: 'above the middle 50%',
-  };
+  const POSITION_TEXT: Record<string, string> = Q.positions;
 
   function scoreBar(label: string, value: number): string {
     return `
@@ -916,15 +933,15 @@ const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria
     const a = c.academics;
     const isTop = rank === 1;
     const badges = [
-      tierBadgeHtml(r.academicTier),
+      tierBadgeHtml(r.academicTier, LABELS?.tiers),
       r.specialMission ? `<span class="inline-flex rounded-full bg-warning-soft px-2.5 py-0.5 text-xs font-medium text-warning-deep">${escapeHtml(r.specialMission)}</span>` : '',
-      r.regionFiltered ? `<span class="inline-flex rounded-full bg-sunken px-2.5 py-0.5 text-xs font-medium text-body">Outside your regions</span>` : '',
+      r.regionFiltered ? `<span class="inline-flex rounded-full bg-sunken px-2.5 py-0.5 text-xs font-medium text-body">${escapeHtml(Q.outsideRegions)}</span>` : '',
     ].join('');
     // Test-blind colleges (UC, CSU) ignore the SAT, so their old ranges aren't shown
     const showSat = r.testPolicy !== 'blind' && a.sat25 > 0;
     const satLine = p.sat !== null && showSat
-      ? `<p class="mt-2 text-[13px] ${r.satPosition === 'below' ? 'font-medium text-reach-ink' : 'text-mute'}">Your ${p.sat}${p.testType === 'act' ? ' (from ACT)' : ''} is ${POSITION_TEXT[r.satPosition || 'lower-half']}${r.overqualified ? ' — classes may feel less challenging' : r.satPosition === 'below' ? ' — strong essays and activities matter more here' : ''}</p>`
-      : `<p class="mt-2 text-[13px] text-mute">${escapeHtml(r.academicNote || (a.avgGpa ? `Average admitted GPA ${a.avgGpa.toFixed(2)}` : 'Admissions are holistic'))}</p>`;
+      ? `<p class="mt-2 text-[13px] ${r.satPosition === 'below' ? 'font-medium text-reach-ink' : 'text-mute'}">${escapeHtml(fmt(Q.yourSat, { sat: p.sat, fromAct: p.testType === 'act' ? Q.fromAct : '', position: POSITION_TEXT[r.satPosition || 'lower-half'] }) + (r.overqualified ? Q.lessChallenging : r.satPosition === 'below' ? Q.essaysMatter : ''))}</p>`
+      : `<p class="mt-2 text-[13px] text-mute">${escapeHtml(r.academicNote || (a.avgGpa ? fmt(Q.avgAdmittedGpa, { gpa: dec(a.avgGpa.toFixed(2)) }) : Q.holisticAdmissions))}</p>`;
 
     return `
       <li class="grid overflow-hidden rounded-[24px] border ${isTop ? 'border-ink/40 lifted-shadow' : 'border-hairline whisper-shadow'} bg-canvas-elevated md:grid-cols-[15rem_minmax(0,1fr)] lg:grid-cols-[18rem_minmax(0,1fr)] animate-rise" style="animation-delay:${Math.min(rank - 1, 4) * 70}ms">
@@ -932,7 +949,7 @@ const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria
           <img src="${escapeHtml(imageUrlFor(c.id))}" alt="" class="absolute inset-0 h-full w-full object-cover photo-soft" loading="${rank <= 2 ? 'eager' : 'lazy'}" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}'" />
           <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent md:bg-gradient-to-r md:from-transparent md:to-transparent"></div>
           <span class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full ${isTop ? 'bg-gold text-[#3a2a00]' : 'bg-black/60 text-white backdrop-blur-md'} px-3 py-1 text-[13px] font-semibold">
-            ${isTop ? 'Best match' : `#${rank}`}
+            ${isTop ? escapeHtml(Q.bestMatch) : `#${rank}`}
           </span>
         </div>
 
@@ -943,7 +960,7 @@ const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria
               <h3 class="mt-2 text-xl font-semibold leading-snug tracking-tight text-ink sm:text-2xl">
                 <a href="/colleges/${encodeURIComponent(c.id)}/" class="hover:text-link">${escapeHtml(c.name)}</a>
               </h3>
-              <p class="mt-1 text-sm text-mute">${escapeHtml(locationLabel(c))}, <span class="capitalize">${escapeHtml(c.type)}</span>, ${escapeHtml(settingLabel(c.setting).toLowerCase())}, ${c.undergradEnrollment.toLocaleString('en-US')} undergrads</p>
+              <p class="mt-1 text-sm text-mute">${fmt(Q.locationLine, { location: escapeHtml(locationLabel(c, TAG)), type: escapeHtml(LABELS?.types?.[c.type] || c.type), setting: escapeHtml(settingText(c.setting)), n: messages.num(c.undergradEnrollment) })}</p>
             </div>
             ${fitRing(r.overallScore)}
           </div>
@@ -951,16 +968,16 @@ const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria
           <div class="mt-5 grid gap-5 sm:grid-cols-2">
             <div>
               <div class="flex items-baseline justify-between text-sm">
-                <span class="text-mute">SAT middle 50%</span>
-                <span class="font-medium tnum text-ink">${showSat ? `${a.sat25}–${a.sat75}` : r.testPolicy === 'blind' ? 'Not considered' : 'Not published'}</span>
+                <span class="text-mute">${escapeHtml(Q.satMiddle)}</span>
+                <span class="font-medium tnum text-ink">${showSat ? `${a.sat25}–${a.sat75}` : r.testPolicy === 'blind' ? escapeHtml(Q.notConsidered) : escapeHtml(Q.notPublished)}</span>
               </div>
-              <div class="mt-2">${r.testPolicy === 'blind' ? '<p class="text-[13px] text-mute">Admission rests on grades and coursework; scores are ignored.</p>' : rangeBarHtml(a.sat25, a.sat75, { you: p.sat, tier: r.academicTier })}</div>
+              <div class="mt-2">${r.testPolicy === 'blind' ? `<p class="text-[13px] text-mute">${escapeHtml(Q.blindNote)}</p>` : rangeBarHtml(a.sat25, a.sat75, { you: p.sat, tier: r.academicTier, labels: LABELS })}</div>
               ${satLine}
             </div>
             <div>
               <div class="flex items-baseline justify-between text-sm">
-                <span class="text-mute">Est. net price</span>
-                <span class="font-medium tnum text-ink">${money(r.estNetPrice)}/yr</span>
+                <span class="text-mute">${escapeHtml(Q.estNetPrice)}</span>
+                <span class="font-medium tnum text-ink">${money(r.estNetPrice)}${escapeHtml(Q.perYear)}</span>
               </div>
               ${budgetBar(r, p)}
             </div>
@@ -981,26 +998,26 @@ const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria
 
           <details class="group mt-5 rounded-xl bg-canvas px-4 py-3">
             <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-medium text-ink [&::-webkit-details-marker]:hidden">
-              How this score adds up
+              ${escapeHtml(Q.scoreAddsUp)}
               <svg class="h-4 w-4 text-mute transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
             </summary>
             <div class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              ${scoreBar('Academics (28%)', r.subscores.academic)}
-              ${scoreBar('Major (21%)', r.subscores.major)}
-              ${scoreBar('Admission outlook (20%)', r.subscores.outlook)}
-              ${scoreBar('Cost (17%)', r.subscores.budget)}
-              ${scoreBar('Campus (8%)', r.subscores.environment)}
-              ${scoreBar('Priority (6%)', r.subscores.priority)}
+              ${scoreBar(escapeHtml(Q.parts.academic), r.subscores.academic)}
+              ${scoreBar(escapeHtml(Q.parts.major), r.subscores.major)}
+              ${scoreBar(escapeHtml(Q.parts.outlook), r.subscores.outlook)}
+              ${scoreBar(escapeHtml(Q.parts.budget), r.subscores.budget)}
+              ${scoreBar(escapeHtml(Q.parts.environment), r.subscores.environment)}
+              ${scoreBar(escapeHtml(Q.parts.priority), r.subscores.priority)}
             </div>
           </details>
 
           <div class="mt-5 flex flex-wrap items-center gap-2 border-t border-hairline pt-4">
-            <a href="/colleges/${encodeURIComponent(c.id)}/" class="btn btn-primary btn-sm">View profile</a>
-            <button type="button" data-compare-add="${escapeHtml(c.id)}" class="btn btn-secondary btn-sm">Add to compare</button>
+            <a href="/colleges/${encodeURIComponent(c.id)}/" class="btn btn-primary btn-sm">${escapeHtml(Q.viewProfile)}</a>
+            <button type="button" data-compare-add="${escapeHtml(c.id)}" class="btn btn-secondary btn-sm">${escapeHtml(Q.addToCompare)}</button>
             <a href="${escapeHtml(c.website)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm text-body hover:text-ink">
-              Official site
+              ${escapeHtml(Q.officialSite)}
               <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-              <span class="sr-only">(opens in a new tab)</span>
+              <span class="sr-only">${escapeHtml(Q.newTab)}</span>
             </a>
           </div>
         </div>
@@ -1014,15 +1031,15 @@ const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria
     top.forEach(r => counts[r.academicTier]++);
     const TIER_BG = { Reach: 'bg-reach', Target: 'bg-target', Safety: 'bg-safety' } as const;
     const segments = (['Reach', 'Target', 'Safety'] as const).filter(t => counts[t] > 0).map(t => `
-      <div class="flex h-full items-center justify-center ${TIER_BG[t]} text-[12px] font-semibold text-white" style="flex:${counts[t]}">${counts[t]} ${t.toLowerCase()}</div>`).join('');
-    let advice = 'A balanced list mixes reaches, targets, and safeties so you have strong options in every outcome.';
-    if (counts.Safety === 0) advice = 'No safety made your top five with these answers — widening your location or budget will usually add one.';
-    else if (counts.Reach === 0) advice = 'No reach made your top five — your profile is a strong fit for most of these colleges.';
-    else if (p.sat !== null && p.sat >= 1400) advice = 'With strong scores, your list leans toward selective colleges while keeping a safety in reserve.';
+      <div class="flex h-full items-center justify-center ${TIER_BG[t]} text-[12px] font-semibold text-white" style="flex:${counts[t]}">${escapeHtml(fmt(Q.balanceCount, { n: counts[t], tier: Q.tierLower[t] }))}</div>`).join('');
+    let advice: string = Q.adviceBalanced;
+    if (counts.Safety === 0) advice = Q.adviceNoSafety;
+    else if (counts.Reach === 0) advice = Q.adviceNoReach;
+    else if (p.sat !== null && p.sat >= 1400) advice = Q.adviceStrong;
     el.innerHTML = `
       <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
         <div class="flex h-9 flex-1 overflow-hidden rounded-full">${segments}</div>
-        <p class="text-sm leading-relaxed text-body sm:max-w-md">${advice}</p>
+        <p class="text-sm leading-relaxed text-body sm:max-w-md">${escapeHtml(advice)}</p>
       </div>`;
   }
 
@@ -1033,14 +1050,14 @@ const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria
     if (meta.regionNotice) notices.push(meta.regionNotice);
     const overBudget = rankedResults.slice(0, 5).filter(r => r.isOverBudget).length;
     if (overBudget > 0 && p.maxBudget < NO_BUDGET_LIMIT) {
-      notices.push(`Few colleges fit a ${shortMoney(p.maxBudget)} budget together with your other answers, so ${overBudget === 1 ? 'one of your top picks is' : `${overBudget} of your top picks are`} over budget. A higher budget or more regions will widen your options.`);
+      notices.push(fmt(overBudget === 1 ? Q.noticeOverBudgetOne : Q.noticeOverBudgetMany, { budget: shortMoney(p.maxBudget), n: overBudget }));
     }
     const top5 = rankedResults.slice(0, 5);
     if (top5.length === 5 && top5.every(r => r.academicTier === 'Reach')) {
-      notices.push('Every college that fits all your answers is a reach for you. Widening your budget, size, or regions will add safer options to your list.');
+      notices.push(Q.noticeAllReach);
     }
-    if (p.homeState === 'intl') notices.push('US colleges give international students little financial aid, so US prices here are estimated from published tuition plus living costs. Colleges that meet full financial need for admitted students can cost much less.');
-    if (!p.homeState) notices.push('You didn\'t share where you live, so public universities show out-of-state prices. Your own state’s public universities will usually cost much less.');
+    if (p.homeState === 'intl') notices.push(Q.noticeIntl);
+    if (!p.homeState) notices.push(Q.noticeNoHome);
     el.innerHTML = notices.map(n => `
       <p class="flex items-start gap-2.5 rounded-xl bg-warning-soft px-4 py-3 text-sm leading-relaxed text-warning-deep">
         <svg class="mt-0.5 h-4 w-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/></svg>
@@ -1057,8 +1074,8 @@ const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria
     if (cards.length > 5) {
       cards.splice(5, 0, `
         <li class="list-none border-t border-hairline pt-6">
-          <h3 class="text-lg font-semibold tracking-tight text-ink">More matches</h3>
-          <p class="mt-1 text-sm text-body">Ranked by match score. Your top five are balanced across reach, target, and safety, so some colleges here score higher than a pick above.</p>
+          <h3 class="text-lg font-semibold tracking-tight text-ink">${escapeHtml(Q.moreMatches)}</h3>
+          <p class="mt-1 text-sm text-body">${escapeHtml(Q.moreMatchesBody)}</p>
         </li>`);
     }
     list.innerHTML = cards.join('');
@@ -1068,25 +1085,25 @@ const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria
 
   async function calculateAndRender(prefs: StudentPreferences, scroll: boolean) {
     const btn = $<HTMLButtonElement>('calculate-btn');
-    const originalLabel = btn?.textContent || 'See my matches';
-    if (btn) { btn.disabled = true; btn.textContent = 'Finding your matches…'; }
+    const originalLabel = btn?.textContent || Q.seeMatches;
+    if (btn) { btn.disabled = true; btn.textContent = Q.finding; }
     let engine: Engine;
     try {
       engine = await loadEngine();
     } catch {
-      showError('We couldn\'t load the college data. Check your connection and try again.');
+      showError(Q.loadError);
       if (btn) { btn.disabled = false; btn.textContent = originalLabel; }
       return;
     }
     if (btn) { btn.disabled = false; btn.textContent = originalLabel; }
 
-    const { results, meta } = engine.rankColleges(prefs, engine.colleges);
+    const { results, meta } = engine.rankColleges(prefs, engine.colleges, 5, messages);
     rankedResults = results;
     shownCount = 5;
     lastPrefs = prefs;
 
     const intro = $('results-intro');
-    if (intro) intro.textContent = 'Five colleges balanced across reach, target, and safety, ordered by how well they fit your answers.';
+    if (intro) intro.textContent = Q.resultsIntro;
     const tags = $('criteria-tags');
     if (tags) tags.innerHTML = profileChips(prefs).map(t => `<span class="rounded-full border border-hairline bg-canvas px-3 py-1 text-[13px] text-body">${escapeHtml(t)}</span>`).join('');
 
@@ -1199,11 +1216,11 @@ const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria
       await navigator.clipboard.writeText(url);
       copied = true;
     } catch {
-      window.prompt('Copy this link to your results:', url);
+      window.prompt(Q.copyPrompt, url);
     }
     if (text && copied) {
-      text.textContent = 'Link copied';
-      window.setTimeout(() => { text.textContent = 'Copy link to results'; }, 2000);
+      text.textContent = Q.linkCopied;
+      window.setTimeout(() => { text.textContent = Q.copyLink; }, 2000);
     }
   });
 

@@ -1,36 +1,6 @@
 ---
-// explore/career.astro - Colleges with the strongest career signals, ranked the same way the quiz scores "Career".
-import Layout from '../../layouts/Layout.astro';
-import CollegeBatchGrid from '../../components/CollegeBatchGrid.astro';
-import ExploreHeader from '../../components/ExploreHeader.astro';
-import { COLLEGES } from '../../data/colleges';
-import { priorityStrength } from '../../data/matching';
-
-const careerColleges = COLLEGES
-  .map((college, index) => ({ college, index, score: priorityStrength(college, 'career') }))
-  .filter(x => x.score >= 80)
-  .sort((a, b) => b.score - a.score || a.index - b.index)
-  .map(x => x.college);
+// explore/career.astro - English page; the content lives in src/views/ExploreCareerView.astro.
+import View from '../../views/ExploreCareerView.astro';
 ---
 
-<Layout
-  title="Top Colleges for Career Outcomes & Co-Ops | EZ College Finder"
-  description="Discover universities with strong recruiting pipelines, in-demand programs, and big-city internship access, ranked by the same career signals our match quiz uses."
->
-  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
-    <ExploreHeader
-      crumbs={[{ href: '/', label: 'Home' }, { label: 'Career outcomes' }]}
-      title="Colleges for strong career outcomes"
-      intro="Ranked by the signals our quiz uses for a career-first student: selectivity, recruiting reputation, strong computing, engineering, and business programs, and access to internships in big cities."
-      stat={`${careerColleges.length.toLocaleString('en-US')} colleges`}
-      pills={[
-        { href: '/explore/research/', label: 'Research universities' },
-        { href: '/explore/affordable/', label: 'Affordable colleges' },
-        { href: '/explore/majors/business/', label: 'Business programs' },
-      ]}
-    />
-    <div class="mt-10">
-      <CollegeBatchGrid colleges={careerColleges} id="career-grid" />
-    </div>
-  </div>
-</Layout>
+<View />

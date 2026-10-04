@@ -1,36 +1,6 @@
 ---
-// explore/research.astro - Research-intensive universities, ranked the same way the quiz scores "Research".
-import Layout from '../../layouts/Layout.astro';
-import CollegeBatchGrid from '../../components/CollegeBatchGrid.astro';
-import ExploreHeader from '../../components/ExploreHeader.astro';
-import { COLLEGES } from '../../data/colleges';
-import { priorityStrength } from '../../data/matching';
-
-const researchColleges = COLLEGES
-  .map((college, index) => ({ college, index, score: priorityStrength(college, 'research') }))
-  .filter(x => x.score >= 80)
-  .sort((a, b) => b.score - a.score || a.index - b.index)
-  .map(x => x.college);
+// explore/research.astro - English page; the content lives in src/views/ExploreResearchView.astro.
+import View from '../../views/ExploreResearchView.astro';
 ---
 
-<Layout
-  title="Top Research Universities & Undergraduate Labs | EZ College Finder"
-  description="Discover research-intensive universities where undergraduates can join labs, ranked by the same research signals our match quiz uses."
->
-  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
-    <ExploreHeader
-      crumbs={[{ href: '/', label: 'Home' }, { label: 'Research universities' }]}
-      title="Research universities"
-      intro="Ranked by the signals our quiz uses for a research-first student: research intensity, scale, selectivity, and strong science, engineering, and pre-med programs."
-      stat={`${researchColleges.length.toLocaleString('en-US')} colleges`}
-      pills={[
-        { href: '/explore/career/', label: 'Career outcomes' },
-        { href: '/explore/majors/natural-sciences/', label: 'Math & natural sciences' },
-        { href: '/explore/majors/engineering/', label: 'Engineering' },
-      ]}
-    />
-    <div class="mt-10">
-      <CollegeBatchGrid colleges={researchColleges} id="research-grid" />
-    </div>
-  </div>
-</Layout>
+<View />

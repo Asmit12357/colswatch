@@ -1,0 +1,69 @@
+---
+// ExploreGpaView.astro - Colleges grouped by the average unweighted GPA of admitted students.
+// Rendered at /explore/gpa/ (English) and /<lang>/explore/gpa/.
+import Layout from '../layouts/Layout.astro';
+import CollegeBatchGrid from '../components/CollegeBatchGrid.astro';
+import ExploreHeader from '../components/ExploreHeader.astro';
+import { COLLEGES } from '../data/colleges';
+import { unweightedAvgGpa } from '../data/admissions';
+import { getDict, langFromUrl, localizeHref, fmt, formatNumber } from '../i18n';
+
+const lang = langFromUrl(Astro.url);
+const dict = getDict(lang);
+const t = dict.explore.gpa;
+const href = (path: string) => localizeHref(path, lang);
+
+// Weighted averages above 4.0 (UC, Florida publics, William & Mary) are compared on an unweighted basis.
+const gpa = (c: (typeof COLLEGES)[number]) => unweightedAvgGpa(c.academics.avgGpa);
+
+const gpaBands = [
+  { id: '3-8-plus', label: '3.8 – 4.0', colleges: COLLEGES.filter(c => gpa(c) >= 3.8) },
+  { id: '3-5-to-3-79', label: '3.5 – 3.79', colleges: COLLEGES.filter(c => gpa(c) >= 3.5 && gpa(c) < 3.8) },
+  { id: '3-0-to-3-49', label: '3.0 – 3.49', colleges: COLLEGES.filter(c => gpa(c) >= 3.0 && gpa(c) < 3.5) },
+].map(band => ({ ...band, ...t.bands[band.id] }));
+---
+
+<Layout title={dict.meta.gpa.title} description={dict.meta.gpa.description} keywords={dict.meta.gpa.keywords}>
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <ExploreHeader
+      crumbs={[{ href: href('/'), label: dict.common.home }, { label: t.crumb }]}
+      title={t.title}
+      intro={t.intro}
+      pills={gpaBands.map(b => ({ href: `#${b.id}`, label: fmt(t.pillSuffix, { label: b.label }), count: b.colleges.length }))}
+      pillsLabel={t.pillsLabel}
+    />
+
+    <div class="mt-10 grid gap-6 rounded-[24px] border border-hairline bg-canvas-elevated p-6 whisper-shadow md:grid-cols-3">
+      {t.tips.map(tip => (
+        <div>
+          <h2 class="text-base font-semibold text-ink">{tip.title}</h2>
+          <p class="mt-1.5 text-sm leading-relaxed text-body">{tip.body}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-14 space-y-16">
+      {gpaBands.map(band => (
+        <section id={band.id} class="scroll-mt-20" aria-labelledby={`${band.id}-heading`}>
+          <div class="border-b border-hairline pb-4">
+            <h2 id={`${band.id}-heading`} class="text-2xl font-semibold tracking-tight text-ink">{band.title}</h2>
+            <p class="mt-1 max-w-[70ch] text-[15px] text-body">{band.subtitle}</p>
+            <p class="mt-2 text-sm font-medium text-mute">{fmt(dict.common.collegesCount, { n: formatNumber(band.colleges.length, lang) })}</p>
+          </div>
+          <div class="mt-6">
+            <CollegeBatchGrid colleges={band.colleges} batchSize={12} id={`gpa-grid-${band.id}`} />
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <div class="mt-16 rounded-[24px] border border-hairline bg-canvas-elevated p-8 text-center whisper-shadow">
+      <h2 class="text-xl font-semibold tracking-tight text-ink">{t.ctaHeading}</h2>
+      <p class="mx-auto mt-2 max-w-md text-[15px] leading-relaxed text-body">{t.ctaBody}</p>
+      <div class="mt-6 flex flex-wrap justify-center gap-3">
+        <a href={href('/#matcher')} class="btn btn-primary">{dict.common.takeQuiz}</a>
+        <a href={href('/colleges/')} class="btn btn-secondary">{dict.common.browseAllColleges}</a>
+      </div>
+    </div>
+  </div>
+</Layout>

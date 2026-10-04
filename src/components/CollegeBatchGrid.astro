@@ -4,6 +4,7 @@
 // so the page only ships the remaining college IDs instead of their full records.
 import CollegeCard from './CollegeCard.astro';
 import type { College } from '../data/colleges';
+import { getDict, langFromUrl, cardLabels, formatNumber, fmt, LOCALE_META } from '../i18n';
 
 interface Props {
   colleges: College[];
@@ -14,9 +15,13 @@ interface Props {
 const { colleges, batchSize = 24, id = 'batch-grid' } = Astro.props;
 const initialColleges = colleges.slice(0, batchSize);
 const remainingIds = colleges.slice(batchSize).map(c => c.id);
+const lang = langFromUrl(Astro.url);
+const t = getDict(lang).batch;
+// Everything the script needs to render more cards and update the count in this language
+const clientText = JSON.stringify({ labels: cardLabels(lang), more: t.more, tag: LOCALE_META[lang].tag });
 ---
 
-<div data-batch-grid data-batch-size={batchSize} data-remaining-ids={remainingIds.join(',')}>
+<div data-batch-grid data-batch-size={batchSize} data-remaining-ids={remainingIds.join(',')} data-i18n={clientText}>
   <div id={id} data-batch-cards class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
     {initialColleges.map(c => <CollegeCard college={c} />)}
   </div>
@@ -24,17 +29,17 @@ const remainingIds = colleges.slice(batchSize).map(c => c.id);
   {remainingIds.length > 0 && (
     <div class="mt-10 flex flex-col items-center gap-3" data-batch-controls>
       <button type="button" data-batch-load class="btn btn-secondary">
-        Show more colleges
-        <span class="text-mute" data-batch-count>({remainingIds.length.toLocaleString('en-US')} more)</span>
+        {t.showMore}
+        <span class="text-mute" data-batch-count>{fmt(t.more, { n: formatNumber(remainingIds.length, lang) })}</span>
       </button>
-      <p class="hidden text-[13px] text-error" data-batch-error>Couldn't load more colleges. Check your connection and try again.</p>
+      <p class="hidden text-[13px] text-error" data-batch-error>{t.error}</p>
       <div class="h-6 w-full" aria-hidden="true" data-batch-sentinel></div>
     </div>
   )}
 </div>
 
 <script>
-  import { renderCollegeCard, type CollegeCardItem } from '../lib/collegeCard';
+  import { renderCollegeCard, type CollegeCardItem, type CardLabels } from '../lib/collegeCard';
 
   let datasetPromise: Promise<Map<string, CollegeCardItem>> | null = null;
 
@@ -59,6 +64,7 @@ const remainingIds = colleges.slice(batchSize).map(c => c.id);
     if (ids.length === 0) return;
 
     const batchSize = parseInt(root.dataset.batchSize || '24', 10);
+    const text: { labels?: CardLabels; more: string; tag: string } = JSON.parse(root.dataset.i18n || '{"more":"({n} more)","tag":"en"}');
     const cards = root.querySelector<HTMLElement>('[data-batch-cards]');
     const controls = root.querySelector<HTMLElement>('[data-batch-controls]');
     const button = root.querySelector<HTMLButtonElement>('[data-batch-load]');
@@ -79,12 +85,12 @@ const remainingIds = colleges.slice(batchSize).map(c => c.id);
         cards.insertAdjacentHTML('beforeend', slice
           .map(id => dataset.get(id))
           .filter((item): item is CollegeCardItem => Boolean(item))
-          .map(item => renderCollegeCard(item))
+          .map(item => renderCollegeCard(item, { labels: text.labels }))
           .join(''));
         error?.classList.add('hidden');
         const left = ids.length - next;
         if (left > 0) {
-          if (count) count.textContent = `(${left.toLocaleString('en-US')} more)`;
+          if (count) count.textContent = text.more.replace('{n}', new Intl.NumberFormat(text.tag).format(left));
         } else {
           controls?.remove();
           observer?.disconnect();

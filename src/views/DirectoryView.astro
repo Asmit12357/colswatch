@@ -1,0 +1,237 @@
+---
+// DirectoryView.astro - College directory: search plus sorting, nothing else.
+// Rendered at /colleges/ (English) and /<lang>/colleges/; text comes from the page's dictionary.
+// The first batch is server-rendered in the default "Best known" order; the full list comes from
+// /data/colleges.json, and the search and sort are mirrored in the URL so results can be shared.
+import Layout from '../layouts/Layout.astro';
+import CollegeCard from '../components/CollegeCard.astro';
+import { COLLEGES } from '../data/colleges';
+import { getDict, langFromUrl, cardLabels, formatNumber, LOCALE_META } from '../i18n';
+
+const lang = langFromUrl(Astro.url);
+const dict = getDict(lang);
+const t = dict.directory;
+// What the script needs to render cards and counts in this language
+const clientText = JSON.stringify({
+  labels: cardLabels(lang),
+  tag: LOCALE_META[lang].tag,
+  showingHtml: t.showingHtml,
+  matchOneHtml: t.matchOneHtml,
+  matchManyHtml: t.matchManyHtml,
+});
+
+const BATCH = 24;
+const initialColleges = COLLEGES.slice(0, BATCH);
+---
+
+<Layout title={dict.meta.directory.title} description={dict.meta.directory.description}>
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8" id="directory-root" data-i18n={clientText}>
+    <div class="max-w-3xl">
+      <h1 class="display-lg text-ink">{t.heading}</h1>
+      <p class="mt-4 text-lg leading-relaxed text-body">
+        {t.intro}
+      </p>
+    </div>
+
+    <!-- Search & sort -->
+    <div class="mt-8 flex flex-col gap-3 rounded-[24px] border border-hairline bg-canvas-elevated p-4 whisper-shadow sm:flex-row sm:items-end sm:p-5">
+      <div class="flex-1">
+        <label for="dir-search" class="mb-1.5 block text-sm font-medium text-ink">{t.searchLabel}</label>
+        <div class="relative">
+          <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-mute" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input type="search" id="dir-search" name="college-search" class="field h-11 pl-10 pr-10" placeholder={t.searchPlaceholder} autocomplete="off" />
+          <button type="button" id="dir-search-clear" class="absolute right-2 top-1/2 hidden h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-mute hover:bg-sunken hover:text-ink" aria-label={t.clearSearch}>
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="sm:w-56">
+        <label for="dir-sort" class="mb-1.5 block text-sm font-medium text-ink">{t.sortLabel}</label>
+        <select id="dir-sort" class="field h-11 py-0">
+          <option value="popular">{t.sortPopular}</option>
+          <option value="name">{t.sortName}</option>
+          <option value="price">{t.sortPrice}</option>
+          <option value="selective">{t.sortSelective}</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="mt-6 flex items-center justify-between gap-4 text-sm text-body">
+      <p aria-live="polite" id="results-count-text" set:html={t.showingHtml} />
+    </div>
+
+    <div id="directory-grid" class="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {initialColleges.map((college, i) => <CollegeCard college={college} eager={i < 3} />)}
+    </div>
+
+    <div id="load-more-container" class="mt-10 flex flex-col items-center gap-3">
+      <button id="load-more-btn" type="button" class="btn btn-secondary">{t.showMore}</button>
+      <div id="scroll-sentinel" class="h-6 w-full" aria-hidden="true"></div>
+    </div>
+
+    <div id="no-results-view" class="mt-6 hidden rounded-[24px] border border-hairline bg-canvas-elevated px-6 py-16 text-center">
+      <h2 class="text-xl font-semibold tracking-tight text-ink">{t.emptyHeading}</h2>
+      <p class="mx-auto mt-2 max-w-md text-sm text-body">{t.emptyBody}</p>
+      <button id="empty-reset-btn" type="button" class="btn btn-primary btn-sm mt-6">{t.clearSearch}</button>
+    </div>
+    <p id="data-error" class="mt-6 hidden rounded-xl bg-error-soft px-4 py-3 text-sm text-error">{t.dataError}</p>
+  </div>
+</Layout>
+
+<script>
+  import { renderCollegeCard, type CollegeCardItem, type CardLabels } from '../lib/collegeCard';
+
+  const BATCH = 24;
+  const IVY = ['harvard', 'yale', 'princeton', 'columbia', 'brown', 'dartmouth', 'upenn', 'cornell'];
+  const ALIASES: Array<{ terms: string[]; match: (c: CollegeCardItem) => boolean }> = [
+    { terms: ['ivy', 'ivy league', 'ivies'], match: c => IVY.includes(c.id) },
+    { terms: ['uc', 'ucs', 'uc system'], match: c => c.name.startsWith('University of California') },
+    { terms: ['csu', 'cal state', 'cal states'], match: c => c.name.startsWith('California State University') || c.name.startsWith('Cal State') },
+    { terms: ['suny'], match: c => /SUNY|State University of New York/.test(c.name) },
+    { terms: ['cuny'], match: c => /CUNY/.test(c.name) },
+  ];
+
+  const text: { labels?: CardLabels; tag: string; showingHtml: string; matchOneHtml: string; matchManyHtml: string } =
+    JSON.parse(document.getElementById('directory-root')?.dataset.i18n || '{"tag":"en"}');
+  const countFormat = new Intl.NumberFormat(text.tag);
+
+  const grid = document.getElementById('directory-grid')!;
+  const searchInput = document.getElementById('dir-search') as HTMLInputElement;
+  const searchClear = document.getElementById('dir-search-clear')!;
+  const sortSelect = document.getElementById('dir-sort') as HTMLSelectElement;
+  const countText = document.getElementById('results-count-text')!;
+  const loadMoreContainer = document.getElementById('load-more-container')!;
+  const emptyState = document.getElementById('no-results-view')!;
+
+  let all: CollegeCardItem[] = [];
+  let filtered: CollegeCardItem[] = [];
+  let rendered = grid.querySelectorAll('[data-college-card]').length;
+  let dataReady = false;
+  let debounceTimer = 0;
+
+  const dataPromise = fetch('/data/colleges.json')
+    .then(res => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json() as Promise<CollegeCardItem[]>;
+    })
+    .then(items => {
+      all = items;
+      dataReady = true;
+      return items;
+    })
+    .catch(() => {
+      document.getElementById('data-error')?.classList.remove('hidden');
+      return [] as CollegeCardItem[];
+    });
+
+  function matches(c: CollegeCardItem, q: string): boolean {
+    if (!q) return true;
+    const alias = ALIASES.find(a => a.terms.includes(q));
+    if (alias) return alias.match(c);
+    return [c.name, c.shortName, c.id, c.city, c.state, c.country].some(v => (v || '').toLowerCase().includes(q));
+  }
+
+  // While searching, name matches come before place matches ("oxford" finds Oxford before Miami University)
+  function relevance(c: CollegeCardItem, q: string): number {
+    if (!q || ALIASES.some(a => a.terms.includes(q))) return 0;
+    const name = c.name.toLowerCase();
+    const short = (c.shortName || '').toLowerCase();
+    if (short === q || name.startsWith(q)) return 0;
+    return name.includes(q) || short.includes(q) ? 1 : 2;
+  }
+
+  function apply() {
+    const q = searchInput.value.trim().toLowerCase();
+    filtered = all.filter(c => matches(c, q));
+
+    const sort = sortSelect.value;
+    if (sort === 'name') filtered.sort((a, b) => a.name.localeCompare(b.name));
+    else if (sort === 'price') filtered.sort((a, b) => (a.sortPrice ?? a.price) - (b.sortPrice ?? b.price) || a.popularity - b.popularity);
+    else if (sort === 'selective') filtered.sort((a, b) => a.acceptanceRate - b.acceptanceRate || a.popularity - b.popularity);
+    else filtered.sort((a, b) => relevance(a, q) - relevance(b, q) || a.popularity - b.popularity);
+
+    grid.innerHTML = '';
+    rendered = 0;
+    appendBatch();
+
+    countText.innerHTML = q
+      ? (filtered.length === 1 ? text.matchOneHtml : text.matchManyHtml)
+          .replace('{n}', `<strong class="font-semibold tnum text-ink">${countFormat.format(filtered.length)}</strong>`)
+      : text.showingHtml;
+    emptyState.classList.toggle('hidden', filtered.length > 0);
+    grid.classList.toggle('hidden', filtered.length === 0);
+    syncUrl();
+  }
+
+  function appendBatch() {
+    const slice = filtered.slice(rendered, rendered + BATCH);
+    grid.insertAdjacentHTML('beforeend', slice.map(c => renderCollegeCard(c, { labels: text.labels })).join(''));
+    rendered += slice.length;
+    loadMoreContainer.classList.toggle('hidden', rendered >= filtered.length);
+  }
+
+  function refresh() {
+    if (dataReady) apply();
+    else dataPromise.then(() => apply());
+  }
+
+  function syncUrl() {
+    const params = new URLSearchParams();
+    const q = searchInput.value.trim();
+    if (q) params.set('q', q);
+    if (sortSelect.value !== 'popular') params.set('sort', sortSelect.value);
+    const qs = params.toString();
+    window.history.replaceState({}, '', `${window.location.pathname}${qs ? `?${qs}` : ''}`);
+  }
+
+  function updateSearchClear() {
+    const has = searchInput.value.trim().length > 0;
+    searchClear.classList.toggle('hidden', !has);
+    searchClear.classList.toggle('flex', has);
+  }
+
+  searchInput.addEventListener('input', () => {
+    updateSearchClear();
+    window.clearTimeout(debounceTimer);
+    debounceTimer = window.setTimeout(refresh, 150);
+  });
+  searchClear.addEventListener('click', () => {
+    searchInput.value = '';
+    updateSearchClear();
+    refresh();
+    searchInput.focus();
+  });
+  sortSelect.addEventListener('change', refresh);
+  document.getElementById('empty-reset-btn')?.addEventListener('click', () => {
+    searchInput.value = '';
+    updateSearchClear();
+    refresh();
+  });
+
+  document.getElementById('load-more-btn')?.addEventListener('click', () => (dataReady ? appendBatch() : dataPromise.then(appendBatch)));
+  const sentinel = document.getElementById('scroll-sentinel');
+  if (sentinel && 'IntersectionObserver' in window) {
+    new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting) && dataReady && rendered < filtered.length && window.scrollY > 0) appendBatch();
+    }, { rootMargin: '400px' }).observe(sentinel);
+  }
+
+  // Restore a shared search (?q= or ?search=, used by the site search box in Google) and sort
+  const params = new URLSearchParams(window.location.search);
+  const initialQuery = params.get('q') || params.get('search');
+  const initialSort = params.get('sort');
+  if (initialQuery) searchInput.value = initialQuery;
+  if (initialSort && Array.from(sortSelect.options).some(o => o.value === initialSort)) sortSelect.value = initialSort;
+  updateSearchClear();
+
+  dataPromise.then(items => {
+    if (!items.length) return;
+    if (initialQuery || (initialSort && initialSort !== 'popular')) {
+      apply();
+    } else {
+      // The server already rendered the first page in the default order
+      filtered = [...items].sort((a, b) => a.popularity - b.popularity);
+      loadMoreContainer.classList.toggle('hidden', rendered >= filtered.length);
+    }
+  });
+</script>

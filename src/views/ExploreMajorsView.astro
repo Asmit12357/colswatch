@@ -1,0 +1,60 @@
+---
+// ExploreMajorsView.astro - Every field of study, with the strongest colleges for each.
+// Rendered at /explore/majors/ (English) and /<lang>/explore/majors/. Each field's own page stays English-only.
+import Layout from '../layouts/Layout.astro';
+import CollegeCard from '../components/CollegeCard.astro';
+import ExploreHeader from '../components/ExploreHeader.astro';
+import { COLLEGES, MAJOR_CATEGORIES } from '../data/colleges';
+import { effectiveProgramTier } from '../data/matching';
+import { getDict, langFromUrl, localizeHref, fmt } from '../i18n';
+
+const lang = langFromUrl(Astro.url);
+const dict = getDict(lang);
+const t = dict.explore.majors;
+const href = (path: string) => localizeHref(path, lang);
+
+const RANK: Record<string, number> = { 'top-5': 4, 'top-10': 3, 'top-15': 2, strong: 1 };
+
+const majorGroups = MAJOR_CATEGORIES.map(category => {
+  const colleges = COLLEGES
+    .map((c, index) => ({ c, index, tier: effectiveProgramTier(c, category.id) }))
+    .filter(x => x.tier !== null)
+    .sort((a, b) => RANK[b.tier!] - RANK[a.tier!] || a.index - b.index)
+    .map(x => x.c);
+  return { ...category, label: dict.names.majors[category.id] ?? category.label, colleges };
+});
+---
+
+<Layout title={dict.meta.majors.title} description={dict.meta.majors.description}>
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <ExploreHeader
+      crumbs={[{ href: href('/'), label: dict.common.home }, { label: t.crumb }]}
+      title={t.title}
+      intro={t.intro}
+      pills={majorGroups.map(g => ({ href: `/explore/majors/${g.id}/`, label: g.label, count: g.colleges.length }))}
+      pillsLabel={t.pillsLabel}
+    />
+
+    <div class="mt-12 space-y-16">
+      {majorGroups.map(group => (
+        <section id={group.id} class="scroll-mt-20" aria-labelledby={`${group.id}-heading`}>
+          <div class="flex flex-col gap-2 border-b border-hairline pb-4 sm:flex-row sm:items-end sm:justify-between">
+            <h2 id={`${group.id}-heading`} class="text-2xl font-semibold tracking-tight text-ink">{group.label}</h2>
+            <a href={`/explore/majors/${group.id}/`} class="shrink-0 text-sm font-medium text-link hover:underline">{fmt(t.seeAll, { n: group.colleges.length })}</a>
+          </div>
+          <div class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {group.colleges.slice(0, 3).map(college => <CollegeCard college={college} />)}
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+
+  <script>
+    // Old links such as /explore/majors/?m=cs go to the field's own page.
+    const VALID = ['cs', 'engineering', 'business', 'pre-med', 'natural-sciences', 'social-sciences', 'humanities', 'arts'];
+    const params = new URLSearchParams(window.location.search);
+    const m = params.get('m') || params.get('category');
+    if (m && VALID.includes(m)) window.location.replace(`/explore/majors/${m}/`);
+  </script>
+</Layout>

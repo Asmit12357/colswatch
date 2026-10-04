@@ -18,6 +18,10 @@ const EXCLUDED_PATHS = new Set([
   '/explore/pre-med/',
 ]);
 
+// Languages: English lives at the root, the others under /<code>/ (see src/i18n/config.ts).
+// The sitemap lists each translated page with its alternates, matching the hreflang tags in the pages.
+const SITEMAP_LOCALES = { en: 'en', es: 'es', ja: 'ja', fr: 'fr', de: 'de', pt: 'pt', ko: 'ko', it: 'it' };
+
 // https://astro.build/config
 export default defineConfig({
   site: 'https://ezcollegefinder.com',
@@ -25,6 +29,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) => !EXCLUDED_PATHS.has(new URL(page).pathname),
+      i18n: { defaultLocale: 'en', locales: SITEMAP_LOCALES },
     })
   ],
   vite: {

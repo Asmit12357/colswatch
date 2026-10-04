@@ -1,4 +1,5 @@
 import type { College } from './colleges.ts';
+import { EN_MESSAGES, type MatchMessages } from './matchMessages.ts';
 import {
   academicZ,
   admitLikelihood,
@@ -109,38 +110,8 @@ const GAP_WIDEN_SCALE = 2.5;
 /** Admission likelihood at which the outlook part of the score reaches full marks (a solid target). */
 const OUTLOOK_FULL_AT = 0.65;
 
-const MAJOR_LABELS: Record<string, string> = {
-  cs: 'Computer Science',
-  engineering: 'Engineering',
-  business: 'Business',
-  'pre-med': 'Pre-Med & Health',
-  'natural-sciences': 'Math & Natural Sciences',
-  'social-sciences': 'Social Sciences',
-  humanities: 'Humanities',
-  arts: 'Arts & Design',
-};
-
-const SETTING_LABELS: Record<string, string> = {
-  urban: 'Urban',
-  suburban: 'Suburban',
-  'college-town': 'College-town',
-  rural: 'Rural',
-};
-
-const SIZE_LABELS: Record<string, string> = {
-  small: 'small',
-  medium: 'mid-sized',
-  large: 'large',
-};
-
-const REGION_LABELS: Record<string, string> = {
-  northeast: 'Northeast',
-  'mid-atlantic': 'Mid-Atlantic',
-  south: 'South',
-  midwest: 'Midwest',
-  west: 'West',
-  international: 'International',
-};
+// Every sentence written into a result comes from a MatchMessages set (English by default; see
+// matchMessages.ts), so the quiz can explain matches in the visitor's language.
 
 // ── Program strength ────────────────────────────────────────────────────────
 // Department "rank tiers" in the dataset are self-reported marketing-style claims and
@@ -395,30 +366,9 @@ export function priorityStrength(c: College, priority: StudentPreferences['prior
   return scorePriority(c, priority, estimateNetPrice(c, null).price);
 }
 
-const PRIORITY_REASONS: Record<string, (c: College) => string> = {
-  career: () => 'Strong career signals for your #1 priority: selectivity, location, and in-demand programs.',
-  research: () => 'Research-intensive campus — a good fit for your #1 priority of undergraduate research.',
-  sports: () => 'Big-time athletics and game-day culture, your #1 priority.',
-  diversity: () => 'Diverse, high-energy student community, your #1 priority.',
-  value: (c) => c.financialAid.meetsFullNeed
-    ? 'Meets 100% of demonstrated financial need — strong value, your #1 priority.'
-    : 'Low cost for the education you get, your #1 priority.',
-};
-
-const NUMBER_FORMAT = new Intl.NumberFormat('en-US');
-const fmt = (n: number) => NUMBER_FORMAT.format(Math.round(n));
-
-function money(n: number): string {
-  return `$${fmt(n)}`;
-}
-
-function shortMoney(n: number): string {
-  return n >= 1000 ? `$${Math.round(n / 1000)}k` : money(n);
-}
-
 // ── Core scoring ────────────────────────────────────────────────────────────
 
-export function calculateCollegeMatch(college: College, prefs: StudentPreferences): CollegeMatchResult {
+export function calculateCollegeMatch(college: College, prefs: StudentPreferences, M: MatchMessages = EN_MESSAGES): CollegeMatchResult {
   const reasons: string[] = [];
   const cautions: string[] = [];
   let academicNote: string | null = null;
@@ -448,43 +398,41 @@ export function calculateCollegeMatch(college: College, prefs: StudentPreference
 
   if (sat !== null && hasSatRange(a)) {
     const range = `${a.sat25}–${a.sat75}`;
+    const s = prefs.sat as number;
     if (position === 'above') {
-      academicNote = (zInfo && zInfo.z > 2.2
-        ? `Your ${prefs.sat} SAT is well above the middle 50% (${range}) — you may find classes less challenging than peers would.`
-        : `Your ${prefs.sat} SAT is above the middle 50% (${range}).`);
+      academicNote = zInfo && zInfo.z > 2.2 ? M.satAboveFar(s, range) : M.satAbove(s, range);
     } else if (position === 'upper-half') {
-      academicNote = (`Your ${prefs.sat} SAT sits in the upper half of the middle 50% (${range}).`);
+      academicNote = M.satUpper(s, range);
     } else if (position === 'lower-half') {
-      academicNote = (`Your ${prefs.sat} SAT is inside the middle 50% (${range}), in the lower half.`);
+      academicNote = M.satLower(s, range);
     } else {
-      academicNote = `Your ${prefs.sat} SAT is below the middle 50% (${range}) — essays and activities will need to carry more weight.`;
+      academicNote = M.satBelow(s, range);
     }
   } else if (gpa !== null && a.avgGpa > 0) {
     const avg = unweightedAvgGpa(a.avgGpa);
-    const avgText = a.avgGpa > 4 ? `its ~${avg.toFixed(2)} unweighted average` : `its ${avg.toFixed(2)} average`;
     const diff = gpa - avg;
-    const noScores = policy === 'blind' ? `Doesn't consider SAT or ACT scores; your `
-      : prefs.sat !== null ? `Doesn't publish SAT ranges; your ` : `Test-optional review: your `;
-    if (diff >= 0.05) academicNote = (`${noScores}${gpa.toFixed(2)} GPA is above ${avgText}.`);
-    else if (diff > -0.15) academicNote = (`${noScores}${gpa.toFixed(2)} GPA is close to ${avgText}.`);
-    else cautions.push(`${noScores}${gpa.toFixed(2)} GPA is below ${avgText}.`);
+    const context = policy === 'blind' ? 'blind' : prefs.sat !== null ? 'noRange' : 'testOptional';
+    const note = (comparison: 'above' | 'close' | 'below') => M.gpaNote(context, comparison, gpa.toFixed(2), avg.toFixed(2), a.avgGpa > 4);
+    if (diff >= 0.05) academicNote = note('above');
+    else if (diff > -0.15) academicNote = note('close');
+    else cautions.push(note('below'));
   } else if (policy === 'blind') {
-    academicNote = "Doesn't consider SAT or ACT scores; admission rests on your grades and coursework.";
+    academicNote = M.blindNote;
   } else {
-    academicNote = 'Reviews applicants holistically; your transcript is read in its national context.';
+    academicNote = M.holisticNote;
   }
 
   const special = SPECIAL_MISSION[college.id] || null;
-  if (special) cautions.unshift(special.note);
+  if (special) cautions.unshift(M.specialNote(special.note, special.label, college.shortName || college.name));
   const needsScores = policy === 'required' && prefs.sat === null;
-  if (needsScores) cautions.unshift('Requires SAT or ACT scores — you would need to test before applying.');
+  if (needsScores) cautions.unshift(M.needsScores);
 
   const language = teachingLanguage(college);
-  if (language) cautions.push(`Most undergraduate teaching here is in ${language}; look for English-taught programs.`);
-  else if (college.country === 'Netherlands') cautions.push('Many bachelor\'s programs here are taught in English, but not all — check yours.');
+  if (language) cautions.push(M.teachingLanguage(language));
+  else if (college.country === 'Netherlands') cautions.push(M.netherlandsNote);
 
   if (a.acceptanceRate < 25) {
-    cautions.push(`Admits ${a.acceptanceRate}% of applicants — a reach for everyone, whatever their scores.`);
+    cautions.push(M.lowAdmit(a.acceptanceRate));
   }
 
   // ── 2. Major (25%) ──
@@ -493,30 +441,28 @@ export function calculateCollegeMatch(college: College, prefs: StudentPreference
   if (prefs.major === 'undecided') {
     const breadth = new Set(college.popularMajors.map(m => m.category)).size;
     majorScore = clamp(64 + 4 * Math.min(breadth, 5) + (college.sizeTier === 'small' ? 0 : 4), 64, 88);
-    if (breadth >= 4) reasons.push(`Strong across ${breadth} different fields — easy to explore before you declare.`);
+    if (breadth >= 4) reasons.push(M.breadth(breadth));
   } else {
     programTier = effectiveProgramTier(college, prefs.major);
-    const label = MAJOR_LABELS[prefs.major] || prefs.major;
+    const label = M.majorLabel(prefs.major);
     // A college listing two or three programs in the field (say, CS and data science) is more focused on it.
     const depthBonus = Math.min(6, 3 * (college.popularMajors.filter(m => m.category === prefs.major).length - 1));
     if (programTier === 'top-5') {
       majorScore = Math.min(100, 98 + depthBonus);
-      reasons.push(`One of the strongest ${label} programs in our database.`);
+      reasons.push(M.majorTop5(label));
     } else if (programTier === 'top-10') {
       majorScore = 90 + depthBonus;
-      reasons.push(`Highly regarded ${label} program.`);
+      reasons.push(M.majorTop10(label));
     } else if (programTier === 'top-15') {
       majorScore = 82 + depthBonus;
-      reasons.push(`Well-regarded ${label} program.`);
+      reasons.push(M.majorTop15(label));
     } else if (programTier === 'strong') {
       majorScore = 70 + depthBonus;
       const named = college.popularMajors.find(m => m.category === prefs.major)?.name || label;
-      reasons.push(`${named} is one of its popular majors.`);
+      reasons.push(M.majorPopular(named, label));
     } else {
       majorScore = unlistedMajorScore(college, prefs.major);
-      cautions.push(majorScore <= 40
-        ? `It may not offer ${label} — check before applying.`
-        : `${label} isn't one of its signature programs — check the department before applying.`);
+      cautions.push(majorScore <= 40 ? M.majorMaybeNot(label) : M.majorNotSignature(label));
     }
   }
 
@@ -526,23 +472,19 @@ export function calculateCollegeMatch(college: College, prefs: StudentPreference
   const isOverBudget = !noLimit && estNetPrice > prefs.maxBudget;
   const overBudgetAmount = isOverBudget ? estNetPrice - prefs.maxBudget : 0;
   const fullNeedHelps = college.financialAid.meetsFullNeed && (priceBasis === 'standard' || priceBasis === 'in-state');
-  const basisNote = priceBasis === 'out-of-state' ? ' (out-of-state estimate)'
-    : priceBasis === 'international' ? ' (international estimate)'
-    : priceBasis === 'abroad' ? ` (international tuition + ~${shortMoney(abroadLivingCost(college))} living costs)`
-    : '';
+  const basisNote = M.basisNote(priceBasis, M.shortMoney(abroadLivingCost(college)));
 
   let budgetScore: number;
   if (noLimit) {
     budgetScore = 85 + 13 * (1 - Math.min(estNetPrice, 60000) / 60000);
-    costNote = `Est. net price ${money(estNetPrice)}/yr${basisNote}.`;
+    costNote = M.costNote(M.money(estNetPrice), basisNote);
   } else if (!isOverBudget) {
     budgetScore = 76 + 23 * (1 - estNetPrice / prefs.maxBudget);
-    costNote = `Est. net price ${money(estNetPrice)}/yr${basisNote} fits your ${shortMoney(prefs.maxBudget)} budget.`;
+    costNote = M.costFits(M.money(estNetPrice), basisNote, M.shortMoney(prefs.maxBudget));
   } else {
     const over = (overBudgetAmount / prefs.maxBudget) * (fullNeedHelps ? 0.6 : 1);
     budgetScore = Math.max(5, 60 - 140 * over);
-    cautions.push(`Est. net price ${money(estNetPrice)}/yr${basisNote} is ${money(overBudgetAmount)} over your budget.` +
-      (fullNeedHelps ? ' It meets 100% of demonstrated need, so your real price could be lower.' : ''));
+    cautions.push(M.overBudget(M.money(estNetPrice), basisNote, M.money(overBudgetAmount)) + (fullNeedHelps ? M.fullNeedHelps : ''));
   }
   budgetScore = Math.round(clamp(budgetScore, 5, 99));
 
@@ -556,17 +498,17 @@ export function calculateCollegeMatch(college: College, prefs: StudentPreference
   const envScore = Math.round(regionScore * 0.25 + settingScore * 0.4 + sizeScore * 0.35);
 
   if (prefs.settings.length > 0 && settingDist === 0) {
-    reasons.push(`${SETTING_LABELS[college.setting] || college.setting} campus in ${college.city}, like you wanted.`);
+    reasons.push(M.settingMatch(college.setting, college.city));
   }
   if (prefs.sizeTiers.length > 0 && isSizeMatch) {
-    reasons.push(`A ${SIZE_LABELS[college.sizeTier]} school with ${fmt(college.undergradEnrollment)} undergraduates.`);
+    reasons.push(M.sizeMatch(college.sizeTier, M.num(college.undergradEnrollment)));
   } else if (!isSizeMatch) {
-    cautions.push(`${fmt(college.undergradEnrollment)} undergraduates — ${SIZE_LABELS[college.sizeTier]}, not the size you picked.`);
+    cautions.push(M.sizeMismatch(M.num(college.undergradEnrollment), college.sizeTier));
   }
 
   // ── 5. Priority (10%) ──
   const priorityScore = Math.round(scorePriority(college, prefs.priority, estNetPrice));
-  if (priorityScore >= 80) reasons.push(PRIORITY_REASONS[prefs.priority](college));
+  if (priorityScore >= 80) reasons.push(M.priorityReason(prefs.priority, college.financialAid.meetsFullNeed));
 
   // ── 6. Admission outlook (20%) ──
   const outlookScore = Math.round(outlookFromLikelihood(likelihood));
@@ -617,7 +559,7 @@ export function calculateCollegeMatch(college: College, prefs: StudentPreference
     priceBasis,
     isSizeMatch,
     programTier,
-    specialMission: special ? special.label : null,
+    specialMission: special ? M.specialLabel(special.label) : null,
     teachingLanguage: language,
     testPolicy: policy,
   };
@@ -739,8 +681,9 @@ export function rankColleges(
   prefs: StudentPreferences,
   colleges: College[],
   minResults: number = 5,
+  M: MatchMessages = EN_MESSAGES,
 ): { results: CollegeMatchResult[]; meta: MatchMetadata } {
-  const scored = colleges.map(college => calculateCollegeMatch(college, prefs));
+  const scored = colleges.map(college => calculateCollegeMatch(college, prefs, M));
   // Candidates are considered in fit order (without the admission outlook), so the best-fitting reach —
   // MIT for an elite CS student, say — still makes the list, just with a lower match score.
   const byScore = (x: CollegeMatchResult, y: CollegeMatchResult) => y.fitScore - x.fitScore;
@@ -758,12 +701,10 @@ export function rankColleges(
   const outRegion = scored.filter(r => !prefs.regions.includes(r.college.region)).sort(byScore);
   outRegion.forEach(r => {
     r.regionFiltered = true;
-    r.cautions = ['Outside the regions you picked.', ...r.cautions].slice(0, 3);
+    r.cautions = [M.outsideRegions, ...r.cautions].slice(0, 3);
   });
-  const regionStr = prefs.regions.map(r => REGION_LABELS[r] || r).join(' / ');
-  const regionNotice = inRegion.length === 0
-    ? `We couldn't find matches in ${regionStr} for your profile, so these come from all regions.`
-    : `Only ${inRegion.length} match${inRegion.length === 1 ? '' : 'es'} in ${regionStr}; the rest of your list comes from other regions.`;
+  const regionStr = prefs.regions.map(r => M.regionLabel(r)).join(M.regionJoiner);
+  const regionNotice = inRegion.length === 0 ? M.regionNoneFound(regionStr) : M.regionOnlyN(inRegion.length, regionStr);
 
   return { results: assembleBalancedList([...inRegion, ...outRegion], prefs), meta: { regionNotice } };
 }

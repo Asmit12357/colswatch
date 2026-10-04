@@ -1,0 +1,112 @@
+---
+// HowItWorksView.astro - Plain-language methodology for the fit score, tiers, and prices.
+// Keep these numbers in sync with src/data/matching.ts and src/data/admissions.ts.
+// Rendered at /how-it-works/ (English) and /<lang>/how-it-works/; text comes from the page's dictionary.
+import Layout from '../layouts/Layout.astro';
+import { getDict, langFromUrl, localizeHref } from '../i18n';
+
+const lang = langFromUrl(Astro.url);
+const dict = getDict(lang);
+const t = dict.howItWorks;
+const href = (path: string) => localizeHref(path, lang);
+const barColors = ['bg-ink', 'bg-link', 'bg-violet', 'bg-safety', 'bg-reach', 'bg-gold'];
+---
+
+<Layout title={dict.meta.howItWorks.title} description={dict.meta.howItWorks.description}>
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <nav class="flex items-center gap-2 text-sm text-mute" aria-label={dict.common.breadcrumbAria}>
+      <a href={href('/')} class="hover:text-ink">{dict.common.home}</a><span aria-hidden="true">/</span><span class="text-ink" aria-current="page">{t.breadcrumb}</span>
+    </nav>
+    <h1 class="display-lg mt-5 text-ink">{t.title}</h1>
+    <p class="mt-4 max-w-[60ch] text-lg leading-relaxed text-body">
+      {t.intro}
+    </p>
+
+    <div class="mt-10 rounded-[24px] border-2 border-ink bg-canvas-elevated p-6 sm:p-8">
+      <h2 class="text-xl font-semibold tracking-tight text-ink">{t.calloutHeading}</h2>
+      <p class="mt-3 text-[15px] leading-relaxed text-body">
+        {t.calloutBody}
+      </p>
+    </div>
+
+    <section id="scoring" class="mt-16 scroll-mt-20" aria-labelledby="scoring-heading">
+      <h2 id="scoring-heading" class="heading-md text-ink">{t.partsHeading}</h2>
+      <p class="mt-3 text-body">{t.partsIntro}</p>
+      <div class="mt-6 flex h-3 overflow-hidden rounded-full" aria-hidden="true">
+        {t.weights.map((w, i) => <div class={barColors[i]} style={`flex:${w.weight}`}></div>)}
+      </div>
+      <ol class="mt-8 space-y-6">
+        {t.weights.map(w => (
+          <li class="grid gap-2 border-t border-hairline pt-6 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-6">
+            <div>
+              <h3 class="text-lg font-semibold tracking-tight text-ink">{w.name}</h3>
+              <p class="text-2xl font-semibold tracking-tight tnum text-mute">{w.weight}%</p>
+            </div>
+            <p class="text-[15px] leading-relaxed text-body">{w.body}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-6 text-[15px] leading-relaxed text-body">
+        {t.penalty}
+      </p>
+      <p class="mt-3 text-[15px] leading-relaxed text-body">
+        {t.spread}
+      </p>
+    </section>
+
+    <section id="tiers" class="mt-16 scroll-mt-20" aria-labelledby="tiers-heading">
+      <h2 id="tiers-heading" class="heading-md text-ink">{t.tiersHeading}</h2>
+      <p class="mt-3 text-body">{t.tiersIntro}</p>
+      <dl class="mt-6 space-y-5">
+        <div>
+          <dt><span class="tier-badge tier-reach">{dict.names.tiers.Reach}</span></dt>
+          <dd class="mt-2 text-[15px] leading-relaxed text-body">{t.tierReach}</dd>
+        </div>
+        <div>
+          <dt><span class="tier-badge tier-target">{dict.names.tiers.Target}</span></dt>
+          <dd class="mt-2 text-[15px] leading-relaxed text-body">{t.tierTarget}</dd>
+        </div>
+        <div>
+          <dt><span class="tier-badge tier-safety">{dict.names.tiers.Safety}</span></dt>
+          <dd class="mt-2 text-[15px] leading-relaxed text-body">{t.tierSafety}</dd>
+        </div>
+      </dl>
+      <p class="mt-6 text-[15px] leading-relaxed text-body">
+        {t.tiersMix}
+      </p>
+    </section>
+
+    <section id="aid" class="mt-16 scroll-mt-20" aria-labelledby="aid-heading">
+      <h2 id="aid-heading" class="heading-md text-ink">{t.pricesHeading}</h2>
+      <ul class="mt-6 space-y-4 text-[15px] leading-relaxed text-body">
+        {t.prices.map(p => <li><strong class="font-medium text-ink">{p.label}</strong> {p.body}</li>)}
+      </ul>
+      <p class="mt-4 text-[15px] leading-relaxed text-body">{t.pricesNote}</p>
+    </section>
+
+    <section class="mt-16" aria-labelledby="notes-heading">
+      <h2 id="notes-heading" class="heading-md text-ink">{t.flagsHeading}</h2>
+      <ul class="mt-6 space-y-4 text-[15px] leading-relaxed text-body">
+        {t.flags.map(f => <li>{f}</li>)}
+      </ul>
+    </section>
+
+    <section id="faq" class="mt-16 scroll-mt-20" aria-labelledby="faq-heading">
+      <h2 id="faq-heading" class="heading-md text-ink">{t.faqHeading}</h2>
+      <div class="mt-6 divide-y divide-hairline border-y border-hairline">
+        {t.faqs.map(f => (
+          <div class="py-5">
+            <h3 class="text-base font-semibold text-ink">{f.q}</h3>
+            <p class="mt-2 text-[15px] leading-relaxed text-body">{f.a}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <div class="mt-16 rounded-[28px] bg-[#0e1b3d] px-6 py-12 text-center dark:bg-[#111a33]">
+      <h2 class="text-2xl font-semibold tracking-tight text-white sm:text-3xl">{t.ctaHeading}</h2>
+      <p class="mx-auto mt-3 max-w-md text-white/75">{t.ctaBody}</p>
+      <a href={href('/#matcher')} class="btn mt-6 bg-white text-[#0e1b3d] hover:bg-white/90">{dict.common.takeQuiz}</a>
+    </div>
+  </div>
+</Layout>

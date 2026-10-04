@@ -1,0 +1,65 @@
+---
+// AboutView.astro - Mission, principles, and who the site is for.
+// Rendered at /about/ (English) and /<lang>/about/; text comes from the page's dictionary.
+import Layout from '../layouts/Layout.astro';
+import { getDict, langFromUrl, localizeHref } from '../i18n';
+
+const lang = langFromUrl(Astro.url);
+const dict = getDict(lang);
+const t = dict.about;
+const href = (path: string) => localizeHref(path, lang);
+---
+
+<Layout title={dict.meta.about.title} description={dict.meta.about.description}>
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <nav class="flex items-center gap-2 text-sm text-mute" aria-label={dict.common.breadcrumbAria}>
+      <a href={href('/')} class="hover:text-ink">{dict.common.home}</a><span aria-hidden="true">/</span><span class="text-ink" aria-current="page">{t.breadcrumb}</span>
+    </nav>
+    <h1 class="display-lg mt-5 max-w-[18ch] text-ink">{t.title}</h1>
+    <p class="mt-5 max-w-[58ch] text-lg leading-relaxed text-body">
+      {t.intro}
+    </p>
+
+    <div class="relative mt-10 overflow-hidden rounded-[28px]">
+      <img src="/images/campus-life.jpg" alt={t.imageAlt} class="h-56 w-full object-cover photo-soft sm:h-80" loading="lazy" width="1200" height="600" />
+    </div>
+
+    <div class="prose-ez mt-12">
+      <h2 class="!mt-0">{t.whyHeading}</h2>
+      {t.whyHtml.map(p => <p set:html={p} />)}
+    </div>
+
+    <section class="mt-16" aria-labelledby="principles-heading">
+      <h2 id="principles-heading" class="heading-md text-ink">{t.principlesHeading}</h2>
+      <div class="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+        {t.principles.map(p => (
+          <div class="border-t-2 border-ink pt-4">
+            <h3 class="text-lg font-semibold tracking-tight text-ink">{p.title}</h3>
+            <p class="mt-2 text-[15px] leading-relaxed text-body">{p.body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-16" aria-labelledby="serve-heading">
+      <h2 id="serve-heading" class="heading-md text-ink">{t.forHeading}</h2>
+      <dl class="mt-8 grid gap-6 sm:grid-cols-3">
+        {t.audiences.map(a => (
+          <div>
+            <dt class="font-semibold text-ink">{a.title}</dt>
+            <dd class="mt-1.5 text-[15px] leading-relaxed text-body">{a.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <div class="mt-16 rounded-[28px] bg-[#0e1b3d] px-6 py-12 text-center dark:bg-[#111a33]">
+      <h2 class="text-2xl font-semibold tracking-tight text-white sm:text-3xl">{t.ctaHeading}</h2>
+      <p class="mx-auto mt-3 max-w-md text-white/75">{t.ctaBody}</p>
+      <div class="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+        <a href={href('/#matcher')} class="btn bg-white text-[#0e1b3d] hover:bg-white/90">{dict.common.takeQuiz}</a>
+        <a href={href('/colleges/')} class="btn border border-white/25 text-white hover:bg-white/10">{dict.common.browseAllColleges}</a>
+      </div>
+    </div>
+  </div>
+</Layout>
