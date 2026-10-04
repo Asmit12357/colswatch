@@ -19,11 +19,11 @@ const svg = `
   <rect x="560" y="0" width="640" height="630" fill="#111f47"/>
 
   <g transform="translate(80 80)">
-    <rect width="44" height="44" rx="11" fill="#ffffff" fill-opacity="0.08"/>
-    <rect x="25" y="10" width="12" height="5.5" rx="2.75" fill="#ff8a4c"/>
-    <rect x="12" y="19.5" width="20" height="5.5" rx="2.75" fill="#7392ff"/>
-    <rect x="7" y="29" width="12" height="5.5" rx="2.75" fill="#3dd68c"/>
-    <rect x="20.5" y="6" width="3" height="32" rx="1.5" fill="#ffffff"/>
+    <g transform="scale(1.375)">
+      <rect width="32" height="32" rx="5" fill="#ffffff"/>
+      <path d="M6.75 9H14.75V12H9.95V14.5H13.95V17.5H9.95V20H14.75V23H6.75Z" fill="#111111"/>
+      <path d="M16.75 9H25.25V12L20.75 20H25.25V23H16.75V20L21.25 12H16.75Z" fill="#111111"/>
+    </g>
     <text x="60" y="30" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="600">EZ College Finder</text>
   </g>
 

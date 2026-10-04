@@ -598,6 +598,17 @@ p {
     text-underline-offset: 3px;
   }
 
+  /* Long-form text in a centered reading column (~75 characters a line); `.wide` children
+     (cards, tables) still span the full width of the container. */
+  .prose-center > * {
+    max-width: 46rem;
+    margin-inline: auto;
+  }
+
+  .prose-center > .wide {
+    max-width: none;
+  }
+
   .photo-soft {
     filter: saturate(0.92) contrast(1.02);
   }

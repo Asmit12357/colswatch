@@ -120,7 +120,8 @@ for (const acad of academics) {
       topSpreads.push(top[0].overallScore - top[top.length - 1].overallScore);
 
       for (const r of results) {
-        check(r.overallScore >= 15 && r.overallScore <= 99, `${r.college.id}: score out of range (${r.overallScore})`);
+        // 15–99, except that splitting a tie among the five picks may step below 15
+        check(r.overallScore >= 1 && r.overallScore <= 99 && (r.overallScore >= 15 || top.includes(r)), `${r.college.id}: score out of range (${r.overallScore})`);
         for (const v of Object.values(r.subscores)) check(Number.isFinite(v) && v >= 0 && v <= 100, `${r.college.id}: bad subscore ${v}`);
         for (const text of [...r.reasons, ...r.cautions, r.academicNote, r.costNote].filter(t => t !== null)) {
           check(typeof text === 'string' && text.length > 5 && !/undefined|NaN|null/.test(text), `${r.college.id}: bad explanation text "${text}"`);
@@ -154,7 +155,7 @@ for (const acad of academics) {
 
       // US residents who leave location open get realistic study-abroad picks only
       const COMMON = ['United States', 'United Kingdom', 'Ireland', 'Canada', 'Australia', 'New Zealand', 'Singapore', 'Hong Kong', 'Netherlands'];
-      if (prefs.regions.length === 0 && prefs.homeState && prefs.homeState !== 'intl') {
+      if (prefs.regions.length === 0 && prefs.homeState !== 'intl') {
         check(top.every(r => COMMON.includes(r.college.country)), `uncommon study-abroad pick in top 5 for a US resident: ${top.map(r => r.college.country).join(', ')} (${label})`);
       }
 
@@ -208,6 +209,18 @@ check(calculateCollegeMatch(byId('michigan'), { ...avg, homeState: 'TX' }).price
 check(calculateCollegeMatch(byId('michigan'), { ...avg, homeState: 'MI' }).priceBasis === 'in-state', 'Michigan should be priced in-state for a Michigander');
 check(calculateCollegeMatch(byId('wabash-college'), avg).specialMission === "Men's college", 'Wabash should be flagged as a men\'s college');
 check(calculateCollegeMatch(byId('rmit'), avg).estNetPrice >= 28000, 'RMIT should be priced at international tuition');
+// Unknown home state: public universities are priced out-of-state (in-state everywhere would be far too optimistic)
+for (const c of COLLEGES.filter(x => x.country === 'United States' && x.type === 'public').slice(0, 200)) {
+  const { price, basis } = estimateNetPrice(c, null);
+  check(basis === 'out-of-state' && price === c.tuition.avgNetPrice + Math.max(0, c.tuition.outOfState - c.tuition.inState), `${c.id}: unknown home state should get the out-of-state estimate`);
+}
+// Fallback picks that sink to the floor still never show a tied score
+for (const [sat, gpa] of [[950, 2.6], [1150, 3.3], [1300, null]]) {
+  const prefs = { sat, gpa, hasNoGpa: gpa === null, major: 'cs', regions: ['west'], settings: [], sizeTiers: ['small'], maxBudget: 25000, priority: 'diversity', homeState: 'intl' };
+  const scores = rankColleges(prefs, COLLEGES).results.slice(0, 5).map(r => r.overallScore);
+  check(new Set(scores).size === scores.length && scores.every(s => s >= 1), `tied or invalid floor scores for ${sat}/${gpa}: ${scores.join(', ')}`);
+}
+
 // Test-blind colleges (UC, CSU) ignore the SAT entirely
 const ucla = byId('ucla');
 check(testPolicy(ucla) === 'blind' && testPolicy(byId('csulb')) === 'blind' && testPolicy(byId('mit')) === 'required' && testPolicy(byId('columbia')) === null, 'test policy classification');

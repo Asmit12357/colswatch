@@ -42,14 +42,22 @@ const outOfStateEstimate = isPublicUs ? college.tuition.avgNetPrice + Math.max(0
 const categoryLabel = Object.fromEntries(MAJOR_CATEGORIES.map(m => [m.id, m.label]));
 const TIER_TEXT: Record<string, string> = { 'top-5': 'Standout program', 'top-10': 'Highly regarded', 'top-15': 'Well regarded', strong: 'Popular major' };
 
-// Similar colleges: same region, comparable selectivity, shared fields
+// Similar colleges: same region and the same kind of institution (public or private, size, research
+// focus, country), then comparable selectivity and shared fields. Without the institution terms a huge
+// public flagship would be matched to small private colleges just because their admit rates line up.
+const SIZE_ORDER = ['small', 'medium', 'large'];
+const isResearch = (c: College) => c.strengths.includes('research');
 const similar = COLLEGES
   .filter(c => c.id !== college.id && c.region === college.region)
   .map(c => {
     const shared = c.popularMajors.filter(m => college.popularMajors.some(x => x.category === m.category)).length;
-    const selectivityGap = Math.abs(c.academics.acceptanceRate - a.acceptanceRate) / 10;
+    const selectivityGap = Math.abs(c.academics.acceptanceRate - a.acceptanceRate) / 15;
     const satGap = a.sat25 > 0 && c.academics.sat25 > 0 ? Math.abs((c.academics.sat25 + c.academics.sat75) - (a.sat25 + a.sat75)) / 120 : 2;
-    return { c, score: shared * 1.2 - selectivityGap - satGap - (c.sizeTier === college.sizeTier ? 0 : 0.6) };
+    const kindGap = (c.type === college.type ? 0 : 2.5)
+      + Math.abs(SIZE_ORDER.indexOf(c.sizeTier) - SIZE_ORDER.indexOf(college.sizeTier)) * 1.5
+      + (isResearch(c) === isResearch(college) ? 0 : 0.6)
+      + (c.country === college.country ? 0 : 1.5);
+    return { c, score: shared * 1.2 - selectivityGap - satGap - kindGap };
   })
   .sort((x, y) => y.score - x.score)
   .slice(0, 4)

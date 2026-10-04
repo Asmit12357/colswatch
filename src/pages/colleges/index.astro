@@ -131,7 +131,7 @@ const initialColleges = COLLEGES.slice(0, BATCH);
 
     const sort = sortSelect.value;
     if (sort === 'name') filtered.sort((a, b) => a.name.localeCompare(b.name));
-    else if (sort === 'price') filtered.sort((a, b) => a.price - b.price || a.popularity - b.popularity);
+    else if (sort === 'price') filtered.sort((a, b) => (a.sortPrice ?? a.price) - (b.sortPrice ?? b.price) || a.popularity - b.popularity);
     else if (sort === 'selective') filtered.sort((a, b) => a.acceptanceRate - b.acceptanceRate || a.popularity - b.popularity);
     else filtered.sort((a, b) => relevance(a, q) - relevance(b, q) || a.popularity - b.popularity);
 

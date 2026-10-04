@@ -89,6 +89,29 @@ export function classifyTier(p: AcademicProfile, sat: number | null, gpa: number
   return tierFromLikelihood(p.acceptanceRate, admitLikelihood(p.acceptanceRate, zInfo ? zInfo.z : null));
 }
 
+// ── Testing policy ──────────────────────────────────────────────────────────
+// Most colleges are test-optional, but these require an SAT or ACT score (2026–27 cycle).
+// Test-optional students see them flagged and kept out of the five headline picks.
+const TEST_REQUIRED = new Set([
+  'mit', 'caltech', 'harvard', 'yale', 'princeton', 'dartmouth', 'brown', 'upenn', 'cornell', 'stanford',
+  'georgetown', 'johns-hopkins', 'carnegie-mellon', 'ut-austin', 'purdue', 'georgia-tech', 'univ-georgia',
+  // Florida's public universities all require scores
+  'florida', 'fsu', 'famu', 'ucf', 'usf', 'fiu', 'fgcu-florida', 'unf-florida', 'fau-florida', 'uwf',
+]);
+
+export type TestPolicy = 'required' | 'blind' | null;
+
+/**
+ * 'required': SAT/ACT scores are needed to apply. 'blind': scores are ignored entirely
+ * (the University of California and California State University systems), so only the
+ * GPA is compared.
+ */
+export function testPolicy(c: { id: string; state: string; type: string; country: string }): TestPolicy {
+  if (TEST_REQUIRED.has(c.id)) return 'required';
+  if (c.country === 'United States' && c.state === 'CA' && c.type === 'public') return 'blind';
+  return null;
+}
+
 export type SatPosition = 'below' | 'lower-half' | 'upper-half' | 'above';
 
 /** Plain-language position of an SAT score against a college's middle-50% range. */

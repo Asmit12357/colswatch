@@ -2,7 +2,7 @@
 // client-side filtering, and the explore pages' progressive "load more" grids.
 // Keep it dependency-free (no dataset imports) so client bundles stay small.
 
-import { classifyTier, hasSatRange, type Tier } from '../data/admissions';
+import { classifyTier, hasSatRange, testPolicy, type Tier } from '../data/admissions';
 
 /** Slim, serializable view of a college: what a card, filter, or sort needs. */
 export interface CollegeCardItem {
@@ -24,6 +24,8 @@ export interface CollegeCardItem {
   /** Yearly price shown on the card: average net price in the US, international tuition abroad. */
   price: number;
   priceKind: 'net' | 'intl';
+  /** Comparable yearly cost for sorting: the price above, plus living costs for universities abroad. */
+  sortPrice: number;
   majors: string[];
   description: string;
   tuitionNote: string;
@@ -98,8 +100,10 @@ export function tierBadgeHtml(tier: Tier | null | undefined): string {
  */
 export function renderCollegeCard(item: CollegeCardItem, options: { userSat?: number | null; eager?: boolean } = {}): string {
   const userSat = options.userSat && options.userSat >= 400 && options.userSat <= 1600 ? options.userSat : null;
-  const tier = userSat ? classifyTier(item, userSat, null) : null;
-  const hasSat = hasSatRange(item);
+  // Test-blind colleges (UC, Cal State) ignore the SAT, so their old published ranges aren't shown or used.
+  const testBlind = testPolicy(item) === 'blind';
+  const tier = userSat && !testBlind ? classifyTier(item, userSat, null) : null;
+  const hasSat = !testBlind && hasSatRange(item);
   const profileUrl = `/colleges/${encodeURIComponent(item.id)}/`;
   const priceCaption = item.priceKind === 'intl' ? 'Intl. tuition' : 'Avg. net price';
 
@@ -128,9 +132,11 @@ export function renderCollegeCard(item: CollegeCardItem, options: { userSat?: nu
     <div class="mt-4">
       <div class="mb-2 flex items-baseline justify-between text-[13px]">
         <span class="text-mute">SAT middle 50%</span>
-        <span class="font-medium tnum text-ink">${hasSat ? `${item.sat25}–${item.sat75}` : '—'}</span>
+        <span class="font-medium tnum text-ink">${hasSat ? `${item.sat25}–${item.sat75}` : testBlind ? 'Not considered' : '—'}</span>
       </div>
-      ${rangeBarHtml(item.sat25, item.sat75, { you: userSat, tier })}
+      ${testBlind
+        ? '<p class="text-[13px] text-mute">Test-blind: admission rests on grades and coursework, not SAT or ACT scores.</p>'
+        : rangeBarHtml(item.sat25, item.sat75, { you: userSat, tier })}
     </div>
 
     <dl class="mt-4 grid grid-cols-2 gap-3 border-t border-hairline pt-4 text-[13px]">

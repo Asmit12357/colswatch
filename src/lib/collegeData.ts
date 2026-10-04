@@ -2,7 +2,7 @@
 // Server-side only: it pulls in the image map and pricing rules.
 
 import type { College } from '../data/colleges';
-import { abroadPrice, SPECIAL_MISSION } from '../data/matching';
+import { abroadPrice, abroadLivingCost, SPECIAL_MISSION } from '../data/matching';
 import { getCollegeImageUrl } from '../data/collegeImages';
 import type { CollegeCardItem } from './collegeCard';
 
@@ -32,6 +32,8 @@ export function toCardItem(c: College, popularity = 0): CollegeCardItem {
     acceptanceRate: c.academics.acceptanceRate,
     price,
     priceKind,
+    // US net prices already include housing; abroad we add living costs so "Lowest price" compares like with like.
+    sortPrice: priceKind === 'intl' ? price + abroadLivingCost(c) : price,
     majors: [...new Set(c.popularMajors.map(m => m.category))],
     description: c.description,
     tuitionNote: c.tuitionNote || c.tuition.tuitionNote || '',

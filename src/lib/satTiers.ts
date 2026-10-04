@@ -2,6 +2,7 @@
 // Colleges are bracketed by the midpoint of their admitted middle-50% range — "where the
 // typical admitted student scored" — so a student can find colleges where their score is typical.
 import { COLLEGES, type College } from '../data/colleges';
+import { testPolicy } from '../data/admissions';
 
 export interface SatTier {
   id: string;
@@ -12,7 +13,8 @@ export interface SatTier {
 }
 
 const mid = (c: College) => (c.academics.sat25 + c.academics.sat75) / 2;
-const hasSat = (c: College) => c.academics.sat25 > 0 && c.academics.sat75 > 0;
+// Test-blind colleges (UC, Cal State) ignore the SAT, so they never go in a score bracket.
+const hasSat = (c: College) => c.academics.sat25 > 0 && c.academics.sat75 > 0 && testPolicy(c) !== 'blind';
 
 export const SAT_TIERS: SatTier[] = [
   {
@@ -47,7 +49,7 @@ export const SAT_TIERS: SatTier[] = [
     id: 'test-optional',
     title: 'Colleges where test scores matter less',
     range: 'Scores matter less',
-    description: 'US colleges that admit at least two-thirds of applicants, so a missing or modest SAT rarely decides your application. Most are test-optional — confirm each college\'s current testing policy on its admissions site.',
-    colleges: COLLEGES.filter(c => c.country === 'United States' && c.academics.acceptanceRate >= 66),
+    description: 'US colleges that admit at least two-thirds of applicants, so a missing or modest SAT rarely decides your application, plus the UC and Cal State campuses, which ignore test scores entirely. Most are test-optional — confirm each college\'s current testing policy on its admissions site.',
+    colleges: COLLEGES.filter(c => c.country === 'United States' && testPolicy(c) !== 'required' && (c.academics.acceptanceRate >= 66 || testPolicy(c) === 'blind')),
   },
 ];

@@ -6,6 +6,8 @@ import {
   satPosition,
   hasSatRange,
   unweightedAvgGpa,
+  testPolicy,
+  type TestPolicy,
   clamp,
   type Tier,
   type SatPosition,
@@ -41,15 +43,16 @@ export interface MatchSubscores {
 
 export type ProgramTier = 'top-5' | 'top-10' | 'top-15' | 'strong';
 /**
- * in-state / out-of-state / international: a US public university priced for where the student lives.
+ * in-state / out-of-state / international: a US public university priced for where the student lives
+ * (out-of-state when they didn't say).
  * abroad: a university outside the US, priced at its international tuition.
- * standard: the published average net price (US private universities, or home state unknown).
+ * standard: the published average net price (US private universities).
  */
 export type PriceBasis = 'in-state' | 'out-of-state' | 'international' | 'abroad' | 'standard';
 
 export interface CollegeMatchResult {
   college: College;
-  overallScore: number; // 15–99 match score shown to the student
+  overallScore: number; // match score shown to the student: 15–99 (a headline tie-split can go lower)
   /** Unrounded match score, used for ordering and to break display ties. */
   preciseScore: number;
   /** Fit without the admission outlook; picks within each tier are chosen by this. */
@@ -240,27 +243,8 @@ export function teachingLanguage(c: Pick<College, 'id' | 'country'>): string | n
 }
 
 // ── Testing policy ──────────────────────────────────────────────────────────
-// Most colleges are test-optional, but these require an SAT or ACT score (2026–27 cycle).
-// Test-optional students see them flagged and kept out of the five headline picks.
-const TEST_REQUIRED = new Set([
-  'mit', 'caltech', 'harvard', 'yale', 'princeton', 'dartmouth', 'brown', 'upenn', 'cornell', 'stanford',
-  'georgetown', 'johns-hopkins', 'carnegie-mellon', 'ut-austin', 'purdue', 'georgia-tech', 'univ-georgia',
-  // Florida's public universities all require scores
-  'florida', 'fsu', 'famu', 'ucf', 'usf', 'fiu', 'fgcu-florida', 'unf-florida', 'fau-florida', 'uwf',
-]);
-
-export type TestPolicy = 'required' | 'blind' | null;
-
-/**
- * 'required': SAT/ACT scores are needed to apply. 'blind': scores are ignored entirely
- * (the University of California and California State University systems), so only the
- * GPA is compared.
- */
-export function testPolicy(c: Pick<College, 'id' | 'state' | 'type' | 'country'>): TestPolicy {
-  if (TEST_REQUIRED.has(c.id)) return 'required';
-  if (c.country === 'United States' && c.state === 'CA' && c.type === 'public') return 'blind';
-  return null;
-}
+// TEST_REQUIRED and testPolicy() live in admissions.ts so pages and cards can use them cheaply.
+export { testPolicy, type TestPolicy } from './admissions.ts';
 
 /** Where US students most often go abroad for a full degree; used to keep "anywhere" lists realistic. */
 const COMMON_DEGREE_DESTINATIONS = new Set([
@@ -300,7 +284,9 @@ const round50 = (n: number) => Math.round(n / 50) * 50;
  * Estimated yearly cost for this student, including living costs (US net prices already
  * include housing, so prices abroad add an estimate to compare like with like).
  * US public universities price in-state students far below everyone else, so out-of-state
- * applicants get the published tuition difference added on top of the average net price.
+ * applicants get the published tuition difference added on top of the average net price. When the
+ * student didn't say where they live, publics are priced out-of-state: that is what they'd pay at all
+ * but at most one state's universities, so in-state prices everywhere would be far too optimistic.
  * Students from outside the US can't get federal or state grants and get little need-based
  * aid outside the colleges that meet full need, so they are priced from published tuition.
  */
@@ -318,8 +304,8 @@ export function estimateNetPrice(c: College, homeState?: string | null): { price
     return { price: Math.max(base + differential, fromTuition), basis: 'international' };
   }
 
-  if (!isUsPublic || !homeState) return { price: base, basis: 'standard' };
-  if (homeState === c.state) return { price: base, basis: 'in-state' };
+  if (!isUsPublic) return { price: base, basis: 'standard' };
+  if (homeState && homeState === c.state) return { price: base, basis: 'in-state' };
   const differential = Math.max(0, c.tuition.outOfState - c.tuition.inState);
   return { price: base + differential, basis: 'out-of-state' };
 }
@@ -667,8 +653,9 @@ function setDisplayScores(list: CollegeMatchResult[], headline: number): College
     r.overallScore = Math.round(clamp(anchor - widened, 15, 99));
   }
   // The picks' unrounded scores always differ, so a rounding tie is split: the lower one shows a point less.
+  // This is the only step allowed below the usual floor of 15, so fallback picks parked at 15 never tie.
   for (let i = 1; i < Math.min(headline, list.length); i++) {
-    if (list[i].overallScore >= list[i - 1].overallScore) list[i].overallScore = Math.max(15, list[i - 1].overallScore - 1);
+    if (list[i].overallScore >= list[i - 1].overallScore) list[i].overallScore = Math.max(1, list[i - 1].overallScore - 1);
   }
   return list;
 }
@@ -687,7 +674,8 @@ function assembleBalancedList(pool: CollegeMatchResult[], prefs: StudentPreferen
   // abroad only from common degree destinations, and test-optional students never headline a college
   // that requires scores; everything else stays available under "show more".
   const wantsInternational = prefs.regions.includes('international');
-  const livesInUs = !!prefs.homeState && prefs.homeState !== 'intl';
+  // Anyone who didn't say they live outside the US is treated as US-based here (most visitors are).
+  const livesInUs = prefs.homeState !== 'intl';
   const isOpenToStudent = (r: CollegeMatchResult) =>
     !r.specialMission &&
     !(r.testPolicy === 'required' && prefs.sat === null) &&

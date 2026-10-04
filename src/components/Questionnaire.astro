@@ -1040,7 +1040,7 @@ const check = '<svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria
       notices.push('Every college that fits all your answers is a reach for you. Widening your budget, size, or regions will add safer options to your list.');
     }
     if (p.homeState === 'intl') notices.push('US colleges give international students little financial aid, so US prices here are estimated from published tuition plus living costs. Colleges that meet full financial need for admitted students can cost much less.');
-    if (!p.homeState) notices.push('You didn\'t share where you live, so public universities show in-state prices. Students from other states usually pay much more.');
+    if (!p.homeState) notices.push('You didn\'t share where you live, so public universities show out-of-state prices. Your own state’s public universities will usually cost much less.');
     el.innerHTML = notices.map(n => `
       <p class="flex items-start gap-2.5 rounded-xl bg-warning-soft px-4 py-3 text-sm leading-relaxed text-warning-deep">
         <svg class="mt-0.5 h-4 w-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/></svg>

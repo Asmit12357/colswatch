@@ -4,6 +4,10 @@ import Layout from '../../layouts/Layout.astro';
 import CollegeBatchGrid from '../../components/CollegeBatchGrid.astro';
 import ExploreHeader from '../../components/ExploreHeader.astro';
 import { COLLEGES } from '../../data/colleges';
+import { unweightedAvgGpa } from '../../data/admissions';
+
+// Weighted averages above 4.0 (UC, Florida publics, William & Mary) are compared on an unweighted basis.
+const gpa = (c: (typeof COLLEGES)[number]) => unweightedAvgGpa(c.academics.avgGpa);
 
 const gpaBands = [
   {
@@ -11,21 +15,21 @@ const gpaBands = [
     label: '3.8 – 4.0',
     title: 'Colleges for a 3.8 – 4.0 GPA',
     subtitle: 'Where admitted students average 3.8 or higher: the Ivy League, top national universities, elite liberal arts colleges, and the most competitive flagships.',
-    colleges: COLLEGES.filter(c => c.academics.avgGpa >= 3.8),
+    colleges: COLLEGES.filter(c => gpa(c) >= 3.8),
   },
   {
     id: '3-5-to-3-79',
     label: '3.5 – 3.79',
     title: 'Colleges for a 3.5 – 3.79 GPA',
     subtitle: 'Where admitted students average 3.5 to 3.79: strong public flagships, respected private universities, and many STEM and business schools.',
-    colleges: COLLEGES.filter(c => c.academics.avgGpa >= 3.5 && c.academics.avgGpa < 3.8),
+    colleges: COLLEGES.filter(c => gpa(c) >= 3.5 && gpa(c) < 3.8),
   },
   {
     id: '3-0-to-3-49',
     label: '3.0 – 3.49',
     title: 'Colleges for a 3.0 – 3.49 GPA',
     subtitle: 'Where admitted students average 3.0 to 3.49: regional universities and colleges that welcome solid students, often with generous merit aid.',
-    colleges: COLLEGES.filter(c => c.academics.avgGpa >= 3.0 && c.academics.avgGpa < 3.5),
+    colleges: COLLEGES.filter(c => gpa(c) >= 3.0 && gpa(c) < 3.5),
   },
 ];
 ---

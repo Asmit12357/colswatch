@@ -172,7 +172,7 @@ const webAppSchema = {
         </dl>
       </div>
 
-      <article class="prose-ez mt-14 min-w-0 !max-w-none">
+      <article class="prose-ez prose-center mt-14 min-w-0 !max-w-none">
         <h2 class="!mt-0">The college search is broken. Here's a better way.</h2>
         <p>
           Let's be honest — most college search websites are frustrating. They rank schools based on sponsored pay-to-play placements, and they leave you more confused than when you started. With thousands of institutions out there, it's no wonder students feel paralyzed.
@@ -181,7 +181,7 @@ const webAppSchema = {
           That's why we built something different. Our college match quiz doesn't care about commercial hype or paid university sponsorships. It looks at what actually matters to <em>you</em> — your grades, your budget, your intended major, and the kind of campus where you'd actually be happy. Then it finds the schools that check those boxes.
         </p>
 
-        <ul class="!mt-8 grid list-none gap-3 p-0 sm:grid-cols-3">
+        <ul class="wide !mt-8 grid list-none gap-3 p-0 sm:grid-cols-3">
           {[
             { label: 'Academic depth', title: 'Holistic Profile Fit', body: 'Calibrates GPA, rigorous AP/IB coursework, and standardized score distributions.' },
             { label: 'Financial truth', title: 'Net Price & Aid Realism', body: 'Uncovers true out-of-pocket costs after institutional grants and merit aid.' },
@@ -200,7 +200,7 @@ const webAppSchema = {
           Academic preparedness is the foundation of any balanced college list. Historically, students struggled to understand how their scores compared against admitted freshman cohorts. By utilizing a specialized <strong>college finder based on GPA and SAT</strong>, applicants can instantly gauge where their credentials land across middle-fifty percentiles at top flagships, private research institutions, and selective liberal arts colleges.
         </p>
 
-        <figure class="!mt-6 overflow-hidden rounded-xl border border-hairline bg-canvas-elevated">
+        <figure class="wide !mt-6 overflow-hidden rounded-xl border border-hairline bg-canvas-elevated">
           <figcaption class="flex flex-col gap-0.5 border-b border-hairline px-4 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
             <span class="text-sm font-semibold text-ink">Official Admissions Tier Benchmark (Common Data Set Index)</span>
             <span class="text-[13px] text-mute">Admitted Class Middle-50% Ranges</span>
@@ -257,7 +257,7 @@ const webAppSchema = {
           Similarly, our <strong>international college finder</strong> functionality opens horizons to prestigious global institutions across the United Kingdom, Canada, Europe, Singapore, and Australia. Universities like Oxford, Cambridge, University of Toronto, University of British Columbia, Imperial College London, and NUS offer world-class research infrastructure, immersive cultural environments, and accelerated three-year degree tracks with competitive international tuition.
         </p>
 
-        <ul class="!mt-6 grid list-none gap-3 p-0 sm:grid-cols-2">
+        <ul class="wide !mt-6 grid list-none gap-3 p-0 sm:grid-cols-2">
           {[
             { label: 'Pathway 01', title: '2+2 Community College Transfer', body: 'Complete general education requirements with low tuition, then transfer directly into prestigious 4-year institutions like UC Berkeley, UCLA, UVA, or Michigan.' },
             { label: 'Pathway 02', title: 'Global & International Degree Programs', body: 'Explore 3-year bachelor degrees across Europe, the UK, and Canada with globally recognized credentials, direct major admission, and diverse student bodies.' },
@@ -291,7 +291,7 @@ const webAppSchema = {
             <span class="text-sm font-semibold tnum text-link">Step {i + 1}</span>
             <div class="mt-1 text-lg font-semibold tracking-tight text-ink">{step.title}</div>
             <p class="mt-1.5 text-[15px] leading-relaxed text-body" set:html={step.body} />
-            <p class="mt-3 text-[13px] text-mute">{step.note}</p>
+            <p class="mt-auto pt-3 text-[13px] text-mute">{step.note}</p>
           </li>
         ))}
       </ol>

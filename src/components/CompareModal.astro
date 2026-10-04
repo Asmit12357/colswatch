@@ -54,6 +54,7 @@
 <script>
   import type { College } from '../data/colleges';
   import { escapeHtml, FALLBACK_IMAGE, locationLabel, settingLabel } from '../lib/collegeCard';
+  import { testPolicy, unweightedAvgGpa } from '../data/admissions';
 
   const STORAGE_KEY = 'ez_compare_colleges';
   const MAX_COMPARE = 4;
@@ -181,6 +182,7 @@
   }
 
   function satOf(c: College): string {
+    if (testPolicy(c) === 'blind') return 'Not considered';
     return c.academics.sat25 > 0 ? `${c.academics.sat25}–${c.academics.sat75}` : 'Not published';
   }
 
@@ -223,7 +225,14 @@
     const rows: Array<[string, (c: College) => string]> = [
       ['Admit rate', c => `<span class="text-base font-semibold tnum text-ink">${c.academics.acceptanceRate}%</span>`],
       ['SAT middle 50%', c => `<span class="font-medium tnum text-ink">${satOf(c)}</span>`],
-      ['Average GPA', c => `<span class="tnum text-ink">${c.academics.avgGpa ? c.academics.avgGpa.toFixed(2) : '—'}</span>`],
+      ['Average GPA', c => {
+        const g = c.academics.avgGpa;
+        if (!g) return '<span class="tnum text-ink">—</span>';
+        // Some colleges only publish a weighted average above 4.0; show the unweighted estimate too.
+        return g > 4
+          ? `<span class="tnum text-ink">${g.toFixed(2)}</span><span class="block text-[12px] text-mute">weighted (~${unweightedAvgGpa(g).toFixed(2)} unweighted)</span>`
+          : `<span class="tnum text-ink">${g.toFixed(2)}</span>`;
+      }],
       ['Yearly price', c => { const p = priceOf(c); return `<span class="text-base font-semibold tnum text-ink">${p.value}</span><span class="block text-[12px] text-mute">${p.note}</span>${(c.tuitionNote || c.tuition.tuitionNote) ? `<span class="mt-1 block text-[12px] leading-snug text-mute">${escapeHtml(c.tuitionNote || c.tuition.tuitionNote)}</span>` : ''}`; }],
       ['Published tuition', c => `<span class="tnum text-body">${c.country !== 'United States' ? 'Domestic' : 'In-state'} $${c.tuition.inState.toLocaleString('en-US')}</span><span class="block tnum text-body">${c.country !== 'United States' ? 'International' : 'Out-of-state'} $${c.tuition.outOfState.toLocaleString('en-US')}</span>`],
       ['Financial aid', c => [
