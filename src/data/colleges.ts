@@ -67516,7 +67516,7 @@ export const COLLEGES: College[] = [
       "sat75": 1530,
       "act25": 31,
       "act75": 34,
-      "avgGpa": 0
+      "avgGpa": 3.72
     },
     "popularMajors": [
       {
@@ -67648,7 +67648,7 @@ export const COLLEGES: College[] = [
       "sat75": 1490,
       "act25": 0,
       "act75": 0,
-      "avgGpa": 0
+      "avgGpa": 3.4
     },
     "popularMajors": [
       {
@@ -67714,7 +67714,7 @@ export const COLLEGES: College[] = [
       "sat75": 0,
       "act25": 0,
       "act75": 0,
-      "avgGpa": 0
+      "avgGpa": 3.41
     },
     "popularMajors": [
       {
@@ -67780,7 +67780,7 @@ export const COLLEGES: College[] = [
       "sat75": 0,
       "act25": 0,
       "act75": 0,
-      "avgGpa": 0
+      "avgGpa": 3.6
     },
     "popularMajors": [
       {
@@ -67846,7 +67846,7 @@ export const COLLEGES: College[] = [
       "sat75": 1500,
       "act25": 28,
       "act75": 34,
-      "avgGpa": 0
+      "avgGpa": 3.82
     },
     "popularMajors": [
       {
@@ -68043,7 +68043,7 @@ export const COLLEGES: College[] = [
       "sat75": 1310,
       "act25": 25,
       "act75": 33,
-      "avgGpa": 0
+      "avgGpa": 3.47
     },
     "popularMajors": [
       {
@@ -68109,7 +68109,7 @@ export const COLLEGES: College[] = [
       "sat75": 1380,
       "act25": 26,
       "act75": 32,
-      "avgGpa": 0
+      "avgGpa": 3.24
     },
     "popularMajors": [
       {
@@ -68174,7 +68174,7 @@ export const COLLEGES: College[] = [
       "sat75": 0,
       "act25": 0,
       "act75": 0,
-      "avgGpa": 0
+      "avgGpa": 3.6
     },
     "popularMajors": [
       {
@@ -68240,7 +68240,7 @@ export const COLLEGES: College[] = [
       "sat75": 0,
       "act25": 0,
       "act75": 0,
-      "avgGpa": 0
+      "avgGpa": 3.38
     },
     "popularMajors": [
       {
@@ -68305,7 +68305,7 @@ export const COLLEGES: College[] = [
       "sat75": 1280,
       "act25": 23,
       "act75": 29,
-      "avgGpa": 0
+      "avgGpa": 3.43
     },
     "popularMajors": [
       {
@@ -68436,7 +68436,7 @@ export const COLLEGES: College[] = [
       "sat75": 0,
       "act25": 0,
       "act75": 0,
-      "avgGpa": 0
+      "avgGpa": 3.26
     },
     "popularMajors": [
       {
@@ -68502,7 +68502,7 @@ export const COLLEGES: College[] = [
       "sat75": 1340,
       "act25": 21,
       "act75": 29,
-      "avgGpa": 0
+      "avgGpa": 3.29
     },
     "popularMajors": [
       {
@@ -68568,7 +68568,7 @@ export const COLLEGES: College[] = [
       "sat75": 0,
       "act25": 0,
       "act75": 0,
-      "avgGpa": 0
+      "avgGpa": 3.08
     },
     "popularMajors": [
       {
@@ -68765,7 +68765,7 @@ export const COLLEGES: College[] = [
       "sat75": 1400,
       "act25": 0,
       "act75": 0,
-      "avgGpa": 0
+      "avgGpa": 3.33
     },
     "popularMajors": [
       {
@@ -68831,7 +68831,7 @@ export const COLLEGES: College[] = [
       "sat75": 0,
       "act25": 0,
       "act75": 0,
-      "avgGpa": 0
+      "avgGpa": 3.4
     },
     "popularMajors": [
       {
@@ -68896,7 +68896,7 @@ export const COLLEGES: College[] = [
       "sat75": 0,
       "act25": 0,
       "act75": 0,
-      "avgGpa": 0
+      "avgGpa": 3.44
     },
     "popularMajors": [
       {
@@ -68961,7 +68961,7 @@ export const COLLEGES: College[] = [
       "sat75": 1370,
       "act25": 22,
       "act75": 29,
-      "avgGpa": 0
+      "avgGpa": 3.6
     },
     "popularMajors": [
       {

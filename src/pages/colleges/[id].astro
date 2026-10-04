@@ -45,19 +45,30 @@ const TIER_TEXT: Record<string, string> = { 'top-5': 'Standout program', 'top-10
 // Similar colleges: same region and the same kind of institution (public or private, size, research
 // focus, country), then comparable selectivity and shared fields. Without the institution terms a huge
 // public flagship would be matched to small private colleges just because their admit rates line up.
+// Shared fields are compared by how central each field is to both colleges (cosine of their program mixes), so
+// one arts program at a university doesn't match it to an art school that lists nothing but arts.
 const SIZE_ORDER = ['small', 'medium', 'large'];
 const isResearch = (c: College) => c.strengths.includes('research');
+const fieldMix = (c: College) => {
+  const mix: Record<string, number> = {};
+  for (const m of c.popularMajors) mix[m.category] = (mix[m.category] || 0) + 1;
+  return mix;
+};
+const norm = (mix: Record<string, number>) => Math.sqrt(Object.values(mix).reduce((s, v) => s + v * v, 0));
+const ownMix = fieldMix(college);
 const similar = COLLEGES
   .filter(c => c.id !== college.id && c.region === college.region)
   .map(c => {
-    const shared = c.popularMajors.filter(m => college.popularMajors.some(x => x.category === m.category)).length;
+    const mix = fieldMix(c);
+    const dot = Object.keys(mix).reduce((s, k) => s + mix[k] * (ownMix[k] || 0), 0);
+    const fieldOverlap = norm(mix) && norm(ownMix) ? dot / (norm(mix) * norm(ownMix)) : 0;
     const selectivityGap = Math.abs(c.academics.acceptanceRate - a.acceptanceRate) / 15;
     const satGap = a.sat25 > 0 && c.academics.sat25 > 0 ? Math.abs((c.academics.sat25 + c.academics.sat75) - (a.sat25 + a.sat75)) / 120 : 2;
     const kindGap = (c.type === college.type ? 0 : 2.5)
       + Math.abs(SIZE_ORDER.indexOf(c.sizeTier) - SIZE_ORDER.indexOf(college.sizeTier)) * 1.5
       + (isResearch(c) === isResearch(college) ? 0 : 0.6)
       + (c.country === college.country ? 0 : 1.5);
-    return { c, score: shared * 1.2 - selectivityGap - satGap - kindGap };
+    return { c, score: fieldOverlap * 6 - selectivityGap - satGap - kindGap };
   })
   .sort((x, y) => y.score - x.score)
   .slice(0, 4)

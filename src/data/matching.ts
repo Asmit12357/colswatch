@@ -200,11 +200,24 @@ function unlistedMajorScore(c: College, category: string, majors: QuizMajor[]): 
   }
 }
 
+/**
+ * Art and design schools admit by portfolio, so their admit rates and SAT ranges say little about program
+ * strength. For a college whose listed programs are mostly arts, its arts programs are capped by selectivity
+ * among art schools instead: the top tier for those admitting under 35%, one step below for the rest.
+ */
+function programCeiling(c: Pick<College, 'popularMajors' | 'academics' | 'strengths' | 'sizeTier'>, category: string): number {
+  if (category === 'arts') {
+    const arts = c.popularMajors.filter(m => m.category === 'arts').length;
+    if (arts / c.popularMajors.length >= 0.75) return c.academics.acceptanceRate < 35 ? 4 : 3;
+  }
+  return institutionalCeiling(c as College);
+}
+
 export function effectiveProgramTier(c: College, category: string): ProgramTier | null {
   const entries = c.popularMajors.filter(m => m.category === category);
   if (entries.length === 0) return null;
   const claimed = Math.max(...entries.map(m => TIER_RANK[m.rankTier] || 1));
-  return RANK_TIER[Math.min(claimed, institutionalCeiling(c))];
+  return RANK_TIER[Math.min(claimed, programCeiling(c, category))];
 }
 
 // ── Special-mission colleges ────────────────────────────────────────────────
@@ -522,7 +535,7 @@ export function calculateCollegeMatch(college: College, prefs: StudentPreference
     const inField = majors.filter(m => m.category === prefs.major);
     if (inField.length > 0) {
       const claimed = Math.max(...inField.map(m => TIER_RANK[m.rankTier] || 1));
-      programTier = RANK_TIER[Math.min(claimed, institutionalCeiling(college))];
+      programTier = RANK_TIER[Math.min(claimed, programCeiling({ ...college, popularMajors: majors as College['popularMajors'] }, prefs.major))];
     }
     const specific = inField.filter(m => !GENERIC_MAJOR_NAMES.has(m.name));
     const label = M.majorLabel(prefs.major);
