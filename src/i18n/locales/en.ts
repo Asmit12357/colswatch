@@ -23,8 +23,8 @@ export const en = {
       description: 'The story and mission behind EZ College Finder: unbiased, transparent college matching grounded in verified data, with zero sponsored rankings.',
     },
     contact: {
-      title: 'Contact Us: Support, Feedback & Data Inquiries | EZ College Finder',
-      description: 'Questions, feedback, or data corrections? Get in touch with the EZ College Finder support and data teams.',
+      title: 'Contact Us: Support, Feedback & Corrections | EZ College Finder',
+      description: 'Questions, feedback, or corrections? Get in touch with the EZ College Finder team.',
     },
     directory: {
       title: 'College Directory: Search & Filter Top Colleges | EZ College Finder',
@@ -582,40 +582,8 @@ export const en = {
 
   contact: {
     breadcrumb: 'Contact',
-    title: 'Contact us',
-    intro: 'Questions, suggestions, and data corrections from students, families, and counselors are all welcome. We usually reply within two business days.',
-    channels: [
-      { title: 'Questions about your matches', body: 'Help with the quiz, your match scores, or anything that looks off in your results.', email: 'support@ezcollegefinder.com' },
-      { title: 'College data updates', body: 'Institutional research offices with updated Common Data Set, tuition, or admissions figures.', email: 'data@ezcollegefinder.com' },
-      { title: 'Counselors and partners', body: 'High school counseling teams, college-access nonprofits, and press.', email: 'partners@ezcollegefinder.com' },
-    ],
-    faqNoteHtml: 'Looking for a quick answer? The <a href="{faqHref}" class="font-medium text-link hover:underline">FAQ</a> covers SAT scores, admissions percentiles, costs, and scholarships.',
-    formHeading: 'Write to us',
-    formIntro: "Fill this in and we'll open your email app with the message ready to send to the right team.",
-    name: 'Your name',
-    email: 'Your email',
-    role: 'I am a…',
-    roles: {
-      student: 'High school student',
-      parent: 'Parent or family member',
-      counselor: 'Counselor or educator',
-      university: 'College or university representative',
-      other: 'Something else',
-    } as Record<string, string>,
-    subject: 'Subject',
-    message: 'Message',
-    privacyHtml: 'Nothing is sent until you press send in your email app. See our <a href="/privacy/" class="underline hover:text-ink">privacy policy</a>.',
-    submit: 'Open in email app',
-    successTitle: 'Your email app should now be open with your message.',
-    successBodyHtml: 'If nothing opened, copy your message and send it to {link}.',
-    /** Client-side validation. */
-    problemName: 'your name',
-    problemEmail: 'a valid email address',
-    problemSubject: 'a subject',
-    problemMessage: 'a message',
-    problemTemplate: 'Please add {list}.',
-    problemAnd: ' and ',
-    problemSep: ', ',
+    title: 'Contact Us',
+    intro: "Questions, feedback, or corrections? We'd love to hear from you.",
   },
 
   directory: {

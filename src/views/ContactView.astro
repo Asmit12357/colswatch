@@ -1,144 +1,27 @@
 ---
-// ContactView.astro - Contact page. The site has no backend, so the form composes an email in the
-// visitor's own mail app (addressed to the right team) instead of pretending to send it.
+// ContactView.astro - Contact page: one support address, no form.
 // Rendered at /contact/ (English) and /<lang>/contact/; text comes from the page's dictionary.
 import Layout from '../layouts/Layout.astro';
-import { getDict, langFromUrl, localizeHref, fmt } from '../i18n';
+import { getDict, langFromUrl, localizeHref } from '../i18n';
+
+const SUPPORT_EMAIL = 'support@ezcollegefinder.com';
 
 const lang = langFromUrl(Astro.url);
 const dict = getDict(lang);
 const t = dict.contact;
 const href = (path: string) => localizeHref(path, lang);
-const roleOrder = ['student', 'parent', 'counselor', 'university', 'other'];
-const clientText = JSON.stringify({
-  problemName: t.problemName,
-  problemEmail: t.problemEmail,
-  problemSubject: t.problemSubject,
-  problemMessage: t.problemMessage,
-  problemTemplate: t.problemTemplate,
-  problemAnd: t.problemAnd,
-  problemSep: t.problemSep,
-});
 ---
 
 <Layout title={dict.meta.contact.title} description={dict.meta.contact.description}>
-  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+  <div class="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
     <nav class="flex items-center gap-2 text-sm text-mute" aria-label={dict.common.breadcrumbAria}>
       <a href={href('/')} class="hover:text-ink">{dict.common.home}</a><span aria-hidden="true">/</span><span class="text-ink" aria-current="page">{t.breadcrumb}</span>
     </nav>
     <h1 class="display-lg mt-5 text-ink">{t.title}</h1>
-    <p class="mt-4 max-w-[56ch] text-lg leading-relaxed text-body">
-      {t.intro}
-    </p>
+    <p class="mt-4 max-w-[56ch] text-lg leading-relaxed text-body">{t.intro}</p>
 
-    <div class="mt-12 grid items-start gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-      <div class="min-w-0 space-y-4">
-        {t.channels.map(c => (
-          <div class="rounded-[20px] border border-hairline bg-canvas-elevated p-5 whisper-shadow">
-            <h2 class="text-base font-semibold text-ink">{c.title}</h2>
-            <p class="mt-1.5 text-sm leading-relaxed text-body">{c.body}</p>
-            <a href={`mailto:${c.email}`} class="mt-3 inline-block text-sm font-medium text-link hover:underline">{c.email}</a>
-          </div>
-        ))}
-        <p class="rounded-[20px] bg-sunken p-5 text-sm leading-relaxed text-body" set:html={fmt(t.faqNoteHtml, { faqHref: href('/#faq') })} />
-      </div>
-
-      <div class="min-w-0 rounded-[24px] border border-hairline bg-canvas-elevated p-6 floating-shadow sm:p-8" id="contact-card" data-i18n={clientText}>
-        <h2 class="text-xl font-semibold tracking-tight text-ink">{t.formHeading}</h2>
-        <p class="mt-1.5 text-sm leading-relaxed text-body">{t.formIntro}</p>
-
-        <form id="contact-form" class="mt-6 space-y-4" novalidate>
-          <div class="grid gap-4 sm:grid-cols-2">
-            <div>
-              <label for="name" class="mb-1.5 block text-sm font-medium text-ink">{t.name}</label>
-              <input type="text" id="name" name="name" required autocomplete="name" class="field" />
-            </div>
-            <div>
-              <label for="email" class="mb-1.5 block text-sm font-medium text-ink">{t.email}</label>
-              <input type="email" id="email" name="email" required autocomplete="email" class="field" />
-            </div>
-          </div>
-          <div>
-            <label for="role" class="mb-1.5 block text-sm font-medium text-ink">{t.role}</label>
-            <select id="role" name="role" class="field">
-              {roleOrder.map(r => <option value={r}>{t.roles[r]}</option>)}
-            </select>
-          </div>
-          <div>
-            <label for="subject" class="mb-1.5 block text-sm font-medium text-ink">{t.subject}</label>
-            <input type="text" id="subject" name="subject" required class="field" />
-          </div>
-          <div>
-            <label for="message" class="mb-1.5 block text-sm font-medium text-ink">{t.message}</label>
-            <textarea id="message" name="message" rows="6" required class="field resize-y"></textarea>
-          </div>
-
-          <p id="form-error" class="hidden rounded-xl bg-error-soft px-4 py-3 text-sm font-medium text-error" role="alert"></p>
-
-          <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <p class="text-[13px] leading-relaxed text-mute" set:html={t.privacyHtml} />
-            <button type="submit" class="btn btn-primary shrink-0 whitespace-normal text-center">{t.submit}</button>
-          </div>
-        </form>
-
-        <div id="form-success" class="mt-6 hidden rounded-xl bg-safety-soft px-4 py-4 text-sm leading-relaxed text-safety-ink" role="status">
-          <p class="font-semibold">{t.successTitle}</p>
-          <p class="mt-1" set:html={fmt(t.successBodyHtml, { link: '<a id="fallback-email" href="mailto:support@ezcollegefinder.com" class="font-medium underline">support@ezcollegefinder.com</a>' })} />
-        </div>
-      </div>
+    <div class="mt-8 rounded-[20px] border border-hairline bg-canvas-elevated p-6 whisper-shadow sm:p-8">
+      <a href={`mailto:${SUPPORT_EMAIL}`} class="break-all text-xl font-semibold tracking-tight text-link hover:underline sm:text-2xl">{SUPPORT_EMAIL}</a>
     </div>
   </div>
-
-  <script>
-    const ROUTES: Record<string, string> = {
-      student: 'support@ezcollegefinder.com',
-      parent: 'support@ezcollegefinder.com',
-      counselor: 'partners@ezcollegefinder.com',
-      university: 'data@ezcollegefinder.com',
-      other: 'support@ezcollegefinder.com',
-    };
-
-    const T = JSON.parse(document.getElementById('contact-card')?.dataset.i18n || '{}');
-    const form = document.getElementById('contact-form') as HTMLFormElement | null;
-    const error = document.getElementById('form-error');
-    const success = document.getElementById('form-success');
-    const fallback = document.getElementById('fallback-email') as HTMLAnchorElement | null;
-
-    form?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const data = new FormData(form);
-      const value = (key: string) => String(data.get(key) || '').trim();
-      const name = value('name');
-      const email = value('email');
-      const subject = value('subject');
-      const message = value('message');
-      const role = value('role') || 'other';
-
-      const problems: string[] = [];
-      if (!name) problems.push(T.problemName);
-      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) problems.push(T.problemEmail);
-      if (!subject) problems.push(T.problemSubject);
-      if (!message) problems.push(T.problemMessage);
-      if (problems.length) {
-        if (error) {
-          const list = problems.length > 1 ? problems.slice(0, -1).join(T.problemSep) + T.problemAnd + problems[problems.length - 1] : problems[0];
-          error.textContent = String(T.problemTemplate).replace('{list}', list);
-          error.classList.remove('hidden');
-        }
-        return;
-      }
-      error?.classList.add('hidden');
-
-      const to = ROUTES[role] || ROUTES.other;
-      const roleLabel = (form.querySelector('#role') as HTMLSelectElement).selectedOptions[0]?.textContent || role;
-      const body = `${message}\n\n—\n${name}\n${email}\n${roleLabel}`;
-      const href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      if (fallback) {
-        fallback.href = `mailto:${to}`;
-        fallback.textContent = to;
-      }
-      success?.classList.remove('hidden');
-      window.location.href = href;
-    });
-  </script>
 </Layout>
