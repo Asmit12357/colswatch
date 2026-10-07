@@ -14297,7 +14297,7 @@ export const COLLEGES: College[] = [
       "Direct internship pipelines into New York state government"
     ],
     "description": "Major research university offering national prominence in criminal justice, atmospheric science, cybersecurity, and public policy in New York capital.",
-    "website": "https://u-albany.edu",
+    "website": "https://albany.edu",
     "founded": 1910
   },
   {
@@ -14364,7 +14364,7 @@ export const COLLEGES: College[] = [
       "Overlooks picturesque Cayuga Lake in Ithaca"
     ],
     "description": "Distinguished private college overlooking Cayuga Lake, internationally celebrated for communications, music, physical therapy, and theater arts.",
-    "website": "https://ithaca-college.edu",
+    "website": "https://ithaca.edu",
     "founded": 1910
   },
   {
@@ -14497,7 +14497,7 @@ export const COLLEGES: College[] = [
       "Standout business programs with live trading floor"
     ],
     "description": "Franciscan liberal arts college near Albany recognized for community engagement, robust business school, and direct medical pathway programs.",
-    "website": "https://siena-college.edu",
+    "website": "https://siena.edu",
     "founded": 1910
   },
   {
@@ -14697,7 +14697,7 @@ export const COLLEGES: College[] = [
       "Top-ranked Sands College of Performing Arts"
     ],
     "description": "Private university in Lower Manhattan and Westchester delivering practical career immersion, Lubin School of Business, and performing arts.",
-    "website": "https://pace-u.edu",
+    "website": "https://pace.edu",
     "founded": 1910
   },
   {
@@ -14764,7 +14764,7 @@ export const COLLEGES: College[] = [
       "Global campuses in Rome, Paris, and Limerick"
     ],
     "description": "Major Vincentian university in Queens known for pharmacy, risk management, business, and global campus locations in Rome and Paris.",
-    "website": "https://st-johns.edu",
+    "website": "https://stjohns.edu",
     "founded": 1910
   },
   {
@@ -14830,7 +14830,7 @@ export const COLLEGES: College[] = [
       "Centrally located campuses across Manhattan"
     ],
     "description": "Premier Jewish research institution in New York City combining rigorous secular academics with Jewish scholarship and heritage.",
-    "website": "https://yeshiva-u.edu",
+    "website": "https://yu.edu",
     "founded": 1910
   },
   {
@@ -14897,7 +14897,7 @@ export const COLLEGES: College[] = [
       "Historic campus with distinctive Nott Memorial rotunda"
     ],
     "description": "Historic liberal arts college in Schenectady renowned as the first in America to integrate engineering into a traditional liberal arts curriculum.",
-    "website": "https://union-college.edu",
+    "website": "https://union.edu",
     "founded": 1910
   },
   {
@@ -15031,7 +15031,7 @@ export const COLLEGES: College[] = [
       "Championship Division I men and women ice hockey"
     ],
     "description": "Close-knit liberal arts college in northern New York celebrated for Adirondack experiential learning, environmental studies, and fierce alumni loyalty.",
-    "website": "https://st-lawrence.edu",
+    "website": "https://stlawu.edu",
     "founded": 1910
   },
   {
@@ -15098,7 +15098,7 @@ export const COLLEGES: College[] = [
       "Exceptional alumni mentoring and career placement"
     ],
     "description": "Co-educational coordinate liberal arts colleges on Seneca Lake recognized for environmental research, international study, and leadership development.",
-    "website": "https://hobart-william-smith.edu",
+    "website": "https://hws.edu",
     "founded": 1910
   },
   {
@@ -15165,8 +15165,8 @@ export const COLLEGES: College[] = [
       "AACSB-accredited College of Business & Public Management"
     ],
     "description": "Largest state system university in Pennsylvania, celebrated for music education, business, health sciences, and high student retention.",
-    "website": "https://west-chester.edu",
-    "founded": 1910
+    "website": "https://wcupa.edu",
+    "founded": 1871
   },
   {
     "id": "millersville",
@@ -15299,7 +15299,7 @@ export const COLLEGES: College[] = [
       "Beautiful 660-acre rolling campus near Pittsburgh"
     ],
     "description": "Western Pennsylvania public university known for exceptional programs in safety management, physical therapy, parks and recreation, and athletics.",
-    "website": "https://slippery-rock.edu",
+    "website": "https://sru.edu",
     "founded": 1910
   },
   {
@@ -15366,7 +15366,7 @@ export const COLLEGES: College[] = [
       "Overlooks the confluence of Pittsburgh Golden Triangle"
     ],
     "description": "Top-tier Catholic Spiritan university in downtown Pittsburgh noted for pharmacy, law, music, nursing, and medical sciences.",
-    "website": "https://duquesne.edu",
+    "website": "https://duq.edu",
     "founded": 1910
   },
   {
@@ -15432,7 +15432,7 @@ export const COLLEGES: College[] = [
       "Rich Jesuit tradition of cura personalis (care for the whole person)"
     ],
     "description": "Jesuit university in Philadelphia celebrated for food marketing, healthcare sciences, business analytics, and ethical leadership.",
-    "website": "https://saint-josephs.edu",
+    "website": "https://sju.edu",
     "founded": 1910
   },
   {
@@ -15499,7 +15499,7 @@ export const COLLEGES: College[] = [
       "Ranked among top universities in the North for undergraduate teaching"
     ],
     "description": "Jesuit university in northeastern Pennsylvania renowned for stellar medical and dental school placement, physical therapy, and business ethics.",
-    "website": "https://u-scranton.edu",
+    "website": "https://scranton.edu",
     "founded": 1910
   },
   {
@@ -15901,7 +15901,7 @@ export const COLLEGES: College[] = [
       "Exceptional alumni pipelines to Wall Street and top medical schools"
     ],
     "description": "Prestigious liberal arts college in Lancaster renowned for faculty-mentored research, government, business, and pre-med pathways.",
-    "website": "https://f-and-m.edu",
+    "website": "https://fandm.edu",
     "founded": 1910
   },
   {
@@ -15968,7 +15968,7 @@ export const COLLEGES: College[] = [
       "Only 12 miles from Midtown Manhattan with direct campus train"
     ],
     "description": "Major New Jersey public research university offering nationally recognized programs in teacher education, dance, business, and media production.",
-    "website": "https://montclair-state.edu",
+    "website": "https://montclair.edu",
     "founded": 1910
   },
   {
@@ -16035,7 +16035,7 @@ export const COLLEGES: College[] = [
       "Engaged Learning program guaranteeing experiential internships"
     ],
     "description": "Private university in Lawrenceville renowned for the Westminster Choir College heritage, accounting, education, and musical theater.",
-    "website": "https://rider-u.edu",
+    "website": "https://rider.edu",
     "founded": 1910
   },
   {
@@ -16102,7 +16102,7 @@ export const COLLEGES: College[] = [
       "Caspersen School of Graduate Studies & theological seminary"
     ],
     "description": "Idyllic wooded campus in Madison, NJ, famous for semester-long Manhattan immersion programs in Wall Street, the United Nations, and communications.",
-    "website": "https://drew-u.edu",
+    "website": "https://drew.edu",
     "founded": 1910
   },
   {
@@ -16168,7 +16168,7 @@ export const COLLEGES: College[] = [
       "Historic Great Hall at Shadow Lawn (National Historic Landmark)"
     ],
     "description": "Private coastal university in New Jersey known for marine biology, business, the Bruce Springsteen Archives, and historic Wilson Hall.",
-    "website": "https://monmouth-u.edu",
+    "website": "https://monmouth.edu",
     "founded": 1910
   },
   {
@@ -16568,7 +16568,7 @@ export const COLLEGES: College[] = [
       "Rich partnerships with Smithsonian and federal research agencies"
     ],
     "description": "National university of the Catholic Church located in Washington, D.C., renowned for philosophy, theology, architecture, music, and law.",
-    "website": "https://catholic-u.edu",
+    "website": "https://catholic.edu",
     "founded": 1910
   },
   {
@@ -16769,7 +16769,7 @@ export const COLLEGES: College[] = [
       "High medical school and law school acceptance rates"
     ],
     "description": "Public university in Newport News emphasizing leadership, classical liberal learning, pre-law, and undergraduate research in Virginia.",
-    "website": "https://christopher-newport.edu",
+    "website": "https://cnu.edu",
     "founded": 1910
   },
   {
@@ -16836,7 +16836,7 @@ export const COLLEGES: College[] = [
       "Undergraduate research symposium and honors curriculum"
     ],
     "description": "Historic public liberal arts university in Fredericksburg noted for historic preservation, political science, small seminars, and civic engagement.",
-    "website": "https://mary-washington.edu",
+    "website": "https://umw.edu",
     "founded": 1910
   },
   {
@@ -16903,7 +16903,7 @@ export const COLLEGES: College[] = [
       "Intimate student-to-faculty ratio and experiential internships"
     ],
     "description": "Scenic liberal arts college in the Blue Ridge Mountains offering hands-on research, actuarial science, creative writing, and environmental studies.",
-    "website": "https://roanoke-college.edu",
+    "website": "https://roanoke.edu",
     "founded": 1910
   },
   {
@@ -17036,7 +17036,7 @@ export const COLLEGES: College[] = [
       "Elon Experiences emphasizing internships, service, and leadership"
     ],
     "description": "Private North Carolina university nationally celebrated as the #1 institution for undergraduate teaching, study abroad, and student engagement.",
-    "website": "https://elon-u.edu",
+    "website": "https://elon.edu",
     "founded": 1910
   },
   {
@@ -17102,7 +17102,7 @@ export const COLLEGES: College[] = [
       "Premier programs in interior design and health sciences"
     ],
     "description": "Dynamic private university in North Carolina known for premier business, interior design, pharmacy, and focus on life skills and mentorship.",
-    "website": "https://high-point-u.edu",
+    "website": "https://highpoint.edu",
     "founded": 1910
   },
   {
@@ -17169,7 +17169,7 @@ export const COLLEGES: College[] = [
       "Storied Charleston campus on the banks of the Ashley River"
     ],
     "description": "Historic South Carolina military college renowned for engineering, business, criminal justice, and producing disciplined leaders for industry and service.",
-    "website": "https://the-citadel.edu",
+    "website": "https://citadel.edu",
     "founded": 1910
   },
   {
@@ -17236,7 +17236,7 @@ export const COLLEGES: College[] = [
       "Championship NCAA Division I athletic programs"
     ],
     "description": "Dynamic public university near Myrtle Beach recognized for marine science, professional golf management, resort tourism, and theater.",
-    "website": "https://coastal-carolina.edu",
+    "website": "https://coastal.edu",
     "founded": 1910
   },
   {
@@ -17302,7 +17302,7 @@ export const COLLEGES: College[] = [
       "Pioneering public health, law, and biomedical research centers"
     ],
     "description": "Innovative downtown Atlanta research powerhouse nationally celebrated as an engine of social mobility, biomedical research, and music industry study.",
-    "website": "https://georgia-state.edu",
+    "website": "https://gsu.edu",
     "founded": 1910
   },
   {
@@ -17369,7 +17369,7 @@ export const COLLEGES: College[] = [
       "Modern suburban Atlanta campuses in Kennesaw and Marietta"
     ],
     "description": "Rapidly growing public research university in metro Atlanta offering comprehensive engineering, nursing, cybersecurity, and computing programs.",
-    "website": "https://kennesaw-state.edu",
+    "website": "https://kennesaw.edu",
     "founded": 1910
   },
   {
@@ -17436,7 +17436,7 @@ export const COLLEGES: College[] = [
       "Walter F. George School of Law & comprehensive medical school"
     ],
     "description": "Historic private university in Macon with campuses in Atlanta and Savannah, noted for engineering, pharmacy, medicine, law, and Mercer On Mission.",
-    "website": "https://mercer-u.edu",
+    "website": "https://mercer.edu",
     "founded": 1910
   },
   {
@@ -17570,7 +17570,7 @@ export const COLLEGES: College[] = [
       "Pioneering marine science, cybersecurity, and planetary research"
     ],
     "description": "Private technological university on Florida Space Coast founded to train engineers for NASA, acclaimed for aerospace, robotics, and ocean engineering.",
-    "website": "https://florida-tech.edu",
+    "website": "https://fit.edu",
     "founded": 1910
   },
   {
@@ -17636,7 +17636,7 @@ export const COLLEGES: College[] = [
       "Waterfront campus in downtown Tampa near burgeoning tech hub"
     ],
     "description": "Private urban university on the Hillsborough River recognized for international business, finance, nursing, sport management, and marine science.",
-    "website": "https://u-tampa.edu",
+    "website": "https://ut.edu",
     "founded": 1910
   },
   {
@@ -17703,7 +17703,7 @@ export const COLLEGES: College[] = [
       "Daytona Beach campus with active flight line and aerospace research park"
     ],
     "description": "World largest and most prestigious aviation and aerospace university, acclaimed for aerospace engineering, pilot training, and space physics.",
-    "website": "https://embry-riddle.edu",
+    "website": "https://erau.edu",
     "founded": 1910
   },
   {
@@ -17770,7 +17770,7 @@ export const COLLEGES: College[] = [
       "Strong industry co-ops with automotive, healthcare, and robotics firms"
     ],
     "description": "Major urban research university in Midtown Detroit renowned for medicine, biomedical engineering, nursing, law, and fine arts.",
-    "website": "https://wayne-state.edu",
+    "website": "https://wayne.edu",
     "founded": 1910
   },
   {
@@ -17837,7 +17837,7 @@ export const COLLEGES: College[] = [
       "Over 200 inches of annual snowfall in historic Houghton, MI"
     ],
     "description": "Upper Peninsula research university acclaimed for rigorous engineering, forestry, computing, snow science, and enterprise team projects.",
-    "website": "https://michigan-tech.edu",
+    "website": "https://mtu.edu",
     "founded": 1910
   },
   {
@@ -17904,7 +17904,7 @@ export const COLLEGES: College[] = [
       "Historic campus minutes from Lake Michigan beaches"
     ],
     "description": "Selective Christian liberal arts college in Holland, MI, acclaimed for national leadership in undergraduate science research, dance, and humanities.",
-    "website": "https://hope-college.edu",
+    "website": "https://hope.edu",
     "founded": 1910
   },
   {
@@ -17971,7 +17971,7 @@ export const COLLEGES: College[] = [
       "High ranking for alumni pursuing PhD degrees in sciences"
     ],
     "description": "Innovative liberal arts college recognized for the K-Plan, combining rigorous academics, experiential learning, and immersive international study.",
-    "website": "https://kalamazoo-college.edu",
+    "website": "https://kzoo.edu",
     "founded": 1910
   },
   {
@@ -18038,7 +18038,7 @@ export const COLLEGES: College[] = [
       "Top-tier starting salaries and alumni corporate leadership"
     ],
     "description": "STEM and business university in Flint featuring an intensive cooperative education model where students alternate classroom terms with paid corporate work.",
-    "website": "https://kettering-u.edu",
+    "website": "https://kettering.edu",
     "founded": 1910
   },
   {
@@ -18172,7 +18172,7 @@ export const COLLEGES: College[] = [
       "Exceptional alumni career mentoring and postgraduate placement"
     ],
     "description": "Historic men liberal arts college in Crawfordsville, IN, renowned for producing leaders in business, medicine, and law guided by the Gentleman Rule.",
-    "website": "https://wabash-college.edu",
+    "website": "https://wabash.edu",
     "founded": 1910
   },
   {
@@ -18239,7 +18239,7 @@ export const COLLEGES: College[] = [
       "Convergence Center for engineering and business innovation"
     ],
     "description": "Midwest private university in Peoria acclaimed for game design, engineering, nursing, communications, and Caterpillar industry partnerships.",
-    "website": "https://bradley-u.edu",
+    "website": "https://bradley.edu",
     "founded": 1910
   },
   {
@@ -18306,7 +18306,7 @@ export const COLLEGES: College[] = [
       "Uptown Normal college-town atmosphere with high retention"
     ],
     "description": "Public university in Normal recognized as Illinois premier teacher education institution, alongside strong business, actuarial science, and arts programs.",
-    "website": "https://illinois-state.edu",
+    "website": "https://illinoisstate.edu",
     "founded": 1910
   },
   {
@@ -18507,7 +18507,7 @@ export const COLLEGES: College[] = [
       "Renewed trimester academic calendar with deep immersion"
     ],
     "description": "Pioneering liberal arts college in Galesburg, IL, famous for the Lincoln-Douglas Debates, creative writing, and student-faculty collaboration.",
-    "website": "https://knox-college.edu",
+    "website": "https://knox.edu",
     "founded": 1910
   },
   {
@@ -18573,7 +18573,7 @@ export const COLLEGES: College[] = [
       "Idyllic wooded campus adjacent to Lake Michigan bluffs"
     ],
     "description": "Suburban Chicago liberal arts college just steps from Lake Michigan, recognized for neuroscience, finance, and Chicago career internship pipelines.",
-    "website": "https://lake-forest.edu",
+    "website": "https://lakeforest.edu",
     "founded": 1910
   },
   {
@@ -18640,7 +18640,7 @@ export const COLLEGES: College[] = [
       "Bjorklunden 441-acre northern retreat on Lake Michigan"
     ],
     "description": "Wisconsin college and conservatory combining rigorous liberal arts with a world-class Conservatory of Music, famed for its Freshman Studies tradition.",
-    "website": "https://lawrence-u.edu",
+    "website": "https://lawrence.edu",
     "founded": 1910
   },
   {
@@ -18707,7 +18707,7 @@ export const COLLEGES: College[] = [
       "Career Channels connecting liberal arts to high-demand industries"
     ],
     "description": "Innovative Wisconsin liberal arts college celebrated for anthropology, museum studies, creative entrepreneurship, and career channels.",
-    "website": "https://beloit-college.edu",
+    "website": "https://beloit.edu",
     "founded": 1910
   },
   {
@@ -18774,7 +18774,7 @@ export const COLLEGES: College[] = [
       "Peck School of the Arts with top-ranked film and theatre programs"
     ],
     "description": "Major urban research university on Lake Michigan, home to Wisconsin only school of freshwater sciences, architecture, and film school.",
-    "website": "https://uw-milwaukee.edu",
+    "website": "https://uwm.edu",
     "founded": 1910
   },
   {
@@ -18841,7 +18841,7 @@ export const COLLEGES: College[] = [
       "Active outdoor lifestyle surrounded by scenic bluffs and waterways"
     ],
     "description": "Top-ranked public university nestled among the Mississippi River bluffs, celebrated for physical therapy, occupational therapy, and biology.",
-    "website": "https://uw-la-crosse.edu",
+    "website": "https://uwlax.edu",
     "founded": 1910
   },
   {
@@ -18908,7 +18908,7 @@ export const COLLEGES: College[] = [
       "Picturesque campus bisected by the Chippewa River"
     ],
     "description": "Wisconsin Chippewa Valley university acclaimed for nursing, business, music, and national leadership in faculty-mentored undergraduate research.",
-    "website": "https://uw-eau-claire.edu",
+    "website": "https://uwec.edu",
     "founded": 1910
   },
   {
@@ -18975,7 +18975,7 @@ export const COLLEGES: College[] = [
       "High graduate acceptance to medical, dental, and graduate schools"
     ],
     "description": "Swedish-heritage Lutheran liberal arts college in Minnesota known for the Nobel Conference, physics, music, and athletics.",
-    "website": "https://gustavus-adolphus.edu",
+    "website": "https://gustavus.edu",
     "founded": 1910
   },
   {
@@ -19042,7 +19042,7 @@ export const COLLEGES: College[] = [
       "Surrounded by redwood forests, marine sanctuaries, and Humboldt Bay"
     ],
     "description": "Northern California polytechnic university surrounded by ancient redwoods and Pacific coastline, renowned for forestry, wildlife, and oceanography.",
-    "website": "https://cal-poly-humboldt.edu",
+    "website": "https://humboldt.edu",
     "founded": 1910
   },
   {
@@ -19109,7 +19109,7 @@ export const COLLEGES: College[] = [
       "Bidwell Park adjacent campus with classic brick architecture"
     ],
     "description": "Northern California university celebrated for engineering, business, agriculture, construction management, and vibrant campus community.",
-    "website": "https://chico-state.edu",
+    "website": "https://www.csuchico.edu",
     "founded": 1910
   },
   {
@@ -19176,7 +19176,7 @@ export const COLLEGES: College[] = [
       "Massive alumni impact driving the economic engine of California Central Valley"
     ],
     "description": "Central Valley powerhouse celebrated for agriculture, engineering, nursing, criminology, and vibrant athletic traditions.",
-    "website": "https://fresno-state.edu",
+    "website": "https://fresnostate.edu",
     "founded": 1910
   },
   {
@@ -19242,7 +19242,7 @@ export const COLLEGES: College[] = [
       "Tranquil suburban campus located 45 miles north of San Francisco"
     ],
     "description": "Wine Country university in Rohnert Park known for the Wine Business Institute, Green Music Center, and strong liberal arts and sciences.",
-    "website": "https://sonoma-state.edu",
+    "website": "https://sonoma.edu",
     "founded": 1910
   },
   {
@@ -19309,7 +19309,7 @@ export const COLLEGES: College[] = [
       "Historic ivy-covered brick campus in Stockton with tree-lined quads"
     ],
     "description": "California first chartered university, offering top accelerated programs in dentistry, pharmacy, speech pathology, and engineering.",
-    "website": "https://u-pacific.edu",
+    "website": "https://www.pacific.edu",
     "founded": 1910
   },
   {
@@ -19376,7 +19376,7 @@ export const COLLEGES: College[] = [
       "Picturesque citrus grove campus in Redlands with mountain views"
     ],
     "description": "Southern California private university known for spatial studies (GIS), music, communication disorders, and individualized Johnston Center degrees.",
-    "website": "https://u-redlands.edu",
+    "website": "https://redlands.edu",
     "founded": 1910
   },
   {
@@ -19442,7 +19442,7 @@ export const COLLEGES: College[] = [
       "Consistently ranked among the safest and most scenic campuses in California"
     ],
     "description": "Southern California university in Thousand Oaks offering strong business, computer science, psychology, and direct faculty mentorship.",
-    "website": "https://cal-lutheran.edu",
+    "website": "https://callutheran.edu",
     "founded": 1910
   },
   {
@@ -19509,7 +19509,7 @@ export const COLLEGES: College[] = [
       "Small classes grounded in service, character, and faith"
     ],
     "description": "Coastal Christian university in San Diego perched directly on the Pacific Ocean bluffs, acclaimed for nursing, biology, and business.",
-    "website": "https://point-loma.edu",
+    "website": "https://pointloma.edu",
     "founded": 1910
   },
   {
@@ -19643,7 +19643,7 @@ export const COLLEGES: College[] = [
       "Emphasizes gospel reconciliation, global engagement, and ethics"
     ],
     "description": "Christian university located in Seattle Queen Anne neighborhood, recognized for nursing, business, education, and tech industry internships.",
-    "website": "https://seattle-pacific.edu",
+    "website": "https://spu.edu",
     "founded": 1910
   },
   {
@@ -19710,7 +19710,7 @@ export const COLLEGES: College[] = [
       "Leader in green architecture, sustainability research, and social mobility"
     ],
     "description": "Oregon major urban research university in downtown Portland, acclaimed for urban planning, sustainability, graphic design, and social work.",
-    "website": "https://portland-state.edu",
+    "website": "https://pdx.edu",
     "founded": 1910
   },
   {
@@ -19777,7 +19777,7 @@ export const COLLEGES: College[] = [
       "Stunning forested campus adjacent to Tryon Creek State Natural Area"
     ],
     "description": "Selective Portland liberal arts college nestled in scenic forest bluffs, celebrated for environmental law, overseas study, and humanities.",
-    "website": "https://lewis-and-clark.edu",
+    "website": "https://lclark.edu",
     "founded": 1910
   },
   {
@@ -19843,7 +19843,7 @@ export const COLLEGES: College[] = [
       "National record for consecutive winning seasons in NCAA college football"
     ],
     "description": "Historic Willamette Valley university acclaimed for nursing, wine studies, business, and Division III athletic excellence.",
-    "website": "https://linfield-u.edu",
+    "website": "https://linfield.edu",
     "founded": 1910
   },
   {
@@ -19910,7 +19910,7 @@ export const COLLEGES: College[] = [
       "Rapidly growing research expenditures and Carnegie research elevation"
     ],
     "description": "Idaho largest public research university, recognized for materials science, cybersecurity, nursing, and the iconic blue football turf.",
-    "website": "https://boise-state.edu",
+    "website": "https://boisestate.edu",
     "founded": 1910
   },
   {
@@ -19977,7 +19977,7 @@ export const COLLEGES: College[] = [
       "Voted best value public university in the West for high ROI"
     ],
     "description": "Idaho historic land-grant research university in Moscow, acclaimed for agricultural sciences, natural resources, engineering, and law.",
-    "website": "https://u-idaho.edu",
+    "website": "https://uidaho.edu",
     "founded": 1910
   },
   {
@@ -20044,7 +20044,7 @@ export const COLLEGES: College[] = [
       "Minutes from Yellowstone National Park and world-class skiing"
     ],
     "description": "Premier land-grant research university in Bozeman surrounded by mountain ranges, renowned for STEM, optics, agriculture, and snow science.",
-    "website": "https://montana-state.edu",
+    "website": "https://montana.edu",
     "founded": 1910
   },
   {
@@ -20111,7 +20111,7 @@ export const COLLEGES: College[] = [
       "Historic campus at the base of Mount Sentinel in Missoula"
     ],
     "description": "Flagship university in Missoula renowned for forestry, wildlife biology, creative writing, journalism, and environmental science.",
-    "website": "https://u-montana.edu",
+    "website": "https://umt.edu",
     "founded": 1910
   },
   {
@@ -20178,7 +20178,7 @@ export const COLLEGES: College[] = [
       "Nestled between the Snowy Range and Laramie Range at 7,220 feet"
     ],
     "description": "Wyoming only four-year university, offering exceptional value and resources in petroleum engineering, geology, agriculture, and rodeo.",
-    "website": "https://u-wyoming.edu",
+    "website": "https://www.uwyo.edu",
     "founded": 1910
   },
   {
@@ -20245,7 +20245,7 @@ export const COLLEGES: College[] = [
       "Top 1% in ROI nationwide for science and engineering graduates"
     ],
     "description": "Specialized STEM research university in Socorro renowned for astrophysics, hydrology, cybersecurity, and materials engineering.",
-    "website": "https://new-mexico-tech.edu",
+    "website": "https://nmt.edu",
     "founded": 1910
   },
   {
@@ -20312,7 +20312,7 @@ export const COLLEGES: College[] = [
       "Unique Pueblo Revival architecture across the central Albuquerque campus"
     ],
     "description": "Flagship research university in Albuquerque noted for Latin American studies, medicine, nuclear engineering, and distinctive Pueblo Revival architecture.",
-    "website": "https://u-new-mexico.edu",
+    "website": "https://unm.edu",
     "founded": 1910
   },
   {
@@ -20379,7 +20379,7 @@ export const COLLEGES: College[] = [
       "Designated land-, sea-, and space-grant research university"
     ],
     "description": "Pacific flagship research university celebrated for oceanography, astronomy, tropical agriculture, marine biology, and indigenous language revitalization.",
-    "website": "https://u-hawaii-manoa.edu",
+    "website": "https://manoa.hawaii.edu",
     "founded": 1910
   },
   {
@@ -20446,7 +20446,7 @@ export const COLLEGES: College[] = [
       "Leading global authority on Arctic climate, permafrost, and aurora borealis"
     ],
     "description": "America Arctic research university, internationally recognized for climate science, geophysics, permafrost studies, and indigenous scholarship.",
-    "website": "https://u-alaska-fairbanks.edu",
+    "website": "https://uaf.edu",
     "founded": 1910
   },
   {
@@ -20513,7 +20513,7 @@ export const COLLEGES: College[] = [
       "Strong industry connections and experiential internships throughout Toledo, OH and surrounding metro hubs"
     ],
     "description": "University of Toledo is an esteemed institution situated in Toledo, OH, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://u-toledo.edu",
+    "website": "https://www.utoledo.edu",
     "founded": 1910
   },
   {
@@ -20580,7 +20580,7 @@ export const COLLEGES: College[] = [
       "Engaged student body in Bowling Green, OH with deep collegiate traditions, leadership programs, and service learning"
     ],
     "description": "Bowling Green State University is an esteemed institution situated in Bowling Green, OH, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://bowling-green.edu",
+    "website": "https://bgsu.edu",
     "founded": 1910
   },
   {
@@ -20647,7 +20647,7 @@ export const COLLEGES: College[] = [
       "Prime location in Kent, OH offering easy access to cultural attractions, dining, and outdoor recreation"
     ],
     "description": "Kent State University is an esteemed institution situated in Kent, OH, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://kent-state.edu",
+    "website": "https://www.kent.edu",
     "founded": 1910
   },
   {
@@ -20714,7 +20714,7 @@ export const COLLEGES: College[] = [
       "Close-knit collegiate atmosphere in Akron, OH fostering lifelong alumni relationships and community pride"
     ],
     "description": "University of Akron is an esteemed institution situated in Akron, OH, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://u-akron.edu",
+    "website": "https://uakron.edu",
     "founded": 1910
   },
   {
@@ -20781,7 +20781,7 @@ export const COLLEGES: College[] = [
       "Vibrant student life in Cleveland, OH featuring over 100+ active student clubs, campus arts, and recreation"
     ],
     "description": "Cleveland State University is an esteemed institution situated in Cleveland, OH, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://cleveland-state.edu",
+    "website": "https://csuohio.edu",
     "founded": 1910
   },
   {
@@ -20848,7 +20848,7 @@ export const COLLEGES: College[] = [
       "Scenic campus setting in Dayton, OH with modern collaborative study spaces and residence halls"
     ],
     "description": "Wright State University is an esteemed institution situated in Dayton, OH, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://wright-state.edu",
+    "website": "https://wright.edu",
     "founded": 1910
   },
   {
@@ -20915,7 +20915,7 @@ export const COLLEGES: College[] = [
       "Strong industry connections and experiential internships throughout Granville, OH and surrounding metro hubs"
     ],
     "description": "Denison University is an esteemed institution situated in Granville, OH, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://denison-u.edu",
+    "website": "https://denison.edu",
     "founded": 1910
   },
   {
@@ -20982,7 +20982,7 @@ export const COLLEGES: College[] = [
       "Engaged student body in Oberlin, OH with deep collegiate traditions, leadership programs, and service learning"
     ],
     "description": "Oberlin College is an esteemed institution situated in Oberlin, OH, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://oberlin-college.edu",
+    "website": "https://oberlin.edu",
     "founded": 1910
   },
   {
@@ -21049,7 +21049,7 @@ export const COLLEGES: College[] = [
       "Prime location in Wooster, OH offering easy access to cultural attractions, dining, and outdoor recreation"
     ],
     "description": "The College of Wooster is an esteemed institution situated in Wooster, OH, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://college-of-wooster.edu",
+    "website": "https://wooster.edu",
     "founded": 1910
   },
   {
@@ -21116,7 +21116,7 @@ export const COLLEGES: College[] = [
       "Close-knit collegiate atmosphere in Mount Pleasant, MI fostering lifelong alumni relationships and community pride"
     ],
     "description": "Central Michigan University is an esteemed institution situated in Mount Pleasant, MI, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://central-michigan.edu",
+    "website": "https://cmich.edu",
     "founded": 1910
   },
   {
@@ -21183,7 +21183,7 @@ export const COLLEGES: College[] = [
       "Vibrant student life in Ypsilanti, MI featuring over 100+ active student clubs, campus arts, and recreation"
     ],
     "description": "Eastern Michigan University is an esteemed institution situated in Ypsilanti, MI, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://eastern-michigan.edu",
+    "website": "https://emich.edu",
     "founded": 1910
   },
   {
@@ -21250,7 +21250,7 @@ export const COLLEGES: College[] = [
       "Scenic campus setting in Rochester, MI with modern collaborative study spaces and residence halls"
     ],
     "description": "Oakland University is an esteemed institution situated in Rochester, MI, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://oakland-u.edu",
+    "website": "https://oakland.edu",
     "founded": 1910
   },
   {
@@ -21317,7 +21317,7 @@ export const COLLEGES: College[] = [
       "Strong industry connections and experiential internships throughout Big Rapids, MI and surrounding metro hubs"
     ],
     "description": "Ferris State University is an esteemed institution situated in Big Rapids, MI, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://ferris-state.edu",
+    "website": "https://ferris.edu",
     "founded": 1910
   },
   {
@@ -21384,7 +21384,7 @@ export const COLLEGES: College[] = [
       "Engaged student body in Marquette, MI with deep collegiate traditions, leadership programs, and service learning"
     ],
     "description": "Northern Michigan University is an esteemed institution situated in Marquette, MI, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://northern-michigan.edu",
+    "website": "https://nmu.edu",
     "founded": 1910
   },
   {
@@ -21451,7 +21451,7 @@ export const COLLEGES: College[] = [
       "Prime location in Albion, MI offering easy access to cultural attractions, dining, and outdoor recreation"
     ],
     "description": "Albion College is an esteemed institution situated in Albion, MI, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://albion-college.edu",
+    "website": "https://albion.edu",
     "founded": 1910
   },
   {
@@ -21518,7 +21518,7 @@ export const COLLEGES: College[] = [
       "Close-knit collegiate atmosphere in Grand Rapids, MI fostering lifelong alumni relationships and community pride"
     ],
     "description": "Calvin University is an esteemed institution situated in Grand Rapids, MI, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://calvin-u.edu",
+    "website": "https://calvin.edu",
     "founded": 1910
   },
   {
@@ -21585,7 +21585,7 @@ export const COLLEGES: College[] = [
       "Vibrant student life in Detroit, MI featuring over 100+ active student clubs, campus arts, and recreation"
     ],
     "description": "University of Detroit Mercy is an esteemed institution situated in Detroit, MI, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://u-detroit-mercy.edu",
+    "website": "https://udmercy.edu",
     "founded": 1910
   },
   {
@@ -21652,7 +21652,7 @@ export const COLLEGES: College[] = [
       "Scenic campus setting in Muncie, IN with modern collaborative study spaces and residence halls"
     ],
     "description": "Ball State University is an esteemed institution situated in Muncie, IN, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://ball-state.edu",
+    "website": "https://bsu.edu",
     "founded": 1910
   },
   {
@@ -21719,7 +21719,7 @@ export const COLLEGES: College[] = [
       "Strong industry connections and experiential internships throughout Terre Haute, IN and surrounding metro hubs"
     ],
     "description": "Indiana State University is an esteemed institution situated in Terre Haute, IN, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://indiana-state.edu",
+    "website": "https://indstate.edu",
     "founded": 1910
   },
   {
@@ -21786,7 +21786,7 @@ export const COLLEGES: College[] = [
       "Engaged student body in Evansville, IN with deep collegiate traditions, leadership programs, and service learning"
     ],
     "description": "University of Evansville is an esteemed institution situated in Evansville, IN, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://u-evansville.edu",
+    "website": "https://evansville.edu",
     "founded": 1910
   },
   {
@@ -21853,7 +21853,7 @@ export const COLLEGES: College[] = [
       "Prime location in Richmond, IN offering easy access to cultural attractions, dining, and outdoor recreation"
     ],
     "description": "Earlham College is an esteemed institution situated in Richmond, IN, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://earlham-college.edu",
+    "website": "https://earlham.edu",
     "founded": 1910
   },
   {
@@ -21920,7 +21920,7 @@ export const COLLEGES: College[] = [
       "Close-knit collegiate atmosphere in Upland, IN fostering lifelong alumni relationships and community pride"
     ],
     "description": "Taylor University is an esteemed institution situated in Upland, IN, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://taylor-u.edu",
+    "website": "https://taylor.edu",
     "founded": 1910
   },
   {
@@ -21987,7 +21987,7 @@ export const COLLEGES: College[] = [
       "Vibrant student life in DeKalb, IL featuring over 100+ active student clubs, campus arts, and recreation"
     ],
     "description": "Northern Illinois University is an esteemed institution situated in DeKalb, IL, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://northern-illinois.edu",
+    "website": "https://niu.edu",
     "founded": 1910
   },
   {
@@ -22054,7 +22054,7 @@ export const COLLEGES: College[] = [
       "Scenic campus setting in Carbondale, IL with modern collaborative study spaces and residence halls"
     ],
     "description": "Southern Illinois University Carbondale is an esteemed institution situated in Carbondale, IL, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://southern-illinois.edu",
+    "website": "https://siu.edu",
     "founded": 1910
   },
   {
@@ -22121,7 +22121,7 @@ export const COLLEGES: College[] = [
       "Strong industry connections and experiential internships throughout Macomb, IL and surrounding metro hubs"
     ],
     "description": "Western Illinois University is an esteemed institution situated in Macomb, IL, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://western-illinois.edu",
+    "website": "https://wiu.edu",
     "founded": 1910
   },
   {
@@ -22188,7 +22188,7 @@ export const COLLEGES: College[] = [
       "Engaged student body in Bloomington, IL with deep collegiate traditions, leadership programs, and service learning"
     ],
     "description": "Illinois Wesleyan University is an esteemed institution situated in Bloomington, IL, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://illinois-wesleyan.edu",
+    "website": "https://iwu.edu",
     "founded": 1910
   },
   {
@@ -22255,7 +22255,7 @@ export const COLLEGES: College[] = [
       "Prime location in Elmhurst, IL offering easy access to cultural attractions, dining, and outdoor recreation"
     ],
     "description": "Elmhurst University is an esteemed institution situated in Elmhurst, IL, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://elmhurst-u.edu",
+    "website": "https://elmhurst.edu",
     "founded": 1910
   },
   {
@@ -22322,7 +22322,7 @@ export const COLLEGES: College[] = [
       "Close-knit collegiate atmosphere in Naperville, IL fostering lifelong alumni relationships and community pride"
     ],
     "description": "North Central College is an esteemed institution situated in Naperville, IL, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://north-central.edu",
+    "website": "https://northcentralcollege.edu",
     "founded": 1910
   },
   {
@@ -22389,7 +22389,7 @@ export const COLLEGES: College[] = [
       "Vibrant student life in Oshkosh, WI featuring over 100+ active student clubs, campus arts, and recreation"
     ],
     "description": "University of Wisconsin-Oshkosh is an esteemed institution situated in Oshkosh, WI, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://uw-oshkosh.edu",
+    "website": "https://uwosh.edu",
     "founded": 1910
   },
   {
@@ -22456,7 +22456,7 @@ export const COLLEGES: College[] = [
       "Scenic campus setting in Stevens Point, WI with modern collaborative study spaces and residence halls"
     ],
     "description": "University of Wisconsin-Stevens Point is an esteemed institution situated in Stevens Point, WI, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://uw-stevens-point.edu",
+    "website": "https://uwsp.edu",
     "founded": 1910
   },
   {
@@ -22523,7 +22523,7 @@ export const COLLEGES: College[] = [
       "Strong industry connections and experiential internships throughout Whitewater, WI and surrounding metro hubs"
     ],
     "description": "University of Wisconsin-Whitewater is an esteemed institution situated in Whitewater, WI, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://uw-whitewater.edu",
+    "website": "https://uww.edu",
     "founded": 1910
   },
   {
@@ -22590,7 +22590,7 @@ export const COLLEGES: College[] = [
       "Engaged student body in De Pere, WI with deep collegiate traditions, leadership programs, and service learning"
     ],
     "description": "St. Norbert College is an esteemed institution situated in De Pere, WI, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://st-norbert.edu",
+    "website": "https://snc.edu",
     "founded": 1910
   },
   {
@@ -22657,7 +22657,7 @@ export const COLLEGES: College[] = [
       "Prime location in Kenosha, WI offering easy access to cultural attractions, dining, and outdoor recreation"
     ],
     "description": "Carthage College is an esteemed institution situated in Kenosha, WI, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://carthage-college.edu",
+    "website": "https://carthage.edu",
     "founded": 1910
   },
   {
@@ -22724,7 +22724,7 @@ export const COLLEGES: College[] = [
       "Close-knit collegiate atmosphere in Duluth, MN fostering lifelong alumni relationships and community pride"
     ],
     "description": "University of Minnesota Duluth is an esteemed institution situated in Duluth, MN, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://umn-duluth.edu",
+    "website": "https://d.umn.edu",
     "founded": 1910
   },
   {
@@ -22791,7 +22791,7 @@ export const COLLEGES: College[] = [
       "Vibrant student life in Mankato, MN featuring over 100+ active student clubs, campus arts, and recreation"
     ],
     "description": "Minnesota State University, Mankato is an esteemed institution situated in Mankato, MN, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://minnesota-st-mankato.edu",
+    "website": "https://mnsu.edu",
     "founded": 1910
   },
   {
@@ -22925,7 +22925,7 @@ export const COLLEGES: College[] = [
       "Strong industry connections and experiential internships throughout St. Paul, MN and surrounding metro hubs"
     ],
     "description": "Hamline University is an esteemed institution situated in St. Paul, MN, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://hamline-u.edu",
+    "website": "https://hamline.edu",
     "founded": 1910
   },
   {
@@ -22992,7 +22992,7 @@ export const COLLEGES: College[] = [
       "Engaged student body in Cedar Falls, IA with deep collegiate traditions, leadership programs, and service learning"
     ],
     "description": "University of Northern Iowa is an esteemed institution situated in Cedar Falls, IA, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://uni-iowa.edu",
+    "website": "https://uni.edu",
     "founded": 1910
   },
   {
@@ -23059,7 +23059,7 @@ export const COLLEGES: College[] = [
       "Prime location in Cedar Rapids, IA offering easy access to cultural attractions, dining, and outdoor recreation"
     ],
     "description": "Coe College is an esteemed institution situated in Cedar Rapids, IA, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://coe-college.edu",
+    "website": "https://coe.edu",
     "founded": 1910
   },
   {
@@ -23126,7 +23126,7 @@ export const COLLEGES: College[] = [
       "Close-knit collegiate atmosphere in Mount Vernon, IA fostering lifelong alumni relationships and community pride"
     ],
     "description": "Cornell College is an esteemed institution situated in Mount Vernon, IA, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://cornell-college.edu",
+    "website": "https://cornellcollege.edu",
     "founded": 1910
   },
   {
@@ -23193,7 +23193,7 @@ export const COLLEGES: College[] = [
       "Vibrant student life in Decorah, IA featuring over 100+ active student clubs, campus arts, and recreation"
     ],
     "description": "Luther College is an esteemed institution situated in Decorah, IA, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://luther-college.edu",
+    "website": "https://luther.edu",
     "founded": 1910
   },
   {
@@ -23260,7 +23260,7 @@ export const COLLEGES: College[] = [
       "Scenic campus setting in Kirksville, MO with modern collaborative study spaces and residence halls"
     ],
     "description": "Truman State University is an esteemed institution situated in Kirksville, MO, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://truman-state.edu",
+    "website": "https://www.truman.edu",
     "founded": 1910
   },
   {
@@ -23327,7 +23327,7 @@ export const COLLEGES: College[] = [
       "Strong industry connections and experiential internships throughout Springfield, MO and surrounding metro hubs"
     ],
     "description": "Missouri State University is an esteemed institution situated in Springfield, MO, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://missouri-state.edu",
+    "website": "https://missouristate.edu",
     "founded": 1910
   },
   {
@@ -23461,7 +23461,7 @@ export const COLLEGES: College[] = [
       "Prime location in Springfield, MO offering easy access to cultural attractions, dining, and outdoor recreation"
     ],
     "description": "Drury University is an esteemed institution situated in Springfield, MO, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://drury-u.edu",
+    "website": "https://drury.edu",
     "founded": 1910
   },
   {
@@ -23528,7 +23528,7 @@ export const COLLEGES: College[] = [
       "Close-knit collegiate atmosphere in Wichita, KS fostering lifelong alumni relationships and community pride"
     ],
     "description": "Wichita State University is an esteemed institution situated in Wichita, KS, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://wichita-state.edu",
+    "website": "https://wichita.edu",
     "founded": 1910
   },
   {
@@ -23595,7 +23595,7 @@ export const COLLEGES: College[] = [
       "Vibrant student life in Omaha, NE featuring over 100+ active student clubs, campus arts, and recreation"
     ],
     "description": "University of Nebraska at Omaha is an esteemed institution situated in Omaha, NE, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://uno-nebraska.edu",
+    "website": "https://unomaha.edu",
     "founded": 1910
   },
   {
@@ -23662,7 +23662,7 @@ export const COLLEGES: College[] = [
       "Scenic campus setting in Tulsa, OK with modern collaborative study spaces and residence halls"
     ],
     "description": "University of Tulsa is an esteemed institution situated in Tulsa, OK, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://u-tulsa.edu",
+    "website": "https://utulsa.edu",
     "founded": 1910
   },
   {
@@ -23729,7 +23729,7 @@ export const COLLEGES: College[] = [
       "Strong industry connections and experiential internships throughout Stillwater, OK and surrounding metro hubs"
     ],
     "description": "Oklahoma State University is an esteemed institution situated in Stillwater, OK, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://oklahoma-state.edu",
+    "website": "https://okstate.edu",
     "founded": 1910
   },
   {
@@ -23796,7 +23796,7 @@ export const COLLEGES: College[] = [
       "Engaged student body in Brookings, SD with deep collegiate traditions, leadership programs, and service learning"
     ],
     "description": "South Dakota State University is an esteemed institution situated in Brookings, SD, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://south-dakota.edu",
+    "website": "https://sdstate.edu",
     "founded": 1910
   },
   {
@@ -23863,7 +23863,7 @@ export const COLLEGES: College[] = [
       "Prime location in Fargo, ND offering easy access to cultural attractions, dining, and outdoor recreation"
     ],
     "description": "North Dakota State University is an esteemed institution situated in Fargo, ND, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://north-dakota.edu",
+    "website": "https://ndsu.edu",
     "founded": 1910
   },
   {
@@ -23930,7 +23930,7 @@ export const COLLEGES: College[] = [
       "Close-knit collegiate atmosphere in Logan, UT fostering lifelong alumni relationships and community pride"
     ],
     "description": "Utah State University is an esteemed institution situated in Logan, UT, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://utah-state.edu",
+    "website": "https://usu.edu",
     "founded": 1910
   },
   {
@@ -23997,7 +23997,7 @@ export const COLLEGES: College[] = [
       "Vibrant student life in Ogden, UT featuring over 100+ active student clubs, campus arts, and recreation"
     ],
     "description": "Weber State University is an esteemed institution situated in Ogden, UT, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://weber-state.edu",
+    "website": "https://weber.edu",
     "founded": 1910
   },
   {
@@ -24064,7 +24064,7 @@ export const COLLEGES: College[] = [
       "Scenic campus setting in Cedar City, UT with modern collaborative study spaces and residence halls"
     ],
     "description": "Southern Utah University is an esteemed institution situated in Cedar City, UT, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://southern-utah.edu",
+    "website": "https://suu.edu",
     "founded": 1910
   },
   {
@@ -24131,7 +24131,7 @@ export const COLLEGES: College[] = [
       "Strong industry connections and experiential internships throughout San Marcos, TX and surrounding metro hubs"
     ],
     "description": "Texas State University is an esteemed institution situated in San Marcos, TX, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://texas-state.edu",
+    "website": "https://txst.edu",
     "founded": 1910
   },
   {
@@ -24198,7 +24198,7 @@ export const COLLEGES: College[] = [
       "Engaged student body in Huntsville, TX with deep collegiate traditions, leadership programs, and service learning"
     ],
     "description": "Sam Houston State University is an esteemed institution situated in Huntsville, TX, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://sam-houston.edu",
+    "website": "https://shsu.edu",
     "founded": 1910
   },
   {
@@ -24399,7 +24399,7 @@ export const COLLEGES: College[] = [
       "Vibrant student life in Denton, TX featuring over 100+ active student clubs, campus arts, and recreation"
     ],
     "description": "University of North Texas is an esteemed institution situated in Denton, TX, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://u-north-texas.edu",
+    "website": "https://unt.edu",
     "founded": 1910
   },
   {
@@ -24466,7 +24466,7 @@ export const COLLEGES: College[] = [
       "Scenic campus setting in Georgetown, TX with modern collaborative study spaces and residence halls"
     ],
     "description": "Southwestern University is an esteemed institution situated in Georgetown, TX, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://southwestern-u.edu",
+    "website": "https://southwestern.edu",
     "founded": 1910
   },
   {
@@ -24533,7 +24533,7 @@ export const COLLEGES: College[] = [
       "Strong industry connections and experiential internships throughout Austin, TX and surrounding metro hubs"
     ],
     "description": "St. Edward's University is an esteemed institution situated in Austin, TX, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://st-edwards.edu",
+    "website": "https://stedwards.edu",
     "founded": 1910
   },
   {
@@ -24600,7 +24600,7 @@ export const COLLEGES: College[] = [
       "Engaged student body in Ruston, LA with deep collegiate traditions, leadership programs, and service learning"
     ],
     "description": "Louisiana Tech University is an esteemed institution situated in Ruston, LA, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://louisiana-tech.edu",
+    "website": "https://www.latech.edu",
     "founded": 1910
   },
   {
@@ -24667,7 +24667,7 @@ export const COLLEGES: College[] = [
       "Prime location in Lafayette, LA offering easy access to cultural attractions, dining, and outdoor recreation"
     ],
     "description": "University of Louisiana at Lafayette is an esteemed institution situated in Lafayette, LA, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://ul-lafayette.edu",
+    "website": "https://louisiana.edu",
     "founded": 1910
   },
   {
@@ -24734,7 +24734,7 @@ export const COLLEGES: College[] = [
       "Close-knit collegiate atmosphere in Conway, AR fostering lifelong alumni relationships and community pride"
     ],
     "description": "Hendrix College is an esteemed institution situated in Conway, AR, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://hendrix-college.edu",
+    "website": "https://hendrix.edu",
     "founded": 1910
   },
   {
@@ -24801,7 +24801,7 @@ export const COLLEGES: College[] = [
       "Vibrant student life in Jonesboro, AR featuring over 100+ active student clubs, campus arts, and recreation"
     ],
     "description": "Arkansas State University is an esteemed institution situated in Jonesboro, AR, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://arkansas-state.edu",
+    "website": "https://astate.edu",
     "founded": 1910
   },
   {
@@ -24868,7 +24868,7 @@ export const COLLEGES: College[] = [
       "Scenic campus setting in Troy, AL with modern collaborative study spaces and residence halls"
     ],
     "description": "Troy University is an esteemed institution situated in Troy, AL, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://troy-u.edu",
+    "website": "https://troy.edu",
     "founded": 1910
   },
   {
@@ -24935,7 +24935,7 @@ export const COLLEGES: College[] = [
       "Strong industry connections and experiential internships throughout Mobile, AL and surrounding metro hubs"
     ],
     "description": "University of South Alabama is an esteemed institution situated in Mobile, AL, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://south-alabama.edu",
+    "website": "https://southalabama.edu",
     "founded": 1910
   },
   {
@@ -25270,7 +25270,7 @@ export const COLLEGES: College[] = [
       "Scenic campus setting in San Francisco, CA with modern collaborative study spaces and residence halls"
     ],
     "description": "University of San Francisco is an esteemed institution situated in San Francisco, CA, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://u-san-francisco.edu",
+    "website": "https://usfca.edu",
     "founded": 1910
   },
   {
@@ -25404,7 +25404,7 @@ export const COLLEGES: College[] = [
       "Engaged student body in Whittier, CA with deep collegiate traditions, leadership programs, and service learning"
     ],
     "description": "Whittier College is an esteemed institution situated in Whittier, CA, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://whittier-college.edu",
+    "website": "https://whittier.edu",
     "founded": 1910
   },
   {
@@ -25672,7 +25672,7 @@ export const COLLEGES: College[] = [
       "Scenic campus setting in Tacoma, WA with modern collaborative study spaces and residence halls"
     ],
     "description": "University of Puget Sound is an esteemed institution situated in Tacoma, WA, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://puget-sound.edu",
+    "website": "https://pugetsound.edu",
     "founded": 1910
   },
   {
@@ -25739,7 +25739,7 @@ export const COLLEGES: College[] = [
       "Strong industry connections and experiential internships throughout Tacoma, WA and surrounding metro hubs"
     ],
     "description": "Pacific Lutheran University is an esteemed institution situated in Tacoma, WA, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://pacific-lutheran.edu",
+    "website": "https://plu.edu",
     "founded": 1910
   },
   {
@@ -25806,7 +25806,7 @@ export const COLLEGES: College[] = [
       "Engaged student body in Spokane, WA with deep collegiate traditions, leadership programs, and service learning"
     ],
     "description": "Whitworth University is an esteemed institution situated in Spokane, WA, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://whitworth-u.edu",
+    "website": "https://whitworth.edu",
     "founded": 1910
   },
   {
@@ -25873,7 +25873,7 @@ export const COLLEGES: College[] = [
       "Prime location in Klamath Falls, OR offering easy access to cultural attractions, dining, and outdoor recreation"
     ],
     "description": "Oregon Institute of Technology is an esteemed institution situated in Klamath Falls, OR, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://oregon-tech.edu",
+    "website": "https://oit.edu",
     "founded": 1910
   },
   {
@@ -25940,7 +25940,7 @@ export const COLLEGES: College[] = [
       "Close-knit collegiate atmosphere in Ashland, OR fostering lifelong alumni relationships and community pride"
     ],
     "description": "Southern Oregon University is an esteemed institution situated in Ashland, OR, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://sou-oregon.edu",
+    "website": "https://sou.edu",
     "founded": 1910
   },
   {
@@ -26007,7 +26007,7 @@ export const COLLEGES: College[] = [
       "Vibrant student life in Pocatello, ID featuring over 100+ active student clubs, campus arts, and recreation"
     ],
     "description": "Idaho State University is an esteemed institution situated in Pocatello, ID, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://idaho-state.edu",
+    "website": "https://isu.edu",
     "founded": 1910
   },
   {
@@ -26074,7 +26074,7 @@ export const COLLEGES: College[] = [
       "Scenic campus setting in Reno, NV with modern collaborative study spaces and residence halls"
     ],
     "description": "Nevada historic land-grant research university at the foot of the Sierra Nevada, famed for earthquake engineering, journalism, and mining.",
-    "website": "https://unr-reno.edu",
+    "website": "https://unr.edu",
     "founded": 1910
   },
   {
@@ -26141,7 +26141,7 @@ export const COLLEGES: College[] = [
       "Strong industry connections and experiential internships throughout Las Vegas, NV and surrounding metro hubs"
     ],
     "description": "Top-tier urban research university in Las Vegas, home to the world #1 William F. Harrah College of Hospitality, law, and gaming innovation.",
-    "website": "https://unlv-nevada.edu",
+    "website": "https://unlv.edu",
     "founded": 1910
   },
   {
@@ -26208,7 +26208,7 @@ export const COLLEGES: College[] = [
       "Engaged student body in Flagstaff, AZ with deep collegiate traditions, leadership programs, and service learning"
     ],
     "description": "High-altitude public research university in Flagstaff acclaimed for forestry, astronomy, hotel and restaurant management, and physical therapy.",
-    "website": "https://nau-arizona.edu",
+    "website": "https://nau.edu",
     "founded": 1910
   },
   {
@@ -26275,7 +26275,7 @@ export const COLLEGES: College[] = [
       "Prime location in Las Cruces, NM offering easy access to cultural attractions, dining, and outdoor recreation"
     ],
     "description": "New Mexico State University is an esteemed institution situated in Las Cruces, NM, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://nmsu-las-cruces.edu",
+    "website": "https://nmsu.edu",
     "founded": 1910
   },
   {
@@ -26342,7 +26342,7 @@ export const COLLEGES: College[] = [
       "Close-knit collegiate atmosphere in Greeley, CO fostering lifelong alumni relationships and community pride"
     ],
     "description": "University of Northern Colorado is an esteemed institution situated in Greeley, CO, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://unco-greeley.edu",
+    "website": "https://unco.edu",
     "founded": 1910
   },
   {
@@ -26409,7 +26409,7 @@ export const COLLEGES: College[] = [
       "Vibrant student life in Grand Junction, CO featuring over 100+ active student clubs, campus arts, and recreation"
     ],
     "description": "Colorado Mesa University is an esteemed institution situated in Grand Junction, CO, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://colorado-mesa.edu",
+    "website": "https://coloradomesa.edu",
     "founded": 1910
   },
   {
@@ -26476,7 +26476,7 @@ export const COLLEGES: College[] = [
       "Scenic campus setting in Gunnison, CO with modern collaborative study spaces and residence halls"
     ],
     "description": "Western Colorado University is an esteemed institution situated in Gunnison, CO, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://western-colorado.edu",
+    "website": "https://western.edu",
     "founded": 1910
   },
   {
@@ -26543,7 +26543,7 @@ export const COLLEGES: College[] = [
       "Strong industry connections and experiential internships throughout Durango, CO and surrounding metro hubs"
     ],
     "description": "Fort Lewis College is an esteemed institution situated in Durango, CO, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://fort-lewis.edu",
+    "website": "https://fortlewis.edu",
     "founded": 1910
   },
   {
@@ -26610,7 +26610,7 @@ export const COLLEGES: College[] = [
       "Engaged student body in Denver, CO with deep collegiate traditions, leadership programs, and service learning"
     ],
     "description": "Regis University is an esteemed institution situated in Denver, CO, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://regis-u.edu",
+    "website": "https://regis.edu",
     "founded": 1910
   },
   {
@@ -26677,7 +26677,7 @@ export const COLLEGES: College[] = [
       "Prime location in Chicago, IL offering easy access to cultural attractions, dining, and outdoor recreation"
     ],
     "description": "DePaul University is an esteemed institution situated in Chicago, IL, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://depaul-u.edu",
+    "website": "https://depaul.edu",
     "founded": 1910
   },
   {
@@ -26744,7 +26744,7 @@ export const COLLEGES: College[] = [
       "Close-knit collegiate atmosphere in Chicago, IL fostering lifelong alumni relationships and community pride"
     ],
     "description": "Loyola University Chicago is an esteemed institution situated in Chicago, IL, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://loyola-chicago.edu",
+    "website": "https://luc.edu",
     "founded": 1910
   },
   {
@@ -26811,7 +26811,7 @@ export const COLLEGES: College[] = [
       "Vibrant student life in Valparaiso, IN featuring over 100+ active student clubs, campus arts, and recreation"
     ],
     "description": "Valparaiso University is an esteemed institution situated in Valparaiso, IN, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://valpo-u.edu",
+    "website": "https://valpo.edu",
     "founded": 1910
   },
   {
@@ -26878,7 +26878,7 @@ export const COLLEGES: College[] = [
       "Scenic campus setting in Indianapolis, IN with modern collaborative study spaces and residence halls"
     ],
     "description": "Butler University is an esteemed institution situated in Indianapolis, IN, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://butler-u.edu",
+    "website": "https://butler.edu",
     "founded": 1910
   },
   {
@@ -26945,7 +26945,7 @@ export const COLLEGES: College[] = [
       "Strong industry connections and experiential internships throughout Cincinnati, OH and surrounding metro hubs"
     ],
     "description": "Xavier University is an esteemed institution situated in Cincinnati, OH, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://xavier-ohio.edu",
+    "website": "https://xavier.edu",
     "founded": 1910
   },
   {
@@ -27012,7 +27012,7 @@ export const COLLEGES: College[] = [
       "Engaged student body in Dayton, OH with deep collegiate traditions, leadership programs, and service learning"
     ],
     "description": "University of Dayton is an esteemed institution situated in Dayton, OH, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://u-dayton.edu",
+    "website": "https://udayton.edu",
     "founded": 1910
   },
   {
@@ -27079,7 +27079,7 @@ export const COLLEGES: College[] = [
       "Prime location in University Heights, OH offering easy access to cultural attractions, dining, and outdoor recreation"
     ],
     "description": "John Carroll University is an esteemed institution situated in University Heights, OH, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://john-carroll.edu",
+    "website": "https://jcu.edu",
     "founded": 1910
   },
   {
@@ -27146,7 +27146,7 @@ export const COLLEGES: College[] = [
       "Close-knit collegiate atmosphere in Allendale, MI fostering lifelong alumni relationships and community pride"
     ],
     "description": "Comprehensive public university in Allendale and Grand Rapids known for health professions, engineering, education, and high undergraduate engagement.",
-    "website": "https://gvsu-michigan.edu",
+    "website": "https://gvsu.edu",
     "founded": 1910
   },
   {
@@ -27213,7 +27213,7 @@ export const COLLEGES: College[] = [
       "Vibrant student life in Kalamazoo, MI featuring over 100+ active student clubs, campus arts, and recreation"
     ],
     "description": "Major public research university in Kalamazoo recognized for the College of Aviation, paper engineering, music performance, and the Haworth College of Business.",
-    "website": "https://wmu-michigan.edu",
+    "website": "https://wmich.edu",
     "founded": 1910
   },
   {
@@ -27280,7 +27280,7 @@ export const COLLEGES: College[] = [
       "Scenic campus setting in Milwaukee, WI with modern collaborative study spaces and residence halls"
     ],
     "description": "Marquette University is an esteemed institution situated in Milwaukee, WI, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://marquette-u.edu",
+    "website": "https://marquette.edu",
     "founded": 1910
   },
   {
@@ -27347,7 +27347,7 @@ export const COLLEGES: College[] = [
       "Strong industry connections and experiential internships throughout Milwaukee, WI and surrounding metro hubs"
     ],
     "description": "Milwaukee School of Engineering is an esteemed institution situated in Milwaukee, WI, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://msoe-milwaukee.edu",
+    "website": "https://msoe.edu",
     "founded": 1910
   },
   {
@@ -27414,7 +27414,7 @@ export const COLLEGES: College[] = [
       "Engaged student body in St. Paul, MN with deep collegiate traditions, leadership programs, and service learning"
     ],
     "description": "University of St. Thomas is an esteemed institution situated in St. Paul, MN, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://u-st-thomas.edu",
+    "website": "https://stthomas.edu",
     "founded": 1910
   },
   {
@@ -27481,7 +27481,7 @@ export const COLLEGES: College[] = [
       "Prime location in Northfield, MN offering easy access to cultural attractions, dining, and outdoor recreation"
     ],
     "description": "St. Olaf College is an esteemed institution situated in Northfield, MN, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://st-olaf-college.edu",
+    "website": "https://wp.stolaf.edu",
     "founded": 1910
   },
   {
@@ -27615,7 +27615,7 @@ export const COLLEGES: College[] = [
       "Vibrant student life in Des Moines, IA featuring over 100+ active student clubs, campus arts, and recreation"
     ],
     "description": "Drake University is an esteemed institution situated in Des Moines, IA, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://drake-u.edu",
+    "website": "https://drake.edu",
     "founded": 1910
   },
   {
@@ -27682,7 +27682,7 @@ export const COLLEGES: College[] = [
       "Scenic campus setting in Grinnell, IA with modern collaborative study spaces and residence halls"
     ],
     "description": "Grinnell College is an esteemed institution situated in Grinnell, IA, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://grinnell-college.edu",
+    "website": "https://grinnell.edu",
     "founded": 1910
   },
   {
@@ -27749,7 +27749,7 @@ export const COLLEGES: College[] = [
       "Strong industry connections and experiential internships throughout Omaha, NE and surrounding metro hubs"
     ],
     "description": "Creighton University is an esteemed institution situated in Omaha, NE, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://creighton-u.edu",
+    "website": "https://creighton.edu",
     "founded": 1910
   },
   {
@@ -27883,7 +27883,7 @@ export const COLLEGES: College[] = [
       "Prime location in Kansas City, MO offering easy access to cultural attractions, dining, and outdoor recreation"
     ],
     "description": "Rockhurst University is an esteemed institution situated in Kansas City, MO, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://rockhurst-u.edu",
+    "website": "https://rockhurst.edu",
     "founded": 1910
   },
   {
@@ -27950,7 +27950,7 @@ export const COLLEGES: College[] = [
       "Close-knit collegiate atmosphere in Nashville, TN fostering lifelong alumni relationships and community pride"
     ],
     "description": "Belmont University is an esteemed institution situated in Nashville, TN, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://belmont-u.edu",
+    "website": "https://belmont.edu",
     "founded": 1910
   },
   {
@@ -28017,7 +28017,7 @@ export const COLLEGES: College[] = [
       "Vibrant student life in Nashville, TN featuring over 100+ active student clubs, campus arts, and recreation"
     ],
     "description": "Lipscomb University is an esteemed institution situated in Nashville, TN, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://lipscomb-u.edu",
+    "website": "https://lipscomb.edu",
     "founded": 1910
   },
   {
@@ -28084,7 +28084,7 @@ export const COLLEGES: College[] = [
       "Scenic campus setting in Sewanee, TN with modern collaborative study spaces and residence halls"
     ],
     "description": "Sewanee: The University of the South is an esteemed institution situated in Sewanee, TN, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://sewanee-u.edu",
+    "website": "https://new.sewanee.edu",
     "founded": 1910
   },
   {
@@ -28151,7 +28151,7 @@ export const COLLEGES: College[] = [
       "Strong industry connections and experiential internships throughout Memphis, TN and surrounding metro hubs"
     ],
     "description": "Rhodes College is an esteemed institution situated in Memphis, TN, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://rhodes-college.edu",
+    "website": "https://rhodes.edu",
     "founded": 1910
   },
   {
@@ -28218,7 +28218,7 @@ export const COLLEGES: College[] = [
       "Engaged student body in Mount Berry, GA with deep collegiate traditions, leadership programs, and service learning"
     ],
     "description": "Berry College is an esteemed institution situated in Mount Berry, GA, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://berry-college.edu",
+    "website": "https://berry.edu",
     "founded": 1910
   },
   {
@@ -28285,7 +28285,7 @@ export const COLLEGES: College[] = [
       "Prime location in Birmingham, AL offering easy access to cultural attractions, dining, and outdoor recreation"
     ],
     "description": "Samford University is an esteemed institution situated in Birmingham, AL, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://samford-u.edu",
+    "website": "https://www.samford.edu",
     "founded": 1910
   },
   {
@@ -28352,7 +28352,7 @@ export const COLLEGES: College[] = [
       "Close-knit collegiate atmosphere in Winter Park, FL fostering lifelong alumni relationships and community pride"
     ],
     "description": "Premier liberal arts college on Lake Virginia in Winter Park, celebrated for Crummer Graduate School of Business, international relations, and close faculty mentorship.",
-    "website": "https://rollins-college.edu",
+    "website": "https://rollins.edu",
     "founded": 1910
   },
   {
@@ -28419,7 +28419,7 @@ export const COLLEGES: College[] = [
       "Vibrant student life in DeLand, FL featuring over 100+ active student clubs, campus arts, and recreation"
     ],
     "description": "Stetson University is an esteemed institution situated in DeLand, FL, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://stetson-u.edu",
+    "website": "https://stetson.edu",
     "founded": 1910
   },
   {
@@ -28486,7 +28486,7 @@ export const COLLEGES: College[] = [
       "Scenic campus setting in Fort Myers, FL with modern collaborative study spaces and residence halls"
     ],
     "description": "Florida Gulf Coast University is an esteemed institution situated in Fort Myers, FL, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://fgcu-florida.edu",
+    "website": "https://fgcu.edu",
     "founded": 1910
   },
   {
@@ -28553,7 +28553,7 @@ export const COLLEGES: College[] = [
       "Strong industry connections and experiential internships throughout Jacksonville, FL and surrounding metro hubs"
     ],
     "description": "Public university in Jacksonville nestled in a 1,300-acre nature preserve, known for coastal biology, transportation and logistics, and nursing.",
-    "website": "https://unf-florida.edu",
+    "website": "https://unf.edu",
     "founded": 1910
   },
   {
@@ -28620,7 +28620,7 @@ export const COLLEGES: College[] = [
       "Engaged student body in Boca Raton, FL with deep collegiate traditions, leadership programs, and service learning"
     ],
     "description": "Rapidly rising public research institution in Boca Raton, recognized for ocean engineering, neuroscience partnerships with Max Planck, and business.",
-    "website": "https://fau-florida.edu",
+    "website": "https://fau.edu",
     "founded": 1910
   },
   {
@@ -28687,7 +28687,7 @@ export const COLLEGES: College[] = [
       "Prime location in Boone, NC offering easy access to cultural attractions, dining, and outdoor recreation"
     ],
     "description": "Blue Ridge Mountain public university in Boone celebrated for sustainable development, building sciences, teacher education, and outdoor recreation.",
-    "website": "https://app-state.edu",
+    "website": "https://appstate.edu",
     "founded": 1910
   },
   {
@@ -28754,7 +28754,7 @@ export const COLLEGES: College[] = [
       "Close-knit collegiate atmosphere in Wilmington, NC fostering lifelong alumni relationships and community pride"
     ],
     "description": "Coastal North Carolina research university acclaimed for marine biology, coastal engineering, nursing, and creative writing near Wrightsville Beach.",
-    "website": "https://uncw-wilmington.edu",
+    "website": "https://uncw.edu",
     "founded": 1910
   },
   {
@@ -28821,7 +28821,7 @@ export const COLLEGES: College[] = [
       "Vibrant student life in Greenville, NC featuring over 100+ active student clubs, campus arts, and recreation"
     ],
     "description": "Public research university in Greenville recognized as North Carolina top producer of healthcare workers and educators, with renowned programs in nursing and medicine.",
-    "website": "https://ecu-carolina.edu",
+    "website": "https://ecu.edu",
     "founded": 1910
   },
   {
@@ -28888,7 +28888,7 @@ export const COLLEGES: College[] = [
       "Scenic campus setting in Spartanburg, SC with modern collaborative study spaces and residence halls"
     ],
     "description": "Historic Spartanburg liberal arts college known for pre-law, pre-med, business economics, and its distinctive January Interim term.",
-    "website": "https://wofford-college.edu",
+    "website": "https://wofford.edu",
     "founded": 1910
   },
   {
@@ -28955,7 +28955,7 @@ export const COLLEGES: College[] = [
       "Strong industry connections and experiential internships throughout Charleston, SC and surrounding metro hubs"
     ],
     "description": "Public liberal arts and sciences university in historic Charleston, SC, known for marine biology, historic preservation, international business, and Southern charm.",
-    "website": "https://cofc-charleston.edu",
+    "website": "https://cofc.edu",
     "founded": 1910
   },
   {
@@ -29089,7 +29089,7 @@ export const COLLEGES: College[] = [
       "Prime location in Boston, MA offering easy access to cultural attractions, dining, and outdoor recreation"
     ],
     "description": "Wentworth Institute of Technology is an esteemed institution situated in Boston, MA, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://wentworth-tech.edu",
+    "website": "https://wit.edu",
     "founded": 1910
   },
   {
@@ -29156,7 +29156,7 @@ export const COLLEGES: College[] = [
       "Close-knit collegiate atmosphere in Hampden Sydney, VA fostering lifelong alumni relationships and community pride"
     ],
     "description": "Historic Virginia men liberal arts college dedicated to forming good men and good citizens, acclaimed for rhetoric, economics, and leadership development.",
-    "website": "https://hampden-sydney.edu",
+    "website": "https://hsc.edu",
     "founded": 1910
   },
   {
@@ -29223,7 +29223,7 @@ export const COLLEGES: College[] = [
       "Vibrant student life in Washington, PA featuring over 100+ active student clubs, campus arts, and recreation"
     ],
     "description": "Washington & Jefferson College is an esteemed institution situated in Washington, PA, offering comprehensive degree pathways and strong career readiness.",
-    "website": "https://wash-jefferson.edu",
+    "website": "https://washjeff.edu",
     "founded": 1910
   },
   {
@@ -29290,7 +29290,7 @@ export const COLLEGES: College[] = [
       "Scenic campus setting in Huntingdon, PA with modern collaborative study spaces and residence halls"
     ],
     "description": "Distinctive Pennsylvania liberal arts college renowned for its student-designed Programs of Emphasis (POE), Peace Studies institute, and standout pre-health outcomes.",
-    "website": "https://juniata-college.edu",
+    "website": "https://juniata.edu",
     "founded": 1910
   },
   {
@@ -29357,7 +29357,7 @@ export const COLLEGES: College[] = [
       "Strong industry connections and experiential internships throughout Selinsgrove, PA and surrounding metro hubs"
     ],
     "description": "Central Pennsylvania university recognized for the Sigmund Weis School of Business, creative writing, and the GO program requiring cross-cultural study for all students.",
-    "website": "https://susquehanna-univ.edu",
+    "website": "https://susqu.edu",
     "founded": 1910
   },
   {
@@ -35562,7 +35562,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Brandon with rich extracurricular and student life"
     ],
     "description": "Brandon University is an accredited university located in Brandon, Canada, offering rigorous international curriculum and high career employability.",
-    "website": "https://brandon-u.ac.uk",
+    "website": "https://brandonu.ca",
     "founded": 1950
   },
   {
@@ -35696,7 +35696,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Moncton with rich extracurricular and student life"
     ],
     "description": "Université de Moncton is an accredited university located in Moncton, Canada, offering rigorous international curriculum and high career employability.",
-    "website": "https://u-moncton.ac.uk",
+    "website": "https://www.umoncton.ca",
     "founded": 1950
   },
   {
@@ -35763,7 +35763,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Halifax with rich extracurricular and student life"
     ],
     "description": "Mount Saint Vincent University is an accredited university located in Halifax, Canada, offering rigorous international curriculum and high career employability.",
-    "website": "https://msvu.ac.uk",
+    "website": "https://msvu.ca",
     "founded": 1950
   },
   {
@@ -35829,7 +35829,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Sydney with rich extracurricular and student life"
     ],
     "description": "Cape Breton University is an accredited university located in Sydney, Canada, offering rigorous international curriculum and high career employability.",
-    "website": "https://cbu.ac.uk",
+    "website": "https://cbu.ca",
     "founded": 1950
   },
   {
@@ -35896,7 +35896,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Halifax with rich extracurricular and student life"
     ],
     "description": "University of King's College is an accredited university located in Halifax, Canada, offering rigorous international curriculum and high career employability.",
-    "website": "https://kings-halifax.ac.uk",
+    "website": "https://ukings.ca",
     "founded": 1950
   },
   {
@@ -35963,7 +35963,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Charlottetown with rich extracurricular and student life"
     ],
     "description": "University of Prince Edward Island is an accredited university located in Charlottetown, Canada, offering rigorous international curriculum and high career employability.",
-    "website": "https://upei.ac.uk",
+    "website": "https://upei.ca",
     "founded": 1950
   },
   {
@@ -36030,7 +36030,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Trois-Rivières with rich extracurricular and student life"
     ],
     "description": "Université du Québec à Trois-Rivières is an accredited university located in Trois-Rivières, Canada, offering rigorous international curriculum and high career employability.",
-    "website": "https://uqtr.ac.uk",
+    "website": "https://uqtr.ca",
     "founded": 1950
   },
   {
@@ -36097,7 +36097,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Saguenay with rich extracurricular and student life"
     ],
     "description": "Université du Québec à Chicoutimi is an accredited university located in Saguenay, Canada, offering rigorous international curriculum and high career employability.",
-    "website": "https://uqac.ac.uk",
+    "website": "https://uqac.ca",
     "founded": 1950
   },
   {
@@ -36164,7 +36164,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Gatineau with rich extracurricular and student life"
     ],
     "description": "Université du Québec en Outaouais is an accredited university located in Gatineau, Canada, offering rigorous international curriculum and high career employability.",
-    "website": "https://uqo.ac.uk",
+    "website": "https://uqo.ca",
     "founded": 1950
   },
   {
@@ -36231,7 +36231,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Edmonton with rich extracurricular and student life"
     ],
     "description": "Concordia University of Edmonton is an accredited university located in Edmonton, Canada, offering rigorous international curriculum and high career employability.",
-    "website": "https://concordia-edmonton.ac.uk",
+    "website": "https://concordia.ab.ca",
     "founded": 1950
   },
   {
@@ -36298,7 +36298,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Calgary with rich extracurricular and student life"
     ],
     "description": "St. Mary's University is an accredited university located in Calgary, Canada, offering rigorous international curriculum and high career employability.",
-    "website": "https://st-marys-calgary.ac.uk",
+    "website": "https://stmu.ca",
     "founded": 1950
   },
   {
@@ -36365,7 +36365,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Calgary with rich extracurricular and student life"
     ],
     "description": "Ambrose University is an accredited university located in Calgary, Canada, offering rigorous international curriculum and high career employability.",
-    "website": "https://ambrose-u.ac.uk",
+    "website": "https://ambrose.edu",
     "founded": 1950
   },
   {
@@ -36432,7 +36432,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Ancaster with rich extracurricular and student life"
     ],
     "description": "Redeemer University is an accredited university located in Ancaster, Canada, offering rigorous international curriculum and high career employability.",
-    "website": "https://redeemer-u.ac.uk",
+    "website": "https://redeemer.ca",
     "founded": 1950
   },
   {
@@ -36498,7 +36498,7 @@ export const COLLEGES: College[] = [
       "Rich extracurricular calendar in London featuring 120+ student societies, performing arts, and sports teams"
     ],
     "description": "Huron University College is an accredited university located in London, Canada, offering rigorous international curriculum and high career employability.",
-    "website": "https://huron-college.ac.uk",
+    "website": "https://huronatwestern.ca",
     "founded": 1950
   },
   {
@@ -36565,7 +36565,7 @@ export const COLLEGES: College[] = [
       "Vibrant central London campus with world-class museums, libraries, and historic landmarks just minutes away"
     ],
     "description": "King's University College at Western is an accredited university located in London, Canada, offering rigorous international curriculum and high career employability.",
-    "website": "https://kings-uwo.ac.uk",
+    "website": "https://kings.uwo.ca",
     "founded": 1950
   },
   {
@@ -36632,7 +36632,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Waterloo with rich extracurricular and student life"
     ],
     "description": "St. Jerome's University is an accredited university located in Waterloo, Canada, offering rigorous international curriculum and high career employability.",
-    "website": "https://st-jeromes.ac.uk",
+    "website": "https://sju.ca",
     "founded": 1950
   },
   {
@@ -36699,7 +36699,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Sault Ste. Marie with rich extracurricular and student life"
     ],
     "description": "Algoma University is an accredited university located in Sault Ste. Marie, Canada, offering rigorous international curriculum and high career employability.",
-    "website": "https://algoma-u.ac.uk",
+    "website": "https://algomau.ca",
     "founded": 1950
   },
   {
@@ -36766,7 +36766,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Kingston with rich extracurricular and student life"
     ],
     "description": "Royal Military College of Canada is an accredited university located in Kingston, Canada, offering rigorous international curriculum and high career employability.",
-    "website": "https://rmc-canada.ac.uk",
+    "website": "https://www.rmc-cmr.ca",
     "founded": 1950
   },
   {
@@ -36832,7 +36832,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Vancouver with rich extracurricular and student life"
     ],
     "description": "Langara College is an accredited university located in Vancouver, Canada, offering rigorous international curriculum and high career employability.",
-    "website": "https://langara-college.ac.uk",
+    "website": "https://langara.ca",
     "founded": 1950
   },
   {
@@ -36899,7 +36899,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Vancouver with rich extracurricular and student life"
     ],
     "description": "Vancouver Community College is an accredited university located in Vancouver, Canada, offering rigorous international curriculum and high career employability.",
-    "website": "https://vcc-vancouver.ac.uk",
+    "website": "https://vcc.ca",
     "founded": 1950
   },
   {
@@ -36966,7 +36966,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Keele with rich extracurricular and student life"
     ],
     "description": "Keele University is an accredited university located in Keele, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://keele-u.ac.uk",
+    "website": "https://keele.ac.uk",
     "founded": 1950
   },
   {
@@ -37033,7 +37033,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Ormskirk with rich extracurricular and student life"
     ],
     "description": "Edge Hill University is an accredited university located in Ormskirk, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://edge-hill.ac.uk",
+    "website": "https://edgehill.ac.uk",
     "founded": 1950
   },
   {
@@ -37100,7 +37100,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Chichester with rich extracurricular and student life"
     ],
     "description": "University of Chichester is an accredited university located in Chichester, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://u-chichester.ac.uk",
+    "website": "https://chi.ac.uk",
     "founded": 1950
   },
   {
@@ -37167,7 +37167,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Chester with rich extracurricular and student life"
     ],
     "description": "University of Chester is an accredited university located in Chester, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://u-chester.ac.uk",
+    "website": "https://chester.ac.uk",
     "founded": 1950
   },
   {
@@ -37234,7 +37234,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Winchester with rich extracurricular and student life"
     ],
     "description": "University of Winchester is an accredited university located in Winchester, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://u-winchester.ac.uk",
+    "website": "https://winchester.ac.uk",
     "founded": 1950
   },
   {
@@ -37301,7 +37301,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Worcester with rich extracurricular and student life"
     ],
     "description": "University of Worcester is an accredited university located in Worcester, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://u-worcester.ac.uk",
+    "website": "https://worcester.ac.uk",
     "founded": 1950
   },
   {
@@ -37368,7 +37368,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Derby with rich extracurricular and student life"
     ],
     "description": "University of Derby is an accredited university located in Derby, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://u-derby.ac.uk",
+    "website": "https://derby.ac.uk",
     "founded": 1950
   },
   {
@@ -37435,7 +37435,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Sunderland with rich extracurricular and student life"
     ],
     "description": "University of Sunderland is an accredited university located in Sunderland, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://u-sunderland.ac.uk",
+    "website": "https://sunderland.ac.uk",
     "founded": 1950
   },
   {
@@ -37502,7 +37502,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Middlesbrough with rich extracurricular and student life"
     ],
     "description": "Teesside University is an accredited university located in Middlesbrough, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://teesside-u.ac.uk",
+    "website": "https://tees.ac.uk",
     "founded": 1950
   },
   {
@@ -37635,7 +37635,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Leeds with rich extracurricular and student life"
     ],
     "description": "Leeds Beckett University is an accredited university located in Leeds, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://leeds-beckett.ac.uk",
+    "website": "https://leedsbeckett.ac.uk",
     "founded": 1950
   },
   {
@@ -37702,7 +37702,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Birmingham with rich extracurricular and student life"
     ],
     "description": "Birmingham City University is an accredited university located in Birmingham, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://birmingham-city.ac.uk",
+    "website": "https://bcu.ac.uk",
     "founded": 1950
   },
   {
@@ -37769,7 +37769,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Stoke-on-Trent with rich extracurricular and student life"
     ],
     "description": "Staffordshire University is an accredited university located in Stoke-on-Trent, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://staffordshire-u.ac.uk",
+    "website": "https://staffs.ac.uk",
     "founded": 1950
   },
   {
@@ -37836,7 +37836,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Wolverhampton with rich extracurricular and student life"
     ],
     "description": "University of Wolverhampton is an accredited university located in Wolverhampton, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://wolverhampton-u.ac.uk",
+    "website": "https://wlv.ac.uk",
     "founded": 1950
   },
   {
@@ -37903,7 +37903,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Cambridge with rich extracurricular and student life"
     ],
     "description": "Anglia Ruskin University is an accredited university located in Cambridge, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://anglia-ruskin.ac.uk",
+    "website": "https://aru.ac.uk",
     "founded": 1950
   },
   {
@@ -37969,7 +37969,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Luton with rich extracurricular and student life"
     ],
     "description": "University of Bedfordshire is an accredited university located in Luton, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://bedfordshire-u.ac.uk",
+    "website": "https://beds.ac.uk",
     "founded": 1950
   },
   {
@@ -38036,7 +38036,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Northampton with rich extracurricular and student life"
     ],
     "description": "University of Northampton is an accredited university located in Northampton, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://northampton-u.ac.uk",
+    "website": "https://northampton.ac.uk",
     "founded": 1950
   },
   {
@@ -38103,7 +38103,7 @@ export const COLLEGES: College[] = [
       "Rich extracurricular calendar in London featuring 120+ student societies, performing arts, and sports teams"
     ],
     "description": "University of West London is an accredited university located in London, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://west-london.ac.uk",
+    "website": "https://uwl.ac.uk",
     "founded": 1950
   },
   {
@@ -38169,7 +38169,7 @@ export const COLLEGES: College[] = [
       "Vibrant central London campus with world-class museums, libraries, and historic landmarks just minutes away"
     ],
     "description": "University of East London is an accredited university located in London, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://east-london.ac.uk",
+    "website": "https://uel.ac.uk",
     "founded": 1950
   },
   {
@@ -38302,7 +38302,7 @@ export const COLLEGES: College[] = [
       "Rich extracurricular calendar in London featuring 120+ student societies, performing arts, and sports teams"
     ],
     "description": "St Mary's University, Twickenham is an accredited university located in London, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://st-marys-twickenham.ac.uk",
+    "website": "https://stmarys.ac.uk",
     "founded": 1950
   },
   {
@@ -38436,7 +38436,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in York with rich extracurricular and student life"
     ],
     "description": "York St John University is an accredited university located in York, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://york-st-john.ac.uk",
+    "website": "https://www.yorksj.ac.uk",
     "founded": 1950
   },
   {
@@ -38503,7 +38503,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Wrexham with rich extracurricular and student life"
     ],
     "description": "Wrexham University is an accredited university located in Wrexham, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://wrexham-u.ac.uk",
+    "website": "https://wrexham.ac.uk",
     "founded": 1950
   },
   {
@@ -38570,7 +38570,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Cardiff with rich extracurricular and student life"
     ],
     "description": "University of South Wales is an accredited university located in Cardiff, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://usw-wales.ac.uk",
+    "website": "https://southwales.ac.uk",
     "founded": 1950
   },
   {
@@ -38636,7 +38636,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Cardiff with rich extracurricular and student life"
     ],
     "description": "Cardiff Metropolitan University is an accredited university located in Cardiff, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://cardiff-met.ac.uk",
+    "website": "https://cardiffmet.ac.uk",
     "founded": 1950
   },
   {
@@ -38703,7 +38703,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Paisley with rich extracurricular and student life"
     ],
     "description": "University of the West of Scotland is an accredited university located in Paisley, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://uws-scotland.ac.uk",
+    "website": "https://uws.ac.uk",
     "founded": 1950
   },
   {
@@ -38770,7 +38770,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Edinburgh with rich extracurricular and student life"
     ],
     "description": "Queen Margaret University is an accredited university located in Edinburgh, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://queen-margaret.ac.uk",
+    "website": "https://www.qmu.ac.uk",
     "founded": 1950
   },
   {
@@ -38837,7 +38837,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Dundee with rich extracurricular and student life"
     ],
     "description": "Abertay University is an accredited university located in Dundee, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://abertay-u.ac.uk",
+    "website": "https://abertay.ac.uk",
     "founded": 1950
   },
   {
@@ -38904,7 +38904,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Bath with rich extracurricular and student life"
     ],
     "description": "Bath Spa University is an accredited university located in Bath, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://bath-spa.ac.uk",
+    "website": "https://bathspa.ac.uk",
     "founded": 1950
   },
   {
@@ -38971,7 +38971,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Buckingham with rich extracurricular and student life"
     ],
     "description": "University of Buckingham is an accredited university located in Buckingham, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://u-buckingham.ac.uk",
+    "website": "https://buckingham.ac.uk",
     "founded": 1950
   },
   {
@@ -39105,7 +39105,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Southampton with rich extracurricular and student life"
     ],
     "description": "Solent University is an accredited university located in Southampton, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://solent-u.ac.uk",
+    "website": "https://solent.ac.uk",
     "founded": 1950
   },
   {
@@ -39171,7 +39171,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Gloucester with rich extracurricular and student life"
     ],
     "description": "Hartpury University is an accredited university located in Gloucester, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://hartpury-u.ac.uk",
+    "website": "https://hartpury.ac.uk",
     "founded": 1950
   },
   {
@@ -39238,7 +39238,7 @@ export const COLLEGES: College[] = [
       "Thriving international student community in London with access to premier global internships and finance hubs"
     ],
     "description": "Goldsmiths, University of London is an accredited university located in London, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://goldsmiths-london.ac.uk",
+    "website": "https://gold.ac.uk",
     "founded": 1950
   },
   {
@@ -39305,7 +39305,7 @@ export const COLLEGES: College[] = [
       "Rich extracurricular calendar in London featuring 120+ student societies, performing arts, and sports teams"
     ],
     "description": "Birkbeck, University of London is an accredited university located in London, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://birkbeck-london.ac.uk",
+    "website": "https://bbk.ac.uk",
     "founded": 1950
   },
   {
@@ -39372,7 +39372,7 @@ export const COLLEGES: College[] = [
       "Vibrant central London campus with world-class museums, libraries, and historic landmarks just minutes away"
     ],
     "description": "SOAS University of London is an accredited university located in London, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://soas-london.ac.uk",
+    "website": "https://soas.ac.uk",
     "founded": 1950
   },
   {
@@ -39438,7 +39438,7 @@ export const COLLEGES: College[] = [
       "Thriving international student community in London with access to premier global internships and finance hubs"
     ],
     "description": "City, St George's, University of London is an accredited university located in London, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://city-st-georges.ac.uk",
+    "website": "https://citystgeorges.ac.uk",
     "founded": 1950
   },
   {
@@ -39505,7 +39505,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Kingston upon Thames with rich extracurricular and student life"
     ],
     "description": "Kingston University London is an accredited university located in Kingston upon Thames, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://kingston-london.ac.uk",
+    "website": "https://kingston.ac.uk",
     "founded": 1950
   },
   {
@@ -39572,7 +39572,7 @@ export const COLLEGES: College[] = [
       "Vibrant central London campus with world-class museums, libraries, and historic landmarks just minutes away"
     ],
     "description": "Middlesex University London is an accredited university located in London, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://middlesex-london.ac.uk",
+    "website": "https://mdx.ac.uk",
     "founded": 1950
   },
   {
@@ -39638,7 +39638,7 @@ export const COLLEGES: College[] = [
       "Thriving international student community in London with access to premier global internships and finance hubs"
     ],
     "description": "University of Greenwich is an accredited university located in London, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://greenwich-london.ac.uk",
+    "website": "https://gre.ac.uk",
     "founded": 1950
   },
   {
@@ -39705,7 +39705,7 @@ export const COLLEGES: College[] = [
       "Rich extracurricular calendar in London featuring 120+ student societies, performing arts, and sports teams"
     ],
     "description": "University of Westminster is an accredited university located in London, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://westminster-london.ac.uk",
+    "website": "https://westminster.ac.uk",
     "founded": 1950
   },
   {
@@ -39772,7 +39772,7 @@ export const COLLEGES: College[] = [
       "Vibrant central London campus with world-class museums, libraries, and historic landmarks just minutes away"
     ],
     "description": "London Metropolitan University is an accredited university located in London, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://london-met.ac.uk",
+    "website": "https://londonmet.ac.uk",
     "founded": 1950
   },
   {
@@ -39839,7 +39839,7 @@ export const COLLEGES: College[] = [
       "Thriving international student community in London with access to premier global internships and finance hubs"
     ],
     "description": "London South Bank University is an accredited university located in London, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://lsbu-london.ac.uk",
+    "website": "https://lsbu.ac.uk",
     "founded": 1950
   },
   {
@@ -39906,7 +39906,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Colchester with rich extracurricular and student life"
     ],
     "description": "University of Essex is an accredited university located in Colchester, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://u-essex.ac.uk",
+    "website": "https://essex.ac.uk",
     "founded": 1950
   },
   {
@@ -39973,7 +39973,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Canterbury with rich extracurricular and student life"
     ],
     "description": "University of Kent is an accredited university located in Canterbury, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://u-kent.ac.uk",
+    "website": "https://kent.ac.uk",
     "founded": 1950
   },
   {
@@ -40040,7 +40040,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Oxford with rich extracurricular and student life"
     ],
     "description": "Oxford Brookes University is an accredited university located in Oxford, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://oxford-brookes.ac.uk",
+    "website": "https://brookes.ac.uk",
     "founded": 1950
   },
   {
@@ -40107,7 +40107,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Plymouth with rich extracurricular and student life"
     ],
     "description": "University of Plymouth is an accredited university located in Plymouth, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://plymouth-u.ac.uk",
+    "website": "https://plymouth.ac.uk",
     "founded": 1950
   },
   {
@@ -40174,7 +40174,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Portsmouth with rich extracurricular and student life"
     ],
     "description": "University of Portsmouth is an accredited university located in Portsmouth, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://portsmouth-u.ac.uk",
+    "website": "https://port.ac.uk",
     "founded": 1950
   },
   {
@@ -40241,7 +40241,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Bournemouth with rich extracurricular and student life"
     ],
     "description": "Bournemouth University is an accredited university located in Bournemouth, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://bournemouth-u.ac.uk",
+    "website": "https://bournemouth.ac.uk",
     "founded": 1950
   },
   {
@@ -40308,7 +40308,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Brighton with rich extracurricular and student life"
     ],
     "description": "University of Brighton is an accredited university located in Brighton, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://brighton-u.ac.uk",
+    "website": "https://brighton.ac.uk",
     "founded": 1950
   },
   {
@@ -40375,7 +40375,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Lincoln with rich extracurricular and student life"
     ],
     "description": "University of Lincoln is an accredited university located in Lincoln, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://lincoln-u.ac.uk",
+    "website": "https://lincoln.ac.uk",
     "founded": 1950
   },
   {
@@ -40442,7 +40442,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Hull with rich extracurricular and student life"
     ],
     "description": "University of Hull is an accredited university located in Hull, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://hull-u.ac.uk",
+    "website": "https://www.hull.ac.uk",
     "founded": 1950
   },
   {
@@ -40509,7 +40509,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Huddersfield with rich extracurricular and student life"
     ],
     "description": "University of Huddersfield is an accredited university located in Huddersfield, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://huddersfield-u.ac.uk",
+    "website": "https://hud.ac.uk",
     "founded": 1950
   },
   {
@@ -40576,7 +40576,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Bradford with rich extracurricular and student life"
     ],
     "description": "University of Bradford is an accredited university located in Bradford, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://bradford-u.ac.uk",
+    "website": "https://brad.ac.uk",
     "founded": 1950
   },
   {
@@ -40642,7 +40642,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Sheffield with rich extracurricular and student life"
     ],
     "description": "Sheffield Hallam University is an accredited university located in Sheffield, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://sheffield-hallam.ac.uk",
+    "website": "https://shu.ac.uk",
     "founded": 1950
   },
   {
@@ -40709,7 +40709,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Liverpool with rich extracurricular and student life"
     ],
     "description": "Liverpool John Moores University is an accredited university located in Liverpool, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://ljmu-liverpool.ac.uk",
+    "website": "https://ljmu.ac.uk",
     "founded": 1950
   },
   {
@@ -40776,7 +40776,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Manchester with rich extracurricular and student life"
     ],
     "description": "Manchester Metropolitan University is an accredited university located in Manchester, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://mmu-manchester.ac.uk",
+    "website": "https://mmu.ac.uk",
     "founded": 1950
   },
   {
@@ -40843,7 +40843,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Salford with rich extracurricular and student life"
     ],
     "description": "University of Salford is an accredited university located in Salford, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://salford-u.ac.uk",
+    "website": "https://salford.ac.uk",
     "founded": 1950
   },
   {
@@ -40910,7 +40910,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Newcastle upon Tyne with rich extracurricular and student life"
     ],
     "description": "Northumbria University is an accredited university located in Newcastle upon Tyne, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://northumbria-u.ac.uk",
+    "website": "https://northumbria.ac.uk",
     "founded": 1950
   },
   {
@@ -40977,7 +40977,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Glasgow with rich extracurricular and student life"
     ],
     "description": "Glasgow Caledonian University is an accredited university located in Glasgow, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://u-glasgow-caledonian.ac.uk",
+    "website": "https://gcu.ac.uk",
     "founded": 1950
   },
   {
@@ -41044,7 +41044,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Dundee with rich extracurricular and student life"
     ],
     "description": "University of Dundee is an accredited university located in Dundee, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://u-dundee.ac.uk",
+    "website": "https://dundee.ac.uk",
     "founded": 1950
   },
   {
@@ -41111,7 +41111,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Aberystwyth with rich extracurricular and student life"
     ],
     "description": "Aberystwyth University is an accredited university located in Aberystwyth, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://aberystwyth-u.ac.uk",
+    "website": "https://aber.ac.uk",
     "founded": 1950
   },
   {
@@ -41178,7 +41178,7 @@ export const COLLEGES: College[] = [
       "Dynamic campus community in Bangor with rich extracurricular and student life"
     ],
     "description": "Bangor University is an accredited university located in Bangor, United Kingdom, offering rigorous international curriculum and high career employability.",
-    "website": "https://bangor-wales.ac.uk",
+    "website": "https://bangor.ac.uk",
     "founded": 1950
   },
   {
@@ -44575,7 +44575,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Bonn, Germany"
     ],
     "description": "University of Bonn is an internationally distinguished university situated in Bonn, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-bonn.edu",
+    "website": "https://uni-bonn.de",
     "founded": 1900
   },
   {
@@ -44642,7 +44642,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Freiburg, Germany"
     ],
     "description": "University of Freiburg is an internationally distinguished university situated in Freiburg, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-freiburg.edu",
+    "website": "https://uni-freiburg.de",
     "founded": 1900
   },
   {
@@ -44709,7 +44709,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Tübingen, Germany"
     ],
     "description": "University of Tübingen is an internationally distinguished university situated in Tübingen, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-tubingen.edu",
+    "website": "https://uni-tuebingen.de",
     "founded": 1900
   },
   {
@@ -44778,7 +44778,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Hamburg, Germany"
     ],
     "description": "University of Hamburg is an internationally distinguished university situated in Hamburg, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-hamburg.edu",
+    "website": "https://uni-hamburg.de",
     "founded": 1900
   },
   {
@@ -44845,7 +44845,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Stuttgart, Germany"
     ],
     "description": "University of Stuttgart is an internationally distinguished university situated in Stuttgart, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-stuttgart.edu",
+    "website": "https://uni-stuttgart.de",
     "founded": 1900
   },
   {
@@ -44914,7 +44914,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Dresden, Germany"
     ],
     "description": "TU Dresden is an internationally distinguished university situated in Dresden, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://tu-dresden.edu",
+    "website": "https://tu-dresden.de",
     "founded": 1900
   },
   {
@@ -44983,7 +44983,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Darmstadt, Germany"
     ],
     "description": "TU Darmstadt is an internationally distinguished university situated in Darmstadt, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://tu-darmstadt.edu",
+    "website": "https://tu-darmstadt.de",
     "founded": 1900
   },
   {
@@ -45051,7 +45051,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Frankfurt, Germany"
     ],
     "description": "Goethe University Frankfurt is an internationally distinguished university situated in Frankfurt, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://goethe-frankfurt.edu",
+    "website": "https://www.goethe-university-frankfurt.de",
     "founded": 1900
   },
   {
@@ -45119,7 +45119,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Cologne, Germany"
     ],
     "description": "University of Cologne is an internationally distinguished university situated in Cologne, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-cologne.edu",
+    "website": "https://uni-koeln.de",
     "founded": 1900
   },
   {
@@ -45188,7 +45188,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Münster, Germany"
     ],
     "description": "University of Münster is an internationally distinguished university situated in Münster, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-munster.edu",
+    "website": "https://uni-muenster.de",
     "founded": 1900
   },
   {
@@ -45257,7 +45257,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Göttingen, Germany"
     ],
     "description": "University of Göttingen is an internationally distinguished university situated in Göttingen, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-gottingen.edu",
+    "website": "https://uni-goettingen.de",
     "founded": 1900
   },
   {
@@ -45323,7 +45323,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Mannheim, Germany"
     ],
     "description": "University of Mannheim is an internationally distinguished university situated in Mannheim, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-mannheim.edu",
+    "website": "https://www.uni-mannheim.de",
     "founded": 1900
   },
   {
@@ -45390,7 +45390,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Groningen, Netherlands"
     ],
     "description": "University of Groningen is an internationally distinguished university situated in Groningen, Netherlands, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-groningen.edu",
+    "website": "https://rug.nl",
     "founded": 1900
   },
   {
@@ -45457,7 +45457,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Eindhoven, Netherlands"
     ],
     "description": "Eindhoven University of Technology is an internationally distinguished university situated in Eindhoven, Netherlands, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://tu-eindhoven.edu",
+    "website": "https://tue.nl",
     "founded": 1900
   },
   {
@@ -45524,7 +45524,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Maastricht, Netherlands"
     ],
     "description": "Maastricht University is an internationally distinguished university situated in Maastricht, Netherlands, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://maastricht-u.edu",
+    "website": "https://maastrichtuniversity.nl",
     "founded": 1900
   },
   {
@@ -45591,7 +45591,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Nijmegen, Netherlands"
     ],
     "description": "Radboud University is an internationally distinguished university situated in Nijmegen, Netherlands, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://radboud-u.edu",
+    "website": "https://ru.nl",
     "founded": 1900
   },
   {
@@ -45658,7 +45658,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Enschede, Netherlands"
     ],
     "description": "University of Twente is an internationally distinguished university situated in Enschede, Netherlands, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-twente.edu",
+    "website": "https://utwente.nl",
     "founded": 1900
   },
   {
@@ -45724,7 +45724,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Amsterdam, Netherlands"
     ],
     "description": "Vrije Universiteit Amsterdam is an internationally distinguished university situated in Amsterdam, Netherlands, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://vu-amsterdam.edu",
+    "website": "https://vu.nl",
     "founded": 1900
   },
   {
@@ -45791,7 +45791,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Tilburg, Netherlands"
     ],
     "description": "Tilburg University is an internationally distinguished university situated in Tilburg, Netherlands, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://tilburg-u.edu",
+    "website": "https://tilburguniversity.edu",
     "founded": 1900
   },
   {
@@ -45858,7 +45858,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Geneva, Switzerland"
     ],
     "description": "University of Geneva is an internationally distinguished university situated in Geneva, Switzerland, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-geneva.edu",
+    "website": "https://unige.ch",
     "founded": 1900
   },
   {
@@ -45925,7 +45925,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Basel, Switzerland"
     ],
     "description": "University of Basel is an internationally distinguished university situated in Basel, Switzerland, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-basel.edu",
+    "website": "https://unibas.ch",
     "founded": 1900
   },
   {
@@ -45991,7 +45991,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Lausanne, Switzerland"
     ],
     "description": "University of Lausanne is an internationally distinguished university situated in Lausanne, Switzerland, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-lausanne.edu",
+    "website": "https://unil.ch",
     "founded": 1900
   },
   {
@@ -46058,7 +46058,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Bern, Switzerland"
     ],
     "description": "University of Bern is an internationally distinguished university situated in Bern, Switzerland, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-bern.edu",
+    "website": "https://unibe.ch",
     "founded": 1900
   },
   {
@@ -46127,7 +46127,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Paris, France"
     ],
     "description": "Sorbonne University is an internationally distinguished university situated in Paris, France, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://sorbonne-u.edu",
+    "website": "https://sorbonne-universite.fr",
     "founded": 1900
   },
   {
@@ -46196,7 +46196,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Orsay, France"
     ],
     "description": "Paris-Saclay University is an internationally distinguished university situated in Orsay, France, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://paris-saclay.edu",
+    "website": "https://universite-paris-saclay.fr",
     "founded": 1900
   },
   {
@@ -46263,7 +46263,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Palaiseau, France"
     ],
     "description": "École Polytechnique is an internationally distinguished university situated in Palaiseau, France, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://polytechnique-paris.edu",
+    "website": "https://polytechnique.edu",
     "founded": 1900
   },
   {
@@ -46330,7 +46330,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Gif-sur-Yvette, France"
     ],
     "description": "CentraleSupélec is an internationally distinguished university situated in Gif-sur-Yvette, France, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://centralesupelec.edu",
+    "website": "https://centralesupelec.fr",
     "founded": 1900
   },
   {
@@ -46396,7 +46396,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Jouy-en-Josas, France"
     ],
     "description": "HEC Paris is an internationally distinguished university situated in Jouy-en-Josas, France, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://hec-paris.edu",
+    "website": "https://hec.edu",
     "founded": 1900
   },
   {
@@ -46465,7 +46465,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Strasbourg, France"
     ],
     "description": "University of Strasbourg is an internationally distinguished university situated in Strasbourg, France, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-strasbourg.edu",
+    "website": "https://unistra.fr",
     "founded": 1900
   },
   {
@@ -46534,7 +46534,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Bordeaux, France"
     ],
     "description": "University of Bordeaux is an internationally distinguished university situated in Bordeaux, France, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-bordeaux.edu",
+    "website": "https://u-bordeaux.fr",
     "founded": 1900
   },
   {
@@ -46601,7 +46601,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Cork, Ireland"
     ],
     "description": "University College Cork is an internationally distinguished university situated in Cork, Ireland, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://ucc-ireland.edu",
+    "website": "https://ucc.ie",
     "founded": 1900
   },
   {
@@ -46668,7 +46668,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Dublin, Ireland"
     ],
     "description": "Dublin City University is an internationally distinguished university situated in Dublin, Ireland, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://dcu-ireland.edu",
+    "website": "https://dcu.ie",
     "founded": 1900
   },
   {
@@ -46735,7 +46735,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Limerick, Ireland"
     ],
     "description": "University of Limerick is an internationally distinguished university situated in Limerick, Ireland, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-limerick.edu",
+    "website": "https://ul.ie",
     "founded": 1900
   },
   {
@@ -46802,7 +46802,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Rome, Italy"
     ],
     "description": "Sapienza University of Rome is an internationally distinguished university situated in Rome, Italy, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://sapienza-rome.edu",
+    "website": "https://www.uniroma1.it",
     "founded": 1900
   },
   {
@@ -46869,7 +46869,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Padua, Italy"
     ],
     "description": "University of Padua is an internationally distinguished university situated in Padua, Italy, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-padua.edu",
+    "website": "https://unipd.it",
     "founded": 1900
   },
   {
@@ -46936,7 +46936,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Turin, Italy"
     ],
     "description": "Politecnico di Torino is an internationally distinguished university situated in Turin, Italy, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://polito.edu",
+    "website": "https://www.polito.it",
     "founded": 1900
   },
   {
@@ -47003,7 +47003,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Rome, Italy"
     ],
     "description": "Luiss University is an internationally distinguished university situated in Rome, Italy, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://luiss-rome.edu",
+    "website": "https://luiss.edu",
     "founded": 1900
   },
   {
@@ -47070,7 +47070,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Barcelona, Spain"
     ],
     "description": "University of Barcelona is an internationally distinguished university situated in Barcelona, Spain, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-barcelona.edu",
+    "website": "https://web.ub.edu",
     "founded": 1900
   },
   {
@@ -47137,7 +47137,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Cerdanyola del Vallès, Spain"
     ],
     "description": "Autonomous University of Barcelona is an internationally distinguished university situated in Cerdanyola del Vallès, Spain, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://uab-spain.edu",
+    "website": "https://uab.cat",
     "founded": 1900
   },
   {
@@ -47204,7 +47204,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Madrid, Spain"
     ],
     "description": "Complutense University of Madrid is an internationally distinguished university situated in Madrid, Spain, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://ucm-madrid.edu",
+    "website": "https://ucm.es",
     "founded": 1900
   },
   {
@@ -47270,7 +47270,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Barcelona, Spain"
     ],
     "description": "Pompeu Fabra University is an internationally distinguished university situated in Barcelona, Spain, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://upf-barcelona.edu",
+    "website": "https://upf.edu",
     "founded": 1900
   },
   {
@@ -47336,7 +47336,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Madrid, Spain"
     ],
     "description": "IE University is an internationally distinguished university situated in Madrid, Spain, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://ie-university.edu",
+    "website": "https://ie.edu",
     "founded": 1900
   },
   {
@@ -47403,7 +47403,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Pamplona, Spain"
     ],
     "description": "University of Navarra is an internationally distinguished university situated in Pamplona, Spain, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-navarra.edu",
+    "website": "https://unav.edu",
     "founded": 1900
   },
   {
@@ -47470,7 +47470,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Getafe, Spain"
     ],
     "description": "Charles III University of Madrid is an internationally distinguished university situated in Getafe, Spain, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://uc3m.edu",
+    "website": "https://uc3m.es",
     "founded": 1900
   },
   {
@@ -47537,7 +47537,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Uppsala, Sweden"
     ],
     "description": "Uppsala University is an internationally distinguished university situated in Uppsala, Sweden, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://uppsala-u.edu",
+    "website": "https://uu.se",
     "founded": 1900
   },
   {
@@ -47604,7 +47604,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Stockholm, Sweden"
     ],
     "description": "Stockholm University is an internationally distinguished university situated in Stockholm, Sweden, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://stockholm-u.edu",
+    "website": "https://su.se",
     "founded": 1900
   },
   {
@@ -47671,7 +47671,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Gothenburg, Sweden"
     ],
     "description": "Chalmers University of Technology is an internationally distinguished university situated in Gothenburg, Sweden, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://chalmers.edu",
+    "website": "https://chalmers.se",
     "founded": 1900
   },
   {
@@ -47740,7 +47740,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Trondheim, Norway"
     ],
     "description": "Norwegian University of Science and Technology is an internationally distinguished university situated in Trondheim, Norway, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://ntnu-norway.edu",
+    "website": "https://ntnu.no",
     "founded": 1900
   },
   {
@@ -47806,7 +47806,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Frederiksberg, Denmark"
     ],
     "description": "Copenhagen Business School is an internationally distinguished university situated in Frederiksberg, Denmark, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://cbs-denmark.edu",
+    "website": "https://cbs.dk",
     "founded": 1900
   },
   {
@@ -47873,7 +47873,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Aarhus, Denmark"
     ],
     "description": "Aarhus University is an internationally distinguished university situated in Aarhus, Denmark, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://aarhus-u.edu",
+    "website": "https://au.dk",
     "founded": 1900
   },
   {
@@ -47940,7 +47940,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Ghent, Belgium"
     ],
     "description": "Ghent University is an internationally distinguished university situated in Ghent, Belgium, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://ghent-u.edu",
+    "website": "https://ugent.be",
     "founded": 1900
   },
   {
@@ -48007,7 +48007,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Louvain-la-Neuve, Belgium"
     ],
     "description": "Université Catholique de Louvain is an internationally distinguished university situated in Louvain-la-Neuve, Belgium, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://uclouvain.edu",
+    "website": "https://uclouvain.be",
     "founded": 1900
   },
   {
@@ -48074,7 +48074,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Vienna, Austria"
     ],
     "description": "TU Wien is an internationally distinguished university situated in Vienna, Austria, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://tu-wien.edu",
+    "website": "https://tuwien.at",
     "founded": 1900
   },
   {
@@ -48141,7 +48141,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Krakow, Poland"
     ],
     "description": "Jagiellonian University is an internationally distinguished university situated in Krakow, Poland, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://jagiellonian.edu",
+    "website": "https://uj.edu.pl",
     "founded": 1900
   },
   {
@@ -48208,7 +48208,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Warsaw, Poland"
     ],
     "description": "University of Warsaw is an internationally distinguished university situated in Warsaw, Poland, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-warsaw.edu",
+    "website": "https://uw.edu.pl",
     "founded": 1900
   },
   {
@@ -48275,7 +48275,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Newcastle, Australia"
     ],
     "description": "University of Newcastle is an internationally distinguished university situated in Newcastle, Australia, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-newcastle.edu",
+    "website": "https://newcastle.edu.au",
     "founded": 1900
   },
   {
@@ -48342,7 +48342,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Gold Coast, Australia"
     ],
     "description": "Griffith University is an internationally distinguished university situated in Gold Coast, Australia, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://griffith-u.edu",
+    "website": "https://griffith.edu.au",
     "founded": 1900
   },
   {
@@ -48409,7 +48409,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Melbourne, Australia"
     ],
     "description": "La Trobe University is an internationally distinguished university situated in Melbourne, Australia, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://la-trobe.edu",
+    "website": "https://latrobe.edu.au",
     "founded": 1900
   },
   {
@@ -48476,7 +48476,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Adelaide, Australia"
     ],
     "description": "Flinders University is an internationally distinguished university situated in Adelaide, Australia, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://flinders-u.edu",
+    "website": "https://flinders.edu.au",
     "founded": 1900
   },
   {
@@ -48543,7 +48543,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Townsville, Australia"
     ],
     "description": "James Cook University is an internationally distinguished university situated in Townsville, Australia, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://jcu.edu",
+    "website": "https://jcu.edu.au",
     "founded": 1900
   },
   {
@@ -48609,7 +48609,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Adelaide, Australia"
     ],
     "description": "University of South Australia is an internationally distinguished university situated in Adelaide, Australia, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://unisa.edu",
+    "website": "https://unisa.edu.au",
     "founded": 1900
   },
   {
@@ -48676,7 +48676,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Melbourne, Australia"
     ],
     "description": "Swinburne University of Technology is an internationally distinguished university situated in Melbourne, Australia, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://swinburne.edu",
+    "website": "https://swinburne.edu.au",
     "founded": 1900
   },
   {
@@ -48743,7 +48743,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Sydney, Australia"
     ],
     "description": "Western Sydney University is an internationally distinguished university situated in Sydney, Australia, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://western-sydney-u.edu",
+    "website": "https://westernsydney.edu.au",
     "founded": 1900
   },
   {
@@ -48810,7 +48810,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Hobart, Australia"
     ],
     "description": "University of Tasmania is an internationally distinguished university situated in Hobart, Australia, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://utas.edu",
+    "website": "https://utas.edu.au",
     "founded": 1900
   },
   {
@@ -48877,7 +48877,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Gold Coast, Australia"
     ],
     "description": "Bond University is an internationally distinguished university situated in Gold Coast, Australia, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://bond-u.edu",
+    "website": "https://bond.edu.au",
     "founded": 1900
   },
   {
@@ -48944,7 +48944,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Wellington, New Zealand"
     ],
     "description": "Victoria University of Wellington is an internationally distinguished university situated in Wellington, New Zealand, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://vuw.edu",
+    "website": "https://victoria.ac.nz",
     "founded": 1900
   },
   {
@@ -49011,7 +49011,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Christchurch, New Zealand"
     ],
     "description": "University of Canterbury is an internationally distinguished university situated in Christchurch, New Zealand, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-canterbury.edu",
+    "website": "https://canterbury.ac.nz",
     "founded": 1900
   },
   {
@@ -49078,7 +49078,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Palmerston North, New Zealand"
     ],
     "description": "Massey University is an internationally distinguished university situated in Palmerston North, New Zealand, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://massey-u.edu",
+    "website": "https://massey.ac.nz",
     "founded": 1900
   },
   {
@@ -49145,7 +49145,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Hamilton, New Zealand"
     ],
     "description": "University of Waikato is an internationally distinguished university situated in Hamilton, New Zealand, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-waikato.edu",
+    "website": "https://waikato.ac.nz",
     "founded": 1900
   },
   {
@@ -49212,7 +49212,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Auckland, New Zealand"
     ],
     "description": "Auckland University of Technology is an internationally distinguished university situated in Auckland, New Zealand, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://aut.edu",
+    "website": "https://aut.ac.nz",
     "founded": 1900
   },
   {
@@ -49281,7 +49281,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Berlin, Germany"
     ],
     "description": "TU Berlin is an internationally distinguished university situated in Berlin, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://tu-berlin.edu",
+    "website": "https://tu.berlin",
     "founded": 1900
   },
   {
@@ -49350,7 +49350,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Erlangen, Germany"
     ],
     "description": "Friedrich-Alexander-Universität is an internationally distinguished university situated in Erlangen, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://fau-germany.edu",
+    "website": "https://fau.eu",
     "founded": 1900
   },
   {
@@ -49419,7 +49419,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Würzburg, Germany"
     ],
     "description": "University of Würzburg is an internationally distinguished university situated in Würzburg, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-wuerzburg.edu",
+    "website": "https://uni-wuerzburg.de",
     "founded": 1900
   },
   {
@@ -49488,7 +49488,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Jena, Germany"
     ],
     "description": "University of Jena is an internationally distinguished university situated in Jena, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-jena.edu",
+    "website": "https://uni-jena.de",
     "founded": 1900
   },
   {
@@ -49557,7 +49557,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Leipzig, Germany"
     ],
     "description": "Leipzig University is an internationally distinguished university situated in Leipzig, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-leipzig.edu",
+    "website": "https://uni-leipzig.de",
     "founded": 1900
   },
   {
@@ -49626,7 +49626,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Kiel, Germany"
     ],
     "description": "Kiel University is an internationally distinguished university situated in Kiel, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-kiel.edu",
+    "website": "https://www.uni-kiel.de",
     "founded": 1900
   },
   {
@@ -49695,7 +49695,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Mainz, Germany"
     ],
     "description": "Johannes Gutenberg University Mainz is an internationally distinguished university situated in Mainz, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-mainz.edu",
+    "website": "https://uni-mainz.de",
     "founded": 1900
   },
   {
@@ -49764,7 +49764,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Bayreuth, Germany"
     ],
     "description": "University of Bayreuth is an internationally distinguished university situated in Bayreuth, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-bayreuth.edu",
+    "website": "https://uni-bayreuth.de",
     "founded": 1900
   },
   {
@@ -49833,7 +49833,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Bremen, Germany"
     ],
     "description": "University of Bremen is an internationally distinguished university situated in Bremen, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-bremen.edu",
+    "website": "https://uni-bremen.de",
     "founded": 1900
   },
   {
@@ -49902,7 +49902,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Regensburg, Germany"
     ],
     "description": "University of Regensburg is an internationally distinguished university situated in Regensburg, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-regensburg.edu",
+    "website": "https://uni-regensburg.de",
     "founded": 1900
   },
   {
@@ -49971,7 +49971,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Passau, Germany"
     ],
     "description": "University of Passau is an internationally distinguished university situated in Passau, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-passau.edu",
+    "website": "https://uni-passau.de",
     "founded": 1900
   },
   {
@@ -50040,7 +50040,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Potsdam, Germany"
     ],
     "description": "University of Potsdam is an internationally distinguished university situated in Potsdam, Germany, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-potsdam.edu",
+    "website": "https://uni-potsdam.de",
     "founded": 1900
   },
   {
@@ -50107,7 +50107,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Fribourg, Switzerland"
     ],
     "description": "University of Fribourg is an internationally distinguished university situated in Fribourg, Switzerland, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-fribourg.edu",
+    "website": "https://unifr.ch",
     "founded": 1900
   },
   {
@@ -50174,7 +50174,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Neuchâtel, Switzerland"
     ],
     "description": "University of Neuchâtel is an internationally distinguished university situated in Neuchâtel, Switzerland, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-neuchatel.edu",
+    "website": "https://unine.ch",
     "founded": 1900
   },
   {
@@ -50241,7 +50241,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Lugano, Switzerland"
     ],
     "description": "Università della Svizzera italiana is an internationally distinguished university situated in Lugano, Switzerland, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://usi-switzerland.edu",
+    "website": "https://usi.ch",
     "founded": 1900
   },
   {
@@ -50309,7 +50309,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Paris, France"
     ],
     "description": "Paris Dauphine University is an internationally distinguished university situated in Paris, France, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://paris-dauphine.edu",
+    "website": "https://dauphine.psl.eu",
     "founded": 1900
   },
   {
@@ -50378,7 +50378,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Villeurbanne, France"
     ],
     "description": "INSA Lyon is an internationally distinguished university situated in Villeurbanne, France, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://insa-lyon.edu",
+    "website": "https://www.insa-lyon.fr",
     "founded": 1900
   },
   {
@@ -50447,7 +50447,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Grenoble, France"
     ],
     "description": "Université Grenoble Alpes is an internationally distinguished university situated in Grenoble, France, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://grenoble-alpes.edu",
+    "website": "https://www.univ-grenoble-alpes.fr",
     "founded": 1900
   },
   {
@@ -50516,7 +50516,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Marseille, France"
     ],
     "description": "Aix-Marseille University is an internationally distinguished university situated in Marseille, France, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://aix-marseille.edu",
+    "website": "https://univ-amu.fr",
     "founded": 1900
   },
   {
@@ -50585,7 +50585,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Villeurbanne, France"
     ],
     "description": "Claude Bernard University Lyon 1 is an internationally distinguished university situated in Villeurbanne, France, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://lyon-1.edu",
+    "website": "https://univ-lyon1.fr",
     "founded": 1900
   },
   {
@@ -50654,7 +50654,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Montpellier, France"
     ],
     "description": "University of Montpellier is an internationally distinguished university situated in Montpellier, France, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-montpellier.edu",
+    "website": "https://umontpellier.fr",
     "founded": 1900
   },
   {
@@ -50722,7 +50722,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Toulouse, France"
     ],
     "description": "Toulouse 1 Capitole University is an internationally distinguished university situated in Toulouse, France, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://toulouse-capitole.edu",
+    "website": "https://www.ut-capitole.fr",
     "founded": 1900
   },
   {
@@ -50791,7 +50791,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Lille, France"
     ],
     "description": "University of Lille is an internationally distinguished university situated in Lille, France, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-lille.edu",
+    "website": "https://univ-lille.fr",
     "founded": 1900
   },
   {
@@ -50860,7 +50860,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Rennes, France"
     ],
     "description": "University of Rennes is an internationally distinguished university situated in Rennes, France, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-rennes.edu",
+    "website": "https://univ-rennes.fr",
     "founded": 1900
   },
   {
@@ -50927,7 +50927,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Milan, Italy"
     ],
     "description": "University of Milan is an internationally distinguished university situated in Milan, Italy, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-milan.edu",
+    "website": "https://unimi.it",
     "founded": 1900
   },
   {
@@ -50994,7 +50994,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Milan, Italy"
     ],
     "description": "University of Milan-Bicocca is an internationally distinguished university situated in Milan, Italy, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://milan-bicocca.edu",
+    "website": "https://www.unimib.it",
     "founded": 1900
   },
   {
@@ -51061,7 +51061,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Florence, Italy"
     ],
     "description": "University of Florence is an internationally distinguished university situated in Florence, Italy, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-florence.edu",
+    "website": "https://unifi.it",
     "founded": 1900
   },
   {
@@ -51128,7 +51128,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Pisa, Italy"
     ],
     "description": "University of Pisa is an internationally distinguished university situated in Pisa, Italy, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-pisa.edu",
+    "website": "https://unipi.it",
     "founded": 1900
   },
   {
@@ -51195,7 +51195,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Pisa, Italy"
     ],
     "description": "Scuola Normale Superiore di Pisa is an internationally distinguished university situated in Pisa, Italy, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://scuola-normale-pisa.edu",
+    "website": "https://www.sns.it",
     "founded": 1900
   },
   {
@@ -51262,7 +51262,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Pisa, Italy"
     ],
     "description": "Scuola Superiore Sant'Anna is an internationally distinguished university situated in Pisa, Italy, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://sant-anna-pisa.edu",
+    "website": "https://santannapisa.it",
     "founded": 1900
   },
   {
@@ -51329,7 +51329,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Naples, Italy"
     ],
     "description": "University of Naples Federico II is an internationally distinguished university situated in Naples, Italy, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://naples-federico.edu",
+    "website": "https://www.unina.it",
     "founded": 1900
   },
   {
@@ -51396,7 +51396,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Genoa, Italy"
     ],
     "description": "University of Genoa is an internationally distinguished university situated in Genoa, Italy, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-genoa.edu",
+    "website": "https://unige.it",
     "founded": 1900
   },
   {
@@ -51463,7 +51463,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Turin, Italy"
     ],
     "description": "University of Turin is an internationally distinguished university situated in Turin, Italy, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-turin.edu",
+    "website": "https://unito.it",
     "founded": 1900
   },
   {
@@ -51529,7 +51529,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Verona, Italy"
     ],
     "description": "University of Verona is an internationally distinguished university situated in Verona, Italy, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-verona.edu",
+    "website": "https://www.univr.it",
     "founded": 1900
   },
   {
@@ -51596,7 +51596,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Madrid, Spain"
     ],
     "description": "Autonomous University of Madrid is an internationally distinguished university situated in Madrid, Spain, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://uam-madrid.edu",
+    "website": "https://uam.es",
     "founded": 1900
   },
   {
@@ -51663,7 +51663,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Valencia, Spain"
     ],
     "description": "University of Valencia is an internationally distinguished university situated in Valencia, Spain, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-valencia.edu",
+    "website": "https://www.uv.es",
     "founded": 1900
   },
   {
@@ -51730,7 +51730,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Valencia, Spain"
     ],
     "description": "Universitat Politècnica de València is an internationally distinguished university situated in Valencia, Spain, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://upv-valencia.edu",
+    "website": "https://www.upv.es",
     "founded": 1900
   },
   {
@@ -51797,7 +51797,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Seville, Spain"
     ],
     "description": "University of Seville is an internationally distinguished university situated in Seville, Spain, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-seville.edu",
+    "website": "https://www.us.es",
     "founded": 1900
   },
   {
@@ -51864,7 +51864,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Granada, Spain"
     ],
     "description": "University of Granada is an internationally distinguished university situated in Granada, Spain, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-granada.edu",
+    "website": "https://ugr.es",
     "founded": 1900
   },
   {
@@ -51931,7 +51931,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Bilbao, Spain"
     ],
     "description": "University of the Basque Country is an internationally distinguished university situated in Bilbao, Spain, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://upv-ehu.edu",
+    "website": "https://ehu.eus",
     "founded": 1900
   },
   {
@@ -51998,7 +51998,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Barcelona, Spain"
     ],
     "description": "Universitat Politècnica de Catalunya is an internationally distinguished university situated in Barcelona, Spain, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://upc-barcelona.edu",
+    "website": "https://upc.edu",
     "founded": 1900
   },
   {
@@ -52065,7 +52065,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Innsbruck, Austria"
     ],
     "description": "University of Innsbruck is an internationally distinguished university situated in Innsbruck, Austria, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-innsbruck.edu",
+    "website": "https://uibk.ac.at",
     "founded": 1900
   },
   {
@@ -52132,7 +52132,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Graz, Austria"
     ],
     "description": "University of Graz is an internationally distinguished university situated in Graz, Austria, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-graz.edu",
+    "website": "https://uni-graz.at",
     "founded": 1900
   },
   {
@@ -52199,7 +52199,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Vienna, Austria"
     ],
     "description": "Medical University of Vienna is an internationally distinguished university situated in Vienna, Austria, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://med-uni-vienna.edu",
+    "website": "https://meduniwien.ac.at",
     "founded": 1900
   },
   {
@@ -52265,7 +52265,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Antwerp, Belgium"
     ],
     "description": "University of Antwerp is an internationally distinguished university situated in Antwerp, Belgium, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-antwerp.edu",
+    "website": "https://uantwerpen.be",
     "founded": 1900
   },
   {
@@ -52332,7 +52332,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Brussels, Belgium"
     ],
     "description": "Vrije Universiteit Brussel is an internationally distinguished university situated in Brussels, Belgium, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://vub-belgium.edu",
+    "website": "https://vub.be",
     "founded": 1900
   },
   {
@@ -52399,7 +52399,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Liège, Belgium"
     ],
     "description": "University of Liège is an internationally distinguished university situated in Liège, Belgium, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-liege.edu",
+    "website": "https://uliege.be",
     "founded": 1900
   },
   {
@@ -52468,7 +52468,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Bergen, Norway"
     ],
     "description": "University of Bergen is an internationally distinguished university situated in Bergen, Norway, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-bergen.edu",
+    "website": "https://uib.no",
     "founded": 1900
   },
   {
@@ -52537,7 +52537,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Tromsø, Norway"
     ],
     "description": "UiT The Arctic University of Norway is an internationally distinguished university situated in Tromsø, Norway, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://uit-tromso.edu",
+    "website": "https://uit.no",
     "founded": 1900
   },
   {
@@ -52606,7 +52606,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Turku, Finland"
     ],
     "description": "University of Turku is an internationally distinguished university situated in Turku, Finland, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-turku.edu",
+    "website": "https://utu.fi",
     "founded": 1900
   },
   {
@@ -52673,7 +52673,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Gothenburg, Sweden"
     ],
     "description": "University of Gothenburg is an internationally distinguished university situated in Gothenburg, Sweden, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-gothenburg.edu",
+    "website": "https://gu.se",
     "founded": 1900
   },
   {
@@ -52740,7 +52740,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Linköping, Sweden"
     ],
     "description": "Linköping University is an internationally distinguished university situated in Linköping, Sweden, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://linkoping-u.edu",
+    "website": "https://liu.se",
     "founded": 1900
   },
   {
@@ -52807,7 +52807,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Prague, Czechia"
     ],
     "description": "Czech Technical University in Prague is an internationally distinguished university situated in Prague, Czechia, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://ctu-prague.edu",
+    "website": "https://www.cvut.cz",
     "founded": 1900
   },
   {
@@ -52874,7 +52874,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Brno, Czechia"
     ],
     "description": "Masaryk University is an internationally distinguished university situated in Brno, Czechia, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://masaryk-u.edu",
+    "website": "https://muni.cz",
     "founded": 1900
   },
   {
@@ -52941,7 +52941,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Budapest, Hungary"
     ],
     "description": "Eötvös Loránd University is an internationally distinguished university situated in Budapest, Hungary, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://elte-hungary.edu",
+    "website": "https://elte.hu",
     "founded": 1900
   },
   {
@@ -53007,7 +53007,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Budapest, Hungary"
     ],
     "description": "Corvinus University of Budapest is an internationally distinguished university situated in Budapest, Hungary, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://corvinus-budapest.edu",
+    "website": "https://uni-corvinus.hu",
     "founded": 1900
   },
   {
@@ -53074,7 +53074,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Budapest, Hungary"
     ],
     "description": "Budapest University of Technology and Economics is an internationally distinguished university situated in Budapest, Hungary, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://bme-hungary.edu",
+    "website": "https://bme.hu",
     "founded": 1900
   },
   {
@@ -53141,7 +53141,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Maynooth, Ireland"
     ],
     "description": "Maynooth University is an internationally distinguished university situated in Maynooth, Ireland, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://maynooth-u.edu",
+    "website": "https://maynoothuniversity.ie",
     "founded": 1900
   },
   {
@@ -53208,7 +53208,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Dublin, Ireland"
     ],
     "description": "Technological University Dublin is an internationally distinguished university situated in Dublin, Ireland, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://tu-dublin.edu",
+    "website": "https://tudublin.ie",
     "founded": 1900
   },
   {
@@ -53275,7 +53275,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Perth, Australia"
     ],
     "description": "Edith Cowan University is an internationally distinguished university situated in Perth, Australia, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://ecu-australia.edu",
+    "website": "https://ecu.edu.au",
     "founded": 1900
   },
   {
@@ -53342,7 +53342,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Perth, Australia"
     ],
     "description": "Murdoch University is an internationally distinguished university situated in Perth, Australia, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://murdoch-u.edu",
+    "website": "https://murdoch.edu.au",
     "founded": 1900
   },
   {
@@ -53409,7 +53409,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Darwin, Australia"
     ],
     "description": "Charles Darwin University is an internationally distinguished university situated in Darwin, Australia, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://cdu-australia.edu",
+    "website": "https://cdu.edu.au",
     "founded": 1900
   },
   {
@@ -53476,7 +53476,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Rockhampton, Australia"
     ],
     "description": "CQUniversity is an internationally distinguished university situated in Rockhampton, Australia, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://cquniversity.edu",
+    "website": "https://cqu.edu.au",
     "founded": 1900
   },
   {
@@ -53543,7 +53543,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Lismore, Australia"
     ],
     "description": "Southern Cross University is an internationally distinguished university situated in Lismore, Australia, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://scu-australia.edu",
+    "website": "https://scu.edu.au",
     "founded": 1900
   },
   {
@@ -53610,7 +53610,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Armidale, Australia"
     ],
     "description": "University of New England is an internationally distinguished university situated in Armidale, Australia, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://une-australia.edu",
+    "website": "https://une.edu.au",
     "founded": 1900
   },
   {
@@ -53677,7 +53677,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Lincoln, New Zealand"
     ],
     "description": "Lincoln University is an internationally distinguished university situated in Lincoln, New Zealand, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://lincoln.edu",
+    "website": "https://lincoln.ac.nz",
     "founded": 1900
   },
   {
@@ -53744,7 +53744,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Graz, Austria"
     ],
     "description": "Graz University of Technology is an internationally distinguished university situated in Graz, Austria, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://tu-graz.edu",
+    "website": "https://tugraz.at",
     "founded": 1900
   },
   {
@@ -53811,7 +53811,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Linz, Austria"
     ],
     "description": "Johannes Kepler University Linz is an internationally distinguished university situated in Linz, Austria, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://jku-linz.edu",
+    "website": "https://jku.at",
     "founded": 1900
   },
   {
@@ -53878,7 +53878,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Salzburg, Austria"
     ],
     "description": "University of Salzburg is an internationally distinguished university situated in Salzburg, Austria, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://u-salzburg.edu",
+    "website": "https://plus.ac.at",
     "founded": 1900
   },
   {
@@ -53945,7 +53945,7 @@ export const COLLEGES: College[] = [
       "Thriving university campus located in Hasselt, Belgium"
     ],
     "description": "Hasselt University is an internationally distinguished university situated in Hasselt, Belgium, acclaimed for cutting-edge research, teaching, and career mobility.",
-    "website": "https://uhasselt.edu",
+    "website": "https://uhasselt.be",
     "founded": 1900
   },
   {
@@ -56445,7 +56445,7 @@ export const COLLEGES: College[] = [
       "Historic campus blending classic architecture with modern research facilities in Singapore, Singapore"
     ],
     "description": "Singapore University of Technology and Design is an internationally acclaimed institution situated in Singapore, Singapore, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://sutd-singapore.edu",
+    "website": "https://sutd.edu.sg",
     "founded": 1920
   },
   {
@@ -56512,7 +56512,7 @@ export const COLLEGES: College[] = [
       "Located in the vibrant setting of Singapore, Singapore, offering rich cultural and career opportunities"
     ],
     "description": "Singapore Institute of Technology is an internationally acclaimed institution situated in Singapore, Singapore, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://sit-singapore.edu",
+    "website": "https://singaporetech.edu.sg",
     "founded": 1920
   },
   {
@@ -56579,7 +56579,7 @@ export const COLLEGES: College[] = [
       "Dynamic student community in Hong Kong, Hong Kong with active sports clubs, arts societies, and student festivals"
     ],
     "description": "Hong Kong Baptist University is an internationally acclaimed institution situated in Hong Kong, Hong Kong, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://hkbu.edu",
+    "website": "https://hkbu.edu.hk",
     "founded": 1920
   },
   {
@@ -56646,7 +56646,7 @@ export const COLLEGES: College[] = [
       "Prime gateway to regional industry, entrepreneurship hubs, and professional networks in Hong Kong, Hong Kong"
     ],
     "description": "Lingnan University is an internationally acclaimed institution situated in Hong Kong, Hong Kong, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://lingnan.edu",
+    "website": "https://ln.edu.hk",
     "founded": 1920
   },
   {
@@ -56713,7 +56713,7 @@ export const COLLEGES: College[] = [
       "Historic campus blending classic architecture with modern research facilities in Nagoya, Japan"
     ],
     "description": "Nagoya University is an internationally acclaimed institution situated in Nagoya, Japan, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://nagoya-u.edu",
+    "website": "https://www.nagoya-u.ac.jp",
     "founded": 1920
   },
   {
@@ -56780,7 +56780,7 @@ export const COLLEGES: College[] = [
       "Located in the vibrant setting of Fukuoka, Japan, offering rich cultural and career opportunities"
     ],
     "description": "Kyushu University is an internationally acclaimed institution situated in Fukuoka, Japan, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://kyushu-u.edu",
+    "website": "https://www.kyushu-u.ac.jp",
     "founded": 1920
   },
   {
@@ -56847,7 +56847,7 @@ export const COLLEGES: College[] = [
       "Dynamic student community in Sapporo, Japan with active sports clubs, arts societies, and student festivals"
     ],
     "description": "Hokkaido University is an internationally acclaimed institution situated in Sapporo, Japan, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://hokkaido-u.edu",
+    "website": "https://www.hokudai.ac.jp",
     "founded": 1920
   },
   {
@@ -56914,7 +56914,7 @@ export const COLLEGES: College[] = [
       "Prime gateway to regional industry, entrepreneurship hubs, and professional networks in Tokyo, Japan"
     ],
     "description": "Sophia University is an internationally acclaimed institution situated in Tokyo, Japan, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://sophia-u.edu",
+    "website": "https://www.sophia.ac.jp",
     "founded": 1920
   },
   {
@@ -56981,7 +56981,7 @@ export const COLLEGES: College[] = [
       "Historic campus blending classic architecture with modern research facilities in Mitaka, Japan"
     ],
     "description": "International Christian University is an internationally acclaimed institution situated in Mitaka, Japan, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://icu-tokyo.edu",
+    "website": "https://www.icu.ac.jp",
     "founded": 1920
   },
   {
@@ -57048,7 +57048,7 @@ export const COLLEGES: College[] = [
       "Located in the vibrant setting of Beppu, Japan, offering rich cultural and career opportunities"
     ],
     "description": "Ritsumeikan Asia Pacific University is an internationally acclaimed institution situated in Beppu, Japan, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://apu-japan.edu",
+    "website": "https://www.apu.ac.jp",
     "founded": 1920
   },
   {
@@ -57115,7 +57115,7 @@ export const COLLEGES: College[] = [
       "Dynamic student community in Kyoto, Japan with active sports clubs, arts societies, and student festivals"
     ],
     "description": "Doshisha University is an internationally acclaimed institution situated in Kyoto, Japan, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://doshisha-u.edu",
+    "website": "https://www.doshisha.ac.jp",
     "founded": 1920
   },
   {
@@ -57182,7 +57182,7 @@ export const COLLEGES: College[] = [
       "Prime gateway to regional industry, entrepreneurship hubs, and professional networks in Tsukuba, Japan"
     ],
     "description": "University of Tsukuba is an internationally acclaimed institution situated in Tsukuba, Japan, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://tsukuba-u.edu",
+    "website": "https://www.tsukuba.ac.jp",
     "founded": 1920
   },
   {
@@ -57249,7 +57249,7 @@ export const COLLEGES: College[] = [
       "Historic campus blending classic architecture with modern research facilities in Seoul, South Korea"
     ],
     "description": "Hanyang University is an internationally acclaimed institution situated in Seoul, South Korea, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://hanyang-u.edu",
+    "website": "https://hanyang.ac.kr",
     "founded": 1920
   },
   {
@@ -57316,7 +57316,7 @@ export const COLLEGES: College[] = [
       "Located in the vibrant setting of Seoul, South Korea, offering rich cultural and career opportunities"
     ],
     "description": "Kyung Hee University is an internationally acclaimed institution situated in Seoul, South Korea, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://kyung-hee.edu",
+    "website": "https://khu.ac.kr",
     "founded": 1920
   },
   {
@@ -57383,7 +57383,7 @@ export const COLLEGES: College[] = [
       "Dynamic student community in Seoul, South Korea with active sports clubs, arts societies, and student festivals"
     ],
     "description": "Ewha Womans University is an internationally acclaimed institution situated in Seoul, South Korea, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://ewha-womans.edu",
+    "website": "https://ewha.ac.kr",
     "founded": 1920
   },
   {
@@ -57450,7 +57450,7 @@ export const COLLEGES: College[] = [
       "Prime gateway to regional industry, entrepreneurship hubs, and professional networks in Ulsan, South Korea"
     ],
     "description": "UNIST (Ulsan National Institute of Science and Technology) is an internationally acclaimed institution situated in Ulsan, South Korea, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://unist-korea.edu",
+    "website": "https://www.unist.ac.kr",
     "founded": 1920
   },
   {
@@ -57584,7 +57584,7 @@ export const COLLEGES: College[] = [
       "Located in the vibrant setting of Hsinchu, Taiwan, offering rich cultural and career opportunities"
     ],
     "description": "National Yang Ming Chiao Tung University is an internationally acclaimed institution situated in Hsinchu, Taiwan, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://nycu-taiwan.edu",
+    "website": "https://www.nycu.edu.tw",
     "founded": 1920
   },
   {
@@ -57651,7 +57651,7 @@ export const COLLEGES: College[] = [
       "Dynamic student community in Tainan, Taiwan with active sports clubs, arts societies, and student festivals"
     ],
     "description": "National Cheng Kung University is an internationally acclaimed institution situated in Tainan, Taiwan, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://ncku-taiwan.edu",
+    "website": "https://ncku.edu.tw",
     "founded": 1920
   },
   {
@@ -57718,7 +57718,7 @@ export const COLLEGES: College[] = [
       "Prime gateway to regional industry, entrepreneurship hubs, and professional networks in Taipei, Taiwan"
     ],
     "description": "National Taiwan University of Science and Technology is an internationally acclaimed institution situated in Taipei, Taiwan, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://taiwan-tech.edu",
+    "website": "https://www.ntust.edu.tw",
     "founded": 1920
   },
   {
@@ -57785,7 +57785,7 @@ export const COLLEGES: College[] = [
       "Historic campus blending classic architecture with modern research facilities in Pune, India"
     ],
     "description": "FLAME University is an internationally acclaimed institution situated in Pune, India, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://flame-india.edu",
+    "website": "https://flame.edu.in",
     "founded": 1920
   },
   {
@@ -57852,7 +57852,7 @@ export const COLLEGES: College[] = [
       "Located in the vibrant setting of Greater Noida, India, offering rich cultural and career opportunities"
     ],
     "description": "Bennett University is an internationally acclaimed institution situated in Greater Noida, India, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://bennett-india.edu",
+    "website": "https://bennett.edu.in",
     "founded": 1920
   },
   {
@@ -57919,7 +57919,7 @@ export const COLLEGES: College[] = [
       "Dynamic student community in Greater Noida, India with active sports clubs, arts societies, and student festivals"
     ],
     "description": "Shiv Nadar University is an internationally acclaimed institution situated in Greater Noida, India, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://snu-delhi.edu",
+    "website": "https://snu.edu.in",
     "founded": 1920
   },
   {
@@ -57986,7 +57986,7 @@ export const COLLEGES: College[] = [
       "Prime gateway to regional industry, entrepreneurship hubs, and professional networks in Sonipat, India"
     ],
     "description": "O.P. Jindal Global University is an internationally acclaimed institution situated in Sonipat, India, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://jindal-global.edu",
+    "website": "https://jgu.edu.in",
     "founded": 1920
   },
   {
@@ -58053,7 +58053,7 @@ export const COLLEGES: College[] = [
       "Historic campus blending classic architecture with modern research facilities in Ahmedabad, India"
     ],
     "description": "Ahmedabad University is an internationally acclaimed institution situated in Ahmedabad, India, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://ahmedabad-u.edu",
+    "website": "https://ahduni.edu.in",
     "founded": 1920
   },
   {
@@ -58120,7 +58120,7 @@ export const COLLEGES: College[] = [
       "Located in the vibrant setting of Hyderabad, India, offering rich cultural and career opportunities"
     ],
     "description": "Mahindra University is an internationally acclaimed institution situated in Hyderabad, India, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://mahindra-u.edu",
+    "website": "https://mahindrauniversity.edu.in",
     "founded": 1920
   },
   {
@@ -58187,7 +58187,7 @@ export const COLLEGES: College[] = [
       "Dynamic student community in Mumbai, India with active sports clubs, arts societies, and student festivals"
     ],
     "description": "SP Jain School of Global Management is an internationally acclaimed institution situated in Mumbai, India, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://sp-jain.edu",
+    "website": "https://spjain.org",
     "founded": 1920
   },
   {
@@ -58254,7 +58254,7 @@ export const COLLEGES: College[] = [
       "Prime gateway to regional industry, entrepreneurship hubs, and professional networks in Manipal, India"
     ],
     "description": "Manipal Academy of Higher Education is an internationally acclaimed institution situated in Manipal, India, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://manipal-u.edu",
+    "website": "https://manipal.edu",
     "founded": 1920
   },
   {
@@ -58321,7 +58321,7 @@ export const COLLEGES: College[] = [
       "Historic campus blending classic architecture with modern research facilities in Pilani, India"
     ],
     "description": "BITS Pilani is an internationally acclaimed institution situated in Pilani, India, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://bits-pilani.edu",
+    "website": "https://bits-pilani.ac.in",
     "founded": 1920
   },
   {
@@ -58388,7 +58388,7 @@ export const COLLEGES: College[] = [
       "Located in the vibrant setting of Doha, Qatar, offering rich cultural and career opportunities"
     ],
     "description": "Carnegie Mellon University in Qatar is an internationally acclaimed institution situated in Doha, Qatar, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://cmu-qatar.edu",
+    "website": "https://qatar.cmu.edu",
     "founded": 1920
   },
   {
@@ -58455,7 +58455,7 @@ export const COLLEGES: College[] = [
       "Dynamic student community in Doha, Qatar with active sports clubs, arts societies, and student festivals"
     ],
     "description": "Georgetown University in Qatar is an internationally acclaimed institution situated in Doha, Qatar, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://georgetown-qatar.edu",
+    "website": "https://qatar.georgetown.edu",
     "founded": 1920
   },
   {
@@ -58522,7 +58522,7 @@ export const COLLEGES: College[] = [
       "Prime gateway to regional industry, entrepreneurship hubs, and professional networks in Doha, Qatar"
     ],
     "description": "Texas A&M University at Qatar is an internationally acclaimed institution situated in Doha, Qatar, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://tamu-qatar.edu",
+    "website": "https://www.qatar.tamu.edu",
     "founded": 1920
   },
   {
@@ -58589,7 +58589,7 @@ export const COLLEGES: College[] = [
       "Historic campus blending classic architecture with modern research facilities in Doha, Qatar"
     ],
     "description": "Northwestern University in Qatar is an internationally acclaimed institution situated in Doha, Qatar, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://northwestern-qatar.edu",
+    "website": "https://qatar.northwestern.edu",
     "founded": 1920
   },
   {
@@ -58656,7 +58656,7 @@ export const COLLEGES: College[] = [
       "Located in the vibrant setting of Riyadh, Saudi Arabia, offering rich cultural and career opportunities"
     ],
     "description": "King Saud University is an internationally acclaimed institution situated in Riyadh, Saudi Arabia, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://king-saud-u.edu",
+    "website": "https://ksu.edu.sa",
     "founded": 1920
   },
   {
@@ -58723,7 +58723,7 @@ export const COLLEGES: College[] = [
       "Dynamic student community in Tel Aviv, Israel with active sports clubs, arts societies, and student festivals"
     ],
     "description": "Tel Aviv University is an internationally acclaimed institution situated in Tel Aviv, Israel, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://tel-aviv-u.edu",
+    "website": "https://tau.ac.il",
     "founded": 1920
   },
   {
@@ -58790,7 +58790,7 @@ export const COLLEGES: College[] = [
       "Prime gateway to regional industry, entrepreneurship hubs, and professional networks in Beersheba, Israel"
     ],
     "description": "Ben-Gurion University of the Negev is an internationally acclaimed institution situated in Beersheba, Israel, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://ben-gurion-u.edu",
+    "website": "https://bgu.ac.il",
     "founded": 1920
   },
   {
@@ -58857,7 +58857,7 @@ export const COLLEGES: College[] = [
       "Historic campus blending classic architecture with modern research facilities in Johannesburg, South Africa"
     ],
     "description": "University of the Witwatersrand is an internationally acclaimed institution situated in Johannesburg, South Africa, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://wits-south-africa.edu",
+    "website": "https://wits.ac.za",
     "founded": 1920
   },
   {
@@ -58924,7 +58924,7 @@ export const COLLEGES: College[] = [
       "Located in the vibrant setting of Stellenbosch, South Africa, offering rich cultural and career opportunities"
     ],
     "description": "Stellenbosch University is an internationally acclaimed institution situated in Stellenbosch, South Africa, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://stellenbosch-u.edu",
+    "website": "https://su.ac.za",
     "founded": 1920
   },
   {
@@ -58991,7 +58991,7 @@ export const COLLEGES: College[] = [
       "Dynamic student community in Kigali, Rwanda with active sports clubs, arts societies, and student festivals"
     ],
     "description": "African Leadership University is an internationally acclaimed institution situated in Kigali, Rwanda, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://alu-rwanda.edu",
+    "website": "https://alueducation.com",
     "founded": 1920
   },
   {
@@ -59058,7 +59058,7 @@ export const COLLEGES: College[] = [
       "Prime gateway to regional industry, entrepreneurship hubs, and professional networks in Mexico City, Mexico"
     ],
     "description": "Instituto Tecnológico Autónomo de México is an internationally acclaimed institution situated in Mexico City, Mexico, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://itam-mexico.edu",
+    "website": "https://itam.mx",
     "founded": 1920
   },
   {
@@ -59125,7 +59125,7 @@ export const COLLEGES: College[] = [
       "Historic campus blending classic architecture with modern research facilities in Bogotá, Colombia"
     ],
     "description": "Pontificia Universidad Javeriana is an internationally acclaimed institution situated in Bogotá, Colombia, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://javeriana-colombia.edu",
+    "website": "https://www.javeriana.edu.co",
     "founded": 1920
   },
   {
@@ -59192,7 +59192,7 @@ export const COLLEGES: College[] = [
       "Located in the vibrant setting of Santiago, Chile, offering rich cultural and career opportunities"
     ],
     "description": "Universidad de Chile is an internationally acclaimed institution situated in Santiago, Chile, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://u-chile.edu",
+    "website": "https://uchile.cl",
     "founded": 1920
   },
   {
@@ -59259,7 +59259,7 @@ export const COLLEGES: College[] = [
       "Dynamic student community in Campinas, Brazil with active sports clubs, arts societies, and student festivals"
     ],
     "description": "Universidade Estadual de Campinas is an internationally acclaimed institution situated in Campinas, Brazil, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://unicamp-brazil.edu",
+    "website": "https://unicamp.br",
     "founded": 1920
   },
   {
@@ -59326,7 +59326,7 @@ export const COLLEGES: College[] = [
       "Prime gateway to regional industry, entrepreneurship hubs, and professional networks in Buenos Aires, Argentina"
     ],
     "description": "Universidad de Buenos Aires is an internationally acclaimed institution situated in Buenos Aires, Argentina, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://uba-argentina.edu",
+    "website": "https://uba.ar",
     "founded": 1920
   },
   {
@@ -59393,7 +59393,7 @@ export const COLLEGES: College[] = [
       "Historic campus blending classic architecture with modern research facilities in Buenos Aires, Argentina"
     ],
     "description": "Universidad Torcuato Di Tella is an internationally acclaimed institution situated in Buenos Aires, Argentina, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://utdt-argentina.edu",
+    "website": "https://utdt.edu",
     "founded": 1920
   },
   {
@@ -59460,7 +59460,7 @@ export const COLLEGES: College[] = [
       "Located in the vibrant setting of Lima, Peru, offering rich cultural and career opportunities"
     ],
     "description": "Pontificia Universidad Católica del Perú is an internationally acclaimed institution situated in Lima, Peru, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://pucp-peru.edu",
+    "website": "https://www.pucp.edu.pe",
     "founded": 1920
   },
   {
@@ -59527,7 +59527,7 @@ export const COLLEGES: College[] = [
       "Dynamic student community in Kobe, Japan with active sports clubs, arts societies, and student festivals"
     ],
     "description": "Kobe University is an internationally acclaimed institution situated in Kobe, Japan, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://kobe-u.edu",
+    "website": "https://www.kobe-u.ac.jp",
     "founded": 1920
   },
   {
@@ -59594,7 +59594,7 @@ export const COLLEGES: College[] = [
       "Prime gateway to regional industry, entrepreneurship hubs, and professional networks in Seoul, South Korea"
     ],
     "description": "Yonsei University (Underwood International College) is an internationally acclaimed institution situated in Seoul, South Korea, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://yonsei-uic.edu",
+    "website": "https://uic.yonsei.ac.kr",
     "founded": 1920
   },
   {
@@ -59661,7 +59661,7 @@ export const COLLEGES: College[] = [
       "Historic campus blending classic architecture with modern research facilities in Patiala, India"
     ],
     "description": "Thapar Institute of Engineering and Technology is an internationally acclaimed institution situated in Patiala, India, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://thapar-u.edu",
+    "website": "https://thapar.edu",
     "founded": 1920
   },
   {
@@ -59728,7 +59728,7 @@ export const COLLEGES: College[] = [
       "Located in the vibrant setting of Chennai, India, offering rich cultural and career opportunities"
     ],
     "description": "SRM Institute of Science and Technology is an internationally acclaimed institution situated in Chennai, India, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://srm-ist.edu",
+    "website": "https://srmist.edu.in",
     "founded": 1920
   },
   {
@@ -59795,7 +59795,7 @@ export const COLLEGES: College[] = [
       "Dynamic student community in Vellore, India with active sports clubs, arts societies, and student festivals"
     ],
     "description": "Vellore Institute of Technology is an internationally acclaimed institution situated in Vellore, India, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://vit-vellore.edu",
+    "website": "https://vit.ac.in",
     "founded": 1920
   },
   {
@@ -59862,7 +59862,7 @@ export const COLLEGES: College[] = [
       "Prime gateway to regional industry, entrepreneurship hubs, and professional networks in Jaipur, India"
     ],
     "description": "Manipal University Jaipur is an internationally acclaimed institution situated in Jaipur, India, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://manipal-jaipur.edu",
+    "website": "https://jaipur.manipal.edu",
     "founded": 1920
   },
   {
@@ -59929,7 +59929,7 @@ export const COLLEGES: College[] = [
       "Historic campus blending classic architecture with modern research facilities in Abu Dhabi, United Arab Emirates"
     ],
     "description": "Sorbonne University Abu Dhabi is an internationally acclaimed institution situated in Abu Dhabi, United Arab Emirates, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://sorbonne-abu-dhabi.edu",
+    "website": "https://sorbonne.ae",
     "founded": 1920
   },
   {
@@ -59996,7 +59996,7 @@ export const COLLEGES: College[] = [
       "Located in the vibrant setting of Doha, Qatar, offering rich cultural and career opportunities"
     ],
     "description": "Qatar University is an internationally acclaimed institution situated in Doha, Qatar, renowned for academic excellence, innovation, and career leadership.",
-    "website": "https://qatar-u.edu",
+    "website": "https://www.qu.edu.qa",
     "founded": 1920
   },
   {
@@ -66755,67 +66755,7 @@ export const COLLEGES: College[] = [
     "website": "https://sunypoly.edu",
     "founded": 1966
   },
-  {
-    "id": "wcupa",
-    "name": "West Chester University of Pennsylvania",
-    "shortName": "WCU PA",
-    "slug": "wcupa",
-    "city": "West Chester",
-    "state": "PA",
-    "country": "United States",
-    "region": "mid-atlantic",
-    "setting": "suburban",
-    "type": "public",
-    "undergradEnrollment": 14200,
-    "sizeTier": "large",
-    "tuition": {
-      "inState": 10400,
-      "outOfState": 22200,
-      "avgNetPrice": 19200
-    },
-    "financialAid": {
-      "meetsFullNeed": false,
-      "needBlind": true,
-      "pctReceivingAid": 85
-    },
-    "academics": {
-      "acceptanceRate": 88,
-      "sat25": 1060,
-      "sat75": 1240,
-      "act25": 21,
-      "act75": 27,
-      "avgGpa": 3.55
-    },
-    "popularMajors": [
-      {
-        "name": "Wells School of Music",
-        "category": "arts",
-        "rankTier": "top-10"
-      },
-      {
-        "name": "College of Health Sciences and Nursing",
-        "category": "pre-med",
-        "rankTier": "strong"
-      },
-      {
-        "name": "College of Business and Public Management",
-        "category": "business",
-        "rankTier": "strong"
-      }
-    ],
-    "strengths": [
-      "career",
-      "value"
-    ],
-    "highlights": [
-      "Nationally accredited degree programs and practical studio training in Wells School of Music",
-      "Competitive merit scholarships and generous financial assistance packages for incoming students",
-      "Strong local industry connections and abundant internship opportunities throughout the West Chester region"
-    ],
-    "description": "West Chester University of Pennsylvania is an accredited public university located in West Chester, PA, recognized for strong programs in wells school of music.",
-    "website": "https://wcupa.edu",
-    "founded": 1871
-  },
+
   {
     "id": "xula",
     "name": "Xavier University of Louisiana",
