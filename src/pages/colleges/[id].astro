@@ -3,6 +3,7 @@
 import Layout from '../../layouts/Layout.astro';
 import { COLLEGES, MAJOR_CATEGORIES, type College } from '../../data/colleges';
 import { getCollegeImageUrl } from '../../data/collegeImages';
+import { PHOTO_CREDITS } from '../../data/collegeImageCredits';
 import { effectiveProgramTier, SPECIAL_MISSION, teachingLanguage, testPolicy } from '../../data/matching';
 import { unweightedAvgGpa } from '../../data/admissions';
 import { listedPrice } from '../../lib/collegeData';
@@ -22,6 +23,7 @@ interface Props {
 const { college } = Astro.props;
 const a = college.academics;
 const imageUrl = getCollegeImageUrl(college.id);
+const hasPhotoCredit = college.id in PHOTO_CREDITS;
 const isIntl = college.country && college.country !== 'United States';
 const policy = testPolicy(college);
 const isTestBlind = policy === 'blind';
@@ -111,6 +113,9 @@ const collegeSchema = {
     <div class="relative mt-5 overflow-hidden rounded-[28px] bg-sunken">
       <img src={imageUrl} alt={`${college.name} campus`} class="h-72 w-full object-cover photo-soft sm:h-96" referrerpolicy="no-referrer" onerror={`this.onerror=null;this.src='${FALLBACK_IMAGE}'`} />
       <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
+      {hasPhotoCredit && (
+        <a href={`/photo-credits/#${college.id}`} class="absolute right-3 top-3 rounded-full bg-black/55 px-3 py-1 text-[12px] font-medium text-white/90 backdrop-blur-md hover:text-white hover:underline sm:right-4 sm:top-4">Photo credit</a>
+      )}
       <div class="absolute inset-x-0 bottom-0 p-5 sm:p-8">
         <div class="flex flex-wrap gap-2">
           <span class="rounded-full bg-black/55 px-3 py-1 text-[13px] font-medium capitalize text-white backdrop-blur-md">{college.type}</span>

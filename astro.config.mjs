@@ -3,10 +3,11 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
-// Pages that only redirect (or are error pages) must stay out of the sitemap.
+// Pages that only redirect, error pages, and noindex pages must stay out of the sitemap.
 const EXCLUDED_PATHS = new Set([
   '/404/',
   '/500/',
+  '/photo-credits/',
   '/about-us/',
   '/contact-us/',
   '/privacy-policy/',

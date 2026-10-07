@@ -1,0 +1,43 @@
+---
+// photo-credits.astro - Author and license for every campus photo shown on college profiles.
+import Layout from '../layouts/Layout.astro';
+import { COLLEGES } from '../data/colleges';
+import { PHOTO_CREDITS, commonsFilePage } from '../data/collegeImageCredits';
+
+const rows = COLLEGES
+  .filter(c => c.id in PHOTO_CREDITS)
+  .map(c => ({ id: c.id, name: c.name, ...PHOTO_CREDITS[c.id] }))
+  .sort((a, b) => a.name.localeCompare(b.name, 'en'));
+---
+
+<Layout
+  title="Photo Credits | EZ College Finder"
+  description="Authors and licenses for the Wikimedia Commons campus photos shown on EZ College Finder college profiles."
+  robots="noindex, follow"
+>
+  <div class="bg-canvas py-12">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-10 text-center">
+        <h1 class="text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-5xl">Photo Credits</h1>
+        <p class="mx-auto mt-4 max-w-[60ch] text-sm leading-relaxed text-body sm:text-base">
+          The campus photos on college profiles come from <a href="https://commons.wikimedia.org/" class="text-link hover:underline">Wikimedia Commons</a>, where photographers share their work under free licenses. Each photo is listed below with its author and license. Follow "Source" to see the original file and its full license terms. Colleges not listed here show a generic campus photo.
+        </p>
+      </div>
+
+      <ol class="divide-y divide-hairline overflow-hidden rounded-2xl border border-hairline bg-canvas-elevated whisper-shadow">
+        {rows.map(r => (
+          <li id={r.id} class="scroll-mt-20 px-4 py-3 text-sm target:bg-sunken sm:px-6">
+            <a href={`/colleges/${r.id}/`} class="font-medium text-ink hover:underline">{r.name}</a>
+            <p class="mt-0.5 break-words text-body">
+              Photo: {r.author || 'Wikimedia Commons contributor'}
+              <span aria-hidden="true"> · </span>
+              {r.licenseUrl ? <a href={r.licenseUrl} rel="license" class="text-link hover:underline">{r.license}</a> : r.license}
+              <span aria-hidden="true"> · </span>
+              <a href={commonsFilePage(r.file)} class="text-link hover:underline">Source<span class="sr-only">: {r.file}</span></a>
+            </p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</Layout>
