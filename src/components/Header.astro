@@ -7,6 +7,8 @@ import { getDict, splitPath, localizeHref, isTranslatedRoute, routeUrl, LOCALES,
 const { lang, route: path } = splitPath(Astro.url.pathname);
 const t = getDict(lang).header;
 const l = (href: string) => localizeHref(href, lang);
+// These languages' longer labels overflow the row between 1024px and ~1100px, so "How it works" waits for 1280px too
+const LONG_NAV_LABELS = new Set(['es', 'fr', 'de', 'pt', 'it']);
 const links = [
   { href: l('/#matcher'), label: t.quiz, match: (p: string) => false },
   { href: l('/colleges/'), label: t.colleges, match: (p: string) => p.startsWith('/colleges') },
@@ -14,7 +16,7 @@ const links = [
   { href: l('/explore/sat/'), label: t.satGpa, match: (p: string) => p.startsWith('/explore/sat') || p.startsWith('/explore/gpa') },
   // Shown in the top bar only from 1280px; at 1024px the row runs out of room (still in the mobile menu and footer)
   { href: l('/explore/affordable/'), label: t.affordable, match: (p: string) => p.startsWith('/explore/affordable'), wideOnly: true },
-  { href: l('/how-it-works/'), label: t.howItWorks, match: (p: string) => p.startsWith('/how-it-works') },
+  { href: l('/how-it-works/'), label: t.howItWorks, match: (p: string) => p.startsWith('/how-it-works'), wideOnly: LONG_NAV_LABELS.has(lang) },
 ];
 // Same page in each language when it is translated; otherwise that language's homepage
 const languages = LOCALES.map(code => ({
@@ -94,7 +96,7 @@ const languages = LOCALES.map(code => ({
         data-open-compare
       >
         {t.compare}
-        <span class="hidden min-w-5 rounded-full bg-link px-1.5 text-center text-[11px] font-semibold leading-5 text-white" data-compare-count></span>
+        <span class="hidden min-w-5 rounded-full bg-link px-1.5 text-center text-[11px] font-semibold leading-5 text-white dark:text-[#08102a]" data-compare-count></span>
       </button>
 
       <a href={l('/#matcher')} class="btn btn-primary btn-sm hidden md:inline-flex">{t.takeQuiz}</a>

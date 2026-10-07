@@ -432,6 +432,9 @@ const clientText = JSON.stringify({
     background: var(--color-link);
     color: #fff;
   }
+  :global(.dark) .stepper-item[aria-current="step"] .stepper-num {
+    color: #08102a; /* white on the light dark-mode link blue is too faint, as with .btn-accent */
+  }
   .stepper-item[data-done="true"] .stepper-num {
     border-color: var(--color-ink);
     background: var(--color-ink);
@@ -1031,7 +1034,7 @@ const clientText = JSON.stringify({
     top.forEach(r => counts[r.academicTier]++);
     const TIER_BG = { Reach: 'bg-reach', Target: 'bg-target', Safety: 'bg-safety' } as const;
     const segments = (['Reach', 'Target', 'Safety'] as const).filter(t => counts[t] > 0).map(t => `
-      <div class="flex h-full items-center justify-center ${TIER_BG[t]} text-[12px] font-semibold text-white" style="flex:${counts[t]}">${escapeHtml(fmt(Q.balanceCount, { n: counts[t], tier: Q.tierLower[t] }))}</div>`).join('');
+      <div class="flex h-full items-center justify-center ${TIER_BG[t]} text-[12px] font-semibold text-white dark:text-[#08102a]" style="flex:${counts[t]}">${escapeHtml(fmt(Q.balanceCount, { n: counts[t], tier: Q.tierLower[t] }))}</div>`).join('');
     let advice: string = Q.adviceBalanced;
     if (counts.Safety === 0) advice = Q.adviceNoSafety;
     else if (counts.Reach === 0) advice = Q.adviceNoReach;

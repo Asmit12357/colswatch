@@ -134,26 +134,26 @@ const collegeSchema = {
           </div>
         )}
 
-        <!-- Key numbers -->
+        <!-- Key numbers: each value steps down a size when its cell is too narrow for it (an SAT range at 320px or beside the sidebar at 1024px) -->
         <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-hairline bg-hairline sm:grid-cols-4">
-          <div class="bg-canvas-elevated p-4 sm:p-5">
+          <div class="@container bg-canvas-elevated p-4 sm:p-5">
             <dt class="text-sm text-mute">Admit rate</dt>
-            <dd class="mt-1 whitespace-nowrap text-2xl font-semibold tracking-tight tnum text-ink sm:text-[26px] sm:leading-9">{a.acceptanceRate}%</dd>
+            <dd class="mt-1 whitespace-nowrap text-2xl font-semibold tracking-tight tnum text-ink sm:text-[26px] sm:leading-9 @max-[8.75rem]:text-2xl @max-[8rem]:text-xl @max-[6.75rem]:text-lg">{a.acceptanceRate}%</dd>
             <dd class="mt-0.5 text-[13px] text-mute">{selectivity}</dd>
           </div>
-          <div class="bg-canvas-elevated p-4 sm:p-5">
+          <div class="@container bg-canvas-elevated p-4 sm:p-5">
             <dt class="text-sm text-mute">SAT middle 50%</dt>
-            <dd class:list={['mt-1 font-semibold tracking-tight text-ink', hasSat ? 'whitespace-nowrap text-2xl tnum sm:text-[26px] sm:leading-9' : 'text-lg leading-snug sm:text-xl']}>{satDisplay}</dd>
+            <dd class:list={['mt-1 font-semibold tracking-tight text-ink', hasSat ? 'whitespace-nowrap text-2xl tnum sm:text-[26px] sm:leading-9 @max-[8.75rem]:text-2xl @max-[8rem]:text-xl @max-[6.75rem]:text-lg' : 'text-lg leading-snug sm:text-xl']}>{satDisplay}</dd>
             <dd class="mt-0.5 text-[13px] text-mute">{satSubLabel}</dd>
           </div>
-          <div class="bg-canvas-elevated p-4 sm:p-5">
+          <div class="@container bg-canvas-elevated p-4 sm:p-5">
             <dt class="text-sm text-mute">{priceKind === 'intl' ? 'Intl. tuition' : 'Avg. net price'}</dt>
-            <dd class="mt-1 whitespace-nowrap text-2xl font-semibold tracking-tight tnum text-ink sm:text-[26px] sm:leading-9">{priceDisplay}</dd>
+            <dd class="mt-1 whitespace-nowrap text-2xl font-semibold tracking-tight tnum text-ink sm:text-[26px] sm:leading-9 @max-[8.75rem]:text-2xl @max-[8rem]:text-xl @max-[6.75rem]:text-lg">{priceDisplay}</dd>
             <dd class="mt-0.5 text-[13px] text-mute">{priceKind === 'intl' ? 'per year, before living costs' : 'per year, after grants'}</dd>
           </div>
-          <div class="bg-canvas-elevated p-4 sm:p-5">
+          <div class="@container bg-canvas-elevated p-4 sm:p-5">
             <dt class="text-sm text-mute">Average GPA</dt>
-            <dd class="mt-1 whitespace-nowrap text-2xl font-semibold tracking-tight tnum text-ink sm:text-[26px] sm:leading-9">{a.avgGpa ? a.avgGpa.toFixed(2) : '—'}</dd>
+            <dd class="mt-1 whitespace-nowrap text-2xl font-semibold tracking-tight tnum text-ink sm:text-[26px] sm:leading-9 @max-[8.75rem]:text-2xl @max-[8rem]:text-xl @max-[6.75rem]:text-lg">{a.avgGpa ? a.avgGpa.toFixed(2) : '—'}</dd>
             <dd class="mt-0.5 text-[13px] text-mute">{gpaIsWeighted ? `weighted (~${unweightedAvgGpa(a.avgGpa).toFixed(2)} unweighted)` : 'unweighted'}</dd>
           </div>
         </dl>
