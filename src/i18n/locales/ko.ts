@@ -108,6 +108,14 @@ export const ko: Dict = {
     dataSources: '데이터 출처: IPEDS, College Scorecard, Common Data Set, 각 대학의 재정 지원 공개 자료.',
   },
 
+  /** Analytics cookie banner (src/components/ConsentBanner.astro). */
+  consent: {
+    label: '쿠키 설정',
+    message: '어떤 페이지가 학생들에게 가장 도움이 되는지 알기 위해 Google 애널리틱스 쿠키를 사용하고자 합니다. 선택은 개인정보처리방침 페이지에서 언제든지 바꿀 수 있습니다.',
+    accept: '분석 허용',
+    decline: '허용 안 함',
+    learnMore: '개인정보처리방침',
+  },
   common: {
     home: '홈',
     breadcrumbAria: '현재 위치 경로',

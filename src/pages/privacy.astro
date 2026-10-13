@@ -16,7 +16,7 @@ import Layout from '../layouts/Layout.astro';
           Privacy Policy
         </h1>
         <p class="text-sm text-mute mt-3">
-          Last updated: October 7, 2026
+          Last updated: October 14, 2026
         </p>
       </div>
 
@@ -56,7 +56,10 @@ import Layout from '../layouts/Layout.astro';
           </p>
           <ul class="list-disc pl-5 space-y-2 text-xs sm:text-sm text-body">
             <li>
-              <strong class="text-ink">Self-Reported Academic &amp; Search Preferences:</strong> When you complete the 7-question college match questionnaire or apply search filters, you may input non-identifying criteria such as your approximate GPA, SAT/ACT score band, intended major, budget preference, and location interest. This data is processed client-side in your browser to generate matching fit scores.
+              <strong class="text-ink">Self-Reported Academic &amp; Search Preferences:</strong> When you complete the 7-question college match questionnaire, you may input non-identifying criteria such as your approximate GPA, SAT/ACT score band, intended major, budget preference, and location interest. This data is processed client-side in your browser to generate matching fit scores. Your quiz answers are not sent to us or to Google Analytics: if you copy a link to your results, the answers are kept after the “#” in that link, the part of a web address that browsers never send to a server.
+            </li>
+            <li>
+              <strong class="text-ink">Usage Analytics (Google Analytics):</strong> We use Google Analytics, a web analytics service provided by Google LLC, to understand how visitors use the site. When you view a page, Google Analytics receives information such as the address of that page (including any words you type into the college directory search, which appear in the address), the page that referred you, your browser, device type, screen size, and language, your approximate location (such as country or city, derived from your IP address), and how you interact with the page (for example, time on page, scrolling, and clicks on links to other websites). Google Analytics recognizes your browser by a random ID stored in a cookie; it does not give us your name, email address, or other contact details.
             </li>
             <li>
               <strong class="text-ink">Side-by-Side Comparison Lists:</strong> Colleges that you select for side-by-side comparison are stored locally within your browser’s <code class="font-mono text-xs bg-hairline-soft px-1 py-0.5 rounded">localStorage</code>. We do not transmit or store your college selections on our backend servers.
@@ -81,6 +84,7 @@ import Layout from '../layouts/Layout.astro';
             <li>Maintaining browser-side user preferences such as Dark Mode and side-by-side comparisons.</li>
             <li>Responding to user support questions, bug reports, and data correction requests.</li>
             <li>Maintaining website performance, caching speeds, and security infrastructure.</li>
+            <li>Measuring, in aggregate, which pages and features are used and how visitors find the site (through Google Analytics), so we can improve it.</li>
           </ul>
         </section>
 
@@ -92,6 +96,9 @@ import Layout from '../layouts/Layout.astro';
           <p>
             Unlike many commercial education portals, <strong>we never sell, license, rent, or trade your personal information</strong> to third-party colleges, private student loan corporations, test-prep vendors, or data brokers. We do not participate in cross-site behavioral ad-tracking networks.
           </p>
+          <p>
+            We use Google Analytics only to measure how our own website is used, not to show you advertising. Google processes this data as described in <a href="https://policies.google.com/privacy" class="text-link hover:underline" rel="noopener" target="_blank">Google’s Privacy Policy</a> and in <a href="https://policies.google.com/technologies/partner-sites" class="text-link hover:underline" rel="noopener" target="_blank">How Google uses information from sites that use its services</a>. This data may be processed on Google servers outside your country, including in the United States.
+          </p>
         </section>
 
         <!-- Section 5 -->
@@ -100,14 +107,25 @@ import Layout from '../layouts/Layout.astro';
             5. Cookies and Local Browser Storage
           </h2>
           <p>
-            EZ College Finder does not use intrusive tracking cookies. We utilize browser <code class="font-mono text-xs bg-hairline-soft px-1 py-0.5 rounded">localStorage</code> strictly for functional client-side features:
+            Our own code sets no cookies. Google Analytics can set two analytics cookies, and we use browser <code class="font-mono text-xs bg-hairline-soft px-1 py-0.5 rounded">localStorage</code> for three functional features.
           </p>
+          <p>
+            <strong class="text-ink">Your choice:</strong> If you are in the European Economic Area, the United Kingdom, or Switzerland, Google Analytics sets no cookies unless you allow them in our cookie banner. Until then it may send Google cookieless measurements (for example, that a page was viewed) that carry no cookie or ID for your browser. Elsewhere, analytics cookies are on unless you turn them off. You can change your choice at any time, and turning analytics off also deletes the cookies already set.
+          </p>
+          <button type="button" class="btn btn-secondary btn-sm" data-consent-open>Change my cookie choice</button>
+          <p class="font-medium text-ink">Analytics cookies (set by Google Analytics)</p>
+          <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-body">
+            <li><code class="font-mono text-xs">_ga</code>: A random ID that lets Google Analytics tell visits from the same browser apart. Expires after up to 2 years.</li>
+            <li><code class="font-mono text-xs">_ga_FL3373EDJ7</code>: Keeps track of your current visit (session) for Google Analytics. Expires after up to 2 years.</li>
+          </ul>
+          <p class="font-medium text-ink">Functional local storage (stays in your browser)</p>
           <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-body">
             <li><code class="font-mono text-xs">ez_theme</code>: Remembers your preferred display mode (Light or Dark).</li>
             <li><code class="font-mono text-xs">ez_compare_colleges</code>: Remembers colleges you select for side-by-side comparison.</li>
+            <li><code class="font-mono text-xs">ez_consent</code>: Remembers whether you allowed analytics cookies, so we don't ask again.</li>
           </ul>
           <p class="text-xs text-mute mt-2">
-            You can clear your local storage at any time via your browser settings without impacting your ability to use the site.
+            You can block or delete cookies and clear local storage at any time in your browser settings, or stop Google Analytics on every website with the <a href="https://tools.google.com/dlpage/gaoptout" class="text-link hover:underline" rel="noopener" target="_blank">Google Analytics Opt-out Browser Add-on</a>. The site works fully without them.
           </p>
         </section>
 

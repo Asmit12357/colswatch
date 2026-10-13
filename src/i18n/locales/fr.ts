@@ -108,6 +108,14 @@ export const fr: Dict = {
     dataSources: 'Données issues d’IPEDS, de College Scorecard, des Common Data Sets et des informations d’aide financière des universités.',
   },
 
+  /** Analytics cookie banner (src/components/ConsentBanner.astro). */
+  consent: {
+    label: 'Choix des cookies',
+    message: 'Nous aimerions utiliser les cookies de Google Analytics pour savoir quelles pages aident le plus les étudiants. Vous pouvez modifier votre choix à tout moment sur notre page de confidentialité.',
+    accept: 'Autoriser les statistiques',
+    decline: 'Non merci',
+    learnMore: 'Politique de confidentialité',
+  },
   common: {
     home: 'Accueil',
     breadcrumbAria: 'Fil d’Ariane',

@@ -108,6 +108,14 @@ export const pt: Dict = {
     dataSources: 'Dados do IPEDS, do College Scorecard, dos Common Data Sets e das informações de ajuda financeira das universidades.',
   },
 
+  /** Analytics cookie banner (src/components/ConsentBanner.astro). */
+  consent: {
+    label: 'Cookies',
+    message: 'Gostaríamos de usar cookies do Google Analytics para saber quais páginas mais ajudam os estudantes. Você pode mudar a sua escolha a qualquer momento na nossa página de privacidade.',
+    accept: 'Permitir análises',
+    decline: 'Não, obrigado',
+    learnMore: 'Política de privacidade',
+  },
   common: {
     home: 'Início',
     breadcrumbAria: 'Caminho de navegação',

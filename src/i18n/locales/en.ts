@@ -110,6 +110,14 @@ export const en = {
     dataSources: 'Data from IPEDS, College Scorecard, Common Data Sets, and university financial-aid disclosures.',
   },
 
+  /** Analytics cookie banner (src/components/ConsentBanner.astro). */
+  consent: {
+    label: 'Cookie choice',
+    message: "We'd like to use Google Analytics cookies to see which pages help students most. You can change your choice any time on our privacy page.",
+    accept: 'Allow analytics',
+    decline: 'No thanks',
+    learnMore: 'Privacy policy',
+  },
   common: {
     home: 'Home',
     breadcrumbAria: 'Breadcrumb',

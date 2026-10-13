@@ -1130,6 +1130,8 @@ const clientText = JSON.stringify({
   });
 
   // ── Shareable URLs ───────────────────────────────────────────────────────
+  const RESULTS_HASH = '#results-section';
+
   function updateUrlParams(p: StudentPreferences) {
     const params = new URLSearchParams();
     if (p.hasNoGpa) params.set('intl', 'none');
@@ -1147,7 +1149,14 @@ const clientText = JSON.stringify({
     params.set('budget', String(p.maxBudget));
     params.set('home', p.homeState || 'skip');
     params.set('priority', p.priority);
-    window.history.replaceState({}, '', `${window.location.pathname}?${params.toString()}#results-section`);
+    // The answers go after the "#": browsers never send that part of a URL to our server or to Google Analytics.
+    window.history.replaceState({}, '', `${window.location.pathname}${RESULTS_HASH}?${params.toString()}`);
+  }
+
+  /** The answers in a shared results link: after "#results-section?" now, in the query string on older links. */
+  function urlAnswers(): URLSearchParams {
+    const { hash, search } = window.location;
+    return new URLSearchParams(hash.startsWith(`${RESULTS_HASH}?`) ? hash.slice(RESULTS_HASH.length + 1) : search);
   }
 
   function setRadio(name: string, value: string | null) {
@@ -1170,7 +1179,7 @@ const clientText = JSON.stringify({
   }
 
   function hydrateFromUrl(): boolean {
-    const params = new URLSearchParams(window.location.search);
+    const params = urlAnswers();
     if (!params.has('major') && !params.has('sat') && !params.has('act') && !params.has('gpa') && !params.has('intl')) return false;
 
     const intl = params.get('intl');
@@ -1241,7 +1250,7 @@ const clientText = JSON.stringify({
     updateIntlUI();
     furthestStep = TOTAL_STEPS;
     goTo(TOTAL_STEPS, false);
-    calculateAndRender(getFormPreferences(), window.location.hash === '#results-section');
+    calculateAndRender(getFormPreferences(), window.location.hash.startsWith(RESULTS_HASH));
   } else {
     form?.reset();
     syncScoreDisplays();

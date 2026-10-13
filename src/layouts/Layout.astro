@@ -3,6 +3,7 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CompareModal from '../components/CompareModal.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
 import { getDict, langFromUrl, htmlLang, splitPath, isTranslatedRoute, routeUrl, LOCALES, LOCALE_META, DEFAULT_LOCALE } from '../i18n';
 import '../styles/global.css';
 
@@ -89,6 +90,30 @@ if (schema) {
 <html lang={htmlLang(lang)}>
   <head>
     <meta charset="utf-8" />
+    {/* Older quiz-results links carried the answers in the query string ("/?gpa=…"). Move them behind the "#"
+        (where the quiz reads them now) before the Google tag reads the address, so answers never reach Analytics. */}
+    <script is:inline>
+      if (/^\/([a-z]{2}\/)?$/.test(location.pathname) && /[?&](major|sat|act|gpa|intl)=/.test(location.search)) history.replaceState(null, '', location.pathname + '#results-section' + location.search);
+    </script>
+    {/* is:inline keeps Astro from bundling the Google tag. Consent Mode: analytics cookies are off by default for
+        visitors Google places in the EEA, UK or Switzerland, on elsewhere; a choice saved by ConsentBanner.astro
+        (localStorage "ez_consent") always wins. Ad storage stays off everywhere: the site shows no ads. */}
+    <!-- Google tag (gtag.js) -->
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-FL3373EDJ7"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      var adsOff = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' };
+      gtag('consent', 'default', Object.assign({ analytics_storage: 'denied', wait_for_update: 500, region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'] }, adsOff));
+      gtag('consent', 'default', Object.assign({ analytics_storage: 'granted' }, adsOff));
+      try {
+        var choice = localStorage.getItem('ez_consent');
+        if (choice === 'granted' || choice === 'denied') gtag('consent', 'update', { analytics_storage: choice });
+      } catch (e) { /* storage blocked */ }
+      gtag('js', new Date());
+
+      gtag('config', 'G-FL3373EDJ7');
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon.ico" />
@@ -165,5 +190,6 @@ if (schema) {
     </main>
     <CompareModal />
     <Footer />
+    <ConsentBanner />
   </body>
 </html>

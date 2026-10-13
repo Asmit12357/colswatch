@@ -108,6 +108,14 @@ export const ja: Dict = {
     dataSources: 'データの出典：IPEDS、College Scorecard、Common Data Set、各大学の奨学金・経済支援に関する公開情報。',
   },
 
+  /** Analytics cookie banner (src/components/ConsentBanner.astro). */
+  consent: {
+    label: 'Cookie の設定',
+    message: 'どのページが学生の役に立っているかを知るため、Google アナリティクスの Cookie を使用したいと考えています。選択はプライバシーポリシーのページでいつでも変更できます。',
+    accept: '分析を許可',
+    decline: '許可しない',
+    learnMore: 'プライバシーポリシー',
+  },
   common: {
     home: 'ホーム',
     breadcrumbAria: 'パンくずリスト',
