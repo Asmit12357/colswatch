@@ -227,6 +227,14 @@ p {
     font-weight: 600;
   }
 
+  /* ─── Mobile menu: never taller than the screen below the 4rem header ─── */
+  .mobile-menu-panel {
+    max-height: calc(100vh - 4rem);
+    max-height: calc(100dvh - 4rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
   /* ─── Buttons ─── */
   .btn {
     display: inline-flex;
@@ -477,6 +485,13 @@ p {
     font-size: 0.9375rem;
     padding: 0.625rem 0.85rem;
     transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  /* iOS Safari zooms the page into any field under 16px when it is tapped, and does not zoom back out */
+  @media (pointer: coarse) {
+    .field {
+      font-size: 1rem;
+    }
   }
 
   .field::placeholder {
