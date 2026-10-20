@@ -567,15 +567,15 @@ export const en = {
     imageAlt: 'Students walking across a sunlit university campus',
     whyHeading: 'Why we built it',
     whyHtml: [
-      "We've all been there — staring at a spreadsheet of colleges at 2 AM, wondering if any of them are actually a good fit. The big college search sites don't help. They're designed to sell ads and harvest your email, not to help you find a school where you'll thrive.",
-      'Students deserve better. Where you go to college shouldn\'t be decided by which school bought the biggest ad. It should come down to what matters: Can you afford it? Is it strong in your major? Will you be happy there?',
+      "We've all been there — staring at a spreadsheet of colleges at 2 AM, wondering if any of them are actually a good fit. The big college search sites don't help. They're designed to harvest your email, not to help you find a school where you'll thrive.",
+      'Students deserve better. Where you go to college shouldn\'t be decided by which school paid for the top spot. It should come down to what matters: Can you afford it? Is it strong in your major? Will you be happy there?',
       'EZ College Finder compares your answers with data on <strong>1,000+ colleges and universities</strong> in the US and around the world, completely free — no paywalls and no sponsored placements.',
     ],
     principlesHeading: 'What we stand by',
     principles: [
       { title: 'No paid placement', body: 'Colleges can\'t pay to appear in your results or move up the list. When a college shows up as a reach, target, or safety, it\'s because your answers match its admitted students and price.' },
       { title: 'Data from the source', body: 'Admit rates, test-score ranges, prices, and enrollment come from federal IPEDS and College Scorecard data, Common Data Sets, and published financial-aid figures.' },
-      { title: 'Your information stays yours', body: 'There\'s no account to create. We don\'t sell or share your details with recruiters, lenders, or advertisers.' },
+      { title: 'Your information stays yours', body: 'There\'s no account to create. We don\'t sell or share your details with recruiters or lenders.' },
       { title: 'Real prices first', body: 'Sticker prices mislead. We lead with net prices after grants, flag colleges that meet full financial need, and price public universities for where you actually live.' },
     ],
     forHeading: "Who it's for",

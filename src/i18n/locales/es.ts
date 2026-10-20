@@ -562,15 +562,15 @@ export const es: Dict = {
     imageAlt: 'Estudiantes caminando por un campus universitario iluminado por el sol',
     whyHeading: 'Por qué lo creamos',
     whyHtml: [
-      'Todos hemos pasado por ahí: mirar una hoja de cálculo de universidades a las 2 de la madrugada preguntándonos si alguna encaja de verdad. Los grandes buscadores de universidades no ayudan. Están pensados para vender anuncios y recoger tu correo electrónico, no para ayudarte a encontrar una universidad donde puedas prosperar.',
-      'Los estudiantes merecen algo mejor. El lugar donde estudias no debería decidirlo la universidad que compró el anuncio más grande. Debería depender de lo que importa: ¿puedes pagarla? ¿Es fuerte en tu carrera? ¿Serás feliz allí?',
+      'Todos hemos pasado por ahí: mirar una hoja de cálculo de universidades a las 2 de la madrugada preguntándonos si alguna encaja de verdad. Los grandes buscadores de universidades no ayudan. Están pensados para recoger tu correo electrónico, no para ayudarte a encontrar una universidad donde puedas prosperar.',
+      'Los estudiantes merecen algo mejor. El lugar donde estudias no debería decidirlo la universidad que pagó por el primer puesto. Debería depender de lo que importa: ¿puedes pagarla? ¿Es fuerte en tu carrera? ¿Serás feliz allí?',
       'EZ College Finder compara tus respuestas con datos de <strong>más de 1000 universidades</strong> de EE. UU. y de todo el mundo, completamente gratis: sin muros de pago y sin posiciones patrocinadas.',
     ],
     principlesHeading: 'Nuestros principios',
     principles: [
       { title: 'Sin posiciones de pago', body: 'Las universidades no pueden pagar para aparecer en tus resultados ni para subir en la lista. Cuando una universidad aparece como de ambición, objetivo o seguridad, es porque tus respuestas encajan con sus estudiantes admitidos y su precio.' },
       { title: 'Datos de la fuente', body: 'Las tasas de admisión, los rangos de puntajes, los precios y la matrícula proceden de los datos federales de IPEDS y College Scorecard, de los Common Data Sets y de las cifras publicadas de ayuda financiera.' },
-      { title: 'Tu información es tuya', body: 'No hay que crear una cuenta. No vendemos ni compartimos tus datos con reclutadores, prestamistas ni anunciantes.' },
+      { title: 'Tu información es tuya', body: 'No hay que crear una cuenta. No vendemos ni compartimos tus datos con reclutadores ni prestamistas.' },
       { title: 'Primero los precios reales', body: 'Los precios de lista engañan. Mostramos primero los precios netos después de las becas, señalamos las universidades que cubren toda la necesidad económica y calculamos el precio de las públicas según dónde vives de verdad.' },
     ],
     forHeading: 'Para quién es',

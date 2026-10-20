@@ -562,15 +562,15 @@ export const it: Dict = {
     imageAlt: 'Studenti che camminano in un campus universitario illuminato dal sole',
     whyHeading: 'Perché l’abbiamo creato',
     whyHtml: [
-      'Ci siamo passati tutti: fissare alle 2 di notte un foglio di calcolo pieno di college chiedendosi se qualcuno sia davvero adatto. I grandi siti di ricerca dei college non aiutano. Sono pensati per vendere pubblicità e raccogliere la tua email, non per aiutarti a trovare una scuola in cui crescere.',
-      'Gli studenti meritano di meglio. Il luogo in cui studi non dovrebbe dipendere da quale college ha comprato la pubblicità più grande. Dovrebbe dipendere da ciò che conta: te lo puoi permettere? È forte nel tuo corso? Ci starai bene?',
+      'Ci siamo passati tutti: fissare alle 2 di notte un foglio di calcolo pieno di college chiedendosi se qualcuno sia davvero adatto. I grandi siti di ricerca dei college non aiutano. Sono pensati per raccogliere la tua email, non per aiutarti a trovare una scuola in cui crescere.',
+      'Gli studenti meritano di meglio. Il luogo in cui studi non dovrebbe dipendere da quale college ha pagato per il primo posto. Dovrebbe dipendere da ciò che conta: te lo puoi permettere? È forte nel tuo corso? Ci starai bene?',
       'EZ College Finder confronta le tue risposte con i dati di <strong>oltre 1.000 college e università</strong> degli Stati Uniti e del mondo, completamente gratis, senza paywall e senza posizionamenti sponsorizzati.',
     ],
     principlesHeading: 'I nostri principi',
     principles: [
       { title: 'Nessun posizionamento a pagamento', body: 'I college non possono pagare per comparire nei tuoi risultati né per salire nella lista. Quando un college compare come ambizioso, realistico o sicuro, è perché le tue risposte corrispondono ai suoi studenti ammessi e al suo prezzo.' },
       { title: 'Dati dalla fonte', body: 'Tassi di ammissione, fasce di punteggio, prezzi e iscrizioni provengono dai dati federali di IPEDS e College Scorecard, dai Common Data Set e dalle cifre pubblicate sugli aiuti finanziari.' },
-      { title: 'Le tue informazioni restano tue', body: 'Non devi creare un account. Non vendiamo né condividiamo i tuoi dati con reclutatori, finanziatori o inserzionisti.' },
+      { title: 'Le tue informazioni restano tue', body: 'Non devi creare un account. Non vendiamo né condividiamo i tuoi dati con reclutatori o finanziatori.' },
       { title: 'Prima i prezzi reali', body: 'I prezzi di listino ingannano. Mettiamo in primo piano i prezzi netti dopo le borse, segnaliamo i college che coprono tutto il fabbisogno finanziario e calcoliamo il prezzo delle università pubbliche in base a dove vivi davvero.' },
     ],
     forHeading: 'A chi è rivolto',

@@ -562,15 +562,15 @@ export const de: Dict = {
     imageAlt: 'Studierende laufen über einen sonnigen Universitätscampus',
     whyHeading: 'Warum wir es gebaut haben',
     whyHtml: [
-      'Wir kennen es alle: um 2 Uhr nachts auf eine Tabelle voller Hochschulen starren und sich fragen, ob eine davon wirklich passt. Die großen Hochschulsuchseiten helfen nicht. Sie sind darauf ausgelegt, Werbung zu verkaufen und deine E-Mail-Adresse einzusammeln – nicht darauf, dir zu helfen, eine Hochschule zu finden, an der du aufblühst.',
-      'Studierende verdienen Besseres. Wo du studierst, sollte nicht davon abhängen, welche Hochschule die größte Anzeige gekauft hat. Es sollte um das gehen, was zählt: Kannst du es dir leisten? Ist die Hochschule in deinem Fach stark? Wirst du dort glücklich sein?',
+      'Wir kennen es alle: um 2 Uhr nachts auf eine Tabelle voller Hochschulen starren und sich fragen, ob eine davon wirklich passt. Die großen Hochschulsuchseiten helfen nicht. Sie sind darauf ausgelegt, deine E-Mail-Adresse einzusammeln – nicht darauf, dir zu helfen, eine Hochschule zu finden, an der du aufblühst.',
+      'Studierende verdienen Besseres. Wo du studierst, sollte nicht davon abhängen, welche Hochschule sich den ersten Platz gekauft hat. Es sollte um das gehen, was zählt: Kannst du es dir leisten? Ist die Hochschule in deinem Fach stark? Wirst du dort glücklich sein?',
       'EZ College Finder vergleicht deine Antworten mit Daten zu <strong>über 1.000 Hochschulen und Universitäten</strong> in den USA und weltweit – völlig kostenlos, ohne Bezahlschranken und ohne gesponserte Platzierungen.',
     ],
     principlesHeading: 'Wofür wir stehen',
     principles: [
       { title: 'Keine bezahlte Platzierung', body: 'Hochschulen können nicht dafür zahlen, in deinen Ergebnissen zu erscheinen oder in der Liste aufzusteigen. Wenn eine Hochschule als ambitioniert, realistisch oder sicher erscheint, liegt das daran, dass deine Antworten zu ihren zugelassenen Studierenden und ihrem Preis passen.' },
       { title: 'Daten aus erster Hand', body: 'Zulassungsquoten, Testwertbereiche, Preise und Einschreibungszahlen stammen aus den Bundesdaten von IPEDS und College Scorecard, den Common Data Sets und veröffentlichten Angaben zur finanziellen Förderung.' },
-      { title: 'Deine Daten gehören dir', body: 'Du musst kein Konto anlegen. Wir verkaufen deine Angaben nicht und geben sie nicht an Recruiter, Kreditgeber oder Werbetreibende weiter.' },
+      { title: 'Deine Daten gehören dir', body: 'Du musst kein Konto anlegen. Wir verkaufen deine Angaben nicht und geben sie nicht an Recruiter oder Kreditgeber weiter.' },
       { title: 'Echte Preise zuerst', body: 'Listenpreise täuschen. Wir stellen die Nettopreise nach Zuschüssen in den Vordergrund, kennzeichnen Hochschulen, die den vollen finanziellen Bedarf decken, und berechnen die Preise staatlicher Universitäten für deinen tatsächlichen Wohnort.' },
     ],
     forHeading: 'Für wen es gedacht ist',

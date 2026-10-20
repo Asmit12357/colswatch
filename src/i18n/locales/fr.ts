@@ -562,15 +562,15 @@ export const fr: Dict = {
     imageAlt: 'Des étudiants traversant un campus universitaire ensoleillé',
     whyHeading: 'Pourquoi nous l’avons créé',
     whyHtml: [
-      'Nous sommes tous passés par là : fixer un tableur d’universités à 2 h du matin en se demandant si l’une d’elles convient vraiment. Les grands sites de recherche d’universités n’aident pas. Ils sont conçus pour vendre de la publicité et récolter votre adresse e-mail, pas pour vous aider à trouver une école où vous vous épanouirez.',
-      'Les étudiants méritent mieux. Le choix de votre université ne devrait pas dépendre de celle qui a acheté la plus grosse publicité. Il devrait reposer sur l’essentiel : pouvez-vous vous la payer ? Est-elle solide dans votre filière ? Y serez-vous heureux ?',
+      'Nous sommes tous passés par là : fixer un tableur d’universités à 2 h du matin en se demandant si l’une d’elles convient vraiment. Les grands sites de recherche d’universités n’aident pas. Ils sont conçus pour récolter votre adresse e-mail, pas pour vous aider à trouver une école où vous vous épanouirez.',
+      'Les étudiants méritent mieux. Le choix de votre université ne devrait pas dépendre de celle qui a payé pour la première place. Il devrait reposer sur l’essentiel : pouvez-vous vous la payer ? Est-elle solide dans votre filière ? Y serez-vous heureux ?',
       'EZ College Finder compare vos réponses aux données de <strong>plus de 1 000 universités</strong> des États-Unis et du monde entier, entièrement gratuitement — sans paywall et sans placement sponsorisé.',
     ],
     principlesHeading: 'Nos engagements',
     principles: [
       { title: 'Aucun placement payant', body: 'Les universités ne peuvent pas payer pour apparaître dans vos résultats ni pour monter dans la liste. Lorsqu’une université apparaît comme ambitieuse, cible ou sûre, c’est parce que vos réponses correspondent à ses étudiants admis et à son prix.' },
       { title: 'Des données à la source', body: 'Les taux d’admission, les plages de scores, les prix et les effectifs proviennent des données fédérales d’IPEDS et de College Scorecard, des Common Data Sets et des chiffres publiés sur l’aide financière.' },
-      { title: 'Vos informations restent à vous', body: 'Aucun compte à créer. Nous ne vendons ni ne partageons vos données avec des recruteurs, des prêteurs ou des annonceurs.' },
+      { title: 'Vos informations restent à vous', body: 'Aucun compte à créer. Nous ne vendons ni ne partageons vos données avec des recruteurs ou des prêteurs.' },
       { title: 'Les vrais prix d’abord', body: 'Les prix affichés trompent. Nous mettons en avant les prix nets après bourses, signalons les universités qui couvrent tous les besoins financiers et calculons le prix des universités publiques selon votre véritable lieu de résidence.' },
     ],
     forHeading: 'À qui s’adresse-t-il',

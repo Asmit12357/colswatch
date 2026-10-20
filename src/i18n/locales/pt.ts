@@ -562,15 +562,15 @@ export const pt: Dict = {
     imageAlt: 'Estudantes caminhando por um campus universitário ensolarado',
     whyHeading: 'Por que o criamos',
     whyHtml: [
-      'Todos nós já passamos por isso: encarar uma planilha de faculdades às 2 da manhã, se perguntando se alguma realmente combina. Os grandes sites de busca de faculdades não ajudam. Eles foram feitos para vender anúncios e coletar o seu e-mail, não para ajudar você a encontrar uma faculdade onde vai prosperar.',
-      'Os estudantes merecem mais. O lugar onde você estuda não deveria ser decidido pela faculdade que comprou o maior anúncio. Deveria depender do que importa: você consegue pagar? Ela é forte no seu curso? Você será feliz lá?',
+      'Todos nós já passamos por isso: encarar uma planilha de faculdades às 2 da manhã, se perguntando se alguma realmente combina. Os grandes sites de busca de faculdades não ajudam. Eles foram feitos para coletar o seu e-mail, não para ajudar você a encontrar uma faculdade onde vai prosperar.',
+      'Os estudantes merecem mais. O lugar onde você estuda não deveria ser decidido pela faculdade que pagou pelo primeiro lugar. Deveria depender do que importa: você consegue pagar? Ela é forte no seu curso? Você será feliz lá?',
       'O EZ College Finder compara as suas respostas com dados de <strong>mais de 1.000 faculdades e universidades</strong> dos EUA e do mundo, totalmente de graça, sem paywalls e sem posições patrocinadas.',
     ],
     principlesHeading: 'No que acreditamos',
     principles: [
       { title: 'Sem posição paga', body: 'As faculdades não podem pagar para aparecer nos seus resultados nem para subir na lista. Quando uma faculdade aparece como ambiciosa, alvo ou segura, é porque as suas respostas combinam com os alunos admitidos e com o preço dela.' },
       { title: 'Dados direto da fonte', body: 'Taxas de aceitação, faixas de notas, preços e matrículas vêm dos dados federais do IPEDS e do College Scorecard, dos Common Data Sets e de números publicados sobre ajuda financeira.' },
-      { title: 'Suas informações continuam suas', body: 'Não é preciso criar conta. Não vendemos nem compartilhamos os seus dados com recrutadores, credores ou anunciantes.' },
+      { title: 'Suas informações continuam suas', body: 'Não é preciso criar conta. Não vendemos nem compartilhamos os seus dados com recrutadores ou credores.' },
       { title: 'Preços reais em primeiro lugar', body: 'Os preços de tabela enganam. Mostramos primeiro os preços líquidos depois das bolsas, sinalizamos as faculdades que cobrem toda a necessidade financeira e calculamos o preço das universidades públicas para o lugar onde você realmente mora.' },
     ],
     forHeading: 'Para quem é',
