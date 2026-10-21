@@ -12,6 +12,7 @@
     "astro": "astro",
     "test:data": "node scripts/verify_repaired_data.mjs",
     "test:matching": "node scripts/test_matching.mjs",
+    "test:consent": "node scripts/test_consent.mjs",
     "deploy": "astro build && wrangler pages deploy dist --project-name ezcollegefinder"
   },
   "dependencies": {
@@ -26,6 +27,7 @@
     "esbuild": true
   },
   "devDependencies": {
+    "playwright-core": "1.55.1",
     "wrangler": "^4.142.0"
   }
 }

@@ -1,8 +1,9 @@
 ---
 // ConsentBanner.astro - Asks before Google Analytics may set cookies (Consent Mode defaults live in Layout.astro).
-// It shows when no choice is saved and the browser's time zone is in Europe; any [data-consent-open] element
-// reopens it. Its buttons call userAcceptedCookies() / userDeclinedCookies() from Layout.astro, which keep the
-// choice in localStorage "ez_consent" ("granted" or "denied").
+// It shows when no choice is saved and shouldAskConsent() (src/lib/consent.ts) says so: the device time zone is in
+// Europe, or /api/geo (functions/api/geo.js) places the IP address in a consent region, or that lookup fails.
+// Any [data-consent-open] element reopens it. Its buttons call userAcceptedCookies() / userDeclinedCookies() from
+// Layout.astro, which keep the choice in localStorage "ez_consent" ("granted" or "denied").
 import { getDict, langFromUrl } from '../i18n';
 
 const t = getDict(langFromUrl(Astro.url)).consent;
@@ -23,19 +24,28 @@ const t = getDict(langFromUrl(Astro.url)).consent;
 </section>
 
 <script>
+  import { EUROPE_TIME_ZONE, shouldAskConsent } from '../lib/consent';
+
   const KEY = 'ez_consent';
+  const GEO_TIMEOUT_MS = 2500;
   const banner = document.getElementById('consent-banner');
 
   function stored(): string | null {
     try { return localStorage.getItem(KEY); } catch { return null; }
   }
 
-  // Time zone stands in for location: the banner is for visitors in Europe. Google applies the EEA/UK/CH
-  // defaults by IP address on its side, so a visitor it places there stays opted out until they accept.
-  function inEurope(): boolean {
-    let tz = '';
-    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch { /* very old browser */ }
-    return /^Europe\//.test(tz) || /^Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe)$/.test(tz);
+  function timeZone(): string {
+    try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch { return ''; /* very old browser */ }
+  }
+
+  /** The IP address's country from our Cloudflare function, or null if it fails or takes too long. */
+  function lookupCountry(): Promise<string | null> {
+    const lookup = fetch('/api/geo', { cache: 'no-store' })
+      .then(res => (res.ok ? res.json() : null))
+      .then(data => (data && typeof data.country === 'string' ? data.country : null))
+      .catch(() => null);
+    const timeout = new Promise<null>(resolve => setTimeout(() => resolve(null), GEO_TIMEOUT_MS));
+    return Promise.race([lookup, timeout]);
   }
 
   /** Remove Google Analytics cookies already set, for this host and the parent domain GA uses. */
@@ -53,7 +63,13 @@ const t = getDict(langFromUrl(Astro.url)).consent;
     if (banner) banner.hidden = false;
   }
 
-  if (!stored() && inEurope()) show();
+  // A device clock in Europe is enough on its own; otherwise ask where the IP address is (a VPN changes the IP
+  // address but not the clock, so both signals count).
+  if (!stored()) {
+    const tz = timeZone();
+    if (EUROPE_TIME_ZONE.test(tz)) show();
+    else lookupCountry().then(country => { if (!stored() && shouldAskConsent(country, tz)) show(); });
+  }
 
   banner?.addEventListener('click', e => {
     const button = (e.target as HTMLElement).closest<HTMLElement>('[data-consent]');

@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CompareModal from '../components/CompareModal.astro';
 import ConsentBanner from '../components/ConsentBanner.astro';
+import { CONSENT_REGIONS, EUROPE_TIME_ZONE } from '../lib/consent';
 import { getDict, langFromUrl, htmlLang, splitPath, isTranslatedRoute, routeUrl, LOCALES, LOCALE_META, DEFAULT_LOCALE } from '../i18n';
 import '../styles/global.css';
 
@@ -90,38 +91,40 @@ if (schema) {
 <html lang={htmlLang(lang)}>
   <head>
     <meta charset="utf-8" />
-    {/* is:inline keeps Astro from bundling the Google tag. Everything gtag.js reads is queued here, before it loads:
+    {/* Rendered inline (define:vars implies is:inline), so Astro does not bundle the Google tag. Everything gtag.js
+        reads is queued here, before it loads:
         1. Older quiz-results links carried the answers in the query string ("/?gpa=…"). Move them behind the "#"
            (where the quiz reads them now) before the Google tag reads the address, so answers never reach Analytics.
-        2. Consent Mode v2 defaults: all four signals denied for visitors Google places in the EEA, UK or Switzerland;
-           elsewhere analytics is on and the three ad signals stay denied.
+        2. Consent Mode v2 defaults: all four signals denied for visitors Google places in CONSENT_REGIONS
+           (src/lib/consent.ts) by IP address, and for any visitor whose device time zone is in Europe; elsewhere
+           analytics is on and the three ad signals stay denied.
         3. userAcceptedCookies() / userDeclinedCookies(), called by ConsentBanner.astro, save the choice in
            localStorage "ez_consent" and update consent; a saved choice is replayed on every page. Accept grants
            analytics_storage only, matching the banner's "Allow analytics" and the privacy policy. */}
     <!-- Google tag (gtag.js) with Consent Mode v2 -->
-    <script is:inline>
+    <script define:vars={{ consentRegions: CONSENT_REGIONS, europeTimeZone: EUROPE_TIME_ZONE.source }}>
       if (/^\/([a-z]{2}\/)?$/.test(location.pathname) && /[?&](major|sat|act|gpa|intl)=/.test(location.search)) history.replaceState(null, '', location.pathname + '#results-section' + location.search);
 
       window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      (function () {
-        var DENIED = { ad_storage: 'denied', analytics_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' };
-        var ACCEPTED = { analytics_storage: 'granted' };
-        gtag('consent', 'default', Object.assign({ wait_for_update: 500, region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'] }, DENIED));
-        gtag('consent', 'default', Object.assign({}, DENIED, ACCEPTED));
+      window.gtag = function () { dataLayer.push(arguments); };
+      var DENIED = { ad_storage: 'denied', analytics_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' };
+      var ACCEPTED = { analytics_storage: 'granted' };
+      var timeZone = '';
+      try { timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { /* very old browser */ }
+      gtag('consent', 'default', Object.assign({ wait_for_update: 500, region: consentRegions }, DENIED));
+      gtag('consent', 'default', new RegExp(europeTimeZone).test(timeZone) ? DENIED : Object.assign({}, DENIED, ACCEPTED));
 
-        function save(choice) {
-          try { localStorage.setItem('ez_consent', choice); } catch (e) { /* storage blocked: the choice lasts for this page only */ }
-        }
-        window.userAcceptedCookies = function () { save('granted'); gtag('consent', 'update', ACCEPTED); };
-        window.userDeclinedCookies = function () { save('denied'); gtag('consent', 'update', DENIED); };
+      function save(choice) {
+        try { localStorage.setItem('ez_consent', choice); } catch (e) { /* storage blocked: the choice lasts for this page only */ }
+      }
+      window.userAcceptedCookies = function () { save('granted'); gtag('consent', 'update', ACCEPTED); };
+      window.userDeclinedCookies = function () { save('denied'); gtag('consent', 'update', DENIED); };
 
-        try {
-          var saved = localStorage.getItem('ez_consent');
-          if (saved === 'granted') gtag('consent', 'update', ACCEPTED);
-          else if (saved === 'denied') gtag('consent', 'update', DENIED);
-        } catch (e) { /* storage blocked */ }
-      })();
+      try {
+        var saved = localStorage.getItem('ez_consent');
+        if (saved === 'granted') gtag('consent', 'update', ACCEPTED);
+        else if (saved === 'denied') gtag('consent', 'update', DENIED);
+      } catch (e) { /* storage blocked */ }
       gtag('js', new Date());
       gtag('config', 'G-FL3373EDJ7');
     </script>
