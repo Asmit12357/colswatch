@@ -1,7 +1,8 @@
 ---
 // ConsentBanner.astro - Asks before Google Analytics may set cookies (Consent Mode defaults live in Layout.astro).
 // It shows when no choice is saved and the browser's time zone is in Europe; any [data-consent-open] element
-// reopens it. The choice is kept in localStorage "ez_consent" ("granted" or "denied").
+// reopens it. Its buttons call userAcceptedCookies() / userDeclinedCookies() from Layout.astro, which keep the
+// choice in localStorage "ez_consent" ("granted" or "denied").
 import { getDict, langFromUrl } from '../i18n';
 
 const t = getDict(langFromUrl(Astro.url)).consent;
@@ -57,10 +58,12 @@ const t = getDict(langFromUrl(Astro.url)).consent;
   banner?.addEventListener('click', e => {
     const button = (e.target as HTMLElement).closest<HTMLElement>('[data-consent]');
     if (!button) return;
-    const choice = button.dataset.consent === 'granted' ? 'granted' : 'denied';
-    try { localStorage.setItem(KEY, choice); } catch { /* storage blocked: the choice lasts for this page only */ }
-    (window as any).gtag?.('consent', 'update', { analytics_storage: choice });
-    if (choice === 'denied') clearAnalyticsCookies();
+    if (button.dataset.consent === 'granted') {
+      (window as any).userAcceptedCookies?.();
+    } else {
+      (window as any).userDeclinedCookies?.();
+      clearAnalyticsCookies();
+    }
     banner.hidden = true;
   });
 

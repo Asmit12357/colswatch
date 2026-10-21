@@ -90,30 +90,42 @@ if (schema) {
 <html lang={htmlLang(lang)}>
   <head>
     <meta charset="utf-8" />
-    {/* Older quiz-results links carried the answers in the query string ("/?gpa=…"). Move them behind the "#"
-        (where the quiz reads them now) before the Google tag reads the address, so answers never reach Analytics. */}
+    {/* is:inline keeps Astro from bundling the Google tag. Everything gtag.js reads is queued here, before it loads:
+        1. Older quiz-results links carried the answers in the query string ("/?gpa=…"). Move them behind the "#"
+           (where the quiz reads them now) before the Google tag reads the address, so answers never reach Analytics.
+        2. Consent Mode v2 defaults: all four signals denied for visitors Google places in the EEA, UK or Switzerland;
+           elsewhere analytics is on and the three ad signals stay denied.
+        3. userAcceptedCookies() / userDeclinedCookies(), called by ConsentBanner.astro, save the choice in
+           localStorage "ez_consent" and update consent; a saved choice is replayed on every page. Accept grants
+           analytics_storage only, matching the banner's "Allow analytics" and the privacy policy. */}
+    <!-- Google tag (gtag.js) with Consent Mode v2 -->
     <script is:inline>
       if (/^\/([a-z]{2}\/)?$/.test(location.pathname) && /[?&](major|sat|act|gpa|intl)=/.test(location.search)) history.replaceState(null, '', location.pathname + '#results-section' + location.search);
-    </script>
-    {/* is:inline keeps Astro from bundling the Google tag. Consent Mode: analytics cookies are off by default for
-        visitors Google places in the EEA, UK or Switzerland, on elsewhere; a choice saved by ConsentBanner.astro
-        (localStorage "ez_consent") always wins. Ad storage stays off everywhere: the site shows no ads. */}
-    <!-- Google tag (gtag.js) -->
-    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-FL3373EDJ7"></script>
-    <script is:inline>
+
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      var adsOff = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' };
-      gtag('consent', 'default', Object.assign({ analytics_storage: 'denied', wait_for_update: 500, region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'] }, adsOff));
-      gtag('consent', 'default', Object.assign({ analytics_storage: 'granted' }, adsOff));
-      try {
-        var choice = localStorage.getItem('ez_consent');
-        if (choice === 'granted' || choice === 'denied') gtag('consent', 'update', { analytics_storage: choice });
-      } catch (e) { /* storage blocked */ }
-      gtag('js', new Date());
+      (function () {
+        var DENIED = { ad_storage: 'denied', analytics_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' };
+        var ACCEPTED = { analytics_storage: 'granted' };
+        gtag('consent', 'default', Object.assign({ wait_for_update: 500, region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'] }, DENIED));
+        gtag('consent', 'default', Object.assign({}, DENIED, ACCEPTED));
 
+        function save(choice) {
+          try { localStorage.setItem('ez_consent', choice); } catch (e) { /* storage blocked: the choice lasts for this page only */ }
+        }
+        window.userAcceptedCookies = function () { save('granted'); gtag('consent', 'update', ACCEPTED); };
+        window.userDeclinedCookies = function () { save('denied'); gtag('consent', 'update', DENIED); };
+
+        try {
+          var saved = localStorage.getItem('ez_consent');
+          if (saved === 'granted') gtag('consent', 'update', ACCEPTED);
+          else if (saved === 'denied') gtag('consent', 'update', DENIED);
+        } catch (e) { /* storage blocked */ }
+      })();
+      gtag('js', new Date());
       gtag('config', 'G-FL3373EDJ7');
     </script>
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-FL3373EDJ7"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon.ico" />
