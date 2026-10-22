@@ -607,6 +607,8 @@ export const es: Dict = {
     emptyHeading: 'Ninguna universidad coincide con tu búsqueda',
     emptyBody: 'Prueba con otro nombre de universidad, ciudad, estado o país.',
     dataError: 'No se pudo cargar la lista completa de universidades. Comprueba tu conexión y recarga la página.',
+    azSummary: 'Ver las {n} universidades de la A a la Z',
+    azLetters: 'Ir a una letra',
   },
 
   explore: {

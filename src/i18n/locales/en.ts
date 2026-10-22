@@ -613,6 +613,9 @@ export const en = {
     emptyHeading: 'No colleges match your search',
     emptyBody: 'Try a different college name, city, state, or country.',
     dataError: "Couldn't load the full college list. Check your connection and reload the page.",
+    /** "{n}" becomes the number of colleges. */
+    azSummary: 'Browse all {n} colleges A–Z',
+    azLetters: 'Jump to a letter',
   },
 
   explore: {

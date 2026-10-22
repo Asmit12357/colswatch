@@ -607,6 +607,8 @@ export const pt: Dict = {
     emptyHeading: 'Nenhuma faculdade corresponde à sua pesquisa',
     emptyBody: 'Tente outro nome de faculdade, cidade, estado ou país.',
     dataError: 'Não foi possível carregar a lista completa de faculdades. Verifique a sua conexão e recarregue a página.',
+    azSummary: 'Ver todas as {n} faculdades de A a Z',
+    azLetters: 'Ir para uma letra',
   },
 
   explore: {

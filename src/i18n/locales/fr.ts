@@ -607,6 +607,8 @@ export const fr: Dict = {
     emptyHeading: 'Aucune université ne correspond à votre recherche',
     emptyBody: 'Essayez un autre nom d’université, une autre ville, un autre État ou un autre pays.',
     dataError: 'Impossible de charger la liste complète des universités. Vérifiez votre connexion et rechargez la page.',
+    azSummary: 'Parcourir les {n} universités de A à Z',
+    azLetters: 'Aller à une lettre',
   },
 
   explore: {

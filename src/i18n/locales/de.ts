@@ -607,6 +607,8 @@ export const de: Dict = {
     emptyHeading: 'Keine Hochschule passt zu deiner Suche',
     emptyBody: 'Probiere einen anderen Hochschulnamen, eine andere Stadt, einen anderen Bundesstaat oder ein anderes Land.',
     dataError: 'Die vollständige Hochschulliste konnte nicht geladen werden. Prüfe deine Verbindung und lade die Seite neu.',
+    azSummary: 'Alle {n} Hochschulen von A bis Z',
+    azLetters: 'Zu einem Buchstaben springen',
   },
 
   explore: {

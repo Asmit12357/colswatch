@@ -607,6 +607,8 @@ export const ko: Dict = {
     emptyHeading: '검색과 일치하는 대학이 없습니다',
     emptyBody: '다른 대학 이름, 도시, 주 또는 국가로 검색해 보세요.',
     dataError: '전체 대학 목록을 불러오지 못했습니다. 연결을 확인하고 페이지를 새로 고치세요.',
+    azSummary: '전체 {n}개 대학 A–Z 목록 보기',
+    azLetters: '첫 글자로 이동',
   },
 
   explore: {

@@ -6,7 +6,7 @@
 import Layout from '../layouts/Layout.astro';
 import CollegeCard from '../components/CollegeCard.astro';
 import { COLLEGES } from '../data/colleges';
-import { getDict, langFromUrl, cardLabels, formatNumber, LOCALE_META } from '../i18n';
+import { getDict, langFromUrl, cardLabels, fmt, formatNumber, LOCALE_META } from '../i18n';
 
 const lang = langFromUrl(Astro.url);
 const dict = getDict(lang);
@@ -22,6 +22,14 @@ const clientText = JSON.stringify({
 
 const BATCH = 24;
 const initialColleges = COLLEGES.slice(0, BATCH);
+
+// A–Z list: every profile as a plain link, so search engines can reach each one from this page
+// (the grid only server-renders the first batch and loads the rest with JS)
+const azGroups = new Map<string, typeof COLLEGES>();
+for (const college of [...COLLEGES].sort((a, b) => a.name.localeCompare(b.name, 'en'))) {
+  const letter = college.name.normalize('NFD')[0].toUpperCase();
+  azGroups.set(letter, [...(azGroups.get(letter) ?? []), college]);
+}
 ---
 
 <Layout title={dict.meta.directory.title} description={dict.meta.directory.description}>
@@ -55,6 +63,31 @@ const initialColleges = COLLEGES.slice(0, BATCH);
         </select>
       </div>
     </div>
+
+    <!-- All colleges A–Z, collapsed -->
+    <details class="group mt-3 rounded-[24px] border border-hairline bg-canvas-elevated px-4 sm:px-5">
+      <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-3.5 text-sm font-medium text-ink [&::-webkit-details-marker]:hidden">
+        <span>{fmt(t.azSummary, { n: formatNumber(COLLEGES.length, lang) })}</span>
+        <svg class="h-5 w-5 shrink-0 text-mute transition-transform duration-200 group-open:rotate-45" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14m-7-7h14"/>
+        </svg>
+      </summary>
+      <nav id="az-letters" aria-label={t.azLetters} class="flex flex-wrap gap-1 border-t border-hairline pt-3">
+        {[...azGroups.keys()].map(letter => (
+          <a href={`#az-${letter}`} class="flex h-8 w-8 items-center justify-center rounded-lg text-sm font-medium text-body hover:bg-sunken hover:text-ink">{letter}</a>
+        ))}
+      </nav>
+      <div id="az-panel" class="relative mt-3 mb-4 max-h-[min(28rem,70vh)] overflow-y-auto border-t border-hairline pt-3">
+        {[...azGroups].map(([letter, colleges]) => (
+          <>
+            <h2 id={`az-${letter}`} class="mt-4 text-sm font-semibold text-ink first:mt-0">{letter}</h2>
+            <ul class="mt-1 gap-x-8 text-sm sm:columns-2 lg:columns-3 *:break-inside-avoid *:py-1 [&_a]:text-body [&_a:hover]:text-ink [&_a:hover]:underline">
+              {colleges.map(college => <li><a href={`/colleges/${college.id}/`}>{college.name}</a></li>)}
+            </ul>
+          </>
+        ))}
+      </div>
+    </details>
 
     <div class="mt-6 flex items-center justify-between gap-4 text-sm text-body">
       <p aria-live="polite" id="results-count-text" set:html={t.showingHtml} />
@@ -206,6 +239,16 @@ const initialColleges = COLLEGES.slice(0, BATCH);
     searchInput.value = '';
     updateSearchClear();
     refresh();
+  });
+
+  // A–Z letters scroll only the list panel, so the letters stay in view
+  const azPanel = document.getElementById('az-panel');
+  document.getElementById('az-letters')?.addEventListener('click', event => {
+    const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#az-"]');
+    const heading = link && document.getElementById(link.hash.slice(1));
+    if (!azPanel || !heading) return;
+    event.preventDefault();
+    azPanel.scrollTo({ top: heading.offsetTop });
   });
 
   document.getElementById('load-more-btn')?.addEventListener('click', () => (dataReady ? appendBatch() : dataPromise.then(appendBatch)));

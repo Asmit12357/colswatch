@@ -607,6 +607,8 @@ export const it: Dict = {
     emptyHeading: 'Nessun college corrisponde alla tua ricerca',
     emptyBody: 'Prova con un altro nome di college, città, stato o paese.',
     dataError: 'Impossibile caricare l’elenco completo dei college. Controlla la connessione e ricarica la pagina.',
+    azSummary: 'Sfoglia tutti i {n} college dalla A alla Z',
+    azLetters: 'Vai a una lettera',
   },
 
   explore: {

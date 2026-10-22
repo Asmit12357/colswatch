@@ -607,6 +607,8 @@ export const ja: Dict = {
     emptyHeading: '検索に一致する大学はありません',
     emptyBody: '別の大学名、都市、州、国でお試しください。',
     dataError: '大学の完全なリストを読み込めませんでした。接続を確認して、ページを再読み込みしてください。',
+    azSummary: '全{n}校をA〜Z順で見る',
+    azLetters: '頭文字へ移動',
   },
 
   explore: {
