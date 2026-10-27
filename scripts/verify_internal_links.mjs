@@ -1,5 +1,7 @@
 import fs from 'fs';
 import path from 'path';
+import { COLLEGES } from '../src/data/colleges.ts';
+import { LOCALES } from '../src/i18n/config.ts';
 
 const DIST = path.resolve('dist');
 
@@ -61,6 +63,18 @@ htmlFiles.forEach(file => {
     }
   }
 });
+
+// Every directory page must link every college profile in its static HTML (the A–Z list), so search engines
+// reach each profile in two clicks; the card grid alone only server-renders the first batch.
+for (const lang of LOCALES) {
+  const page = path.join(DIST, lang === 'en' ? '' : lang, 'colleges', 'index.html');
+  const html = fs.readFileSync(page, 'utf8').replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '');
+  for (const c of COLLEGES) {
+    if (!html.includes(`href="/colleges/${c.id}/"`)) {
+      brokenLinks.push({ file: path.relative(DIST, page), url: `/colleges/${c.id}/`, reason: 'Profile not linked from directory' });
+    }
+  }
+}
 
 console.log(`Total unique internal links checked: ${checkedLinks.size}`);
 console.log(`Broken links found: ${brokenLinks.length}`);
