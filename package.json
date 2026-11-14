@@ -10,7 +10,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "test:data": "node scripts/verify_repaired_data.mjs",
+    "test:data": "node scripts/verify_repaired_data.mjs && node scripts/test_photo_credits.mjs",
+    "test:credits": "node scripts/test_photo_credits.mjs",
     "test:matching": "node scripts/test_matching.mjs",
     "test:consent": "node scripts/test_consent.mjs",
     "deploy": "astro build && wrangler pages deploy dist --project-name ezcollegefinder"
