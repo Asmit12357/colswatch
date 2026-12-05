@@ -1,6 +1,8 @@
 ---
 // explore/majors/[category].astro - One field of study: every college with the major, strongest programs first.
 // Program strength is the credibility-checked tier from the matching engine, not the raw claim.
+import HubGuide from '../../../components/HubGuide.astro';
+import { hubGuide } from '../../../data/hubGuides';
 import Layout from '../../../layouts/Layout.astro';
 import CollegeBatchGrid from '../../../components/CollegeBatchGrid.astro';
 import ExploreHeader from '../../../components/ExploreHeader.astro';
@@ -87,9 +89,10 @@ const meta = CATEGORY_META[categoryInfo.id] || {
   description: `Discover universities with strong programs in ${categoryInfo.label}.`,
   highlights: ['Strong faculty and curriculum', 'Good graduate outcomes', 'Undergraduate research opportunities'],
 };
+const guide = hubGuide(Astro.url.pathname, colleges);
 ---
 
-<Layout title={meta.title} description={meta.description}>
+<Layout schema={guide?.schema} title={meta.title} description={meta.description}>
   <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
     <ExploreHeader
       crumbs={[{ href: '/', label: 'Home' }, { href: '/explore/majors/', label: 'Colleges by major' }, { label: categoryInfo.label }]}
@@ -125,4 +128,5 @@ const meta = CATEGORY_META[categoryInfo.id] || {
       </div>
     </div>
   </div>
+  {guide && <HubGuide guide={guide} />}
 </Layout>

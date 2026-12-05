@@ -1,0 +1,23 @@
+---
+import { type hubGuide, satLabel, netLabel, policyLabel } from '../data/hubGuides';
+interface Props { guide: NonNullable<ReturnType<typeof hubGuide>> }
+const { guide } = Astro.props;
+---
+<div class="mx-auto max-w-7xl space-y-8 px-4 pb-12 sm:px-6 lg:px-8">
+  <section>
+    <h2 class="text-xl font-semibold text-ink">Compare colleges</h2>
+    <div class="mt-4 overflow-x-auto rounded-xl border border-hairline bg-canvas-elevated">
+      <table class="w-full text-left text-sm text-body">
+        <caption class="sr-only">College admissions and cost comparison</caption>
+        <thead><tr>{['College', 'Admit Rate', 'SAT 25–75', 'Avg Net Price', 'Test Policy'].map(h => <th scope="col" class="p-3">{h}</th>)}</tr></thead>
+        <tbody>{guide.rows.map(c => <tr class="border-t border-hairline">
+          <th scope="row" class="p-3"><a class="underline" href={`/colleges/${c.id}/`}>{c.name}</a></th>
+          <td class="p-3">{c.academics.acceptanceRate}%</td><td class="p-3">{satLabel(c)}</td><td class="p-3">{netLabel(c)}</td><td class="p-3">{policyLabel(c)}</td>
+        </tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+  <section class="max-w-prose space-y-3 text-body" aria-labelledby="guide-strategy"><h2 id="guide-strategy" class="text-xl font-semibold text-ink">{guide.question}</h2>{guide.strategy.map(p => <p>{p}</p>)}</section>
+  <section><h2 class="text-xl font-semibold text-ink">Frequently asked questions</h2>{guide.faq.map(([q,a]) => <div class="mt-4 max-w-prose"><h3 class="font-semibold text-ink">{q}</h3><p class="text-body">{a}</p></div>)}</section>
+  <nav aria-label="Related guides"><h2 class="font-semibold text-ink">Related guides</h2><ul class="mt-2 flex flex-wrap gap-4">{guide.related.map(l => <li><a class="text-body underline" href={l.href}>{l.label}</a></li>)}</ul></nav>
+</div>

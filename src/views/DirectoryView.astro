@@ -3,6 +3,8 @@
 // Rendered at /colleges/ (English) and /<lang>/colleges/; text comes from the page's dictionary.
 // The first batch is server-rendered in the default "Best known" order; the full list comes from
 // /data/colleges.json, and the search and sort are mirrored in the URL so results can be shared.
+import HubGuide from '../components/HubGuide.astro';
+import { hubGuide } from '../data/hubGuides';
 import Layout from '../layouts/Layout.astro';
 import CollegeCard from '../components/CollegeCard.astro';
 import { COLLEGES } from '../data/colleges';
@@ -30,9 +32,10 @@ for (const college of [...COLLEGES].sort((a, b) => a.name.localeCompare(b.name, 
   const letter = college.name.normalize('NFD')[0].toUpperCase();
   azGroups.set(letter, [...(azGroups.get(letter) ?? []), college]);
 }
+const guide = hubGuide(Astro.url.pathname);
 ---
 
-<Layout title={dict.meta.directory.title} description={dict.meta.directory.description}>
+<Layout schema={guide?.schema} title={dict.meta.directory.title} description={dict.meta.directory.description}>
   <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8" id="directory-root" data-i18n={clientText}>
     <div class="max-w-3xl">
       <h1 class="display-lg text-ink">{t.heading}</h1>
@@ -109,6 +112,7 @@ for (const college of [...COLLEGES].sort((a, b) => a.name.localeCompare(b.name, 
     </div>
     <p id="data-error" class="mt-6 hidden rounded-xl bg-error-soft px-4 py-3 text-sm text-error">{t.dataError}</p>
   </div>
+  {guide && <HubGuide guide={guide} />}
 </Layout>
 
 <script>

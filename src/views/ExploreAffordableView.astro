@@ -1,6 +1,8 @@
 ---
 // ExploreAffordableView.astro - Low-cost colleges: US net price under $20k, full-need aid, and low tuition abroad.
 // Rendered at /explore/affordable/ (English) and /<lang>/explore/affordable/.
+import HubGuide from '../components/HubGuide.astro';
+import { hubGuide } from '../data/hubGuides';
 import Layout from '../layouts/Layout.astro';
 import CollegeBatchGrid from '../components/CollegeBatchGrid.astro';
 import ExploreHeader from '../components/ExploreHeader.astro';
@@ -22,9 +24,10 @@ const sections = [
   { id: 'full-need', colleges: fullNeedMet },
   { id: 'low-tuition-abroad', colleges: lowTuitionAbroad },
 ].map(s => ({ ...s, ...t.sections[s.id] }));
+const guide = hubGuide(Astro.url.pathname);
 ---
 
-<Layout title={dict.meta.affordable.title} description={dict.meta.affordable.description}>
+<Layout schema={guide?.schema} title={dict.meta.affordable.title} description={dict.meta.affordable.description}>
   <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
     <ExploreHeader
       crumbs={[{ href: href('/'), label: dict.common.home }, { label: t.crumb }]}
@@ -57,4 +60,5 @@ const sections = [
       ))}
     </div>
   </div>
+  {guide && <HubGuide guide={guide} />}
 </Layout>

@@ -1,5 +1,6 @@
 ---
 // [id].astro - Profile page for every college: admissions, cost, majors, and a "where do I stand" check.
+import { COLLEGE_GUIDES } from '../../data/collegeGuides';
 import Layout from '../../layouts/Layout.astro';
 import { COLLEGES, MAJOR_CATEGORIES, type College } from '../../data/colleges';
 import { getCollegeImageUrl } from '../../data/collegeImages';
@@ -118,6 +119,20 @@ const breadcrumbSchema = {
     '@type': 'ListItem', position: i + 1, name, item: new URL(path, Astro.site).href,
   })),
 };
+
+const guide = COLLEGE_GUIDES[college.id];
+const relatedLists = [
+  { href: '/explore/sat/', label: 'Compare SAT Ranges' },
+  { href: '/explore/gpa/', label: 'Compare GPA Averages' },
+];
+if (hasSat && a.sat75 >= 1500) relatedLists.push({ href: '/explore/sat/1500-plus/', label: '1500+ SAT Colleges' });
+// testPolicy currently returns required, blind, or null. A null policy does not confirm optional testing.
+const isOptionalPolicy = (value: string | null) => value === 'optional';
+if (isOptionalPolicy(policy)) relatedLists.push({ href: '/explore/sat/test-optional/', label: 'Test-Optional Colleges' });
+if (!isIntl && college.tuition.avgNetPrice > 0 && college.tuition.avgNetPrice <= 25000)
+  relatedLists.push({ href: '/explore/affordable/', label: 'Affordable Colleges' });
+const firstMajor = college.popularMajors[0];
+if (firstMajor) relatedLists.push({ href: `/explore/majors/${firstMajor.category}/`, label: categoryLabel[firstMajor.category] + ' colleges' });
 
 const collegeSchema = {
   '@context': 'https://schema.org',
@@ -240,6 +255,16 @@ const collegeSchema = {
           )}
         </section>
 
+        {guide && (
+          <section aria-labelledby="strategy-heading" class="rounded-[24px] border border-hairline bg-canvas-elevated p-5">
+            <h2 id="strategy-heading" class="text-xl font-semibold text-ink">Admissions Strategy &amp; Reality Check</h2>
+            {[
+              ['Scores and grades', guide.satGpaTradeoff], ['Admission by major', guide.majorSelectivity],
+              ['Aid and international costs', guide.aidAndIntl], ['When to reconsider', guide.whoShouldSkip],
+            ].map(([heading, body]) => <div class="mt-4"><h3 class="font-semibold text-ink">{heading}</h3><p class="mt-1 text-body">{body}</p></div>)}
+          </section>
+        )}
+
         <!-- Majors -->
         <section aria-labelledby="majors-heading">
           <h2 id="majors-heading" class="text-xl font-semibold tracking-tight text-ink">Popular majors</h2>
@@ -331,6 +356,11 @@ const collegeSchema = {
         </div>
       </aside>
     </div>
+
+    <section aria-labelledby="lists-heading" class="mt-10">
+      <h2 id="lists-heading" class="text-xl font-semibold text-ink">Explore related lists</h2>
+      <ul class="mt-3 flex flex-wrap gap-3">{relatedLists.map(l => <li><a class="inline-block rounded-xl border border-hairline bg-canvas-elevated px-3 py-2 text-body underline" href={l.href}>{l.label}</a></li>)}</ul>
+    </section>
 
     {similar.length > 0 && (
       <section class="mt-14" aria-labelledby="similar-heading">
