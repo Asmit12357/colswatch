@@ -77,6 +77,48 @@ const similar = COLLEGES
   .slice(0, 4)
   .map(x => x.c);
 
+const satAnswer = isTestBlind ? 'SAT scores are not considered.' : hasSat
+  ? `The middle 50% SAT range for admitted students is ${satDisplay}.`
+  : 'No middle 50% SAT range is listed.';
+const gpaAnswer = gpaIsWeighted
+  ? `The average weighted GPA is ${a.avgGpa}, roughly ${unweightedAvgGpa(a.avgGpa).toFixed(2)} on an unweighted 4.0 scale.`
+  : a.avgGpa > 0 ? `The average GPA is ${a.avgGpa} on a 4.0 scale.` : 'No average GPA is listed.';
+const aid = college.financialAid;
+const tuition = (value: number) => '$' + value.toLocaleString('en-US');
+const priceLabel = priceKind === 'intl' ? 'Estimated international tuition' : isPublicUs ? 'Average in-state net price' : 'Average net price';
+const faq = [
+  {
+    question: `What SAT score do you need for ${college.name}?`,
+    answer: `${satAnswer} ${policy === 'required' ? 'Test scores are required to apply. ' : ''}The acceptance rate is ${a.acceptanceRate}%.`,
+  },
+  {
+    question: `What GPA do you need to get into ${college.name}?`,
+    answer: `${gpaAnswer} Admissions are classified as ${selectivity.toLowerCase()}.`,
+  },
+  {
+    question: `How much does ${college.name} cost and what financial aid is available?`,
+    answer: `${priceLabel} is ${priceDisplay} per year. Listed tuition is ${tuition(college.tuition.inState)} for ${isIntl ? 'domestic' : 'in-state'} students and ${tuition(college.tuition.outOfState)} for ${isIntl ? 'international' : 'out-of-state'} students. ${aid.pctReceivingAid}% of students receive aid.${aid.meetsFullNeed ? ' The college meets full demonstrated financial need.' : ''}${aid.needBlind ? ' The college reports need-blind admissions.' : ''}`,
+  },
+  {
+    question: `What are the most popular majors at ${college.name}?`,
+    answer: `Popular majors include ${college.popularMajors.slice(0, 5).map(m => m.name).join(', ')}.`,
+  },
+];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map(({ question, answer }) => ({
+    '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer },
+  })),
+};
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [['Home', '/'], ['Colleges', '/colleges/'], [college.name, `/colleges/${college.id}/`]].map(([name, path], i) => ({
+    '@type': 'ListItem', position: i + 1, name, item: new URL(path, Astro.site).href,
+  })),
+};
+
 const collegeSchema = {
   '@context': 'https://schema.org',
   '@type': 'CollegeOrUniversity',
@@ -99,7 +141,7 @@ const collegeSchema = {
   description={`Comprehensive admissions guide for ${college.name} in ${locationDisplay}. Acceptance rate: ${a.acceptanceRate}%, SAT middle 50%: ${satDisplay}, ${priceKind === 'intl' ? 'international tuition' : 'average net price'}: ${priceDisplay}/yr, top majors, and admissions standards.`}
   canonical={`https://ezcollegefinder.com/colleges/${college.id}/`}
   ogImage={imageUrl}
-  schema={collegeSchema}
+  schema={[collegeSchema, faqSchema, breadcrumbSchema]}
 >
   <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
     <nav class="flex items-center gap-2 text-sm text-mute" aria-label="Breadcrumb">
@@ -228,6 +270,15 @@ const collegeSchema = {
               </li>
             ))}
           </ul>
+        </section>
+        <section aria-labelledby="faq-heading" class="rounded-[24px] border border-hairline bg-canvas-elevated p-5">
+          <h2 id="faq-heading" class="text-xl font-semibold tracking-tight text-ink">Frequently asked questions</h2>
+          {faq.map(({ question, answer }) => (
+            <div class="mt-4">
+              <h3 class="font-semibold text-ink">{question}</h3>
+              <p class="mt-1 text-body">{answer}</p>
+            </div>
+          ))}
         </section>
       </div>
 

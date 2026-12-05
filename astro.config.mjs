@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 // Pages that only redirect, error pages, and noindex pages must stay out of the sitemap.
+const TRANSLATED_UTILITY_RE = /^\/(?:es|ja|fr|de|pt|ko|it)\/(?:about|contact|how-it-works)\/$/;
 const EXCLUDED_PATHS = new Set([
   '/404/',
   '/500/',
@@ -11,6 +12,7 @@ const EXCLUDED_PATHS = new Set([
   '/about-us/',
   '/contact-us/',
   '/privacy-policy/',
+  '/privacy/',
   '/terms-and-conditions/',
   '/explore/aid/',
   '/explore/business/',
@@ -29,7 +31,10 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     sitemap({
-      filter: (page) => !EXCLUDED_PATHS.has(new URL(page).pathname),
+      filter: (page) => {
+        const { pathname } = new URL(page);
+        return !EXCLUDED_PATHS.has(pathname) && !TRANSLATED_UTILITY_RE.test(pathname);
+      },
       i18n: { defaultLocale: 'en', locales: SITEMAP_LOCALES },
     })
   ],

@@ -29,7 +29,7 @@ const {
   keywords = t.meta.defaultKeywords,
   ogType = "website",
   ogImage = "/og-image.png",
-  robots = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+  robots: robotsOverride,
   schema
 } = Astro.props;
 
@@ -44,7 +44,10 @@ const fullOgImage = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage.
 
 // hreflang: pages that exist in every language list all versions (plus x-default → English)
 const { route } = splitPath(rawPath);
-const alternates = isTranslatedRoute(route)
+const utilityRoute = ['/about/', '/contact/', '/how-it-works/'].includes(route);
+const noindex = pathname === '/privacy/' || (utilityRoute && lang !== DEFAULT_LOCALE);
+const robots = robotsOverride ?? (noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
+const alternates = !robots.toLowerCase().includes('noindex') && !utilityRoute && isTranslatedRoute(route)
   ? LOCALES.map(l => ({ hreflang: LOCALE_META[l].tag, href: `${siteUrl}${routeUrl(route, l)}`, og: LOCALE_META[l].og, lang: l }))
   : [];
 
