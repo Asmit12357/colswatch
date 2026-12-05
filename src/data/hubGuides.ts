@@ -29,6 +29,17 @@ const comparisons: Record<string, string> = {
   "/explore/affordable/": "Build two budgets using the same assumptions about housing, meals, books and travel. In each, subtract grants first and write loans on a separate line. A larger aid package can leave a larger bill if more of the package must be repaid. For a public college, confirm the estimate uses your residency category. For an overseas option, include living costs before comparing tuition with a domestic net price."
 };
 
+const tableSelection: Record<string, string> = {
+  '/colleges/': 'The table shows the twelve colleges with the highest overall admit rates.',
+  '/explore/sat/': 'Colleges with a reported score range are ordered by the midpoint between their 25th and 75th percentiles. Test-blind colleges are excluded.',
+  '/explore/sat/1500-plus/': 'A college qualifies when its SAT midpoint reaches 1500. The twelve highest midpoints appear first, even if the lower end of a range falls below 1500.',
+  '/explore/sat/test-optional/': 'The table takes the twelve highest admit rates from the scores-matter-less group. Inclusion alone does not establish that a college allows you to withhold scores.',
+  '/explore/gpa/': 'The table compares colleges with a reported average GPA. Weighted figures are converted to an estimated unweighted GPA before sorting from highest to lowest.',
+  '/explore/majors/cs/': 'Computer science programs are grouped by program strength. Within each tier, the college with the lower overall admit rate appears first.',
+  '/explore/majors/engineering/': 'Engineering program strength determines the order. When programs share a tier, the lower university-wide admit rate breaks the tie.',
+  '/explore/affordable/': 'The comparison includes US colleges with a positive average net price below $20,000. The twelve lowest averages appear in ascending order.',
+};
+
 export function hubGuide(path: string, existing?: College[]) {
   const topic = topics.find(t => t[0] === path);
   if (!topic) return;
@@ -50,7 +61,7 @@ export function hubGuide(path: string, existing?: College[]) {
     comparisons[url],
     'Before paying an application fee, give each remaining college a second check. Look up the entry requirements for your intended program and use the college’s own cost estimate with your household figures. Mark unresolved questions beside the school instead of assigning an optimistic answer. Keep at least one option where the academic comparison is favorable, the program is accessible and the cost still works if your most competitive applications fall through.'
   ];
-  const faq = [[faqQuestion, faqAnswer], [`How were the examples for ${title.toLowerCase()} selected?`, intro], [`What should I verify before applying to ${first.shortName || first.name}?`, `Check program entry requirements and your estimated bill. The ${first.academics.acceptanceRate}% admit rate covers the institution as a whole.`]];
+  const faq = [[faqQuestion, faqAnswer], [`How were the colleges in this table selected?`, tableSelection[url]], [`What should I verify before applying to ${first.shortName || first.name}?`, `Check program entry requirements and your estimated bill. The ${first.academics.acceptanceRate}% admit rate covers the institution as a whole.`]];
   const crumbs = [['Home','/'], ...(url.includes('/sat/') && url!='/explore/sat/' ? [['SAT ranges','/explore/sat/']] : url.includes('/majors/') ? [['Majors','/explore/majors/']] : []), [title,url]];
   const schema = [
     {'@context':'https://schema.org','@type':'FAQPage',mainEntity:faq.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))},
