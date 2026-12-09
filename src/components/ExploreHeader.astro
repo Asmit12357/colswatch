@@ -7,7 +7,7 @@ interface Crumb {
 }
 
 interface Pill {
-  href: string;
+  href?: string;
   label: string;
   count?: number;
   active?: boolean;
@@ -44,8 +44,9 @@ const dict = getDict(langFromUrl(Astro.url));
 
 {pills.length > 0 && (
   <nav class="mt-6 flex flex-wrap items-center gap-2" aria-label={pillsLabel || dict.common.relatedPages}>
-    {pills.map(p => (
-      <a
+    {pills.map(p => {
+      const Tag = p.href ? 'a' : 'span';
+      return <Tag
         href={p.href}
         class:list={[
           'inline-flex max-w-full items-center [overflow-wrap:anywhere] gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors',
@@ -55,7 +56,7 @@ const dict = getDict(langFromUrl(Astro.url));
       >
         {p.label}
         {p.count !== undefined && <span class:list={['tnum text-[13px]', p.active ? 'text-canvas-elevated/70' : 'text-mute']}>{p.count}</span>}
-      </a>
-    ))}
+      </Tag>;
+    })}
   </nav>
 )}

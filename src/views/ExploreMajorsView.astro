@@ -13,6 +13,12 @@ const dict = getDict(lang);
 const t = dict.explore.majors;
 const href = (path: string) => localizeHref(path, lang);
 
+const fieldLinks: Record<string, string> = {
+  business: 'Explore colleges for business',
+  cs: 'Compare computer science programs',
+  humanities: 'Explore colleges for the humanities',
+};
+
 const RANK: Record<string, number> = { 'top-5': 4, 'top-10': 3, 'top-15': 2, strong: 1 };
 
 const majorGroups = MAJOR_CATEGORIES.map(category => {
@@ -40,7 +46,7 @@ const majorGroups = MAJOR_CATEGORIES.map(category => {
         <section id={group.id} class="scroll-mt-20" aria-labelledby={`${group.id}-heading`}>
           <div class="flex flex-col gap-2 border-b border-hairline pb-4 sm:flex-row sm:items-end sm:justify-between">
             <h2 id={`${group.id}-heading`} class="text-2xl font-semibold tracking-tight text-ink">{group.label}</h2>
-            <a href={`/explore/majors/${group.id}/`} class="shrink-0 text-sm font-medium text-link hover:underline">{fmt(t.seeAll, { n: group.colleges.length })}</a>
+            <a href={`/explore/majors/${group.id}/`} class="shrink-0 text-sm font-medium text-link hover:underline">{(lang === 'en' && fieldLinks[group.id]) || fmt(t.seeAll, { n: group.colleges.length })}</a>
           </div>
           <div class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {group.colleges.slice(0, 3).map(college => <CollegeCard college={college} />)}

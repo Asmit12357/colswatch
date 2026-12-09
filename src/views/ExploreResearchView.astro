@@ -33,6 +33,14 @@ const researchColleges = COLLEGES
         { href: '/explore/majors/engineering/', label: t.pills.engineering },
       ]}
     />
+    {lang === 'en' && (
+      <p class="mt-6 max-w-prose text-body">
+        Compare research universities across three countries. Explore the
+        <a class="text-link underline" href="/colleges/u-groningen/">University of Groningen</a> in the Netherlands,
+        <a class="text-link underline" href="/colleges/paris-saclay/">Paris-Saclay University</a> in France,
+        and the <a class="text-link underline" href="/colleges/usp-brazil/">Universidade de São Paulo</a> in Brazil.
+      </p>
+    )}
     <div class="mt-10">
       <CollegeBatchGrid colleges={researchColleges} id="research-grid" />
     </div>

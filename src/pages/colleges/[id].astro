@@ -60,6 +60,16 @@ const fieldMix = (c: College) => {
 };
 const norm = (mix: Record<string, number>) => Math.sqrt(Object.values(mix).reduce((s, v) => s + v * v, 0));
 const ownMix = fieldMix(college);
+// Limit the revised ranking to the reviewed international profiles.
+const reviewedPeerSources = new Set([
+  'northwestern-qatar', 'georgetown-qatar', 'luiss-rome', 'rmc-canada', 'hanyang-u',
+  'u-groningen', 'u-vienna', 'plaksha-india', 'emily-carr', 'sfu', 'auc-egypt',
+  'paris-saclay', 'redeemer-u', 'upf-barcelona', 'waseda-u', 'u-salzburg',
+  'itam-mexico', 'unist-korea', 'usherbrooke', 'usp-brazil', 'huron-college',
+  'st-marys-calgary', 'u-limerick',
+]);
+const reviewed = reviewedPeerSources.has(college.id);
+const ownPrice = listedPrice(college);
 const similar = COLLEGES
   .filter(c => c.id !== college.id && c.region === college.region)
   .map(c => {
@@ -72,9 +82,17 @@ const similar = COLLEGES
       + Math.abs(SIZE_ORDER.indexOf(c.sizeTier) - SIZE_ORDER.indexOf(college.sizeTier)) * 1.5
       + (isResearch(c) === isResearch(college) ? 0 : 0.6)
       + (c.country === college.country ? 0 : 1.5);
-    return { c, score: fieldOverlap * 6 - selectivityGap - satGap - kindGap };
+    let score = fieldOverlap * 6 - selectivityGap - satGap - kindGap;
+    if (reviewed && c.country === college.country) {
+      score += 2;
+      const candidatePrice = listedPrice(c);
+      if (candidatePrice.priceKind === ownPrice.priceKind && ownPrice.price > 0 && candidatePrice.price > 0) {
+        score += Math.min(candidatePrice.price, ownPrice.price) / Math.max(candidatePrice.price, ownPrice.price);
+      }
+    }
+    return { c, score };
   })
-  .sort((x, y) => y.score - x.score)
+  .sort((x, y) => y.score - x.score || (reviewed ? x.c.id.localeCompare(y.c.id, 'en') : 0))
   .slice(0, 4)
   .map(x => x.c);
 

@@ -103,7 +103,7 @@ const tableRows = [
       <div class="mt-5 grid grid-cols-1 gap-2.5 min-[480px]:grid-cols-2 lg:grid-cols-4">
         {fieldCounts.map(f => (
           <a href={`/explore/majors/${f.id}/`} class="group flex items-center justify-between gap-3 rounded-xl border border-hairline bg-canvas px-4 py-3.5 transition-colors hover:border-link">
-            <span class="text-[15px] font-medium text-ink">{f.label}</span>
+            <span class="text-[15px] font-medium text-ink">{lang === 'en' && f.id === 'pre-med' ? 'Explore liberal arts colleges for pre-med' : f.label}</span>
             <span class="shrink-0 text-[13px] tnum text-mute transition-colors group-hover:text-link">{fmt(dict.common.collegesCount, { n: f.count })}</span>
           </a>
         ))}
@@ -115,6 +115,13 @@ const tableRows = [
         <a href={href('/explore/research/')} class="font-medium text-body hover:text-ink">{t.quickLinks.research}</a>
         <a href={href('/explore/career/')} class="font-medium text-body hover:text-ink">{t.quickLinks.career}</a>
       </div>
+      {lang === 'en' && (
+        <p class="mt-6 max-w-prose text-body">
+          Two campuses in Qatar offer different paths. Compare
+          <a class="text-link underline" href="/colleges/northwestern-qatar/">journalism at Northwestern University in Qatar</a>
+          with <a class="text-link underline" href="/colleges/georgetown-qatar/">international affairs at Georgetown University in Qatar</a>.
+        </p>
+      )}
     </div>
   </section>
 
