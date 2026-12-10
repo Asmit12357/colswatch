@@ -107,7 +107,7 @@ export const en = {
     contact: 'Contact',
     privacy: 'Privacy',
     terms: 'Terms',
-    dataSources: 'Data from IPEDS, College Scorecard, Common Data Sets, and university financial-aid disclosures.',
+    dataSources: 'Data from College Scorecard (June 2026 release), IPEDS, Common Data Sets, and university financial-aid disclosures.',
   },
 
   /** Analytics cookie banner (src/components/ConsentBanner.astro). */

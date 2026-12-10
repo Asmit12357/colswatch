@@ -53,7 +53,7 @@ const languages = LOCALES.map(code => ({
 
     <div class="flex shrink-0 items-center gap-0.5 min-[400px]:gap-2">
       <details class="lang-menu relative" data-lang-menu>
-        <summary class="flex h-9 cursor-pointer list-none items-center gap-1.5 rounded-full px-2.5 text-[13px] font-semibold uppercase text-body transition-colors hover:bg-sunken hover:text-ink [&::-webkit-details-marker]:hidden" aria-label={t.language} title={t.language}>
+        <summary class="flex h-9 cursor-pointer list-none items-center gap-1.5 rounded-full px-2.5 text-[13px] font-semibold uppercase text-body transition-colors hover:bg-sunken hover:text-ink [&::-webkit-details-marker]:hidden" aria-label={`${lang.toUpperCase()} — ${t.language}`} title={t.language}>
           <svg class="h-[18px] w-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 21a9 9 0 100-18 9 9 0 000 18zm0 0c2.5-2.4 3.75-5.4 3.75-9S14.5 5.4 12 3m0 18c-2.5-2.4-3.75-5.4-3.75-9S9.5 5.4 12 3M3.6 9h16.8M3.6 15h16.8"/></svg>
           <span class="hidden min-[400px]:inline" aria-hidden="true">{lang}</span>
         </summary>

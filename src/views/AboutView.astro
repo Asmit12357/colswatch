@@ -27,6 +27,14 @@ const href = (path: string) => localizeHref(path, lang);
     <div class="prose-ez mt-12">
       <h2 class="!mt-0">{t.whyHeading}</h2>
       {t.whyHtml.map(p => <p set:html={p} />)}
+      {lang === 'en' && (
+        <>
+          <p>Independent developer <a href="https://github.com/Asmit12357">Asmit Singh Yadav</a> builds and maintains EZ College Finder.</p>
+          <h2>Sources and reporting years</h2>
+          <p>Our data sources include the June 2026 College Scorecard archive. The release date identifies the archive. Reporting years vary by measure, and Common Data Set figures come from individual colleges.</p>
+          <p>For 23 art and design schools, the share of first-year students receiving aid comes from 2021 IPEDS data. For 17 of those schools, the average GPA of enrolled first-year students comes from CollegeData’s 2024–25 figures.</p>
+        </>
+      )}
     </div>
 
     <section class="mt-16" aria-labelledby="principles-heading">

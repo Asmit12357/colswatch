@@ -26,7 +26,7 @@ const gpaBands = [
 const guide = hubGuide(Astro.url.pathname);
 ---
 
-<Layout schema={guide?.schema} title={dict.meta.gpa.title} description={dict.meta.gpa.description} keywords={dict.meta.gpa.keywords}>
+<Layout schema={guide?.schema} title={dict.meta.gpa.title} description={dict.meta.gpa.description}>
   <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
     <ExploreHeader
       crumbs={[{ href: href('/'), label: dict.common.home }, { label: t.crumb }]}

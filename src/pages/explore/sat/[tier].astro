@@ -31,6 +31,7 @@ const guide = hubGuide(Astro.url.pathname, tier.colleges);
     />
 
     <div class="mt-10">
+      <h2 class="sr-only">Colleges in this SAT bracket</h2>
       <CollegeBatchGrid colleges={tier.colleges} id={`sat-grid-${tier.id}`} />
     </div>
 

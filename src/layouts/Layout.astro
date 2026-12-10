@@ -12,7 +12,6 @@ interface Props {
   title?: string;
   description?: string;
   canonical?: string;
-  keywords?: string;
   ogType?: 'website' | 'article';
   ogImage?: string;
   robots?: string;
@@ -26,7 +25,6 @@ const {
   title = t.meta.defaultTitle, 
   description = t.meta.defaultDescription,
   canonical,
-  keywords = t.meta.defaultKeywords,
   ogType = "website",
   ogImage = "/og-image.png",
   robots: robotsOverride,
@@ -52,14 +50,15 @@ const alternates = !robots.toLowerCase().includes('noindex') && !utilityRoute &&
   : [];
 
 // Base Structured Data
-const baseSchemas: Array<Record<string, any>> = [
-  {
+const baseSchemas: Array<Record<string, any>> = [];
+if (route === '/') {
+  baseSchemas.push({
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "EZ College Finder",
     "alternateName": ["EZ College Match", "EZCollegeFinder"],
     "url": `${siteUrl}/`,
-    "description": description,
+    "description": t.footer.tagline,
     "potentialAction": {
       "@type": "SearchAction",
       "target": {
@@ -68,18 +67,16 @@ const baseSchemas: Array<Record<string, any>> = [
       },
       "query-input": "required name=search_term_string"
     }
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "EZ College Finder",
-    "url": siteUrl,
-    "logo": `${siteUrl}/favicon.svg`,
-    "sameAs": [
-      "https://ezcollegefinder.com"
-    ]
-  }
-];
+  });
+}
+baseSchemas.push({
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "EZ College Finder",
+  "url": siteUrl,
+  "logo": `${siteUrl}/apple-touch-icon.png`,
+  "sameAs": ["https://github.com/Asmit12357"]
+});
 
 if (schema) {
   if (Array.isArray(schema)) {
@@ -141,7 +138,6 @@ if (schema) {
     <title>{title}</title>
     <meta name="title" content={title} />
     <meta name="description" content={description} />
-    <meta name="keywords" content={keywords} />
     <meta name="robots" content={robots} />
     <meta name="author" content="EZ College Finder" />
     <link rel="canonical" href={canonicalUrl} />

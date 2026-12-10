@@ -29,7 +29,7 @@ const faqSchema: Record<string, any> = {
     "name": faq.question,
     "acceptedAnswer": {
       "@type": "Answer",
-      "text": `<p>${faq.answer}</p>`
+      "text": faq.answer
     }
   }))
 };
@@ -64,7 +64,6 @@ const tableRows = [
 <Layout
   title={dict.meta.home.title}
   description={dict.meta.home.description}
-  keywords={dict.meta.home.keywords}
   schema={[faqSchema, webAppSchema]}
 >
   <!-- Hero: the product's core idea, demonstrated live -->

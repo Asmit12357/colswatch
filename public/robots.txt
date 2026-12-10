@@ -24,4 +24,3 @@ Allow: /
 
 # XML Sitemap
 Sitemap: https://ezcollegefinder.com/sitemap-index.xml
-Sitemap: https://ezcollegefinder.com/sitemap.xml
