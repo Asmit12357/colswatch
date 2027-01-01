@@ -1,0 +1,83 @@
+---
+import type { SatTier } from '../lib/satTiers';
+
+interface Props { tier: SatTier; example: number }
+const { tier, example } = Astro.props;
+const [low, high] = tier.id.split('-').map(Number);
+const scores = Array.from({ length: (high - low) / 10 + 1 }, (_, i) => low + i * 10);
+const schools = [...tier.colleges].sort((a, b) => a.name.localeCompare(b.name, 'en'));
+const states = [...new Set(schools.map(c => c.state))].sort();
+const examples = schools.filter(c => c.academics.sat25 <= example && example <= c.academics.sat75);
+---
+<section class="mt-8" aria-labelledby="sat-example">
+  <h2 id="sat-example" class="text-xl font-semibold tracking-tight text-ink">Which colleges have a {example} SAT in their middle 50%?</h2>
+  <p class="mt-2 max-w-[65ch] text-body">
+    A {example} falls within the listed range at {examples.length === schools.length ? `all ${schools.length}` : `${examples.length} of the ${schools.length}`} colleges in this group.
+    For example, {examples.slice(0, 2).map((c, i) => (
+      <span>{i === 1 ? ' and ' : ''}<a class="text-link underline" href={`/colleges/${c.id}/`}>{c.name}</a> ({c.academics.sat25}–{c.academics.sat75})</span>
+    ))} both include that score.
+  </p>
+  <p class="mt-2 max-w-[65ch] text-sm text-body">
+    The group uses the midpoint between each school's 25th and 75th percentile scores, from {low} to just below {high + 10}.
+    Ranges can overlap neighboring groups. Check each school's latest testing policy and consider <a href="/explore/gpa/" class="text-link underline">your GPA</a> alongside your score.
+    Being in the range does not guarantee admission.
+  </p>
+  <div id="sat-filters" hidden>
+    <div class="mt-6 flex flex-wrap items-end gap-3">
+      <label class="text-sm font-medium text-ink">My SAT score
+        <select class="field h-11 py-0" id="sat-score">
+          <option value="">Any score</option>
+          {scores.map(score => <option value={score}>{score}</option>)}
+        </select>
+      </label>
+      <label class="text-sm font-medium text-ink">State
+        <select class="field h-11 py-0" id="sat-state">
+          <option value="">All states</option>
+          {states.map(state => <option value={state}>{state}</option>)}
+        </select>
+      </label>
+      <button class="btn btn-secondary" type="button" id="sat-reset">Clear filters</button>
+    </div>
+    <p class="mt-4 text-sm text-body" id="sat-count" role="status"></p>
+  </div>
+  <ul class="mt-4" id="sat-schools">
+    {schools.map(({id, name, state, academics: a}) => (
+      <li data-low={a.sat25} data-high={a.sat75} data-state={state}>
+        <div class="flex items-center justify-between gap-3 border-b border-hairline py-4">
+          <div class="min-w-0">
+            <a class="font-medium text-link hover:underline" href={`/colleges/${id}/`}>{name}</a>
+            <p class="text-sm text-body tnum">{state} · SAT {a.sat25}–{a.sat75}</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" data-compare-add={id} aria-label={`Compare ${name}`}>Compare</button>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>
+<script is:inline>
+  (() => {
+    const score = document.getElementById('sat-score');
+    const state = document.getElementById('sat-state');
+    const schools = document.querySelectorAll('#sat-schools li');
+    function filter() {
+      let count = 0;
+      for (const row of schools) {
+        const data = row.dataset;
+        const inRange = !score.value || (+score.value >= +data.low && +score.value <= +data.high);
+        row.hidden = !inRange || (!!state.value && state.value !== data.state);
+        if (!row.hidden) count++;
+      }
+      document.getElementById('sat-count').textContent = count
+        ? `Showing ${count} of ${schools.length} colleges${score.value ? ' with ' + score.value + ' in their middle 50%' : ''}`
+        : 'No matches in this group. Clear a filter or try a neighboring SAT range.';
+    }
+    score.addEventListener('change', filter);
+    state.addEventListener('change', filter);
+    document.getElementById('sat-reset').addEventListener('click', () => {
+      state.value = score.value = '';
+      filter();
+    });
+    document.getElementById('sat-filters').hidden = false;
+    filter();
+  })();
+</script>
