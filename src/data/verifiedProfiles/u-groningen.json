@@ -1,0 +1,28 @@
+{
+  "checked": "2027-01-01",
+  "founded": 1614,
+  "history": "The University of Groningen traces its founding to 1614.",
+  "historyUrl": "https://www.rug.nl/about-ug/profile/?lang=en",
+  "title": "University of Groningen | Bachelor’s Fees and Admissions",
+  "summary": "Check which Groningen tuition rate applies to you, how annual fees vary by faculty and which application deadline applies with a non-Dutch diploma.",
+  "questions": [
+    {
+      "question": "Which tuition category applies to me?",
+      "answer": "Start with your nationality or residence status and any degree you already earned at a publicly funded Dutch institution. The standard full-time statutory fee is €2,694 for 2026–27 and €2,771 for 2027–28. Some degrees, including Liberal Arts and Sciences at University College Groningen, have a separate rate even for eligible students.",
+      "source": "Check eligibility for statutory tuition",
+      "url": "https://www.rug.nl/education/application-enrolment-tuition-fees/tuition-fee/bachelor?lang=en"
+    },
+    {
+      "question": "How much can the choice of faculty change my bill?",
+      "answer": "For a full-time bachelor’s student paying the non-EU/EEA University tuition fees II rate in 2026–27, Arts costs €14,000 and Science and Engineering costs €19,800. That is a €5,800 difference for one year. Match the faculty, fee category and entry year on your offer to the same column in the fee table.",
+      "source": "Compare bachelor’s fees by faculty",
+      "url": "https://www.rug.nl/education/application-enrolment-tuition-fees/tuition-fee/bachelor?lang=en"
+    },
+    {
+      "question": "When should I apply with a non-Dutch diploma?",
+      "answer": "Check whether your degree has a fixed quota before you plan around the regular deadline. Groningen lists 15 January for fixed-quota applications and 1 May for regular bachelor’s applications. Check your intake and complete any separate selection, document and immigration steps.",
+      "source": "Read the non-Dutch diploma application guide",
+      "url": "https://www.rug.nl/education/application-enrolment-tuition-fees/admission/non-dutch-qualification/bachelor-non-dutch-qualification?lang=en"
+    }
+  ]
+}

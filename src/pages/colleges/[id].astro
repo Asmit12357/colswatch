@@ -1,6 +1,8 @@
 ---
 // [id].astro - Profile page for every college: admissions, cost, majors, and a "where do I stand" check.
 import { COLLEGE_GUIDES } from '../../data/collegeGuides';
+import VerifiedCollegeGuide from '../../components/VerifiedCollegeGuide.astro';
+import { verifiedProfile } from '../../lib/verifiedProfiles';
 import Layout from '../../layouts/Layout.astro';
 import { COLLEGES, MAJOR_CATEGORIES, type College } from '../../data/colleges';
 import { getCollegeImageUrl } from '../../data/collegeImages';
@@ -22,6 +24,8 @@ interface Props {
 }
 
 const { college } = Astro.props;
+const profile = verifiedProfile(college.id);
+const founded = profile?.founded ?? college.founded;
 const a = college.academics;
 const imageUrl = getCollegeImageUrl(college.id);
 const photoCredit = PHOTO_CREDITS[college.id];
@@ -105,7 +109,7 @@ const gpaAnswer = gpaIsWeighted
 const aid = college.financialAid;
 const tuition = (value: number) => '$' + value.toLocaleString('en-US');
 const priceLabel = priceKind === 'intl' ? 'Estimated international tuition' : isPublicUs ? 'Average in-state net price' : 'Average net price';
-const faq = [
+const faq = profile?.questions ?? [
   {
     question: `What SAT score do you need for ${college.name}?`,
     answer: `${satAnswer} ${policy === 'required' ? 'Test scores are required to apply. ' : ''}The acceptance rate is ${a.acceptanceRate}%.`,
@@ -164,14 +168,14 @@ const collegeSchema = {
     addressRegion: college.state,
     addressCountry: isIntl ? college.country : 'United States',
   },
-  description: college.description,
-  foundingDate: college.founded ? String(college.founded) : undefined,
+  description: profile?.summary ?? college.description,
+  foundingDate: founded ? String(founded) : undefined,
 };
 ---
 
 <Layout
-  title={`${college.name} - Admissions, SAT Range, Tuition & Majors | EZ College Finder`}
-  description={`Comprehensive admissions guide for ${college.name} in ${locationDisplay}. Acceptance rate: ${a.acceptanceRate}%, SAT middle 50%: ${satDisplay}, ${priceKind === 'intl' ? 'international tuition' : 'average net price'}: ${priceDisplay}/yr, top majors, and admissions standards.`}
+  title={profile?.title ?? `${college.name} - Admissions, SAT Range, Tuition & Majors | EZ College Finder`}
+  description={profile?.summary ?? `Comprehensive admissions guide for ${college.name} in ${locationDisplay}. Acceptance rate: ${a.acceptanceRate}%, SAT middle 50%: ${satDisplay}, ${priceKind === 'intl' ? 'international tuition' : 'average net price'}: ${priceDisplay}/yr, top majors, and admissions standards.`}
   canonical={`https://ezcollegefinder.com/colleges/${college.id}/`}
   ogImage={imageUrl}
   schema={[collegeSchema, faqSchema, breadcrumbSchema]}
@@ -198,7 +202,7 @@ const collegeSchema = {
         <div class="flex flex-wrap gap-2">
           <span class="rounded-full bg-black/55 px-3 py-1 text-[13px] font-medium capitalize text-white backdrop-blur-md">{college.type}</span>
           <span class="rounded-full bg-black/55 px-3 py-1 text-[13px] font-medium text-white backdrop-blur-md">{settingLabel(college.setting)}</span>
-          {college.founded ? <span class="rounded-full bg-black/55 px-3 py-1 text-[13px] font-medium text-white backdrop-blur-md">Founded {college.founded}</span> : null}
+          {founded ? <span class="rounded-full bg-black/55 px-3 py-1 text-[13px] font-medium text-white backdrop-blur-md">Founded {founded}</span> : null}
           {special && <span class="rounded-full bg-warning-soft px-3 py-1 text-[13px] font-medium text-warning-deep">{special.label}</span>}
         </div>
         <h1 class="mt-3 max-w-[22ch] text-3xl font-semibold leading-[1.05] tracking-[-0.03em] text-white sm:text-5xl">{college.name}</h1>
@@ -206,6 +210,7 @@ const collegeSchema = {
       </div>
     </div>
 
+    {profile ? <VerifiedCollegeGuide profile={profile} /> : (
     <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
       <div class="min-w-0 space-y-8">
         <p class="max-w-[65ch] text-lg leading-relaxed text-body">{college.description}</p>
@@ -375,10 +380,12 @@ const collegeSchema = {
       </aside>
     </div>
 
-    <section aria-labelledby="lists-heading" class="mt-10">
+    )}
+
+    {!profile && <section aria-labelledby="lists-heading" class="mt-10">
       <h2 id="lists-heading" class="text-xl font-semibold text-ink">Explore related lists</h2>
       <ul class="mt-3 flex flex-wrap gap-3">{relatedLists.map(l => <li><a class="inline-block rounded-xl border border-hairline bg-canvas-elevated px-3 py-2 text-body underline" href={l.href}>{l.label}</a></li>)}</ul>
-    </section>
+    </section>}
 
     {similar.length > 0 && (
       <section class="mt-14" aria-labelledby="similar-heading">
@@ -389,7 +396,7 @@ const collegeSchema = {
               <a href={`/colleges/${c.id}/`} class="group block h-full rounded-2xl border border-hairline bg-canvas-elevated p-4 transition-shadow hover:floating-shadow">
                 <span class="block text-[15px] font-semibold leading-snug text-ink group-hover:text-link">{c.name}</span>
                 <span class="mt-1 block text-[13px] text-mute">{c.city}, {c.country !== 'United States' ? c.country : c.state}</span>
-                <span class="mt-3 block text-[13px] text-body tnum">Admit {c.academics.acceptanceRate}%{c.academics.sat25 > 0 ? ` · SAT ${c.academics.sat25}–${c.academics.sat75}` : ''}</span>
+                {!profile && <span class="mt-3 block text-[13px] text-body tnum">Admit {c.academics.acceptanceRate}%{c.academics.sat25 > 0 ? ` · SAT ${c.academics.sat25}–${c.academics.sat75}` : ''}</span>}
               </a>
             </li>
           ))}
@@ -397,11 +404,11 @@ const collegeSchema = {
       </section>
     )}
 
-    <section class="mt-14 overflow-hidden rounded-[28px] bg-[#0e1b3d] px-6 py-12 text-center sm:px-12 dark:bg-[#111a33]">
+    {!profile && <section class="mt-14 overflow-hidden rounded-[28px] bg-[#0e1b3d] px-6 py-12 text-center sm:px-12 dark:bg-[#111a33]">
       <h2 class="mx-auto max-w-[24ch] text-2xl font-semibold tracking-tight text-white sm:text-3xl">Is {college.shortName || college.name} a reach, target, or safety for you?</h2>
       <p class="mx-auto mt-3 max-w-[50ch] text-white/75">The free match quiz weighs your GPA, scores, budget, and major to build a balanced list.</p>
       <a href="/#matcher" class="btn mt-6 bg-white text-[#0e1b3d] hover:bg-white/90">Take the quiz</a>
-    </section>
+    </section>}
   </div>
 </Layout>
 
