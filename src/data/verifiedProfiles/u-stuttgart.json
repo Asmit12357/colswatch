@@ -1,0 +1,28 @@
+{
+  "checked": "2027-01-01",
+  "founded": 1829,
+  "history": "Stuttgart began as a trade school in 1829 and acquired university status in 1967.",
+  "historyUrl": "https://www.uni-stuttgart.de/en/university/profile/history/",
+  "title": "University of Stuttgart | Bachelor’s Tuition and Admissions",
+  "summary": "Check Stuttgart’s application requirements and calculate semester costs for an international bachelor’s degree, including exemptions from international tuition.",
+  "questions": [
+    {
+      "question": "Does my diploma qualify me for direct entry?",
+      "answer": "Stuttgart evaluates your school-leaving qualification during the application. If it does not provide direct university entry, check the Studienkolleg route. Then check the language of instruction and any additional tests or subject requirements on the degree page.",
+      "source": "Check the three entry requirements",
+      "url": "https://www.uni-stuttgart.de/en/study/application/international-degree/"
+    },
+    {
+      "question": "Does the university charge an application fee?",
+      "answer": "Stuttgart accepts online applications through C@MPUS free of charge. Allow time to obtain proof of German for a German-taught degree and to check the deadline for your chosen subject. Tuition and semester fees arise separately from the application.",
+      "source": "Find the C@MPUS application instructions",
+      "url": "https://www.uni-stuttgart.de/en/study/application/international-degree/"
+    },
+    {
+      "question": "How do the two semester charges add up?",
+      "answer": "For a bachelor’s student who owes the €1,500 non-EU/EEA tuition fee, the regular semester fee of €184 brings the standard total to €1,684 before living costs. Review the university’s exceptions and exemptions before budgeting. The regular fee can still apply when international tuition is waived.",
+      "source": "Review international tuition and exemptions",
+      "url": "https://www.student.uni-stuttgart.de/en/organizing-studies/formalities/tuition-and-fees/tuition-fee/"
+    }
+  ]
+}

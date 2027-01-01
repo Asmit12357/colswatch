@@ -1,0 +1,28 @@
+{
+  "checked": "2027-01-01",
+  "founded": 1919,
+  "history": "Hamburg’s parliament voted to establish the university in March 1919. The university opened on 10 May that year.",
+  "historyUrl": "https://www.uni-hamburg.de/en/uhh/profil/geschichte.html",
+  "title": "University of Hamburg | Semester Fees and Admissions",
+  "summary": "Check Hamburg’s semester contribution, recognition of foreign school certificates and the German language evidence needed for bachelor’s enrollment.",
+  "questions": [
+    {
+      "question": "Does Hamburg charge tuition for a regular undergraduate degree?",
+      "answer": "The university abolished its general tuition fees in winter 2012–13. Students still pay a mandatory semester contribution. Check the separate fee rules for any special program before accepting an offer.",
+      "source": "Read Hamburg’s tuition policy",
+      "url": "https://www.uni-hamburg.de/en/campuscenter/studienorganisation/studienverlauf/beitraege-gebuehren.html"
+    },
+    {
+      "question": "How much should I budget for the semester contribution?",
+      "answer": "For winter 2026–27 the standard amount is €402, including €226.80 for the semester public transport pass. Budget for the contribution each semester. Check the amount on your STiNE payment notice before transferring money, since rates and eligibility for reductions can change.",
+      "source": "See the official contribution breakdown",
+      "url": "https://www.uni-hamburg.de/en/campuscenter/studienorganisation/studienverlauf/beitraege-gebuehren/semesterbeitrag.html"
+    },
+    {
+      "question": "What should I do with a school diploma earned abroad?",
+      "answer": "Start with Hamburg’s free certificate recognition process in its application portal. Check which applicant group you belong to and whether an exemption applies to you. Where proof of German is required, it must arrive by the enrollment deadline. Plan the language exam early enough to receive the result.",
+      "source": "Review international bachelor’s application steps",
+      "url": "https://www.uni-hamburg.de/en/campuscenter/bewerbung/international/studium-mit-abschluss.html"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+---
+import type { VerifiedProfile } from '../lib/verifiedProfiles';
+
+interface Props {
+  profile: VerifiedProfile;
+}
+
+const { profile } = Astro.props;
+const checked = new Date(profile.checked).toLocaleDateString('en-GB', {
+  timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric',
+});
+---
+<div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]" data-verified-profile>
+  <section class="min-w-0 space-y-8" aria-labelledby="admissions-heading">
+    <h2 id="admissions-heading" class="text-xl font-semibold tracking-tight text-ink">Undergraduate admissions and fees</h2>
+    {profile.questions.map(({ question, answer, source, url }) => (
+      <div class="rounded-[24px] border border-hairline bg-canvas-elevated p-5">
+        <h3 class="font-semibold text-ink">{question}</h3>
+        <p class="mt-2 text-base text-body">{answer}</p>
+        <a href={url} class="mt-4 inline-block text-sm text-body underline hover:text-ink">{source}</a>
+      </div>
+    ))}
+  </section>
+  <aside class="space-y-5">
+    <div class="rounded-[24px] border border-hairline bg-canvas-elevated p-5 whisper-shadow">
+      <h2 class="text-base font-semibold text-ink">University history</h2>
+      <p class="mt-2 text-sm text-body">{profile.history}</p>
+      <a href={profile.historyUrl} class="mt-4 inline-block text-sm text-body underline hover:text-ink">Read the university’s history</a>
+    </div>
+    <div class="rounded-[24px] border border-hairline bg-canvas-elevated p-5">
+      <h2 class="text-base font-semibold text-ink">Before you apply</h2>
+      <p class="mt-2 text-sm text-body">Confirm the fees and requirements for your program and intake with the university. Other tools on this site may still show estimates.</p>
+      <p class="mt-4 text-sm text-mute">Sources checked <time datetime={profile.checked}>{checked}</time></p>
+    </div>
+  </aside>
+</div>

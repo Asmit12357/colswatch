@@ -1,0 +1,28 @@
+{
+  "checked": "2027-01-01",
+  "founded": 1457,
+  "history": "The charter that established the University of Freiburg was issued on 21 September 1457.",
+  "historyUrl": "https://uni-freiburg.de/en/university/portrait/history/",
+  "title": "University of Freiburg | Tuition and Entry Requirements",
+  "summary": "Plan a bachelor’s application to Freiburg. Check your school certificate, language requirements and whether you owe international tuition on top of the semester fee.",
+  "questions": [
+    {
+      "question": "Can I apply directly with my school certificate?",
+      "answer": "If your school-leaving qualification gives you indirect access to higher education in Germany, Freiburg offers a route through the Studienkolleg in Heidelberg. Check whether you need this preparatory course and assessment before choosing your intended start date.",
+      "source": "Check the preparatory route at Freiburg",
+      "url": "https://uni-freiburg.de/en/studies/applying/international-applicants/index.html"
+    },
+    {
+      "question": "Which language certificate should I prepare?",
+      "answer": "Look up the admission rules for your exact degree first. Then match the required language level to Freiburg’s list of accepted certificates. The university does not confirm individual certificates in advance outside the application process.",
+      "source": "Find accepted language certificates",
+      "url": "https://uni-freiburg.de/en/studies/applying/language-certificates/index.html"
+    },
+    {
+      "question": "What would one semester cost before rent?",
+      "answer": "The regular semester fee is €190. For a bachelor’s student outside the EU/EEA without a German university entrance qualification, a further €1,500 per semester generally applies unless an exemption covers the student. If you owe both, budget €1,690 per semester before housing, insurance and other living expenses.",
+      "source": "Check semester fees and international tuition",
+      "url": "https://uni-freiburg.de/en/studies/during-your-studies/semester-fees-and-tuition/"
+    }
+  ]
+}
