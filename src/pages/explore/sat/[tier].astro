@@ -1,5 +1,6 @@
 ---
 // explore/sat/[tier].astro - One SAT bracket: every college whose typical admitted student scored in it.
+import SatScoreList from '../../../components/SatScoreList.astro';
 import HubGuide from '../../../components/HubGuide.astro';
 import { hubGuide } from '../../../data/hubGuides';
 import Layout from '../../../layouts/Layout.astro';
@@ -16,24 +17,32 @@ interface Props {
 }
 
 const { tier } = Astro.props;
+const pilot: Record<string, number> = { '1000-1240': 1200, '1250-1390': 1300, '1400-1490': 1450 };
+const example = pilot[tier.id];
+const title = example ? `Colleges for a ${tier.range} SAT Score` : tier.title;
+const description = example
+  ? `Compare ${tier.colleges.length} U.S. colleges in the ${tier.range} SAT group. Filter by state and score to see where a ${example} falls within the middle 50%.`
+  : tier.description;
 const guide = hubGuide(Astro.url.pathname, tier.colleges);
 ---
 
-<Layout schema={guide?.schema} title={`${tier.title} | EZ College Finder`} description={tier.description}>
+<Layout schema={guide?.schema} title={`${title} | EZ College Finder`} description={description}>
   <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
     <ExploreHeader
       crumbs={[{ href: '/', label: 'Home' }, { href: '/explore/sat/', label: 'Colleges by SAT' }, { label: tier.range }]}
-      title={tier.title}
-      intro={tier.description}
+      title={title}
+      intro={description}
       stat={`${tier.colleges.length.toLocaleString('en-US')} colleges`}
       pills={SAT_TIERS.map(t => ({ href: `/explore/sat/${t.id}/`, label: t.range, count: t.colleges.length, active: t.id === tier.id }))}
       pillsLabel="SAT brackets"
     />
 
+    {example ? <SatScoreList tier={tier} example={example} /> : (
     <div class="mt-10">
       <h2 class="sr-only">Colleges in this SAT bracket</h2>
       <CollegeBatchGrid colleges={tier.colleges} id={`sat-grid-${tier.id}`} />
     </div>
+    )}
 
     <div class="mt-16 rounded-[24px] border border-hairline bg-canvas-elevated p-8 text-center whisper-shadow">
       <h2 class="text-xl font-semibold tracking-tight text-ink">Scores are only part of the picture</h2>
