@@ -1,6 +1,7 @@
 ---
 // ExploreGpaView.astro - Colleges grouped by the average unweighted GPA of admitted students.
 // Rendered at /explore/gpa/ (English) and /<lang>/explore/gpa/.
+import GpaFinder from '../components/GpaFinder.astro';
 import HubGuide from '../components/HubGuide.astro';
 import { hubGuide } from '../data/hubGuides';
 import Layout from '../layouts/Layout.astro';
@@ -36,14 +37,16 @@ const guide = hubGuide(Astro.url.pathname);
       pillsLabel={t.pillsLabel}
     />
 
-    <div class="mt-10 grid gap-6 rounded-[24px] border border-hairline bg-canvas-elevated p-6 whisper-shadow md:grid-cols-3">
-      {t.tips.map(tip => (
-        <div>
-          <h2 class="text-base font-semibold text-ink">{tip.title}</h2>
-          <p class="mt-1.5 text-sm leading-relaxed text-body">{tip.body}</p>
-        </div>
-      ))}
-    </div>
+    {lang === 'en' ? <GpaFinder /> : (
+      <div class="mt-10 grid gap-6 rounded-[24px] border border-hairline bg-canvas-elevated p-6 whisper-shadow md:grid-cols-3">
+        {t.tips.map(tip => (
+          <div>
+            <h2 class="text-base font-semibold text-ink">{tip.title}</h2>
+            <p class="mt-1.5 text-sm leading-relaxed text-body">{tip.body}</p>
+          </div>
+        ))}
+      </div>
+    )}
 
     <div class="mt-14 space-y-16">
       {gpaBands.map(band => (

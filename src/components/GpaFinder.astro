@@ -1,0 +1,155 @@
+---
+import { COLLEGES } from '../data/colleges';
+import { unweightedAvgGpa } from '../data/admissions';
+
+// Use integer hundredths for inclusive bounds, e.g. 3.40 and 3.60 around 3.50.
+const schools = COLLEGES
+  .filter(c => c.country === 'United States' && c.academics.avgGpa > 0)
+  .map(({ id, name, state, academics: { avgGpa } }) => ({
+    id, name, state, listed: avgGpa, score: Math.round(unweightedAvgGpa(avgGpa) * 100),
+  }))
+  .sort((a, b) => a.name.localeCompare(b.name, 'en'));
+const states = [...new Set(schools.map(c => c.state))].sort();
+const examples = [300, 350, 380].map(target => ({
+  target,
+  colleges: schools
+    .filter(c => c.listed <= 4 && c.listed !== 3.75 && Math.abs(c.score - target) <= 20)
+    .sort((a, b) => Math.abs(a.score - target) - Math.abs(b.score - target))
+    .slice(0, 4),
+}));
+---
+<section class="mt-8" aria-labelledby="gpa-finder-title">
+  <h2 id="gpa-finder-title" class="text-xl font-semibold tracking-tight text-ink">Which colleges are near my GPA?</h2>
+  <p class="mt-2 max-w-[65ch] text-body">
+    For a 3.50 GPA, try averages from 3.40 to 3.60. This spans two GPA groups.
+    Use the averages to build a shortlist. They don’t set a minimum or predict admission.
+  </p>
+  <div id="gpa-finder" class="max-w-4xl" hidden data-schools={JSON.stringify(schools)}>
+    <div class="mt-4 grid grid-cols-2 items-end gap-3 sm:grid-cols-4">
+      <label class="min-w-0 text-sm font-medium text-ink">Unweighted GPA
+        <input id="gpa-value" class="field h-11 py-0" type="number" inputmode="decimal" min="0" max="4" step="0.01" placeholder="e.g. 3.50" aria-describedby="gpa-status" />
+      </label>
+      <label class="min-w-0 text-sm font-medium text-ink">GPA range
+        <select class="field h-11 py-0" id="gpa-range">
+          <option value="10">±0.10</option>
+          <option value="20">±0.20</option>
+          <option value="5">±0.05</option>
+          <option value="0">Exact GPA</option>
+        </select>
+      </label>
+      <label class="min-w-0 text-sm font-medium text-ink">State
+        <select class="field h-11 py-0" id="gpa-state">
+          <option value="">All states</option>
+          {states.map(state => <option value={state}>{state}</option>)}
+        </select>
+      </label>
+      <button class="btn btn-secondary" type="button" id="gpa-clear">Reset</button>
+    </div>
+    <p id="gpa-status" role="status" class="mt-4 text-sm text-body"></p>
+    <ul id="gpa-results"></ul>
+    <template id="gpa-row">
+      <li class="flex items-center justify-between gap-3 border-b border-hairline py-4">
+        <div class="min-w-0">
+          <a class="font-medium text-link hover:underline"></a>
+          <p class="text-sm text-body tnum"></p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm">Compare</button>
+      </li>
+    </template>
+    <button type="button" class="mt-4 btn btn-secondary" hidden id="gpa-more">Show more colleges</button>
+  </div>
+  <p class="mt-4 max-w-[65ch] text-sm text-body">
+    The finder estimates an unweighted GPA for weighted averages above 4.0. Some entries use 3.75 as a default.
+    Check the latest figures and grading scale with each college.
+  </p>
+  <p class="mt-6 text-sm text-body">These examples show U.S. colleges within 0.20 points of each GPA.</p>
+  <div class="mt-2 grid gap-6 rounded-[24px] border border-hairline bg-canvas-elevated p-6 whisper-shadow md:grid-cols-3">
+    {examples.map(({ target, colleges }) => (
+      <div>
+        <h3 class="text-base font-semibold text-ink">Colleges near a {(target / 100).toFixed(1)} GPA</h3>
+        <ul class="mt-2 space-y-3 text-sm text-body">
+          {colleges.map(c => (
+            <li>
+              <a class="font-medium text-link hover:underline" href={`/colleges/${c.id}/`}>{c.name}</a>
+              <span class="block tnum">{c.state} · Directory GPA {c.listed.toFixed(2)}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const finder = document.getElementById('gpa-finder');
+    const schools = JSON.parse(finder.dataset.schools);
+    const input = document.getElementById('gpa-value');
+    const range = document.getElementById('gpa-range');
+    const state = document.getElementById('gpa-state');
+    const status = document.getElementById('gpa-status');
+    const list = document.getElementById('gpa-results');
+    const template = document.getElementById('gpa-row');
+    const more = document.getElementById('gpa-more');
+    const format = value => (value / 100).toFixed(2);
+    let results = [];
+
+    function showNext() {
+      const start = list.childElementCount;
+      for (const { id, name, state, listed, score } of results.slice(start, start + 10)) {
+        const row = template.content.cloneNode(true);
+        const link = row.querySelector('a');
+        link.href = '/colleges/' + id + '/';
+        link.textContent = name;
+        const label = listed > 4
+          ? 'Estimated GPA ' + format(score) + ' (' + listed.toFixed(2) + ' weighted)'
+          : 'Directory GPA ' + format(score) + (listed === 3.75 ? ' (possible default)' : '');
+        row.querySelector('p').textContent = state + ' · ' + label;
+        const button = row.querySelector('button');
+        button.dataset.compareAdd = id;
+        button.setAttribute('aria-label', 'Compare ' + name);
+        list.append(row);
+      }
+      more.hidden = list.childElementCount === results.length;
+      status.textContent = 'Showing ' + list.childElementCount + ' of ' + results.length +
+        (results.length === 1 ? ' college.' : ' colleges.') + (input.value ? ' Closest averages first.' : '');
+    }
+
+    function update() {
+      list.replaceChildren();
+      more.hidden = true;
+      if (!input.validity.valid) {
+        status.textContent = 'Enter a GPA from 0 to 4.00 with up to two decimal places.';
+        return;
+      }
+      if (!input.value && !state.value) {
+        status.textContent = 'Enter a GPA or select a state to search ' + schools.length + ' U.S. colleges.';
+        return;
+      }
+      const target = input.value ? Math.round(input.valueAsNumber * 100) : null;
+      const distance = c => Math.abs(c.score - target);
+      results = schools.filter(c => (!state.value || c.state === state.value) &&
+        (target === null || distance(c) <= Number(range.value)));
+      if (target !== null) results.sort((a, b) => distance(a) - distance(b));
+      if (results.length) showNext();
+      else status.textContent = 'No colleges in this directory fit those filters. Try another range or clear the filters.';
+    }
+
+    input.addEventListener('input', update);
+    range.addEventListener('change', update);
+    state.addEventListener('change', update);
+    document.getElementById('gpa-clear').addEventListener('click', () => {
+      input.value = state.value = '';
+      range.value = '10';
+      update();
+      input.focus();
+    });
+    more.addEventListener('click', () => {
+      const index = list.childElementCount;
+      showNext();
+      list.children[index].querySelector('a').focus();
+    });
+    update();
+    finder.hidden = false;
+  })();
+</script>

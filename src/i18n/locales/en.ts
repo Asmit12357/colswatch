@@ -35,8 +35,8 @@ export const en = {
       description: 'Find U.S. colleges where your SAT score falls within the middle 50%. Search across score groups, filter by state and compare colleges.',
     },
     gpa: {
-      title: 'Colleges by GPA: Find Match Colleges by High School GPA | EZ College Finder',
-      description: 'Explore US and international colleges by high school GPA. Match your 3.8-4.0+, 3.5-3.79, or 3.0-3.49 GPA with target, reach, and safety universities.',
+      title: 'GPA College Finder by State | EZ College Finder',
+      description: 'Find U.S. colleges near your high school GPA, filter by state and compare averages. See examples for a 3.0, 3.5 or 3.8 GPA and browse international options.',
       keywords: 'colleges by gpa, college finder by gpa, colleges for 3.5 gpa, colleges for 3.8 gpa, colleges for 3.0 gpa, high school gpa college match, unweighted gpa colleges',
     },
     majors: {
@@ -637,7 +637,7 @@ export const en = {
     gpa: {
       crumb: 'Colleges by GPA',
       title: 'Colleges by high school GPA',
-      intro: 'Find colleges where your GPA is typical. Each band groups colleges by the average unweighted GPA of the students they admit.',
+      intro: 'Compare your unweighted GPA with U.S. college averages on a 4.0 scale. The groups below also include international schools.',
       pillsLabel: 'GPA bands',
       pillSuffix: '{label} GPA',
       tips: [
@@ -646,9 +646,9 @@ export const en = {
         { title: 'Trends matter', body: "A rough freshman year followed by straight A's shows growth, and colleges notice the upward trend." },
       ],
       bands: {
-        '3-8-plus': { title: 'Colleges for a 3.8 – 4.0 GPA', subtitle: 'Where admitted students average 3.8 or higher: the Ivy League, top national universities, elite liberal arts colleges, and the most competitive flagships.' },
-        '3-5-to-3-79': { title: 'Colleges for a 3.5 – 3.79 GPA', subtitle: 'Where admitted students average 3.5 to 3.79: strong public flagships, respected private universities, and many STEM and business schools.' },
-        '3-0-to-3-49': { title: 'Colleges for a 3.0 – 3.49 GPA', subtitle: 'Where admitted students average 3.0 to 3.49: regional universities and colleges that welcome solid students, often with generous merit aid.' },
+        '3-8-plus': { title: 'Colleges for a 3.8 – 4.0 GPA', subtitle: 'This group includes estimates for schools that list weighted averages above 4.0. Check the original scale before comparing.' },
+        '3-5-to-3-79': { title: 'Colleges for a 3.5 – 3.79 GPA', subtitle: 'A 3.5 is at the lower end of this group. Check the group below for colleges with similar averages just under 3.5.' },
+        '3-0-to-3-49': { title: 'Colleges for a 3.0 – 3.49 GPA', subtitle: 'A 3.0 and a 3.49 are nearly half a point apart. Check each college’s average to see which end of this group it falls near.' },
       } as Record<string, { title: string; subtitle: string }>,
       ctaHeading: 'Combine your GPA, scores, and budget',
       ctaBody: 'GPA is one part of your application. The match quiz builds a balanced list of reach, target, and safety colleges from all of it.',
