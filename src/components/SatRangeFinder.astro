@@ -1,0 +1,121 @@
+---
+import { COLLEGES } from '../data/colleges';
+import { hasSatRange, testPolicy } from '../data/admissions';
+
+const schools = COLLEGES
+  .filter(c => c.country === 'United States' && hasSatRange(c.academics) && testPolicy(c) !== 'blind')
+  .sort((a, b) => a.name.localeCompare(b.name, 'en'));
+const states = [...new Set(schools.map(c => c.state))].sort();
+const scores = Array.from({ length: 121 }, (_, i) => 400 + i * 10);
+const rows = schools.map(c => [c.id, c.name, c.state, c.academics.sat25, c.academics.sat75]);
+
+// Show why looking only in the bracket starting at 1250 misses some schools.
+const example = 1250;
+const matches = schools.filter(({ academics: a }) => a.sat25 <= example && example <= a.sat75);
+const below = matches.filter(({ academics: a }) => (a.sat25 + a.sat75) / 2 < example);
+const other = matches.find(({ academics: a }) => (a.sat25 + a.sat75) / 2 >= example);
+---
+<section class="mt-8 max-w-4xl" aria-labelledby="sat-finder-title">
+  <h2 id="sat-finder-title" class="text-xl font-semibold tracking-tight text-ink">Which colleges include my score in their middle 50%?</h2>
+  {below.length > 0 && other && (
+    <p class="mt-2 max-w-[65ch] text-body">
+      A {example} falls within {matches.length} SAT ranges in this directory. Of those, {below.length} have a midpoint below {example}.
+      For example, <a href={`/colleges/${below[0].id}/`} class="text-link underline">{below[0].name} ({below[0].academics.sat25}–{below[0].academics.sat75})</a>
+      {' and '}<a href={`/colleges/${other.id}/`} class="text-link underline">{other.name} ({other.academics.sat25}–{other.academics.sat75})</a>
+      {' '}fall into different groups.
+    </p>
+  )}
+  <p class="mt-2 max-w-[65ch] text-sm text-body">
+    Use these ranges to build a shortlist. They don’t predict admission. Check each college’s current testing policy before applying.
+  </p>
+  <div id="sat-finder" hidden data-schools={JSON.stringify(rows)}>
+    <div class="mt-6 flex flex-wrap items-end gap-3">
+      <label class="text-sm font-medium text-ink">My SAT score
+        <select class="field h-11 py-0" id="finder-score">
+          <option value="">Choose a score</option>
+          {scores.map(score => <option value={score}>{score}</option>)}
+        </select>
+      </label>
+      <label class="text-sm font-medium text-ink">State
+        <select class="field h-11 py-0" id="finder-state">
+          <option value="">All states</option>
+          {states.map(state => <option value={state}>{state}</option>)}
+        </select>
+      </label>
+      <button class="btn btn-secondary" type="button" id="finder-clear">Clear filters</button>
+    </div>
+    <p class="mt-4 text-sm text-body" id="finder-status" role="status"></p>
+    <ul id="finder-list"></ul>
+    <template id="finder-row">
+      <li class="flex items-center justify-between gap-3 border-b border-hairline py-4">
+        <div class="min-w-0">
+          <a class="font-medium text-link hover:underline"></a>
+          <p class="text-sm text-body tnum"></p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm">Compare</button>
+      </li>
+    </template>
+    <button type="button" id="finder-more" hidden class="mt-4 btn btn-secondary">Show more colleges</button>
+  </div>
+</section>
+<script is:inline>
+  (() => {
+    const finder = document.getElementById('sat-finder');
+    const schools = JSON.parse(finder.dataset.schools);
+    const score = document.getElementById('finder-score');
+    const state = document.getElementById('finder-state');
+    const status = document.getElementById('finder-status');
+    const list = document.getElementById('finder-list');
+    const more = document.getElementById('finder-more');
+    const template = document.getElementById('finder-row');
+    let results = [];
+
+    function showNext() {
+      const start = list.childElementCount;
+      for (const [id, name, region, low, high] of results.slice(start, start + 10)) {
+        const row = template.content.cloneNode(true);
+        const link = row.querySelector('a');
+        link.href = '/colleges/' + id + '/';
+        link.textContent = name;
+        row.querySelector('p').textContent = region + ' · SAT ' + low + '–' + high;
+        const compare = row.querySelector('button');
+        compare.dataset.compareAdd = id;
+        compare.setAttribute('aria-label', 'Compare ' + name);
+        list.append(row);
+      }
+      more.hidden = list.childElementCount === results.length;
+      status.textContent = 'Showing ' + list.childElementCount + ' of ' + results.length +
+        (results.length === 1 ? ' college' : ' colleges') + ' with ' + score.value + ' in the middle 50%.';
+    }
+
+    function update() {
+      list.replaceChildren();
+      more.hidden = true;
+      if (!score.value) {
+        status.textContent = 'Choose a score to check all groups at once.';
+        return;
+      }
+      const value = Number(score.value);
+      results = schools.filter(([, , region, low, high]) =>
+        (!state.value || state.value === region) && low <= value && value <= high);
+      if (results.length) showNext();
+      else status.textContent = 'No listed ranges include this score' +
+        (state.value ? ' in ' + state.value + '. Try all states.' : '. Browse the score groups above for nearby ranges.');
+    }
+
+    score.addEventListener('change', update);
+    state.addEventListener('change', update);
+    document.getElementById('finder-clear').addEventListener('click', () => {
+      score.value = state.value = '';
+      update();
+      score.focus();
+    });
+    more.addEventListener('click', () => {
+      const index = list.childElementCount;
+      showNext();
+      list.children[index].querySelector('a').focus();
+    });
+    update();
+    finder.hidden = false;
+  })();
+</script>

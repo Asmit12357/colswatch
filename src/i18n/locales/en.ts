@@ -31,8 +31,8 @@ export const en = {
       description: 'Comprehensive college finder directory. Search and filter top US and international universities by SAT score range, acceptance rate, net price, major, region, and admissions standards.',
     },
     sat: {
-      title: 'SAT College Finder: Match Colleges by SAT Scores & GPA | EZ College Finder',
-      description: 'Explore colleges by SAT score range and middle-50% percentiles. Browse colleges for 1500+, 1400-1490, 1250-1390, and 1000-1240 SAT scores, plus colleges where test scores matter less.',
+      title: 'SAT College Finder by Score and State | EZ College Finder',
+      description: 'Find U.S. colleges where your SAT score falls within the middle 50%. Search across score groups, filter by state and compare colleges.',
     },
     gpa: {
       title: 'Colleges by GPA: Find Match Colleges by High School GPA | EZ College Finder',
@@ -622,7 +622,7 @@ export const en = {
     sat: {
       crumb: 'Colleges by SAT',
       title: 'Colleges by SAT score',
-      intro: "Find colleges where your score is typical. Each bracket groups colleges by the midpoint of their admitted students' middle-50% SAT range.",
+      intro: "Check where your SAT score falls between the 25th and 75th percentiles, or browse colleges by the midpoint of that range.",
       pillsLabel: 'SAT brackets',
       noteHtml: 'Prefer to search by GPA? See <a href="{gpaHref}" class="font-medium text-link hover:underline">colleges by GPA</a>. University of California and Cal State campuses don’t consider SAT scores, so they appear under “Colleges where test scores matter less” rather than in a score range.',
       seeAll: 'See all {n}',

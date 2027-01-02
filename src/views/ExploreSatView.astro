@@ -1,6 +1,7 @@
 ---
 // ExploreSatView.astro - Colleges grouped by the SAT scores of the students they admit.
 // Rendered at /explore/sat/ (English) and /<lang>/explore/sat/. The bracket pages stay English-only.
+import SatRangeFinder from '../components/SatRangeFinder.astro';
 import HubGuide from '../components/HubGuide.astro';
 import { hubGuide } from '../data/hubGuides';
 import Layout from '../layouts/Layout.astro';
@@ -26,6 +27,7 @@ const guide = hubGuide(Astro.url.pathname);
       pills={tiers.map(tier => ({ href: `/explore/sat/${tier.id}/`, label: tier.range, count: tier.colleges.length }))}
       pillsLabel={t.pillsLabel}
     />
+    {lang === 'en' && <SatRangeFinder />}
 
     <p class="mt-6 text-sm text-body" set:html={fmt(t.noteHtml, { gpaHref: href('/explore/gpa/') })} />
 
